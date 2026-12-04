@@ -112,6 +112,31 @@ describe('convertTable', () => {
       );
     });
 
+    it('preserves embedded newlines in quoted TSV cells', () => {
+      const input = 'name\tnotes\nAlice\t"first line\nsecond line"';
+
+      expect(JSON.parse(convert(input, 'tsv', 'json'))).toEqual([
+        { name: 'Alice', notes: 'first line\nsecond line' }
+      ]);
+    });
+
+    it('parses the Excel clipboard example with CRLF rows and quotes', () => {
+      const input = [
+        'Site\tAddress\tNote',
+        'Plant A\t"Kerkstraat 1\n9000 Gent"\tok',
+        'Pipe\t12" diameter\tlegacy',
+        'Valve\ttype "A" valve\tnew'
+      ].join('\r\n');
+
+      expect(convert(input, 'tsv', 'markdown')).toBe(
+        '| Site | Address | Note |\n' +
+          '| --- | --- | --- |\n' +
+          '| Plant A | Kerkstraat 1<br>9000 Gent | ok |\n' +
+          '| Pipe | 12" diameter | legacy |\n' +
+          '| Valve | type "A" valve | new |'
+      );
+    });
+
     it('pads ragged rows so every output stays rectangular', () => {
       expect(convert('a,b,c\n1,2', 'csv', 'csv')).toBe('a,b,c\n1,2,');
     });

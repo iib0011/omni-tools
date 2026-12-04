@@ -1,39 +1,78 @@
 /**
- * Splits a CSV line into string[], handling quoted string.
- * @param {string} input - The CSV input string.
- * @param {string} delimiter - The character used to split csvlines.
- * @param {string} quoteChar - The character used to quotes csv values.
- * @returns {string[][]} - The CSV line as a 1D array.
+ * Parses a CSV string into rows while respecting quoted delimiters and newlines.
+ */
+function parseCsv(
+  input: string,
+  delimiter: string = ',',
+  quoteChar: string = '"'
+): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let cell = '';
+  let inQuotes = false;
+
+  for (let i = 0; i < input.length; i++) {
+    const char = input[i];
+    const nextChar = input[i + 1];
+
+    if (char === quoteChar) {
+      if (inQuotes && nextChar === quoteChar) {
+        cell += quoteChar;
+        i++;
+      } else if (inQuotes) {
+        inQuotes = false;
+      } else if (cell.trim() === '') {
+        inQuotes = true;
+      } else {
+        // A quote in an unquoted value is literal data.
+        cell += char;
+      }
+      continue;
+    }
+
+    if (char === delimiter && !inQuotes) {
+      row.push(cell.trim());
+      cell = '';
+      continue;
+    }
+
+    if (char === '\n' && !inQuotes) {
+      row.push(cell.trim());
+      rows.push(row);
+      row = [];
+      cell = '';
+      continue;
+    }
+
+    if (char === '\r' && nextChar === '\n' && !inQuotes) {
+      // CRLF is handled by the following newline branch.
+      continue;
+    }
+
+    cell += char;
+  }
+
+  if (cell !== '' || row.length > 0 || input.length === 0) {
+    row.push(cell.trim());
+    rows.push(row);
+  }
+
+  return rows;
+}
+
+/**
+ * Parses one CSV line into cells using the shared quote-aware parser.
+ * @param {string} line - The CSV line.
+ * @param {string} delimiter - The character used to separate cells.
+ * @param {string} quoteChar - The character used to quote values.
+ * @returns {string[]} - The cells in the CSV line.
  */
 function splitCsvLine(
   line: string,
   delimiter: string = ',',
   quoteChar: string = '"'
 ): string[] {
-  const result: string[] = [];
-  let current = '';
-  let inQuotes = false;
-
-  for (let i = 0; i < line.length; i++) {
-    const char = line[i];
-    const nextChar = line[i + 1];
-
-    if (char === quoteChar) {
-      if (inQuotes && nextChar === quoteChar) {
-        current += quoteChar;
-        i++; // Skip the escaped quote
-      } else {
-        inQuotes = !inQuotes;
-      }
-    } else if (char === delimiter && !inQuotes) {
-      result.push(current.trim());
-      current = '';
-    } else {
-      current += char;
-    }
-  }
-  result.push(current.trim());
-  return result;
+  return parseCsv(line, delimiter, quoteChar)[0] ?? [];
 }
 
 /**
@@ -50,9 +89,7 @@ export function splitCsv(
   delimiter: string = ',',
   quoteChar: string = '"'
 ): string[][] {
-  let rows = input
-    .split('\n')
-    .map((row) => splitCsvLine(row, delimiter, quoteChar));
+  let rows = parseCsv(input, delimiter, quoteChar);
 
   // Remove comments if deleteComment is true
   if (deleteComment && commentCharacter) {
@@ -68,7 +105,7 @@ export function splitCsv(
 }
 
 /**
- * get the headers from  a CSV string .
+ * Gets the headers from a CSV string.
  * @param {string} input - The CSV input string.
  * @param {string} csvSeparator - The character used to separate values in the CSV.
  * @param {string} quoteChar - The character used to quotes csv values.
