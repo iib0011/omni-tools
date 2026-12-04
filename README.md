@@ -109,6 +109,12 @@ services:
 
 ```
 
+### Deploy on Appdonia
+
+[![Deploy on Appdonia](https://appdonia.com/images/badges/deploy-on-appdonia.svg)](https://appdonia.com/self-host/omnitools)
+
+[Appdonia](https://appdonia.com) deploys open-source apps on your own server.
+
 ## Contribute
 
 This is a React Project with Typescript Material UI. We use icons from [Iconify](https://icon-sets.iconify.design)
