@@ -61,6 +61,7 @@ export default function removeDuplicateLines(
     // Leave only absolutely unique lines
     const lineCount = new Map<string, number>();
     lines.forEach((line) => {
+      if (isPreservedBlank(line)) return;
       lineCount.set(line, (lineCount.get(line) || 0) + 1);
     });
 
@@ -85,11 +86,3 @@ export default function removeDuplicateLines(
 
   return processedLines.join('\n');
 }
-
-// Example usage:
-// const result = removeDuplicateLines(inputText, {
-//   mode: 'all',
-//   newlines: 'filter',
-//   sortLines: false,
-//   trimTextLines: true
-// });

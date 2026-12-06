@@ -156,6 +156,16 @@ describe('removeDuplicateLines function', () => {
     it('never dedupes blank lines against each other', () => {
       expect(removeDuplicateLines('a\n\n\nb', base)).toBe('a\n\n\nb');
     });
+
+    it('preserves multiple blank lines in unique mode', () => {
+      const options = {
+        ...base,
+        mode: 'unique' as const,
+        newlines: 'preserve' as const
+      };
+
+      expect(removeDuplicateLines('a\n\n\nb', options)).toBe('a\n\n\nb');
+    });
   });
 
   // Test for sorting
