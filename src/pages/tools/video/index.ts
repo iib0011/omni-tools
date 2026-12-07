@@ -9,6 +9,7 @@ import { tool as loopVideo } from './loop/meta';
 import { tool as cropVideo } from './crop-video/meta';
 import { tool as addAudio } from './add-audio/meta';
 import { tool as resizeVideo } from './resize/meta';
+import { tool as syncSubtitles } from './sync-subtitles/meta';
 
 export const videoTools = [
   ...gifTools,
@@ -21,5 +22,6 @@ export const videoTools = [
   changeSpeed,
   videoMergeVideo,
   addAudio,
-  resizeVideo
+  resizeVideo,
+  syncSubtitles
 ];
