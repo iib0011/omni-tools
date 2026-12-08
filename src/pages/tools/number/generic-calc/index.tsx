@@ -54,6 +54,19 @@ function numericSolveEquationFor(
   );
 }
 
+function getInitialPresetBindings(presets: GenericCalcType['presets']): {
+  [key: string]: string;
+} {
+  const bindings: { [key: string]: string } = {};
+  presets?.forEach((selection) => {
+    if (!selection.default || selection.default === '<custom>') return;
+    for (const key in selection.bind) {
+      bindings[key] = selection.title;
+    }
+  });
+  return bindings;
+}
+
 export default async function makeTool(
   calcData: GenericCalcType
 ): Promise<React.JSXElementConstructor<ToolComponentProps>> {
@@ -69,10 +82,10 @@ export default async function makeTool(
     const theme = useTheme();
     const lessThanSmall = useMediaQuery(theme.breakpoints.down('sm'));
 
-    // For UX purposes we need to track what vars are
+    // For UX purposes we need to track what vars are bound to a preset
     const [valsBoundToPreset, setValsBoundToPreset] = useState<{
       [key: string]: string;
-    }>({});
+    }>(() => getInitialPresetBindings(calcData.presets));
 
     const [extraOutputs, setExtraOutputs] = useState<{
       [key: string]: number;
@@ -186,8 +199,11 @@ export default async function makeTool(
 
     calcData.presets?.forEach((selection) => {
       initialValues.presets[selection.title] = selection.default;
-      if (selection.default == '<custom>') return;
+      if (!selection.default || selection.default === '<custom>') return;
       for (const key in selection.bind) {
+        if (initialValues.outputVariable === key) {
+          initialValues.outputVariable = '';
+        }
         initialValues.vars[key] = {
           value: dataTableLookup(selection.source, selection.default)[
             selection.bind[key]
@@ -195,7 +211,6 @@ export default async function makeTool(
 
           unit: selection.source.columns[selection.bind[key]]?.unit || ''
         };
-        // We'll set this in useEffect instead of directly modifying state
       }
     });
 
