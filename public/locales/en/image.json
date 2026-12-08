@@ -74,7 +74,7 @@
     "compressedSize": "Compressed size",
     "compressing": "Compressing PNG...",
     "compressionOptions": "Compression options",
-    "description": "This is a program that compresses one or more PNG pictures without ever resizing them. As soon as you add your PNG pictures in the input area, the program reduces their color palette and re-encodes them, so each output keeps the exact width and height of the input. In the options, you can adjust the compression level, ask for a maximum output size, and find the old and new picture file sizes.",
+    "description": "Downsample one or more PNG pictures by reducing their color palette without changing their dimensions. Lower the quality or set a maximum output size to reduce the file size and create a smaller PNG. Each output keeps the exact width and height of the input.",
     "dimensions": "Dimensions",
     "dimensionsUnchanged": "(unchanged)",
     "dithering": "Dithering",
@@ -87,11 +87,11 @@
     "originalSize": "Original size",
     "qualityDescription": "Quality percentage (1-100) — lower values keep fewer colors and give a smaller file",
     "resultTitle": "Compressed PNGs",
-    "shortDescription": "Quickly compress a PNG",
+    "shortDescription": "Quickly reduce PNG file size and colors",
     "someFailed": "These files could not be compressed: {{files}}",
     "targetNotReached": "The maximum output size could not be reached, even with the smallest palette. The picture was compressed as much as possible.",
     "targetNotReachedFiles": "The maximum output size could not be reached for: {{files}}. They were compressed as much as possible.",
-    "title": "Compress png"
+    "title": "Downsample PNG"
   },
   "convertJgpToPng": {
     "description": "Quickly convert your JPG images to PNG. Just import your PNG image in the editor on the left",
