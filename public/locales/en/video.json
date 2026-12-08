@@ -116,6 +116,21 @@
       "frameRateValueDescription": "Set the desired value",
       "frameDelay": "Frame delay",
       "frameRate": "Frames per second (FPS)"
+    },
+    "trim": {
+      "title": "Trim GIF",
+      "description": "Trim animated GIFs by choosing a start and end time. Cut unwanted frames from the beginning or end of a GIF, right in your browser.",
+      "shortDescription": "Cut an animated GIF to a time range",
+      "inputTitle": "Input GIF",
+      "resultTitle": "Trimmed GIF",
+      "timestamps": "Timestamps",
+      "gifInfo": "GIF length: {{duration}} s ({{frames}} frames)",
+      "startTime": "Start Time",
+      "startTimeDescription": "Where the trimmed GIF starts, in seconds",
+      "endTime": "End Time",
+      "endTimeDescription": "Where the trimmed GIF ends, in seconds",
+      "startPositive": "Start time must be 0 or more",
+      "endAfterStart": "End time must be greater than start time"
     }
   },
   "loop": {
