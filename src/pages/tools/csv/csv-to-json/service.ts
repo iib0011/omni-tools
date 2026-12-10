@@ -86,18 +86,25 @@ const parseCsvLine = (line: string, options: CsvToJsonOptions): string[] => {
   return values;
 };
 
-const parseValue = (value: string, dynamicTypes: boolean): any => {
+const parseValue = (value: string | undefined, dynamicTypes: boolean): any => {
+  // Rows shorter than the header row have no value for the missing columns
+  if (value === undefined) return '';
   if (!dynamicTypes) return value;
 
-  if (value.toLowerCase() === 'true') return true;
-  if (value.toLowerCase() === 'false') return false;
-  if (value === 'null') return null;
-  if (!isNaN(Number(value))) return Number(value);
+  const trimmed = value.trim();
+  // Number('') is 0, so empty cells must be handled before the numeric check
+  if (trimmed === '') return '';
+  if (trimmed.toLowerCase() === 'true') return true;
+  if (trimmed.toLowerCase() === 'false') return false;
+  if (trimmed === 'null') return null;
+  if (!isNaN(Number(trimmed))) return Number(trimmed);
 
   return value;
 };
 
 function containsOnlyCustomCharAndSpaces(str: string, customChar: string) {
-  const regex = new RegExp(`^[${customChar}\\s]*$`);
+  // Escape regex metacharacters so delimiters like '^' or ']' are literal
+  const escaped = customChar.replace(/[.*+?^${}()|[\]\\-]/g, '\\$&');
+  const regex = new RegExp(`^[${escaped}\\s]*$`);
   return regex.test(str);
 }
