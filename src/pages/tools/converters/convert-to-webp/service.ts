@@ -1,3 +1,4 @@
+import Color from 'color';
 import JSZip from 'jszip';
 
 export const convertToWebp = async (
@@ -73,9 +74,9 @@ async function processImage(
     // Fill background with selected color (important for transparency)
     let bgColor: [number, number, number];
     try {
-      //@ts-ignore
-      bgColor = Color(backgroundColor).rgb().array();
-    } catch (err) {
+      const [red, green, blue] = Color(backgroundColor).rgb().array();
+      bgColor = [red, green, blue];
+    } catch {
       bgColor = [255, 255, 255]; // Default to white
     }
 
