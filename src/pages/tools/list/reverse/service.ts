@@ -6,6 +6,10 @@ export function reverseList(
   joinSeparator: string = '\n',
   input: string
 ): string {
+  // the option fields are single-line, so a line break is typed (and defaulted) as \n
+  splitSeparator = splitSeparator.replace(/\\n/g, '\n');
+  joinSeparator = joinSeparator.replace(/\\n/g, '\n');
+
   let array: string[] = [];
   switch (splitOperatorType) {
     case 'symbol':

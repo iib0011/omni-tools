@@ -25,4 +25,9 @@ describe('reverseList Function', () => {
     const result = reverseList('symbol', ',', ', ', input);
     expect(result).toBe('orange, banana, apple');
   });
+
+  test('should treat a typed \\n separator as a line break', () => {
+    const result = reverseList('symbol', '\\n', '\\n', 'one\ntwo\nthree');
+    expect(result).toBe('three\ntwo\none');
+  });
 });
