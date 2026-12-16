@@ -1,0 +1,221 @@
+{
+  "checkLeapYears": {
+    "description": "Controlla se un anno è bisestile e ottieni informazioni in merito.",
+    "exampleDescription": "Una nostra amica è nata il 29 febbraio di un anno bisestile, quindi festeggia il compleanno solo ogni 4 anni. Poiché non ricordiamo mai quando cade, usiamo il programma per creare un promemoria dei prossimi anni bisestili: inseriamo gli anni dal 2025 al 2040 e otteniamo lo stato di ciascuno. Se il programma dice che un anno è bisestile, sappiamo che il 29 febbraio saremo invitati a una festa.",
+    "exampleTitle": "Trova i compleanni del 29 febbraio",
+    "inputTitle": "Anno di input",
+    "resultTitle": "Esito anno bisestile",
+    "shortDescription": "Controlla se un anno è bisestile",
+    "title": "Controlla anni bisestili",
+    "toolInfo": {
+      "description": "Un anno bisestile contiene un giorno in più (il 29 febbraio) per mantenere il calendario allineato all'anno astronomico. Ricorre ogni 4 anni, tranne negli anni divisibili per 100 ma non per 400.",
+      "title": "Cos'è un anno bisestile?"
+    }
+  },
+  "convertDateToUnix": {
+    "description": "Converti una data leggibile in timestamp Unix.",
+    "options": "Opzioni",
+    "outputOptions": "Opzioni di output",
+    "shortDescription": "Converti una data in timestamp Unix.",
+    "title": "Converti data in Unix",
+    "toolInfo": {
+      "description": "Questo strumento converte una data leggibile (es. AAAA-MM-GG HH:MM:SS) in timestamp Unix. Puoi specificare uno scostamento UTC (es. AAAA-MM-GG HH:MM:SS +XX:XX) oppure usare il fuso orario locale. Se non indichi uno scostamento né scegli il fuso locale, il risultato è riferito a +00:00.",
+      "title": "Converti data in Unix"
+    },
+    "useLocalTime": "Usa ora locale",
+    "useLocalTimeDescription": "Data e ora inserite vengono interpretate nel fuso orario del browser. Altre indicazioni verranno ignorate."
+  },
+  "convertDaysToHours": {
+    "addHoursName": "Aggiungi l'unità (ore)",
+    "addHoursNameDescription": "Aggiunge la parola \"hours\" ai valori di output",
+    "description": "Converti giorni in ore con opzioni personalizzabili.",
+    "hoursName": "Nome delle ore",
+    "shortDescription": "Converti giorni in ore",
+    "title": "Converti giorni in ore",
+    "toolInfo": {
+      "description": "Questo strumento converte i giorni in ore. Puoi inserire i giorni come numeri o con l'unità e verranno convertiti in ore. Puoi anche aggiungere il suffisso 'hours' ai valori di output.",
+      "title": "Converti giorni in ore"
+    }
+  },
+  "convertHoursToDays": {
+    "addDaysName": "Aggiungi l'unità (giorni)",
+    "addDaysNameDescription": "Aggiunge la parola \"days\" ai valori di output",
+    "daysName": "Nome dei giorni",
+    "description": "Converti ore in giorni con opzioni personalizzabili.",
+    "shortDescription": "Converti ore in giorni",
+    "title": "Converti ore in giorni",
+    "toolInfo": {
+      "description": "Questo strumento converte le ore in giorni. Puoi inserire le ore come numeri o con l'unità e verranno convertite in giorni. Puoi anche aggiungere il suffisso 'days' ai valori di output.",
+      "title": "Converti ore in giorni"
+    }
+  },
+  "convertSecondsToTime": {
+    "addPadding": "Aggiungi zeri iniziali",
+    "addPaddingDescription": "Aggiunge zeri iniziali a ore, minuti e secondi.",
+    "description": "Converti i secondi in un formato leggibile (ore:minuti:secondi). Inserisci il numero di secondi per ottenere il tempo formattato.",
+    "shortDescription": "Converti secondi in formato orario",
+    "timePadding": "Riempimento con zeri",
+    "title": "Converti secondi in ore e minuti",
+    "toolInfo": {
+      "title": "Informazioni su «{{title}}»"
+    }
+  },
+  "convertTimeToDecimal": {
+    "description": "Converti una durata (HH:MM:SS) in ore decimali.",
+    "longDescription": "Converti un orario formattato (HH:MM:SS o HH:MM) nell'equivalente in ore decimali. Le ore possono essere qualsiasi numero positivo; minuti e secondi vanno da 0 a 59, a una o due cifre (es. '12:5' o '12:05'). La funzione interpreta ore, minuti e secondi e calcola la durata totale come un unico valore decimale. Utile per tracciare la produttività, calcolare buste paga, fatturare a tempo, analizzare dati o in ogni flusso che richieda valori numerici facili da sommare, confrontare o elaborare. Per esempio, '03:26:00' diventa 3.43 ore e '12:5' diventa 12.08 ore.",
+    "shortDescription": "Converti un orario in ore decimali",
+    "title": "Converti orario in decimale"
+  },
+  "convertTimeToSeconds": {
+    "description": "Converti un orario formattato (HH:MM:SS) in secondi.",
+    "inputTitle": "Orario di input",
+    "resultTitle": "Secondi",
+    "shortDescription": "Converti un orario in secondi",
+    "title": "Converti orario in secondi",
+    "toolInfo": {
+      "description": "Questo strumento converte orari formattati (HH:MM:SS) in secondi. Utile per calcolare durate e intervalli.",
+      "title": "Converti orario in secondi"
+    }
+  },
+  "convertUnixToDate": {
+    "addUtcLabel": "Aggiungi il suffisso 'UTC'",
+    "addUtcLabelDescription": "Aggiunge 'UTC' dopo la data convertita (disponibile solo in modalità UTC)",
+    "date-to-unix": "Data → Unix",
+    "description": "Converti timestamp Unix in date leggibili e viceversa.",
+    "optionsTitle": "Modalità di conversione",
+    "shortDescription": "Converti timestamp Unix e date in entrambe le direzioni.",
+    "title": "Converti Unix ↔ Data",
+    "toolInfo": {
+      "description": "Questo strumento converte timestamp Unix (in secondi) in date leggibili, come AAAA-MM-GG HH:MM:SS, e viceversa. Puoi scegliere l'output in UTC, nel fuso locale o con uno scostamento UTC personalizzato (es. AAAA-MM-GG HH:MM:SS +XX:XX). Se non indichi uno scostamento e non selezioni il fuso locale, si usa UTC (+00:00).",
+      "title": "Converti Unix ↔ Data"
+    },
+    "tzOptions": "Opzioni fuso orario",
+    "unix-to-date": "Unix → Data",
+    "useLocalTime": "Usa ora locale",
+    "useLocalTimeDescription": "Mostra la data convertita nel tuo fuso orario locale anziché in UTC",
+    "useUTC": "Usa UTC"
+  },
+  "crontabGuru": {
+    "description": "Analizza e spiega le espressioni cron in linguaggio semplice. Capisci subito cosa fa una pianificazione, convalida la sintassi ed elabora più espressioni insieme.",
+    "longDescription": "Crontab Guru è un analizzatore e validatore di espressioni cron che traduce la complessa sintassi cron in descrizioni chiare. Che tu stia pianificando backup automatici, manutenzioni di sistema o pipeline CI/CD, ti aiuta a capire esattamente quando verranno eseguiti i job. Supporta le espressioni cron standard a 5 campi, convalida la sintassi in tempo reale ed elabora più espressioni insieme, una per riga. Disponibile in italiano, inglese, francese, spagnolo, tedesco, giapponese, cinese, portoghese, olandese e russo.",
+    "shortDescription": "Analizza e spiega le espressioni cron in linguaggio semplice",
+    "title": "Crontab Guru"
+  },
+  "dateWeekdayCalculator": {
+    "dateSelection": "Data",
+    "dayDescription": "Giorno",
+    "description": "Trova, in un intervallo di anni, tutti quelli in cui un dato giorno e mese cadono in un certo giorno della settimana.",
+    "endYearDescription": "Anno finale",
+    "errors": {
+      "emptyInput": "Tutti i campi sono obbligatori",
+      "fallback": "Input non valido",
+      "invalidDate": "Giorno non valido per il mese selezionato",
+      "invalidDay": "Il giorno deve essere compreso tra 1 e 31",
+      "invalidMonth": "Il mese deve essere compreso tra 1 e 12",
+      "invalidWeekday": "Giorno della settimana non valido",
+      "invalidYear": "Gli anni devono essere numeri interi tra 1 e 9999",
+      "invalidYearRange": "L'anno iniziale deve essere minore o uguale all'anno finale"
+    },
+    "foundMatches_one": "Trovato {{count}} anno corrispondente",
+    "foundMatches_other": "Trovati {{count}} anni corrispondenti",
+    "longDescription": "Seleziona mese, giorno e giorno della settimana desiderato, poi scegli l'anno iniziale e finale. Il calcolatore esamina ogni anno dell'intervallo ed elenca le corrispondenze come date complete. Il 29 febbraio è supportato: gli anni non bisestili vengono saltati automaticamente. Date non valide (come il 31 aprile) e intervalli errati mostrano messaggi di errore chiari.",
+    "monthDescription": "Mese",
+    "months": {
+      "1": "Gennaio",
+      "2": "Febbraio",
+      "3": "Marzo",
+      "4": "Aprile",
+      "5": "Maggio",
+      "6": "Giugno",
+      "7": "Luglio",
+      "8": "Agosto",
+      "9": "Settembre",
+      "10": "Ottobre",
+      "11": "Novembre",
+      "12": "Dicembre"
+    },
+    "noMatches": "Nessun anno corrispondente nell'intervallo selezionato.",
+    "resultTitle": "Anni corrispondenti",
+    "shortDescription": "Trova gli anni in cui una data cade in un dato giorno della settimana",
+    "startYearDescription": "Anno iniziale",
+    "title": "Calcolatore del giorno della settimana",
+    "toolInfo": {
+      "title": "Informazioni su «{{title}}»"
+    },
+    "weekdayDescription": "Giorno della settimana desiderato",
+    "weekdaySelection": "Giorno della settimana",
+    "weekdays": {
+      "friday": "Venerdì",
+      "monday": "Lunedì",
+      "saturday": "Sabato",
+      "sunday": "Domenica",
+      "thursday": "Giovedì",
+      "tuesday": "Martedì",
+      "wednesday": "Mercoledì"
+    },
+    "yearRange": "Intervallo di anni"
+  },
+  "discordTimestamp": {
+    "description": "Converti date e orari nel formato timestamp di Discord, che si adatta automaticamente al fuso orario e alla lingua di ogni utente",
+    "formats": {
+      "description": "Scegli come apparirà il timestamp in Discord: passa il mouse su ogni opzione per vedere un esempio",
+      "long_date": "Data estesa (es. 1 gennaio 2025)",
+      "long_datetime": "Data e ora estese (es. lunedì 1 gennaio 2025 14:30)",
+      "long_time": "Ora estesa (es. 14:30:00)",
+      "relative": "Relativo (es. 2 ore fa)",
+      "short_date": "Data breve (es. 01/01/2025)",
+      "short_datetime": "Data e ora brevi (es. 1 gennaio 2025 14:30)",
+      "short_time": "Ora breve (es. 14:30)",
+      "title": "Formato del timestamp"
+    },
+    "inputTitle": "Date e orari di input",
+    "name": "Generatore di timestamp Discord",
+    "outputTitle": "Timestamp Discord",
+    "shortDescription": "Genera timestamp Discord a partire dalle date",
+    "toolInfo": {
+      "description": "I timestamp di Discord sono una sintassi speciale che mostra date e orari in modo dinamico: anziché un orario fisso, si convertono nel fuso orario e nella lingua di chi legge, così ognuno vede l'ora corretta. Inserisci una data e ora per riga, scegli un formato e incolla i risultati in Discord. Ogni riga viene elaborata separatamente: le righe vuote restano nell'output, quelle non valide sono segnalate con ❌ e quelle valide sono convertite all'istante. Attiva la modalità UTC per risultati coerenti a prescindere dal tuo fuso orario.",
+      "title": "Cos'è un timestamp Discord?"
+    },
+    "utc": {
+      "description": "Interpreta le date inserite come UTC. Disattiva per usare il fuso orario locale",
+      "label": "Forza UTC",
+      "title": "Opzioni di input"
+    }
+  },
+  "timeBetweenDates": {
+    "description": "Calcola la differenza di tempo tra due date: la durata esatta in giorni, ore, minuti e secondi.",
+    "endDate": "Data finale",
+    "endDateTime": "Data e ora finali",
+    "endTime": "Fine",
+    "endTimezone": "Fuso orario finale",
+    "shortDescription": "Calcola il tempo tra due date",
+    "startDate": "Data iniziale",
+    "startDateTime": "Data e ora iniziali",
+    "startTime": "Inizio",
+    "startTimezone": "Fuso orario iniziale",
+    "title": "Tempo tra due date",
+    "toolInfo": {
+      "description": "Calcola la differenza esatta tra due date e orari, anche in fusi orari diversi, con il dettaglio in varie unità (anni, mesi, giorni, ore, minuti e secondi).",
+      "title": "Calcolatore del tempo tra due date"
+    }
+  },
+  "truncateClockTime": {
+    "description": "Tronca un orario eliminando secondi o minuti, arrotondando all'ora, al minuto o a un intervallo personalizzato.",
+    "printDroppedComponents": "Mostra le parti eliminate",
+    "shortDescription": "Tronca un orario alla precisione indicata",
+    "timePadding": "Riempimento con zeri",
+    "title": "Tronca orario",
+    "toolInfo": {
+      "title": "Informazioni su «{{title}}»"
+    },
+    "truncateMinutesAndSeconds": "Tronca minuti e secondi",
+    "truncateMinutesAndSecondsDescription": "Elimina sia i minuti sia i secondi da ogni orario.",
+    "truncateOnlySeconds": "Tronca solo i secondi",
+    "truncateOnlySecondsDescription": "Elimina i secondi da ogni orario.",
+    "truncationSide": "Parte da troncare",
+    "useZeroPadding": "Usa zeri iniziali",
+    "zeroPaddingDescription": "Scrive sempre ogni componente dell'orario con due cifre.",
+    "zeroPrintDescription": "Mostra le parti eliminate come \"00\".",
+    "zeroPrintTruncatedParts": "Parti troncate come zeri"
+  }
+}

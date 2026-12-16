@@ -1,0 +1,181 @@
+{
+  "addAudio": {
+    "audioFile": "File audio",
+    "audioInputTitle": "Audio di input",
+    "description": "Aggiungi facilmente una traccia audio a qualsiasi video. Puoi sostituire l'audio originale o mixarne uno nuovo con quello esistente. Regola il volume, imposta la ripetizione e taglia l'audio con inizio e fine precisi. Supporta tutti i formati video e audio comuni.",
+    "durationMode": "Intervallo di tempo",
+    "endTime": "Fine",
+    "endTimeDesc": "Quando il nuovo audio smette di suonare (HH:MM:SS.mm).",
+    "loadingText": "Aggiunta dell'audio al video...",
+    "loop": "Loop (ripete l'audio fino alla fine del video o al termine impostato)",
+    "loopOption": "Opzioni di loop",
+    "mode": "Modalità audio",
+    "modeMix": "Mixa (mantieni l'originale + aggiungi il nuovo)",
+    "modeReplace": "Sostituisci l'audio originale",
+    "noLoop": "Senza loop (riproduci l'audio una sola volta)",
+    "resultTitle": "Video elaborato",
+    "shortDescription": "Aggiungi o sostituisci la traccia audio di un video",
+    "startTime": "Inizio",
+    "startTimeDesc": "Quando il nuovo audio inizia a suonare (HH:MM:SS.mm).",
+    "timing": "Tempistica audio",
+    "timingDefault": "Predefinita (tutto il video)",
+    "timingEnd": "Imposta la fine",
+    "timingModeDesc": "Scegli quando riprodurre il nuovo audio nella linea temporale del video.",
+    "timingStart": "Imposta l'inizio",
+    "timingStartEnd": "Imposta inizio e fine",
+    "title": "Aggiungi audio al video",
+    "videoInputTitle": "Video di input",
+    "volume": "Volume del nuovo audio",
+    "volumeDesc": "Livello del volume della nuova traccia audio."
+  },
+  "changeSpeed": {
+    "description": "Cambia la velocità di riproduzione dei video. Accelera o rallenta mantenendo sincronizzato l'audio. Supporta vari moltiplicatori e i formati video comuni.",
+    "inputTitle": "Video di input",
+    "options": "Opzioni",
+    "resultTitle": "Video modificato",
+    "shortDescription": "Cambia la velocità di riproduzione del video",
+    "speedLabel": "Velocità: x",
+    "title": "Cambia velocità video",
+    "toolInfo": {
+      "longDescription": "{{title}}: regola la velocità di riproduzione dei video direttamente nel browser. Accelerali per un effetto rapido o rallentali per uno slow motion, mantenendo sincronizzato l'audio. Scegli un moltiplicatore tra 0,25x e 4x ed elabora il video senza installare altro software. Supporta i formati video comuni e preserva il più possibile la qualità originale.",
+      "title": "Informazioni su «{{title}}»"
+    }
+  },
+  "compress": {
+    "default": "Predefinita",
+    "description": "Comprimi i video scalandoli a risoluzioni diverse, come 240p, 480p o 720p. Riduce le dimensioni del file mantenendo una qualità accettabile. Supporta i formati comuni come MP4, WebM e OGG.",
+    "inputTitle": "Video di input",
+    "loadingText": "Compressione del video...",
+    "lossless": "Senza perdita",
+    "quality": "Qualità (CRF)",
+    "resolution": "Risoluzione",
+    "resultTitle": "Video compresso",
+    "shortDescription": "Comprimi i video scalandoli a risoluzioni diverse",
+    "title": "Comprimi video",
+    "worst": "Peggiore"
+  },
+  "cropVideo": {
+    "cropCoordinates": "Coordinate di ritaglio",
+    "croppingVideo": "Ritaglio del video",
+    "description": "Ritaglia il video per eliminare le aree indesiderate.",
+    "errorBeyondHeight": "L'area di ritaglio supera l'altezza del video ({{height}}px)",
+    "errorBeyondWidth": "L'area di ritaglio supera la larghezza del video ({{width}}px)",
+    "errorCroppingVideo": "Errore durante il ritaglio. Controlla i parametri e il file video.",
+    "errorLoadingDimensions": "Impossibile leggere le dimensioni del video",
+    "errorNonNegativeCoordinates": "Le coordinate X e Y non possono essere negative",
+    "errorPositiveDimensions": "Larghezza e altezza devono essere positive",
+    "height": "Altezza",
+    "inputTitle": "Video di input",
+    "loadVideoForDimensions": "Carica un video per vederne le dimensioni",
+    "longDescription": "Questo strumento ritaglia i video per eliminare aree indesiderate o mettere in risalto parti specifiche. Utile per rimuovere barre nere, correggere le proporzioni o concentrarsi sul contenuto importante. Supporta vari formati, tra cui MP4, MOV e AVI.",
+    "resultTitle": "Video ritagliato",
+    "shortDescription": "Ritaglia il video per eliminare le aree indesiderate",
+    "title": "Ritaglia video",
+    "toolInfo": {
+      "description": "Questo strumento ritaglia i video per eliminare aree indesiderate. Puoi definire l'area impostando le coordinate X e Y, la larghezza e l'altezza.",
+      "title": "Ritaglia video"
+    },
+    "videoDimensions": "Dimensioni del video: {{width}} × {{height}} pixel",
+    "videoInformation": "Informazioni sul video",
+    "width": "Larghezza",
+    "xCoordinate": "X (sinistra)",
+    "yCoordinate": "Y (alto)"
+  },
+  "flip": {
+    "description": "Capovolgi i video in orizzontale o in verticale, per effetti speciali o per correggere l'orientamento.",
+    "horizontalLabel": "Orizzontale (specchiato)",
+    "inputTitle": "Video di input",
+    "orientation": "Orientamento",
+    "resultTitle": "Video capovolto",
+    "shortDescription": "Capovolgi il video in orizzontale o verticale",
+    "title": "Capovolgi video",
+    "verticalLabel": "Verticale (sottosopra)"
+  },
+  "gif": {
+    "changeSpeed": {
+      "description": "Cambia la velocità delle GIF animate, accelerandole o rallentandole con un'animazione fluida.",
+      "inputTitle": "GIF di input",
+      "options": {
+        "speedLabel": "Velocità: x",
+        "title": "Opzioni"
+      },
+      "resultTitle": "GIF di output",
+      "shortDescription": "Cambia la velocità dell'animazione GIF",
+      "title": "Cambia velocità GIF"
+    },
+    "imagesToGif": {
+      "title": "Da immagini a GIF",
+      "description": "Crea GIF animate da più immagini. Disponi i fotogrammi, regola i tempi e genera un'animazione fluida in pochi clic.",
+      "shortDescription": "Converti più immagini in una GIF animata",
+      "inputTitle": "Immagini di input",
+      "resultTitle": "GIF animata",
+      "loadingText": "Creazione della GIF...",
+      "frameOptions": "Opzioni dei fotogrammi",
+      "frameDelayDescription": "Durata di ogni fotogramma in millisecondi (es. 500 = 0,5 s per fotogramma)",
+      "frameRateDescription": "Imposta la velocità dell'animazione in fotogrammi al secondo (FPS)",
+      "frameRateValueDescription": "Imposta il valore desiderato",
+      "frameDelay": "Durata fotogramma",
+      "frameRate": "Fotogrammi al secondo (FPS)"
+    }
+  },
+  "loop": {
+    "description": "Crea un video in loop ripetendo più volte l'originale.",
+    "inputTitle": "Video di input",
+    "loops": "Ripetizioni",
+    "numberOfLoops": "Numero di ripetizioni",
+    "resultTitle": "Video in loop",
+    "shortDescription": "Crea file video in loop",
+    "title": "Video in loop",
+    "toolInfo": {
+      "description": "Questo strumento crea un video in loop ripetendo più volte l'originale. Puoi specificare quante volte ripeterlo.",
+      "title": "Informazioni su «{{title}}»"
+    }
+  },
+  "mergeVideo": {
+    "description": "Combina più file video in un unico video continuo.",
+    "inputTitle": "Video di input",
+    "longDescription": "Questo strumento unisce più file video in un unico video continuo. Carica i file, disponili nell'ordine desiderato e uniscili per condividerli o modificarli più facilmente.",
+    "resultTitle": "Video unito",
+    "shortDescription": "Accoda e unisci video con facilità.",
+    "title": "Unisci video"
+  },
+  "resize": {
+    "customDimensions": "Dimensioni personalizzate",
+    "customMode": "Dimensioni personalizzate",
+    "customModeDesc": "Imposta larghezza e altezza a tuo piacimento",
+    "description": "Ridimensiona i video a risoluzioni diverse, come 240p, 360p, 480p, 720p e 1080p, oppure imposta larghezza e altezza personalizzate. Mantiene le proporzioni per impostazione predefinita, evitando distorsioni. Supporta i formati comuni come MP4, WebM e OGG.",
+    "height": "Altezza (pixel)",
+    "inputTitle": "Video di input",
+    "loadingText": "Ridimensionamento del video...",
+    "maintainAspectRatio": "Mantieni le proporzioni",
+    "mode": "Modalità di ridimensionamento",
+    "presetMode": "Risoluzione predefinita",
+    "presetModeDesc": "Scegli tra le risoluzioni video standard",
+    "resolution": "Risoluzione",
+    "resultTitle": "Video ridimensionato",
+    "shortDescription": "Ridimensiona i video a risoluzioni diverse",
+    "title": "Ridimensiona video",
+    "width": "Larghezza (pixel)"
+  },
+  "rotate": {
+    "180Degrees": "180° (capovolto)",
+    "270Degrees": "270° (90° in senso antiorario)",
+    "90Degrees": "90° in senso orario",
+    "description": "Ruota i video di 90, 180 o 270 gradi, per correggere l'orientamento o creare effetti speciali.",
+    "inputTitle": "Video di input",
+    "resultTitle": "Video ruotato",
+    "rotation": "Rotazione",
+    "shortDescription": "Ruota il video dei gradi specificati",
+    "title": "Ruota video"
+  },
+  "trim": {
+    "description": "Taglia i video indicando inizio e fine, eliminando le parti indesiderate all'inizio o alla fine.",
+    "endTime": "Fine",
+    "inputTitle": "Video di input",
+    "resultTitle": "Video tagliato",
+    "shortDescription": "Taglia il video rimuovendo le parti indesiderate",
+    "startTime": "Inizio",
+    "timestamps": "Intervallo di tempo",
+    "title": "Taglia video"
+  }
+}
