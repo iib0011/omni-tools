@@ -11,10 +11,12 @@ interface ImageFileInputProps extends BaseFileInputProps {
   cropShape?: 'rectangular' | 'circular';
   cropPosition?: { x: number; y: number };
   cropSize?: { width: number; height: number };
+  cropAspect?: number;
   onCropChange?: (
     position: { x: number; y: number },
     size: { width: number; height: number }
   ) => void;
+  onImageSizeChange?: (size: { width: number; height: number }) => void;
 }
 
 export default function ToolImageInput({
@@ -22,7 +24,9 @@ export default function ToolImageInput({
   cropShape = 'rectangular',
   cropPosition = { x: 0, y: 0 },
   cropSize = { width: 100, height: 100 },
+  cropAspect,
   onCropChange,
+  onImageSizeChange,
   ...props
 }: ImageFileInputProps) {
   const imageRef = useRef<HTMLImageElement>(null);
@@ -43,6 +47,7 @@ export default function ToolImageInput({
     const { naturalWidth: width, naturalHeight: height } = e.currentTarget;
     setImgWidth(width);
     setImgHeight(height);
+    onImageSizeChange?.({ width, height });
 
     if (!crop.width && !crop.height && onCropChange) {
       const initialCrop: Crop = {
@@ -116,6 +121,7 @@ export default function ToolImageInput({
               onChange={handleCropChange}
               onComplete={handleCropComplete}
               circularCrop={cropShape === 'circular'}
+              aspect={cropAspect}
               style={{ maxWidth: '100%', maxHeight: globalInputHeight }}
             >
               <img
