@@ -5,16 +5,24 @@ import ToolImageInput from '@components/input/ToolImageInput';
 import ToolFileResult from '@components/result/ToolFileResult';
 import { GetGroupsType, UpdateField } from '@components/options/ToolOptions';
 import TextFieldWithDesc from '@components/options/TextFieldWithDesc';
+import CheckboxWithDesc from '@components/options/CheckboxWithDesc';
 import ToolContent from '@components/ToolContent';
 import { ToolComponentProps } from '@tools/defineTool';
 import SimpleRadio from '@components/options/SimpleRadio';
+import {
+  cropSizeForHeight,
+  cropSizeForWidth,
+  fitCropToImage,
+  imageAspectRatio
+} from './service';
 
 const initialValues = {
   xPosition: '0',
   yPosition: '0',
   cropWidth: '100',
   cropHeight: '100',
-  cropShape: 'rectangular' as 'rectangular' | 'circular'
+  cropShape: 'rectangular' as 'rectangular' | 'circular',
+  lockAspectRatio: false
 };
 type InitialValuesType = typeof initialValues;
 const validationSchema = Yup.object({
@@ -35,6 +43,12 @@ const validationSchema = Yup.object({
 export default function CropImage({ title }: ToolComponentProps) {
   const [input, setInput] = useState<File | null>(null);
   const [result, setResult] = useState<File | null>(null);
+  const [imageSize, setImageSize] = useState<{
+    width: number;
+    height: number;
+  } | null>(null);
+
+  const lockedAspect = imageAspectRatio(imageSize);
 
   const compute = (optionsValues: InitialValuesType, input: any) => {
     if (!input) return;
@@ -122,6 +136,53 @@ export default function CropImage({ title }: ToolComponentProps) {
       updateField('cropHeight', size.height.toString());
     };
 
+  const handleWidthChange =
+    (values: InitialValuesType, updateField: UpdateField<InitialValuesType>) =>
+    (value: string) => {
+      updateField('cropWidth', value);
+      const width = parseInt(value || '0');
+      if (!values.lockAspectRatio || !lockedAspect || width <= 0) return;
+      updateField(
+        'cropHeight',
+        cropSizeForWidth(width, lockedAspect).height.toString()
+      );
+    };
+
+  const handleHeightChange =
+    (values: InitialValuesType, updateField: UpdateField<InitialValuesType>) =>
+    (value: string) => {
+      updateField('cropHeight', value);
+      const height = parseInt(value || '0');
+      if (!values.lockAspectRatio || !lockedAspect || height <= 0) return;
+      updateField(
+        'cropWidth',
+        cropSizeForHeight(height, lockedAspect).width.toString()
+      );
+    };
+
+  const handleAspectLockChange =
+    (values: InitialValuesType, updateField: UpdateField<InitialValuesType>) =>
+    (locked: boolean) => {
+      updateField('lockAspectRatio', locked);
+      if (!locked || !lockedAspect || !imageSize) return;
+
+      const fitted = fitCropToImage(
+        {
+          x: parseInt(values.xPosition || '0'),
+          y: parseInt(values.yPosition || '0'),
+          width: parseInt(values.cropWidth || '1'),
+          height: parseInt(values.cropHeight || '1')
+        },
+        lockedAspect,
+        imageSize
+      );
+
+      updateField('xPosition', fitted.x.toString());
+      updateField('yPosition', fitted.y.toString());
+      updateField('cropWidth', fitted.width.toString());
+      updateField('cropHeight', fitted.height.toString());
+    };
+
   const getGroups: GetGroupsType<InitialValuesType> = ({
     values,
     updateField
@@ -152,7 +213,7 @@ export default function CropImage({ title }: ToolComponentProps) {
           />
           <TextFieldWithDesc
             value={values.cropWidth}
-            onOwnChange={(val) => updateField('cropWidth', val)}
+            onOwnChange={handleWidthChange(values, updateField)}
             description={'Crop width (in pixels)'}
             inputProps={{
               'data-testid': 'crop-width-input',
@@ -162,13 +223,22 @@ export default function CropImage({ title }: ToolComponentProps) {
           />
           <TextFieldWithDesc
             value={values.cropHeight}
-            onOwnChange={(val) => updateField('cropHeight', val)}
+            onOwnChange={handleHeightChange(values, updateField)}
             description={'Crop height (in pixels)'}
             inputProps={{
               'data-testid': 'crop-height-input',
               type: 'number',
               min: 1
             }}
+          />
+          <CheckboxWithDesc
+            title={'Lock aspect ratio'}
+            description={
+              'Keep the crop proportional to the image while resizing.'
+            }
+            checked={values.lockAspectRatio}
+            onChange={handleAspectLockChange(values, updateField)}
+            disabled={!imageSize}
           />
         </Box>
       )
@@ -213,6 +283,8 @@ export default function CropImage({ title }: ToolComponentProps) {
         height: parseInt(values.cropHeight || '100')
       }}
       onCropChange={handleCropChange(values, updateField)}
+      cropAspect={values.lockAspectRatio ? lockedAspect : undefined}
+      onImageSizeChange={setImageSize}
     />
   );
   return (
