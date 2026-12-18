@@ -109,6 +109,21 @@ services:
 
 ```
 
+### Offline use
+
+Two tools rely on model data too large to bundle, which they download from a CDN the first time they are used:
+
+| Tool | Build variable | Files to host |
+|------|----------------|---------------|
+| Image to text (OCR) | `VITE_OCR_LANG_PATH` | `<lang>.traineddata.gz` for each language, from `@tesseract.js-data/<lang>/4.0.0_best_int` |
+| Remove background | `VITE_BACKGROUND_REMOVAL_DATA_PATH` | The `dist` folder of `https://staticimgly.com/@imgly/background-removal-data/<version>/package.tgz`, where `<version>` is the installed `@imgly/background-removal` version |
+
+To serve them yourself, set the variable to the folder's URL or path when building, for example
+`docker build --build-arg VITE_OCR_LANG_PATH=/tessdata .`, and serve the files from that location
+(for the Docker image, mount them under `/usr/share/nginx/html/tessdata`).
+
+The PDF editor also loads optional fallback fonts and its stamp library from CDNs; it works without them.
+
 ## Contribute
 
 This is a React Project with Typescript Material UI. We use icons from [Iconify](https://icon-sets.iconify.design)

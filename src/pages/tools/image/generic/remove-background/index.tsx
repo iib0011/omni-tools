@@ -5,6 +5,7 @@ import ToolContent from '@components/ToolContent';
 import { ToolComponentProps } from '@tools/defineTool';
 import ToolImageInput from '@components/input/ToolImageInput';
 import { removeBackground } from '@imgly/background-removal';
+import { backgroundRemovalDataUrl } from 'config/externalAssets';
 import * as heic2any from 'heic2any';
 
 const initialValues = {};
@@ -54,6 +55,9 @@ export default function RemoveBackgroundFromImage({
 
       // Process the image with the background removal library
       const blob = await removeBackground(inputUrl, {
+        ...(backgroundRemovalDataUrl && {
+          publicPath: `${backgroundRemovalDataUrl}/`
+        }),
         progress: (progress) => {
           console.log(`Background removal progress: ${progress}`);
         }

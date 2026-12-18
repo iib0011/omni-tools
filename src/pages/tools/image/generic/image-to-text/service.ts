@@ -3,6 +3,7 @@ import { simd } from 'wasm-feature-detect';
 import workerPath from 'tesseract.js/dist/worker.min.js?url';
 import lstmCorePath from 'runtime-asset/tesseract-core-lstm?url';
 import simdLstmCorePath from 'runtime-asset/tesseract-core-simd-lstm?url';
+import { ocrLanguageDataUrl } from 'config/externalAssets';
 import { InitialValuesType } from './types';
 
 type OcrWorker = Awaited<ReturnType<typeof createWorker>>;
@@ -16,6 +17,7 @@ const createOcrWorker = async (language: string) => {
       workerPath,
       workerBlobURL: false,
       corePath,
+      ...(ocrLanguageDataUrl && { langPath: ocrLanguageDataUrl }),
       // createWorker() never settles if the language data cannot be
       // downloaded (for example offline); this handler is the only signal.
       errorHandler: (error) => reject(new Error(`OCR failed to load: ${error}`))
