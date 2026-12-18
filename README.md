@@ -28,7 +28,8 @@ star the repo to support us.
 Here is the [demo](https://omnitools.app) website.
 
 All files are processed entirely on the client side: nothing ever leaves your device.
-Plus, the Docker image is super lightweight at just 28MB, making it fast to deploy and easy to self-host.
+Every processing engine (FFmpeg, Ghostscript, Tesseract, pdf.js, the code editor) and every icon is bundled and served
+by your own instance, so it is easy to self-host and works without third-party CDNs (see [Offline use](#offline-use)).
 
 ![img.png](docs-images/img.png)
 
