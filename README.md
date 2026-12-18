@@ -151,6 +151,16 @@ npm run script:create:tool my-tool-name folder1/folder2 # npm run script:create:
 
 Use `folder1\folder2` on Windows.
 
+### Icons
+
+Icons are bundled rather than fetched from the Iconify API. After adding or changing an icon name, run:
+
+```bash
+npm run icons:sync
+```
+
+The test suite fails until the bundle includes every icon used in `src`.
+
 ### Run tests
 
 ```bash
