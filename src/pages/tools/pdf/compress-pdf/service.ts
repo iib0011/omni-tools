@@ -1,10 +1,8 @@
 import { InitialValuesType } from './types';
-import { compressWithGhostScript } from '../../../../lib/ghostscript/worker-init';
-import { loadPDFData } from '../utils';
+import { compressWithGhostScript } from 'lib/ghostscript/worker-init';
 
 /**
- * Compresses a PDF file using either Ghostscript WASM (preferred)
- * or falls back to pdf-lib if WASM fails
+ * Compresses a PDF file using Ghostscript WASM
  *
  * @param pdfFile - The PDF file to compress
  * @param options - Compression options including compression level
@@ -19,10 +17,9 @@ export async function compressPdf(
     throw new Error('The provided file is not a PDF');
   }
 
-  const dataObject = {
-    psDataURL: URL.createObjectURL(pdfFile),
+  const compressed = await compressWithGhostScript({
+    file: pdfFile,
     compressionLevel: options.compressionLevel
-  };
-  const compressedFileUrl: string = await compressWithGhostScript(dataObject);
-  return await loadPDFData(compressedFileUrl, pdfFile.name);
+  });
+  return new File([compressed], pdfFile.name, { type: 'application/pdf' });
 }

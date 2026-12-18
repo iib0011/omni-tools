@@ -20,6 +20,7 @@
     "test:e2e": "playwright test",
     "test:ui": "vitest --ui",
     "script:create:tool": "node scripts/create-tool.mjs",
+    "icons:sync": "node scripts/sync-icons.mjs",
     "lint": "eslint src --max-warnings=0 --fix",
     "typecheck": "tsc --project tsconfig.json --noEmit",
     "prepare": "husky install",
@@ -70,6 +71,7 @@
     "locize": "^4.0.14",
     "lodash": "^4.17.21",
     "mime": "^4.0.6",
+    "monaco-editor": "^0.53.0",
     "morsee": "^1.0.9",
     "nerdamer-prime": "^1.2.4",
     "notistack": "^3.0.1",
@@ -95,6 +97,7 @@
     "to-words": "^5.6.1",
     "type-fest": "^4.35.0",
     "use-deep-compare-effect": "^1.8.1",
+    "wasm-feature-detect": "^1.9.0",
     "yup": "^1.4.0"
   },
   "devDependencies": {
@@ -127,7 +130,6 @@
     "husky": "^9.0.11",
     "i18next-locize-backend": "^7.0.4",
     "locize-cli": "^10.1.1",
-    "monaco-editor": "^0.53.0",
     "postcss": "^8.4.38",
     "prettier": "3.1.1",
     "start-server-and-test": "^2.0.4",

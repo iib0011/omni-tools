@@ -824,10 +824,9 @@ function createExportWrapper(name) {
 // include: runtime_exceptions.js
 // end include: runtime_exceptions.js
 var wasmBinaryFile;
-wasmBinaryFile = 'https://cdn-wasm.b-cdn.net/gs-worker.wasm';
-// if (!isDataURI(wasmBinaryFile)) {
-//   wasmBinaryFile = locateFile(wasmBinaryFile);
-// }
+// Resolved through Module.locateFile (set in background-worker.js) so the
+// binary is served from our own origin.
+wasmBinaryFile = locateFile('gs-worker.wasm');
 
 function getBinarySync(file) {
   if (file == wasmBinaryFile && wasmBinary) {
