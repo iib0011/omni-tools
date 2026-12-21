@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { Box } from '@mui/material';
 import { useState } from 'react';
 import ToolTextResult from '@components/result/ToolTextResult';
@@ -11,33 +12,34 @@ import { CardExampleType } from '@components/examples/ToolExamples';
 import { ToolComponentProps } from '@tools/defineTool';
 import { useTranslation } from 'react-i18next';
 
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'string'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Repeat word five times',
-    description: 'Repeats "Hello!" five times without any delimiter.',
-    sampleText: 'Hello! ',
-    sampleResult: 'Hello! Hello! Hello! Hello! Hello! ',
+    title: t('repeat.examples.1.title'),
+    description: t('repeat.examples.1.description'),
+    sampleText: t('repeat.examples.1.sampleText'),
+    sampleResult: t('repeat.examples.1.sampleResult'),
     sampleOptions: {
-      textToRepeat: 'Hello! ',
+      textToRepeat: t('repeat.examples.1.sampleText'),
       repeatAmount: '5',
       delimiter: ''
     }
   },
   {
-    title: 'Repeat phrase with comma',
-    description:
-      'Repeats "Good job" three times, separated by commas and spaces.',
-    sampleText: 'Good job',
-    sampleResult: 'Good job, Good job, Good job',
+    title: t('repeat.examples.2.title'),
+    description: t('repeat.examples.2.description'),
+    sampleText: t('repeat.examples.2.sampleText'),
+    sampleResult: t('repeat.examples.2.sampleResult'),
     sampleOptions: {
-      textToRepeat: 'Good job',
+      textToRepeat: t('repeat.examples.2.sampleText'),
       repeatAmount: '3',
       delimiter: ', '
     }
   },
   {
-    title: 'Repeat number with space',
-    description: 'Repeats the number "42" four times, separated by spaces.',
+    title: t('repeat.examples.3.title'),
+    description: t('repeat.examples.3.description'),
     sampleText: '42',
     sampleResult: '42 42 42 42',
     sampleOptions: {
@@ -113,7 +115,7 @@ export default function Replacer({ title }: ToolComponentProps) {
         title: t('repeat.toolInfo.title'),
         description: t('repeat.toolInfo.description')
       }}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
     />
   );
 }

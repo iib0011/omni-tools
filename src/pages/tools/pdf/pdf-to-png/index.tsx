@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
 import ToolContent from '@components/ToolContent';
 import ToolPdfInput from '@components/input/ToolPdfInput';
@@ -12,6 +13,8 @@ type ImagePreview = {
 };
 
 export default function PdfToPng({ title }: ToolComponentProps) {
+  const { t } = useTranslation('pdf');
+
   const [input, setInput] = useState<File | null>(null);
   const [images, setImages] = useState<ImagePreview[]>([]);
   const [zipBlob, setZipBlob] = useState<File | null>(null);
@@ -45,25 +48,24 @@ export default function PdfToPng({ title }: ToolComponentProps) {
           value={input}
           onChange={setInput}
           accept={['application/pdf']}
-          title="Upload a PDF"
+          title={t('pdfToPng.controls.upload')}
         />
       }
       resultComponent={
         <ToolMultiFileResult
-          title="Converted PNG Pages"
+          title={t('pdfToPng.controls.resultTitle')}
           value={images.map((img) => {
             return new File([img.blob], img.filename, { type: 'image/png' });
           })}
           zipFile={zipBlob}
           loading={loading}
-          loadingText="Converting PDF pages"
+          loadingText={t('pdfToPng.controls.converting')}
         />
       }
       getGroups={null}
       toolInfo={{
-        title: 'Convert PDF pages into PNG images',
-        description:
-          'Upload your PDF and get each page rendered as a high-quality PNG. You can preview, download individually, or get all images in a ZIP.'
+        title: t('pdfToPng.controls.infoTitle'),
+        description: t('pdfToPng.controls.infoDescription')
       }}
     />
   );

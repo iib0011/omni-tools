@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { InitialValuesType, RandomPortResult, PortRange } from './types';
 
 // Standard port ranges according to IANA
@@ -146,24 +147,38 @@ export function formatPorts(ports: number[], separator: string): string {
 /**
  * Validate input parameters
  */
-export function validateInput(options: InitialValuesType): string | null {
+export function validateInput(
+  options: InitialValuesType,
+  t?: TFunction<'number'>
+): string | null {
   const { portRange, minPort, maxPort, count } = options;
 
   if (count <= 0) {
-    return 'Count must be greater than 0';
+    return (
+      t?.('randomPortGenerator.error.minCount') ??
+      'Count must be greater than 0'
+    );
   }
 
   if (count > 1000) {
-    return 'Count cannot exceed 1,000';
+    return (
+      t?.('randomPortGenerator.error.maxCount') ?? 'Count cannot exceed 1,000'
+    );
   }
 
   if (portRange === 'custom') {
     if (minPort >= maxPort) {
-      return 'Minimum port must be less than maximum port';
+      return (
+        t?.('randomPortGenerator.error.invalidRange') ??
+        'Minimum port must be less than maximum port'
+      );
     }
 
     if (minPort < 1 || maxPort > 65535) {
-      return 'Ports must be between 1 and 65535';
+      return (
+        t?.('randomPortGenerator.error.invalidPorts') ??
+        'Ports must be between 1 and 65535'
+      );
     }
   }
 

@@ -1,0 +1,73 @@
+{
+  "changeSpeed": {
+    "description": "調整音檔的播放速度，加快或放慢都能維持原本的音高。",
+    "inputTitle": "原始音檔",
+    "newAudioSpeed": "調整後的播放速度",
+    "outputFormat": "輸出格式",
+    "resultTitle": "編輯後的音檔",
+    "settingSpeed": "設定速度",
+    "shortDescription": "加快或放慢音檔的播放速度",
+    "speedDescription": "預設值為 2，表示以兩倍速播放。",
+    "title": "調整音訊速度"
+  },
+  "extractAudio": {
+    "description": "從影片檔擷取音軌。",
+    "extractingAudio": "正在擷取音訊",
+    "inputTitle": "原始影片",
+    "outputFormat": "輸出格式",
+    "outputFormatDescription": "選擇擷取後的音檔格式。",
+    "resultTitle": "擷取的音訊",
+    "shortDescription": "從 MP4、MOV 等影片擷取音訊，另存為 AAC、MP3 或 WAV。",
+    "title": "從影片擷取音訊",
+    "toolInfo": {
+      "description": "從影片中取出音軌，並選擇 AAC、MP3 或 WAV 等音訊格式儲存。",
+      "title": "「{{title}}」有什麼用途？"
+    }
+  },
+  "mergeAudio": {
+    "description": "將多個音檔依序串接成一個檔案。",
+    "inputTitle": "原始音檔",
+    "longDescription": "依照加入的順序串接音檔，適合合併 Podcast 片段或多首樂曲。支援 MP3、AAC 和 WAV 等格式。",
+    "outputFormat": "輸出格式",
+    "resultTitle": "合併後的音檔",
+    "shortDescription": "將多個音檔合併為一個檔案（MP3、AAC、WAV）。",
+    "title": "合併音檔",
+    "toolInfo": {
+      "title": "「{{title}}」有什麼用途？"
+    }
+  },
+  "trim": {
+    "description": "指定起點和終點，擷取音檔片段，時間可精確到毫秒。",
+    "endTime": "結束時間",
+    "endTimeDescription": "結束時間格式為 HH:MM:SS.mmm（例如 00:01:30.450）",
+    "inputTitle": "原始音檔",
+    "longDescription": "指定開始和結束時間，擷取需要的片段或剪掉多餘的部分。時間可精確到毫秒，適合剪輯 Podcast 或音樂，支援 MP3、AAC 和 WAV 等格式。",
+    "outputFormat": "輸出格式",
+    "resultTitle": "剪輯後的音檔",
+    "shortDescription": "擷取指定時段的音訊，時間可精確到毫秒（MP3、AAC、WAV）。",
+    "startTime": "開始時間",
+    "startTimeDescription": "開始時間格式為 HH:MM:SS.mmm（例如 00:00:30.820）",
+    "timeSettings": "時間設定",
+    "title": "剪輯音檔",
+    "toolInfo": {
+      "longDescription": "指定開始和結束時間，擷取需要的片段或剪掉多餘的部分。時間可精確到毫秒，適合剪輯 Podcast 或音樂，支援 MP3、AAC 和 WAV 等格式。",
+      "title": "「{{title}}」有什麼用途？"
+    }
+  },
+  "loop": {
+    "description": "將原始音訊重複串接，製成可連續播放的音檔。",
+    "inputTitle": "原始音檔",
+    "loops": "重複次數",
+    "numberOfLoops": "重複播放次數",
+    "resultTitle": "重複串接後的音檔",
+    "shortDescription": "製作重複播放的音檔",
+    "title": "重複播放音訊",
+    "toolInfo": {
+      "description": "設定原始音訊要重複幾次，工具會將重複的片段串接成一個音檔。",
+      "title": "「{{title}}」有什麼用途？"
+    },
+    "controls": {
+      "minLoops": "重複次數必須大於 1"
+    }
+  }
+}

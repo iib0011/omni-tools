@@ -67,7 +67,10 @@ export default function MergeVideo({
       getGroups={null}
       setInput={setInput}
       compute={compute}
-      toolInfo={{ title: `${title} ?`, description: longDescription }}
+      toolInfo={{
+        title: t('common.infoTitle', { title }),
+        description: longDescription
+      }}
     />
   );
 }

@@ -1,0 +1,300 @@
+{
+  "comparison": {
+    "description": "比較兩個 JSON 物件，找出結構和數值的差異。",
+    "shortDescription": "找出兩個 JSON 物件的差異",
+    "title": "比較 JSON",
+    "controls": {
+      "firstJson": "第一份 JSON",
+      "secondJson": "第二份 JSON",
+      "differences": "差異"
+    },
+    "messages": {
+      "identical": "兩份資料相同",
+      "missingFirst": "第一份 JSON 缺少這個欄位",
+      "missingSecond": "第二份 JSON 缺少這個欄位",
+      "mismatch": "數值不同",
+      "error": "比對失敗（{{message}}）",
+      "invalid": "JSON 格式錯誤"
+    }
+  },
+  "escapeJson": {
+    "description": "將 JSON 字串中的特殊字元轉成跳脫序列，方便傳輸或儲存。",
+    "inputTitle": "輸入 JSON",
+    "longDescription": "將 JSON 中的雙引號、反斜線和換行等特殊字元改寫成跳脫序列，保留原本的資料結構。轉換後的內容可嵌入另一份 JSON 文件或程式中的字串，適用於設定檔、資料庫和程式碼。",
+    "resultTitle": "跳脫後的 JSON 字串",
+    "shortDescription": "跳脫 JSON 中的特殊字元",
+    "title": "JSON 跳脫",
+    "wrapOutputDescription": "在跳脫後的內容前後加上雙引號，組成 JSON 字串。",
+    "wrapOutputTitle": "用雙引號包住輸出內容",
+    "examples": {
+      "1": {
+        "title": "跳脫物件中的引號",
+        "description": "在雙引號前加上反斜線，讓這段資料能放進字串。",
+        "sampleText": "{\"country\": \"西班牙\", \"capital\": \"馬德里\"}",
+        "sampleResult": "{\\\"country\\\": \\\"西班牙\\\", \\\"capital\\\": \\\"馬德里\\\"}"
+      },
+      "2": {
+        "title": "跳脫巢狀物件",
+        "description": "處理食譜中的引號和換行字元，保留原本的巢狀結構。",
+        "sampleText": "{\n  \"name\": \"瑪格麗特披薩\",\n  \"ingredients\": [\n    \"番茄醬\",\n    \"莫札瑞拉起司\",\n    \"新鮮羅勒\"\n  ],\n  \"price\": 12.50,\n  \"vegetarian\": true\n}",
+        "sampleResult": "\"{\\n  \\\"name\\\": \\\"瑪格麗特披薩\\\",\\n  \\\"ingredients\\\": [\\n    \\\"番茄醬\\\",\\n    \\\"莫札瑞拉起司\\\",\\n    \\\"新鮮羅勒\\\"\\n  ],\\n  \\\"price\\\": 12.50,\\n  \\\"vegetarian\\\": true\\n}\""
+      },
+      "3": {
+        "title": "跳脫陣列",
+        "description": "將陣列轉成可嵌入其他字串的文字。"
+      }
+    }
+  },
+  "jsonToCsv": {
+    "delimiterOption": "分隔符號",
+    "description": "將 JSON 轉成 CSV，可用 Excel、Google 試算表等軟體開啟。支援巢狀物件與陣列、自動偵測欄名，也可自訂分隔符號及引號的使用方式。",
+    "headerOption": "欄位名稱",
+    "inputTitle": "輸入 JSON",
+    "options": {
+      "alwaysQuote": {
+        "description": "每個儲存格的內容一律加上雙引號。",
+        "label": "一律加上引號"
+      },
+      "autoQuote": {
+        "description": "只有儲存格包含分隔符號、雙引號或換行時，才會加上雙引號。",
+        "label": "自動（建議）"
+      },
+      "delimiter": "用來分隔各欄的字元，例如逗號、分號或定位字元。",
+      "header": {
+        "description": "使用 JSON 的鍵作為第一列的欄名，方便閱讀和匯入。",
+        "label": "包含標題列"
+      }
+    },
+    "outputTitle": "輸出 CSV",
+    "quotingOption": "字串引號設定",
+    "shortDescription": "將 JSON 轉成 CSV 格式",
+    "title": "JSON 轉 CSV",
+    "examples": {
+      "1": {
+        "title": "將物件陣列轉成表格",
+        "description": "以物件的屬性名稱作為欄名，每個物件佔一列。",
+        "sampleText": "[\n  { \"name\": \"陳小明\", \"age\": 25, \"city\": \"紐約\" },\n  { \"name\": \"Jane Doe\", \"age\": 30, \"city\": \"Los Angeles\" },\n  { \"name\": \"小華 Smith\", \"age\": 22, \"city\": \"芝加哥\" }\n]",
+        "sampleResult": "name,age,city\n陳小明,25,紐約\nJane Doe,30,Los Angeles\n小華 Smith,22,芝加哥"
+      },
+      "2": {
+        "title": "用點號表示巢狀欄位",
+        "description": "把地址中的街道和城市拆成不同欄位，並用點號標示層級。",
+        "sampleText": "[\n  {\n    \"name\": \"陳小明\",\n    \"age\": 25,\n    \"address\": {\n      \"street\": \"123 Main St\",\n      \"city\": \"紐約\",\n      \"state\": \"NY\",\n      \"postalCode\": \"10001\"\n    },\n    \"hobbies\": [\"閱讀\", \"跑步\"]\n  }\n]",
+        "sampleResult": "name,age,address.street,address.city,address.state,address.postalCode,hobbies[0],hobbies[1]\n陳小明,25,123 Main St,紐約,NY,10001,閱讀,跑步"
+      },
+      "3": {
+        "title": "欄位不齊時保留空格",
+        "description": "彙整所有物件的屬性，缺少的欄位留空。",
+        "sampleText": "[\n  { \"name\": \"小美\", \"age\": 30 },\n  { \"name\": \"小華\", \"city\": \"巴黎\" },\n  { \"name\": \"小芳\", \"age\": 25, \"city\": \"羅馬\" }\n]",
+        "sampleResult": "name,age,city\n小美,30,\n小華,,巴黎\n小芳,25,羅馬"
+      }
+    }
+  },
+  "jsonToXml": {
+    "description": "將結構化的 JSON 物件轉成符合 XML 語法的文件。",
+    "inputTitle": "輸入 JSON",
+    "options": {
+      "addMetaTagDesc": "在輸出的 XML 開頭加上宣告",
+      "addMetaTagTitle": "加入 XML 宣告",
+      "indentationTitle": "縮排設定",
+      "metaInfoTitle": "XML 宣告資訊",
+      "noIdentDesc": "輸出的 XML 不加縮排。",
+      "noIdentTitle": "不縮排",
+      "useSpaceDesc": "用空格縮排，呈現 XML 的階層結構。",
+      "useSpaceTitle": "使用空格縮排",
+      "useTabDesc": "用定位字元縮排，呈現 XML 的階層結構。",
+      "useTabTitle": "使用定位字元縮排"
+    },
+    "outputTitle": "輸出 XML",
+    "shortDescription": "將 JSON 轉成 XML 格式",
+    "title": "JSON 轉 XML",
+    "controls": {
+      "indentation": "XML 輸出縮排"
+    },
+    "examples": {
+      "1": {
+        "title": "把使用者資料轉成 XML",
+        "description": "將使用者清單轉成巢狀元素，保留每個人的姓名和年齡。",
+        "sampleText": "\n{\n  \"users\": [\n    {\n      \"name\": \"小明\",\n      \"age\": 30,\n      \"city\": \"紐約\"\n    },\n    {\n      \"name\": \"小美\",\n      \"age\": 25,\n      \"city\": \"倫敦\"\n    }\n  ]\n}",
+        "sampleResult": "<root>\n  <users>\n    <name>小明</name>\n    <age>30</age>\n    <city>紐約</city>\n  </users>\n  <users>\n    <name>小美</name>\n    <age>25</age>\n    <city>倫敦</city>\n  </users>\n</root>"
+      }
+    }
+  },
+  "minify": {
+    "description": "移除 JSON 中不必要的空白字元。",
+    "inputTitle": "輸入 JSON",
+    "resultTitle": "精簡後的 JSON",
+    "shortDescription": "刪除多餘空白以縮小 JSON",
+    "title": "精簡 JSON",
+    "toolInfo": {
+      "description": "移除 JSON 中不必要的空格、換行和縮排，保留資料結構和所有值。精簡後的 JSON 仍可正常解析，儲存和傳輸時佔用的空間更少。",
+      "title": "什麼是 JSON 精簡？"
+    },
+    "examples": {
+      "1": {
+        "title": "精簡單一物件",
+        "description": "移除縮排和換行，保留字串內的空格。",
+        "sampleText": "{\n  \"name\": \"陳小明\",\n  \"age\": 30,\n  \"city\": \"紐約\"\n}",
+        "sampleResult": "{\"name\":\"陳小明\",\"age\":30,\"city\":\"紐約\"}"
+      },
+      "2": {
+        "title": "精簡巢狀資料",
+        "description": "移除物件與陣列之間多餘的空白，將整段資料排成一行。",
+        "sampleText": "{\n  \"users\": [\n    {\n      \"id\": 1,\n      \"name\": \"小美\",\n      \"hobbies\": [\"閱讀\", \"玩遊戲\"]\n    },\n    {\n      \"id\": 2,\n      \"name\": \"小華\",\n      \"hobbies\": [\"游泳\", \"撰寫程式\"]\n    }\n  ]\n}",
+        "sampleResult": "{\"users\":[{\"id\":1,\"name\":\"小美\",\"hobbies\":[\"閱讀\",\"玩遊戲\"]},{\"id\":2,\"name\":\"小華\",\"hobbies\":[\"游泳\",\"撰寫程式\"]}]}"
+      }
+    }
+  },
+  "prettify": {
+    "description": "調整 JSON 的縮排和間距，讓結構更清楚。",
+    "indentation": "縮排",
+    "inputTitle": "輸入 JSON",
+    "resultTitle": "排版後的 JSON",
+    "shortDescription": "調整 JSON 格式和縮排",
+    "title": "美化 JSON",
+    "toolInfo": {
+      "description": "將 JSON 資料依層次縮排並調整間距，方便閱讀和編輯。",
+      "title": "美化 JSON"
+    },
+    "useSpaces": "使用空格",
+    "useSpacesDescription": "用空格縮排",
+    "useTabs": "使用定位字元",
+    "useTabsDescription": "用定位字元縮排。",
+    "examples": {
+      "1": {
+        "title": "整理陣列的縮排",
+        "description": "將擠在同一行的陣列分行，依層級縮排。"
+      },
+      "2": {
+        "title": "整理巢狀物件",
+        "description": "將姓名和興趣清單分行排列，讓各層結構更容易辨認。",
+        "sampleText": "{\"names\":[\"jack\",\"john\",\"alex\"],\"hobbies\":{\"jack\":[\"程式設計\",\"攀岩\"],\"john\":[\"跑步\",\"賽車\"],\"alex\":[\"跳舞\",\"擊劍\"]}}",
+        "sampleResult": "{\n  \"names\": [\n    \"jack\",\n    \"john\",\n    \"alex\"\n  ],\n  \"hobbies\": {\n    \"jack\": [\n      \"程式設計\",\n      \"攀岩\"\n    ],\n    \"john\": [\n      \"跑步\",\n      \"賽車\"\n    ],\n    \"alex\": [\n      \"跳舞\",\n      \"擊劍\"\n    ]\n  }\n}"
+      },
+      "3": {
+        "title": "清除多餘空白",
+        "description": "重新排列書籍資料，改用定位字元縮排。",
+        "sampleText": "\n{\n     \"name\":  \"風之名\",\n \"author\"  : \"Patrick Rothfuss\",\n     \"genre\"  :  \"奇幻故事\",\n     \"published\"   : 2007,\n   \"rating\"    :  {\n \"average\"   :   4.6,\n \"goodreads\"         :   4.58,\n      \"amazon\"   :  4.4\n },\n      \"is_fiction\" : true\n    }\n\n\n",
+        "sampleResult": "{\n\t\"name\": \"風之名\",\n\t\"author\": \"Patrick Rothfuss\",\n\t\"genre\": \"奇幻故事\",\n\t\"published\": 2007,\n\t\"rating\": {\n\t\t\"average\": 4.6,\n\t\t\"goodreads\": 4.58,\n\t\t\"amazon\": 4.4\n\t},\n\t\"is_fiction\": true\n}"
+      }
+    }
+  },
+  "sortJson": {
+    "description": "依指定欄位的值將物件陣列遞增或遞減排序，也可以依字母順序排列 JSON 物件的鍵。",
+    "inputTitle": "輸入 JSON",
+    "longDescription": "若資料是使用者、商品或其他紀錄組成的陣列，可指定一個鍵，依對應的值遞增或遞減排列。若資料是單一 JSON 物件，則可按字母順序排列各個鍵，方便閱讀和比對。",
+    "options": {
+      "ascending": "遞增（A → Z）",
+      "descending": "遞減（Z → A）",
+      "keyDescription": "選擇排序依據的鍵",
+      "modeDescription": "選擇依指定鍵的值排列陣列項目，或依字母順序排列物件的鍵。",
+      "orderDescription": "選擇排序順序",
+      "sortByKey": "依字母順序排列物件的鍵",
+      "sortByValue": "依指定鍵的值排列陣列",
+      "title": "排序設定"
+    },
+    "resultTitle": "排序後的 JSON",
+    "shortDescription": "依值排列 JSON 陣列，或依字母順序排列物件的鍵",
+    "title": "JSON 排序",
+    "controls": {
+      "selectKey": "請選擇排序用的鍵"
+    },
+    "examples": {
+      "1": {
+        "title": "依姓名遞增排序",
+        "description": "比較每個物件的 name 欄位，按英文字母順序排列。"
+      },
+      "2": {
+        "title": "依屬性名稱排序",
+        "description": "按英文字母順序排列物件的鍵，保留每個鍵對應的值。"
+      }
+    }
+  },
+  "stringify": {
+    "description": "將 JavaScript 物件序列化成 JSON 字串，方便儲存或傳輸。",
+    "inputTitle": "JavaScript 物件或陣列",
+    "options": {
+      "escapeHtmlDesc": "將 HTML 特殊字元轉成對應的字元實體",
+      "escapeHtmlTitle": "跳脫 HTML 特殊字元",
+      "indentationTitle": "縮排設定",
+      "optionsTitle": "選項",
+      "useSpaceDesc": "用空格縮排",
+      "useSpaceTitle": "使用空格",
+      "useTabDesc": "用定位字元縮排",
+      "useTabTitle": "使用定位字元縮排"
+    },
+    "resultTitle": "JSON 字串",
+    "shortDescription": "將物件轉成 JSON 字串",
+    "title": "轉成 JSON 字串",
+    "toolInfo": {
+      "description": "將 JavaScript 物件或陣列轉成 JSON 字串，可自訂縮排，也能將 HTML 特殊字元轉成字元實體，方便儲存、傳輸或嵌入網頁。",
+      "title": "什麼是 JSON 字串化？"
+    },
+    "controls": {
+      "indentTabs": "使用定位字元縮排"
+    },
+    "examples": {
+      "1": {
+        "title": "將物件轉成 JSON",
+        "description": "為屬性名稱加上雙引號，並依設定縮排。",
+        "sampleText": "{ name: \"小明\", age: 30 }",
+        "sampleResult": "{\n  \"name\": \"小明\",\n  \"age\": 30\n}"
+      },
+      "2": {
+        "title": "轉換包含多種型別的陣列",
+        "description": "保留數字、字串、布林值、空值和物件的型別。",
+        "sampleText": "[1, \"你好\", true, null, { x: 10 }]",
+        "sampleResult": "[\n    1,\n    \"你好\",\n    true,\n    null,\n    {\n        \"x\": 10\n    }\n]"
+      },
+      "3": {
+        "title": "跳脫網頁特殊字元",
+        "description": "將引號、角括號及 & 轉成對應的字元實體。",
+        "sampleText": "{\n  html: \"<div>你好 & 歡迎</div>\",\n  message: \"特殊字元： < > & ' \\\"\"\n}",
+        "sampleResult": "{\n  &quot;html&quot;: &quot;&lt;div&gt;你好 &amp; 歡迎&lt;/div&gt;&quot;,\n  &quot;message&quot;: &quot;特殊字元： &lt; &gt; &amp; &#039; \\&quot;&quot;\n}"
+      }
+    }
+  },
+  "tsvToJson": {
+    "description": "將以定位字元分隔的 TSV 表格轉成結構化的 JSON 物件。",
+    "shortDescription": "將 TSV 轉成 JSON 格式",
+    "title": "TSV 轉 JSON"
+  },
+  "validateJson": {
+    "description": "檢查 JSON 的格式與結構是否正確。",
+    "inputTitle": "輸入 JSON",
+    "invalidJson": "❌ {{error}}",
+    "resultTitle": "驗證結果",
+    "shortDescription": "檢查 JSON 語法是否有誤",
+    "title": "驗證 JSON",
+    "toolInfo": {
+      "description": "JSON 是一種輕量的資料交換格式。驗證時會檢查屬性名稱是否使用雙引號、大括號 {} 是否成對、最後一組鍵值後是否多了逗號，以及物件和陣列的巢狀結構是否正確。你可以依照錯誤訊息修正資料。",
+      "title": "JSON 驗證會檢查什麼？"
+    },
+    "validJson": "✅ JSON 格式正確",
+    "examples": {
+      "1": {
+        "title": "格式正確的物件",
+        "description": "屬性名稱都有雙引號，欄位之間也用逗號分隔。",
+        "sampleText": "{\n  \"name\": \"小明\",\n  \"age\": 30,\n  \"city\": \"紐約\"\n}",
+        "sampleResult": "✅ JSON 格式正確"
+      },
+      "2": {
+        "title": "屬性名稱缺少引號",
+        "description": "檢查未加雙引號的屬性名稱，找出格式錯誤的位置。",
+        "sampleText": "{\n  name: \"小明\",\n  age: 30,\n  city: \"紐約\"\n}",
+        "sampleResult": "❌ 屬性名稱必須加上雙引號。"
+      },
+      "3": {
+        "title": "最後一項多了逗號",
+        "description": "刪除最後一個屬性後面多出的逗號，格式就正確了。",
+        "sampleText": "{\n  \"name\": \"小明\",\n  \"age\": 30,\n  \"city\": \"紐約\",\n}",
+        "sampleResult": "❌ 最後一個屬性後面不能有逗號。"
+      }
+    },
+    "missingQuotes": "屬性名稱必須加上雙引號。",
+    "trailingComma": "最後一個屬性後面不能有逗號。"
+  },
+  "common": {
+    "infoTitle": "{{title}}的用途"
+  }
+}

@@ -19,19 +19,6 @@ export const initialValues: InitialValuesType = {
   crf: 23
 };
 
-export const validationSchema = Yup.object({
-  width: Yup.number()
-    .oneOf(
-      [240, 360, 480, 720, 1080],
-      'Width must be one of the standard resolutions'
-    )
-    .required('Width is required'),
-  crf: Yup.number()
-    .min(0, 'CRF must be at least 0')
-    .max(51, 'CRF must be at most 51')
-    .required('CRF is required')
-});
-
 const resolutionOptions: {
   value: InitialValuesType['width'];
   label: string;
@@ -45,6 +32,19 @@ const resolutionOptions: {
 
 export default function CompressVideo({ title }: ToolComponentProps) {
   const { t } = useTranslation('video');
+  const validationSchema = Yup.object({
+    width: Yup.number()
+      .oneOf(
+        [240, 360, 480, 720, 1080],
+        t('compress.controls.resolutionRequired')
+      )
+      .required(t('compress.controls.widthRequired')),
+    crf: Yup.number()
+      .min(0, t('compress.controls.crfMin'))
+      .max(51, t('compress.controls.crfMax'))
+      .required(t('compress.controls.crfRequired'))
+  });
+
   const [input, setInput] = useState<File | null>(null);
   const [result, setResult] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);

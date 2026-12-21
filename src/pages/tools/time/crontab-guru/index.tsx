@@ -1,42 +1,46 @@
+import type { TFunction } from 'i18next';
 import React, { useState } from 'react';
 import ToolContent from '@components/ToolContent';
 import { ToolComponentProps } from '@tools/defineTool';
 import ToolTextInput from '@components/input/ToolTextInput';
 import ToolTextResult from '@components/result/ToolTextResult';
 import { CardExampleType } from '@components/examples/ToolExamples';
+import { useTranslation } from 'react-i18next';
 import { main } from './service';
 
 const initialValues = {};
 
 type InitialValuesType = typeof initialValues;
 
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'time'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Every day at 16:35, Sunday to Friday (English)',
-    description: 'At 16:35 on every day-of-week from Sunday through Friday.',
+    title: t('crontabGuru.examples.1.title'),
+    description: t('crontabGuru.examples.1.description'),
     sampleText: '35 16 * * 0-5',
-    sampleResult: 'At 04:35 PM, Sunday through Friday',
+    sampleResult: main('35 16 * * 0-5'),
     sampleOptions: {}
   },
   {
-    title: 'Every minute (English)',
-    description: 'Runs every minute.',
+    title: t('crontabGuru.examples.2.title'),
+    description: t('crontabGuru.examples.2.description'),
     sampleText: '* * * * *',
-    sampleResult: 'Every minute',
+    sampleResult: main('* * * * *'),
     sampleOptions: {}
   },
   {
-    title: 'Every 5 minutes (English)',
-    description: 'Runs every 5 minutes.',
+    title: t('crontabGuru.examples.3.title'),
+    description: t('crontabGuru.examples.3.description'),
     sampleText: '*/5 * * * *',
-    sampleResult: 'Every 5 minutes',
+    sampleResult: main('*/5 * * * *'),
     sampleOptions: {}
   },
   {
-    title: 'At 12:00 PM on the 1st of every month (English)',
-    description: 'Runs at noon on the first day of each month.',
+    title: t('crontabGuru.examples.4.title'),
+    description: t('crontabGuru.examples.4.description'),
     sampleText: '0 12 1 * *',
-    sampleResult: 'At 12:00 PM, on day 1 of the month',
+    sampleResult: main('0 12 1 * *'),
     sampleOptions: {}
   }
 ];
@@ -45,31 +49,40 @@ export default function CrontabGuru({
   title,
   longDescription
 }: ToolComponentProps) {
+  const { t, i18n } = useTranslation('time');
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
 
   const compute = (values: InitialValuesType, input: string) => {
-    setResult(main(input));
+    setResult(
+      main(input, (expression) =>
+        t('crontabGuru.invalidExpression', { expression })
+      )
+    );
   };
 
   return (
     <ToolContent
+      key={i18n.language}
       title={title}
       input={input}
       inputComponent={
         <ToolTextInput
           value={input}
           onChange={setInput}
-          placeholder="e.g. 35 16 * * 0-5"
+          placeholder={t('crontabGuru.placeholder')}
         />
       }
       resultComponent={<ToolTextResult value={result} />}
       initialValues={initialValues}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
       getGroups={null}
       setInput={setInput}
       compute={compute}
-      toolInfo={{ title: `What is a ${title}?`, description: longDescription }}
+      toolInfo={{
+        title: t('crontabGuru.infoTitle', { title }),
+        description: longDescription
+      }}
     />
   );
 }

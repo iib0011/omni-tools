@@ -16,19 +16,19 @@ export const initialValues: InitialValuesType = {
   rotation: 90
 };
 
-export const validationSchema = Yup.object({
-  rotation: Yup.number()
-    .oneOf([90, 180, 270], 'Rotation must be 90, 180, or 270 degrees')
-    .required('Rotation is required')
-});
-
-const angleOptions: { value: RotationAngle; label: string }[] = [
-  { value: 90, label: '90° Clockwise' },
-  { value: 180, label: '180° (Upside down)' },
-  { value: 270, label: '270° (90° Counter-clockwise)' }
-];
 export default function RotateVideo({ title }: ToolComponentProps) {
   const { t } = useTranslation('video');
+  const validationSchema = Yup.object({
+    rotation: Yup.number()
+      .oneOf([90, 180, 270], t('rotate.controls.angleFormat'))
+      .required(t('rotate.controls.angleRequired'))
+  });
+  const angleOptions: { value: RotationAngle; label: string }[] = [
+    { value: 90, label: t('rotate.90Degrees') },
+    { value: 180, label: t('rotate.180Degrees') },
+    { value: 270, label: t('rotate.270Degrees') }
+  ];
+
   const [input, setInput] = useState<File | null>(null);
   const [result, setResult] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);

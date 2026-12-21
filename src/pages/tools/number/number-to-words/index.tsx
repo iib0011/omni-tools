@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import React, { useState } from 'react';
 import ToolContent from '@components/ToolContent';
 import ToolTextInput from '@components/input/ToolTextInput';
@@ -14,52 +15,65 @@ const initialValues: InitialValuesType = {
   useAnd: true
 };
 
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'number'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Spell Out a Large Number',
-    description:
-      'This example converts 1,234,567 into words. The output language matches your selected UI language automatically.',
+    title: t('numberToWords.examples.1.title'),
+    description: t('numberToWords.examples.1.description'),
     sampleText: `1234567`,
-    sampleResult: `One Million Two Hundred And Thirty Four Thousand Five Hundred And Sixty Seven`,
+    sampleResult: numberToWords(`1234567`, {
+      uppercase: false,
+      useAnd: true
+    }),
     sampleOptions: {
       uppercase: false,
       useAnd: true
     }
   },
   {
-    title: 'Convert Decimal Numbers',
-    description:
-      'Decimal numbers are converted with the fractional part read after the decimal point word.',
+    title: t('numberToWords.examples.2.title'),
+    description: t('numberToWords.examples.2.description'),
     sampleText: `3.14`,
-    sampleResult: `Three Point Fourteen`,
+    sampleResult: numberToWords(`3.14`, {
+      uppercase: false,
+      useAnd: true
+    }),
     sampleOptions: {
       uppercase: false,
       useAnd: true
     }
   },
   {
-    title: 'Uppercase Output for Cheques',
-    description:
-      'Uppercase output is commonly required on bank cheques and legal documents to prevent alteration.',
+    title: t('numberToWords.examples.3.title'),
+    description: t('numberToWords.examples.3.description'),
     sampleText: `9500`,
-    sampleResult: `NINE THOUSAND FIVE HUNDRED`,
+    sampleResult: numberToWords(`9500`, {
+      uppercase: true,
+      useAnd: true
+    }),
     sampleOptions: {
       uppercase: true,
       useAnd: true
     }
   },
   {
-    title: 'Batch Convert a List of Numbers',
-    description:
-      'Each line is processed independently, preserving the line structure in the output.',
+    title: t('numberToWords.examples.4.title'),
+    description: t('numberToWords.examples.4.description'),
     sampleText: `42
 100
 0
 -7`,
-    sampleResult: `Forty Two
-One Hundred
-Zero
-Minus Seven`,
+    sampleResult: numberToWords(
+      `42
+100
+0
+-7`,
+      {
+        uppercase: false,
+        useAnd: true
+      }
+    ),
     sampleOptions: {
       uppercase: false,
       useAnd: true
@@ -70,18 +84,15 @@ Minus Seven`,
 export default function NumberToWords({ title }: ToolComponentProps) {
   const { t } = useTranslation('number');
   const [input, setInput] = useState<string>('');
-  const [result, setResult] = useState<string>('');
-
-  const compute = (optionsValues: InitialValuesType, input: string) => {
-    setResult(numberToWords(input, optionsValues));
-  };
+  const [options, setOptions] = useState(initialValues);
+  const result = numberToWords(input, options);
 
   return (
     <ToolContent
       title={title}
       input={input}
       setInput={setInput}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
       initialValues={initialValues}
       inputComponent={
         <ToolTextInput
@@ -114,7 +125,7 @@ export default function NumberToWords({ title }: ToolComponentProps) {
           )
         }
       ]}
-      compute={compute}
+      compute={setOptions}
       toolInfo={{
         title: t('numberToWords.toolInfo.title'),
         description: t('numberToWords.toolInfo.description')

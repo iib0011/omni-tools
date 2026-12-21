@@ -12,7 +12,7 @@ import {
 } from '../../config/uiConfig';
 
 export default function ToolCodeResult({
-  title = 'Result',
+  title,
   value,
   language,
   extension = language,
@@ -119,6 +119,7 @@ export default function ToolCodeResult({
             })}
           >
             <Editor
+              loading={t('controls.loading')}
               height="100%"
               language={language}
               theme={theme.palette.mode === 'dark' ? 'vs-dark' : 'light'}

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Box } from '@mui/material';
 import React, { useState } from 'react';
 import ToolTextInput from '@components/input/ToolTextInput';
@@ -17,42 +18,42 @@ const initialValues = {
   right: true,
   step: 1
 };
-const splitOperators: {
-  title: string;
-  description: string;
-  type: SplitOperatorType;
-}[] = [
-  {
-    title: 'Use a Symbol for Splitting',
-    description: 'Delimit input list items with a character.',
-    type: 'symbol'
-  },
-  {
-    title: 'Use a Regex for Splitting',
-    type: 'regex',
-    description: 'Delimit input list items with a regular expression.'
-  }
-];
-const rotationDirections: {
-  title: string;
-  description: string;
-  value: boolean;
-}[] = [
-  {
-    title: 'Rotate forward',
-    description:
-      'Rotate list items to the right. (Down if a vertical column list.)',
-    value: true
-  },
-  {
-    title: 'Rotate backward',
-    description:
-      'Rotate list items to the left. (Up if a vertical column list.)',
-    value: false
-  }
-];
 
 export default function Rotate({ title }: ToolComponentProps) {
+  const { t } = useTranslation('list');
+  const splitOperators: {
+    title: string;
+    description: string;
+    type: SplitOperatorType;
+  }[] = [
+    {
+      title: t('common.splitSymbol'),
+      description: t('common.splitSymbolDescription'),
+      type: 'symbol'
+    },
+    {
+      title: t('common.splitRegex'),
+      type: 'regex',
+      description: t('common.splitRegexDescription')
+    }
+  ];
+  const rotationDirections: {
+    title: string;
+    description: string;
+    value: boolean;
+  }[] = [
+    {
+      title: t('rotate.controls.forward'),
+      description: t('rotate.controls.forwardDescription'),
+      value: true
+    },
+    {
+      title: t('rotate.controls.backward'),
+      description: t('rotate.controls.backwardDescription'),
+      value: false
+    }
+  ];
+
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
   const compute = (optionsValues: typeof initialValues, input: any) => {
@@ -76,13 +77,22 @@ export default function Rotate({ title }: ToolComponentProps) {
       title={title}
       input={input}
       inputComponent={
-        <ToolTextInput title={'Input list'} value={input} onChange={setInput} />
+        <ToolTextInput
+          title={t('rotate.controls.inputTitle')}
+          value={input}
+          onChange={setInput}
+        />
       }
-      resultComponent={<ToolTextResult title={'Rotated list'} value={result} />}
+      resultComponent={
+        <ToolTextResult
+          title={t('rotate.controls.resultTitle')}
+          value={result}
+        />
+      }
       initialValues={initialValues}
       getGroups={({ values, updateField }) => [
         {
-          title: 'Item split mode',
+          title: t('rotate.controls.splitMode'),
           component: (
             <Box>
               {splitOperators.map(({ title, description, type }) => (
@@ -95,7 +105,7 @@ export default function Rotate({ title }: ToolComponentProps) {
                 />
               ))}
               <TextFieldWithDesc
-                description={'Set a delimiting symbol or regular expression.'}
+                description={t('rotate.controls.delimiter')}
                 value={values.splitSeparator}
                 onOwnChange={(val) => updateField('splitSeparator', val)}
               />
@@ -103,7 +113,7 @@ export default function Rotate({ title }: ToolComponentProps) {
           )
         },
         {
-          title: 'Rotation Direction and Count',
+          title: t('rotate.controls.rotationOptions'),
           component: (
             <Box>
               {rotationDirections.map(({ title, description, value }) => (
@@ -116,7 +126,7 @@ export default function Rotate({ title }: ToolComponentProps) {
                 />
               ))}
               <TextFieldWithDesc
-                description={'Number of items to rotate'}
+                description={t('rotate.controls.rotationCount')}
                 value={values.step}
                 onOwnChange={(val) => updateField('step', formatNumber(val, 1))}
               />
@@ -124,15 +134,13 @@ export default function Rotate({ title }: ToolComponentProps) {
           )
         },
         {
-          title: 'Rotated List Joining Symbol',
+          title: t('rotate.controls.joinOptions'),
           component: (
             <Box>
               <TextFieldWithDesc
                 value={values.joinSeparator}
                 onOwnChange={(value) => updateField('joinSeparator', value)}
-                description={
-                  'Enter the character that goes between items in the rotated list.'
-                }
+                description={t('rotate.controls.joinDescription')}
               />
             </Box>
           )

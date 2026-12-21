@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import React, { useState } from 'react';
 import ToolContent from '@components/ToolContent';
 import { ToolComponentProps } from '@tools/defineTool';
@@ -14,31 +15,32 @@ const initialValues: InitialValuesType = {
   caseSensitive: false
 };
 
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'string'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Slug (lowercase)',
-    description: 'Convert a title into a URL-friendly slug',
-    sampleText: 'Hello World! This is a test.',
-    sampleResult: 'hello-world-this-is-a-test',
+    title: t('slugGenerator.examples.1.title'),
+    description: t('slugGenerator.examples.1.description'),
+    sampleText: t('slugGenerator.examples.1.sampleText'),
+    sampleResult: t('slugGenerator.examples.1.sampleResult'),
     sampleOptions: {
       caseSensitive: false
     }
   },
   {
-    title: 'Slug (case preserved)',
-    description:
-      'Convert a title into a URL-friendly slug without any case change',
-    sampleText: 'Hello World! This is a test.',
-    sampleResult: 'Hello-World-This-is-a-test',
+    title: t('slugGenerator.examples.2.title'),
+    description: t('slugGenerator.examples.2.description'),
+    sampleText: t('slugGenerator.examples.2.sampleText'),
+    sampleResult: t('slugGenerator.examples.2.sampleResult'),
     sampleOptions: {
       caseSensitive: true
     }
   },
   {
-    title: 'Slugs (multi lines processing)',
-    description: 'Convert titles on each lines into a URL-friendly slugs',
-    sampleText: 'Hello World! This is a test.\nMultiples lines are processed',
-    sampleResult: 'Hello-World-This-is-a-test\nMultiples-lines-are-processed',
+    title: t('slugGenerator.examples.3.title'),
+    description: t('slugGenerator.examples.3.description'),
+    sampleText: t('slugGenerator.examples.3.sampleText'),
+    sampleResult: t('slugGenerator.examples.3.sampleResult'),
     sampleOptions: {
       caseSensitive: true
     }
@@ -88,11 +90,14 @@ export default function SlugGenerator({
         <ToolTextResult value={result} title={t('slugGenerator.resultTitle')} />
       }
       initialValues={initialValues}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
       getGroups={getGroups}
       setInput={setInput}
       compute={compute}
-      toolInfo={{ title: `What is a ${title}?`, description: longDescription }}
+      toolInfo={{
+        title: t('common.infoTitle', { title }),
+        description: longDescription
+      }}
     />
   );
 }

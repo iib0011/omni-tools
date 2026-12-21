@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import React, { useState } from 'react';
 import { Box } from '@mui/material';
 import ToolContent from '@components/ToolContent';
@@ -31,18 +32,14 @@ const initialValues: InitialValuesType = {
   right: '"'
 };
 
-const validationSchema = Yup.object({
-  splitSeparator: Yup.string().required('The separator is required'),
-  joinSeparator: Yup.string().required('The join separator is required')
-});
-
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'list'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Wrap list items with quotes',
-    description:
-      'This example shows how to wrap each item in a list with quotes.',
-    sampleText: 'apple,banana,orange',
-    sampleResult: '"apple","banana","orange"',
+    title: t('wrap.examples.1.title'),
+    description: t('wrap.examples.1.description'),
+    sampleText: t('wrap.examples.1.sampleText'),
+    sampleResult: t('wrap.examples.1.sampleResult'),
     sampleOptions: {
       splitOperatorType: 'symbol',
       splitSeparator: ',',
@@ -53,11 +50,10 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
     }
   },
   {
-    title: 'Wrap list items with brackets',
-    description:
-      'This example shows how to wrap each item in a list with brackets.',
-    sampleText: 'item1,item2,item3',
-    sampleResult: '[item1],[item2],[item3]',
+    title: t('wrap.examples.2.title'),
+    description: t('wrap.examples.2.description'),
+    sampleText: t('wrap.examples.2.sampleText'),
+    sampleResult: t('wrap.examples.2.sampleResult'),
     sampleOptions: {
       splitOperatorType: 'symbol',
       splitSeparator: ',',
@@ -68,25 +64,28 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
     }
   },
   {
-    title: 'Wrap list items with custom text',
-    description:
-      'This example shows how to wrap each item with different text on each side.',
-    sampleText: 'apple,banana,orange',
-    sampleResult:
-      'prefix-apple-suffix,prefix-banana-suffix,prefix-orange-suffix',
+    title: t('wrap.examples.3.title'),
+    description: t('wrap.examples.3.description'),
+    sampleText: t('wrap.examples.3.sampleText'),
+    sampleResult: t('wrap.examples.3.sampleResult'),
     sampleOptions: {
       splitOperatorType: 'symbol',
       splitSeparator: ',',
       joinSeparator: ',',
       deleteEmptyItems: true,
-      left: 'prefix-',
-      right: '-suffix'
+      left: t('wrap.examples.3.left'),
+      right: t('wrap.examples.3.right')
     }
   }
 ];
 
 export default function Wrap({ title }: ToolComponentProps) {
   const { t } = useTranslation('list');
+  const validationSchema = Yup.object({
+    splitSeparator: Yup.string().required(t('wrap.controls.separatorRequired')),
+    joinSeparator: Yup.string().required(t('wrap.controls.joinRequired'))
+  });
+
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
 
@@ -106,9 +105,9 @@ export default function Wrap({ title }: ToolComponentProps) {
         );
       } catch (error) {
         if (error instanceof Error) {
-          setResult(`Error: ${error.message}`);
+          setResult(t('common.error', { message: error.message }));
         } else {
-          setResult('An unknown error occurred');
+          setResult(t('common.unknown'));
         }
       }
     }
@@ -189,7 +188,7 @@ export default function Wrap({ title }: ToolComponentProps) {
         title: t('wrap.toolInfo.title'),
         description: t('wrap.toolInfo.description')
       }}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
       input={input}
       setInput={setInput}
       compute={compute}

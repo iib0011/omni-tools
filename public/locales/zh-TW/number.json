@@ -1,0 +1,351 @@
+{
+  "arithmeticSequence": {
+    "commonDifferenceDescription": "相鄰兩項的公差（d）",
+    "description": "自訂首項、公差與項數，產生等差數列。",
+    "firstTermDescription": "數列首項（a₁）",
+    "numberOfTermsDescription": "要產生的項數（n）",
+    "outputFormat": "輸出格式",
+    "resultTitle": "產生的數列",
+    "separatorDescription": "各項之間的分隔符號",
+    "sequenceParameters": "數列設定",
+    "shortDescription": "產生等差數列",
+    "title": "等差數列",
+    "toolInfo": {
+      "description": "等差數列中，每一項減去前一項的差都是固定的，稱為公差。知道首項（a₁）和公差（d）後，將前一項加上公差，就能得到下一項。",
+      "title": "什麼是等差數列？"
+    },
+    "controls": {
+      "firstTermRequired": "請輸入首項",
+      "differenceRequired": "請輸入公差",
+      "minTerms": "至少要產生 1 項",
+      "maxTerms": "最多可產生 1,000 項",
+      "termsRequired": "請輸入項數",
+      "separatorRequired": "請輸入分隔符號"
+    },
+    "examples": {
+      "1": {
+        "title": "建立等差數列",
+        "description": "從 1 開始，每次加 2，共列出 5 項。"
+      },
+      "2": {
+        "title": "公差為負數",
+        "description": "從 10 開始，每次減 3，共列出 4 項。"
+      },
+      "3": {
+        "title": "公差為小數",
+        "description": "從 0.5 開始，每次加 0.5，共列出 6 項。"
+      }
+    }
+  },
+  "byteConverter": {
+    "description": "換算資料容量單位，支援十進位（SI）和二進位（IEC）兩種表示方式，可一次換算多行資料。",
+    "inputTitle": "輸入數值",
+    "outputTitle": "換算結果",
+    "shortDescription": "換算不同的資料容量單位",
+    "title": "位元組單位換算",
+    "unit": {
+      "from": "選擇輸入數值的單位，例如 KB、MB 或 GiB。",
+      "precision": "換算結果要顯示的小數位數。",
+      "title": "轉換選項",
+      "to": "選擇要換算成的單位。"
+    },
+    "examples": {
+      "1": {
+        "title": "將 GB 換算成 MB",
+        "description": "採十進位，每 1 GB 等於 1,000 MB。"
+      },
+      "2": {
+        "title": "將 MiB 換算成 GiB",
+        "description": "採二進位，每 1,024 MiB 等於 1 GiB。"
+      },
+      "3": {
+        "title": "比較十進位與二進位容量",
+        "description": "將十進位的 GB 換算成二進位的 GiB，兩者表示的資料量相同。"
+      },
+      "4": {
+        "title": "將位元組換算成位元",
+        "description": "每個位元組含有 8 個位元，請留意單位 B 和 b 的大小寫。"
+      }
+    }
+  },
+  "generate": {
+    "arithmeticSequenceOption": "等差數列設定",
+    "description": "自訂條件，產生一串數字。",
+    "numberOfElementsDescription": "數列中的項目數。",
+    "resultTitle": "產生的數字",
+    "separator": "分隔符號",
+    "separatorDescription": "使用這個字元分隔等差數列的各項。",
+    "shortDescription": "依起始值、間距和個數產生數列",
+    "startSequenceDescription": "數列從這個數字開始。",
+    "stepDescription": "每一項比前一項增加的數值",
+    "title": "產生數列",
+    "toolInfo": {
+      "description": "設定起始值、每次增減的數值和項目數，即可產生一組數列。",
+      "title": "產生數列"
+    }
+  },
+  "numberToWords": {
+    "description": "將數字寫成文字，輸出語言會跟著介面語言切換。",
+    "inputTitle": "數字",
+    "options": {
+      "title": "選項",
+      "uppercase": "英文轉大寫",
+      "uppercaseDescription": "將轉換後的字母改成大寫，常用於英文支票、發票和法律文件。",
+      "useAnd": "英文數字加上「and」",
+      "useAndDescription": "英文可在百位與十位之間加上 and，例如 One Hundred and Twenty。這個選項不影響中文。"
+    },
+    "outputTitle": "文字",
+    "shortDescription": "將數字轉成文字",
+    "title": "數字轉文字",
+    "toolInfo": {
+      "description": "將數字轉成目前介面語言的文字寫法，無須另外選擇語言。每行輸入一個數字，即可一次轉換多筆資料。",
+      "title": "數字轉文字有什麼用途？"
+    },
+    "examples": {
+      "1": {
+        "title": "將大數字寫成文字",
+        "description": "依目前選用的語言，將整數轉成文字。"
+      },
+      "2": {
+        "title": "讀出小數",
+        "description": "將整數部分和小數部分一起轉成文字。"
+      },
+      "3": {
+        "title": "將英文金額轉成大寫",
+        "description": "使用英文時，可將金額轉為大寫字母。中文沒有大小寫之分，勾選後文字不變。"
+      },
+      "4": {
+        "title": "一次轉換多個數字",
+        "description": "每行輸入一個數字，分別轉換正數、零和負數。"
+      }
+    }
+  },
+  "ohmsLaw": {
+    "description": "計算電壓、電流和電阻",
+    "longDescription": "歐姆定律（V = I × R）描述電壓（V）、電流（I）與電阻（R）之間的關係。輸入任意兩項已知數值，即可算出第三項。",
+    "shortDescription": "用歐姆定律計算電路中的電壓、電流或電阻",
+    "title": "歐姆定律"
+  },
+  "randomNumberGenerator": {
+    "description": "指定範圍和產生條件，取得隨機數字。",
+    "error": {
+      "generationFailed": "無法產生隨機數字，請檢查輸入的設定。",
+      "invalidNumbers": "請為最小值、最大值和數量輸入有效數字",
+      "invalidRange": "最小值須小於最大值",
+      "minCount": "數量須大於 0",
+      "maxCount": "數量不可超過 10,000",
+      "rangeTooLarge": "範圍不可超過 1,000,000",
+      "uniqueCount": "要求的數量超過範圍內不重複的數值個數"
+    },
+    "info": {
+      "description": "隨機數產生器會在指定範圍內取出隨機數字。這個工具使用密碼學等級的亂數來源，適用於模擬、遊戲、統計抽樣和測試。",
+      "title": "什麼是隨機數產生器？"
+    },
+    "longDescription": "在指定範圍內產生隨機整數或小數，可設定是否允許重複及是否排序，適合模擬、測試、遊戲和統計分析。",
+    "options": {
+      "generation": {
+        "allowDecimals": {
+          "description": "產生小數而非整數",
+          "title": "允許小數"
+        },
+        "allowDuplicates": {
+          "description": "同一個數字可以出現多次",
+          "title": "允許重複"
+        },
+        "countDescription": "要產生的隨機數字個數（1 至 10,000）",
+        "sortResults": {
+          "description": "將產生的數字由小到大排列",
+          "title": "將結果排序"
+        },
+        "title": "產生設定"
+      },
+      "output": {
+        "separatorDescription": "用來分隔各個數字的字元",
+        "title": "輸出設定"
+      },
+      "range": {
+        "maxDescription": "最大值（含）",
+        "minDescription": "最小值（含）",
+        "title": "範圍設定"
+      }
+    },
+    "result": {
+      "count": "個數",
+      "hasDuplicates": "含重複值",
+      "isSorted": "已排序",
+      "range": "範圍",
+      "title": "產生的隨機數字"
+    },
+    "shortDescription": "在自訂範圍內產生隨機數字",
+    "title": "隨機數產生器"
+  },
+  "randomPortGenerator": {
+    "description": "指定範圍和條件，隨機產生網路連接埠號碼。",
+    "error": {
+      "generationFailed": "無法產生隨機連接埠號碼，請檢查輸入的設定。",
+      "minCount": "數量須大於 0",
+      "maxCount": "數量不可超過 1,000",
+      "invalidRange": "連接埠下限須小於上限",
+      "invalidPorts": "連接埠號碼須介於 1 到 65535 之間"
+    },
+    "info": {
+      "description": "在指定範圍內隨機產生網路連接埠號碼，依網際網路號碼分配局（IANA）的分類標示常見服務，方便開發、測試與網路設定。",
+      "title": "什麼是隨機連接埠產生器？"
+    },
+    "longDescription": "從常用、已註冊、動態或自訂範圍中隨機產生連接埠號碼，並列出常見連接埠對應的服務，供開發和測試時參考。",
+    "options": {
+      "generation": {
+        "allowDuplicates": {
+          "description": "同一個連接埠號碼可以出現多次",
+          "title": "允許重複"
+        },
+        "countDescription": "要產生的連接埠號碼個數（1 至 1,000）",
+        "sortResults": {
+          "description": "將連接埠號碼由小到大排列",
+          "title": "將結果排序"
+        },
+        "title": "產生設定"
+      },
+      "output": {
+        "separatorDescription": "用來分隔連接埠號碼的字元",
+        "title": "輸出設定"
+      },
+      "range": {
+        "custom": "自訂範圍",
+        "dynamic": "動態連接埠（49152 至 65535）",
+        "maxPortDescription": "連接埠號碼上限（1 至 65535）",
+        "minPortDescription": "連接埠號碼下限（1 至 65535）",
+        "registered": "已註冊的連接埠（1024 至 49151）",
+        "title": "連接埠範圍設定",
+        "wellKnown": "常用連接埠（1 至 1023）"
+      }
+    },
+    "result": {
+      "count": "個數",
+      "hasDuplicates": "含重複值",
+      "isSorted": "已排序",
+      "portDetails": "連接埠詳細資料",
+      "range": "連接埠範圍",
+      "title": "隨機產生的連接埠號碼"
+    },
+    "shortDescription": "隨機產生網路連接埠號碼",
+    "title": "隨機連接埠產生器",
+    "ranges": {
+      "well-known": {
+        "name": "常用連接埠",
+        "description": "1 到 1023 為系統連接埠，保留給網頁、遠端登入等常用服務。"
+      },
+      "registered": {
+        "name": "已註冊連接埠",
+        "description": "1024 到 49151 為使用者連接埠，供應用程式和服務使用。"
+      },
+      "dynamic": {
+        "name": "動態連接埠",
+        "description": "49152 到 65535 為動態或私用連接埠，適合暫時使用。"
+      },
+      "custom": {
+        "name": "自訂範圍",
+        "description": "自行設定連接埠號碼的上限和下限。"
+      }
+    }
+  },
+  "slackline": {
+    "description": "估算扁帶的張力",
+    "longDescription": "計算時假設負載位於繩索中央。",
+    "shortDescription": "估算平衡扁帶或曬衣繩的張力。請勿用計算結果判斷是否安全。",
+    "title": "扁帶張力"
+  },
+  "sphereArea": {
+    "description": "球體表面積",
+    "longDescription": "用公式 A = 4πr² 計算球體表面積。輸入半徑可求出表面積，也可輸入表面積反推半徑。",
+    "shortDescription": "依半徑計算球體表面積",
+    "title": "球體表面積"
+  },
+  "sphereVolume": {
+    "description": "球體體積",
+    "longDescription": "用公式 V = (4/3)πr³ 計算球體體積。輸入半徑或直徑可求出體積，也可輸入體積反推半徑。",
+    "shortDescription": "依半徑或直徑計算球體體積",
+    "title": "球體體積"
+  },
+  "sum": {
+    "description": "用逗號或換行分隔數字，即可算出總和。",
+    "example1Description": "將 10 個整數逐行列出並加總，結果為 19494。",
+    "example1Title": "加總十個整數",
+    "example2Description": "自動從文字中找出四種樹木的數量，將 20、35、13 和 7 相加，算出公園裡共種了 75 棵樹。",
+    "example2Title": "計算公園裡的樹木總數",
+    "example3Description": "用逗號分隔 90 個數值，其中有正數、負數、整數和小數，加總結果為 0。",
+    "example3Title": "加總整數和小數",
+    "example4Description": "將 0 到 9 依序相加，勾選「顯示累計值」即可看到每一步的總和，依序為 0、1、3、6、10，直到 45。",
+    "example4Title": "逐筆累計",
+    "extractionTypes": {
+      "delimiter": {
+        "description": "自訂數字之間的分隔符號，預設為換行。",
+        "title": "數字分隔符號"
+      },
+      "smart": {
+        "description": "自動辨識輸入內容中的數字。",
+        "title": "智慧加總"
+      }
+    },
+    "inputTitle": "輸入",
+    "numberExtraction": "擷取數字",
+    "printRunningSum": "顯示累計值",
+    "printRunningSumDescription": "顯示每加上一個數字後的累計結果。",
+    "resultTitle": "總和",
+    "runningSum": "累計值",
+    "shortDescription": "計算數字的總和",
+    "title": "數字加總",
+    "toolInfo": {
+      "description": "用逗號、空格、換行或其他字元分隔數字，即可算出總和。也可以直接貼上含有數字的文字，讓工具自動找出數值並加總。",
+      "title": "如何使用數字加總工具？"
+    },
+    "examples": {
+      "2": {
+        "sampleText": "今年園丁在公園種了 20 棵紅楓、35 棵楓香、13 棵白楊和 7 棵白橡樹。"
+      }
+    }
+  },
+  "voltageDropInWire": {
+    "description": "計算雙芯電纜的迴路壓降與功率損耗",
+    "longDescription": "依電纜長度、導線截面積、材料電阻率與電流，計算雙芯電纜往返迴路的壓降、總電阻及發熱所消耗的功率，方便估算負載端的電壓。",
+    "shortDescription": "依電纜長度、材質和電流計算壓降與功率損耗",
+    "title": "電纜迴路壓降"
+  },
+  "genericCalc": {
+    "controls": {
+      "presets": "預設組合",
+      "preset": "預設值",
+      "variables": "變數",
+      "solveFor": "待求變數",
+      "extraOutputs": "其他計算結果"
+    },
+    "fields": {
+      "Voltage": "電壓",
+      "Current": "電流",
+      "Resistance": "電阻",
+      "Length": "長度",
+      "Weight": "重量",
+      "Sag/Deflection": "垂度／撓度",
+      "Tension": "張力",
+      "Area": "面積",
+      "Radius": "半徑",
+      "Volume": "體積",
+      "Diameter": "直徑",
+      "Material": "材質",
+      "Wire Gauge": "線規",
+      "Total Resistance": "總電阻",
+      "Total Power Dissipated": "總功率損耗",
+      "Wire Area": "導線截面積",
+      "Resistivity": "電阻率",
+      "Voltage Drop": "電壓降"
+    },
+    "custom": "自訂",
+    "copper": "銅",
+    "aluminum": "鋁",
+    "chooseVariable": "請選擇要計算的變數",
+    "noFormula": "找不到對應的公式",
+    "mathError": "無法計算，請檢查輸入值",
+    "noSolution": "依目前的輸入值無法求得解",
+    "invalidPreset": "「{{preset}}」不適用於「{{selection}}」。"
+  }
+}

@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { Box } from '@mui/material';
 import React, { useRef, useState } from 'react';
 import ToolTextInput from '@components/input/ToolTextInput';
@@ -69,22 +70,15 @@ const outputOptions: {
   }
 ];
 
-const exampleCards: CardExampleType<typeof initialValues>[] = [
+const getExampleCards = (
+  t: TFunction<'string'>
+): CardExampleType<typeof initialValues>[] => [
   {
-    title: 'Split German Numbers',
-    description:
-      'In this example, we break the text into pieces by two characters – a comma and space. As a result, we get a column of numbers from 1 to 10 in German.',
+    title: t('split.examples.1.title'),
+    description: t('split.examples.1.description'),
     sampleText: `1 - eins, 2 - zwei, 3 - drei, 4 - vier, 5 - fünf, 6 - sechs, 7 - sieben, 8 - acht, 9 - neun, 10 - zehn`,
-    sampleResult: `1 - eins
-2 - zwei
-3 - drei
-4 - vier
-5 - fünf
-6 - sechs
-7 - sieben
-8 - acht
-9 - neun
-10 - zehn`,
+    sampleResult:
+      '1 - eins\n 2 - zwei\n 3 - drei\n 4 - vier\n 5 - fünf\n 6 - sechs\n 7 - sieben\n 8 - acht\n 9 - neun\n 10 - zehn',
     sampleOptions: {
       ...initialValues,
       symbolValue: ',',
@@ -93,14 +87,10 @@ const exampleCards: CardExampleType<typeof initialValues>[] = [
     }
   },
   {
-    title: 'Text Cleanup via a Regular Expression',
-    description:
-      'In this example, we use a super smart regular expression trick to clean-up the text. This regexp finds all non-alphabetic characters and splits the text into pieces by these non-alphabetic chars. As a result, we extract only those parts of the text that contain Latin letters and words.',
+    title: t('split.examples.2.title'),
+    description: t('split.examples.2.description'),
     sampleText: `Finding%№1.65*;?words()is'12#easy_`,
-    sampleResult: `Finding
-words
-is
-easy`,
+    sampleResult: 'Finding\nwords\nis\neasy\n',
     sampleOptions: {
       ...initialValues,
       regexValue: '[^a-zA-Z]+',
@@ -109,14 +99,13 @@ easy`,
     }
   },
   {
-    title: 'Three-dot Output Separator',
-    description:
-      'This example splits the text by spaces and then places three dots between the words.',
-    sampleText: `If you started with $0.01 and doubled your money every day, it would take 27 days to become a millionaire.`,
-    sampleResult: `If...you...started...with...$0.01...and...doubled...your...money...every...day,...it...would...take...27...days...to...become...a...millionaire.!`,
+    title: t('split.examples.3.title'),
+    description: t('split.examples.3.description'),
+    sampleText: t('split.examples.3.sampleText'),
+    sampleResult: t('split.examples.3.sampleResult'),
     sampleOptions: {
       ...initialValues,
-      symbolValue: '',
+      symbolValue: ' ',
       splitSeparatorType: 'symbol',
       outputSeparator: '...'
     }
@@ -197,7 +186,7 @@ export default function SplitText({ title }: ToolComponentProps) {
       ]}
       compute={computeExternal}
       setInput={setInput}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
     />
   );
 }

@@ -21,29 +21,28 @@ export const initialValues: InitialValuesType = {
   mode: 'preset'
 };
 
-export const validationSchema = Yup.object({
-  width: Yup.number()
-    .min(1, 'Width must be at least 1')
-    .max(7680, 'Width must be at most 7680')
-    .required('Width is required'),
-  height: Yup.number()
-    .min(1, 'Height must be at least 1')
-    .max(4320, 'Height must be at most 4320')
-    .required('Height is required'),
-  maintainAspectRatio: Yup.boolean(),
-  mode: Yup.string().oneOf(['preset', 'custom'])
-});
-
-const resolutionOptions: { value: VideoResolution; label: string }[] = [
-  { value: 240, label: '240p' },
-  { value: 360, label: '360p' },
-  { value: 480, label: '480p' },
-  { value: 720, label: '720p (HD)' },
-  { value: 1080, label: '1080p (Full HD)' }
-];
-
 export default function ResizeVideo({ title }: ToolComponentProps) {
   const { t } = useTranslation('video');
+  const resolutionOptions: { value: VideoResolution; label: string }[] = [
+    { value: 240, label: '240p' },
+    { value: 360, label: '360p' },
+    { value: 480, label: '480p' },
+    { value: 720, label: t('resize.controls.hd') },
+    { value: 1080, label: t('resize.controls.fullHd') }
+  ];
+  const validationSchema = Yup.object({
+    width: Yup.number()
+      .min(1, t('resize.controls.widthMin'))
+      .max(7680, t('resize.controls.widthMax'))
+      .required(t('resize.controls.widthRequired')),
+    height: Yup.number()
+      .min(1, t('resize.controls.heightMin'))
+      .max(4320, t('resize.controls.heightMax'))
+      .required(t('resize.controls.heightRequired')),
+    maintainAspectRatio: Yup.boolean(),
+    mode: Yup.string().oneOf(['preset', 'custom'])
+  });
+
   const [input, setInput] = useState<File | null>(null);
   const [result, setResult] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);

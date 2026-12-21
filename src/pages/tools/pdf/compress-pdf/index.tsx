@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { Box, Typography } from '@mui/material';
 import React, { useState, useEffect, useContext } from 'react';
 import ToolContent from '@components/ToolContent';
@@ -17,29 +18,28 @@ const initialValues: InitialValuesType = {
   compressionLevel: 'low'
 };
 
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'pdf'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Low Compression',
-    description: 'Minimal quality loss with slight file size reduction',
-    sampleText: '',
+    title: t('compressPdf.examples.1.title'),
+    description: t('compressPdf.examples.1.description'),
     sampleResult: '',
     sampleOptions: {
       compressionLevel: 'low'
     }
   },
   {
-    title: 'Medium Compression',
-    description: 'Balance between file size and quality',
-    sampleText: '',
+    title: t('compressPdf.examples.2.title'),
+    description: t('compressPdf.examples.2.description'),
     sampleResult: '',
     sampleOptions: {
       compressionLevel: 'medium'
     }
   },
   {
-    title: 'High Compression',
-    description: 'Maximum file size reduction with some quality loss',
-    sampleText: '',
+    title: t('compressPdf.examples.3.title'),
+    description: t('compressPdf.examples.3.description'),
     sampleResult: '',
     sampleOptions: {
       compressionLevel: 'high'
@@ -62,6 +62,18 @@ export default function CompressPdf({
   } | null>(null);
   const { showSnackBar } = useContext(CustomSnackBarContext);
 
+  const formatFileSize = React.useCallback(
+    (bytes: number): string => {
+      if (bytes === 0) return `0 ${t('compressPdf.bytes')}`;
+
+      const k = 1024;
+      const sizes = [t('compressPdf.bytes'), 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    },
+    [t]
+  );
   // Get the PDF info when a file is uploaded
   useEffect(() => {
     const getPdfInfo = async () => {
@@ -85,17 +97,7 @@ export default function CompressPdf({
     };
 
     getPdfInfo();
-  }, [input]);
-
-  const formatFileSize = (bytes: number): string => {
-    if (bytes === 0) return '0 Bytes';
-
-    const k = 1024;
-    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
-    const i = Math.floor(Math.log(bytes) / Math.log(k));
-
-    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
-  };
+  }, [input, formatFileSize, showSnackBar, t]);
 
   const compute = async (values: InitialValuesType, input: File | null) => {
     if (!input) return;
@@ -151,6 +153,7 @@ export default function CompressPdf({
       input={input}
       setInput={setInput}
       initialValues={initialValues}
+      exampleCards={getExampleCards(t)}
       compute={compute}
       inputComponent={
         <ToolPdfInput

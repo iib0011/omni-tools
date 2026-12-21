@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import React, { useState } from 'react';
 import * as Yup from 'yup';
 import ToolFileResult from '@components/result/ToolFileResult';
@@ -14,6 +15,8 @@ const validationSchema = Yup.object({});
 export default function RemoveBackgroundFromImage({
   title
 }: ToolComponentProps) {
+  const { t } = useTranslation('image');
+
   const [input, setInput] = useState<File | null>(null);
   const [result, setResult] = useState<File | null>(null);
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
@@ -71,9 +74,7 @@ export default function RemoveBackgroundFromImage({
       setResult(newFile);
     } catch (err) {
       console.error('Error removing background:', err);
-      throw new Error(
-        'Failed to remove background. Please try a different image or try again later.'
-      );
+      throw new Error(t('removeBackground.failure'));
     } finally {
       setIsProcessing(false);
     }
@@ -92,22 +93,21 @@ export default function RemoveBackgroundFromImage({
           value={input}
           onChange={setInput}
           accept={['image/*']}
-          title={'Input Image'}
+          title={t('removeBackground.controls.inputTitle')}
         />
       }
       resultComponent={
         <ToolFileResult
-          title={'Transparent PNG'}
+          title={t('removeBackground.controls.resultTitle')}
           value={result}
           extension={'png'}
           loading={isProcessing}
-          loadingText={'Removing background'}
+          loadingText={t('removeBackground.controls.removingBackground')}
         />
       }
       toolInfo={{
-        title: 'Remove Background from Image',
-        description:
-          'This tool uses AI to automatically remove the background from your images, creating a transparent PNG. Perfect for product photos, profile pictures, and design assets.'
+        title: t('removeBackground.controls.infoTitle'),
+        description: t('removeBackground.controls.infoDescription')
       }}
     />
   );

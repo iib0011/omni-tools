@@ -12,7 +12,8 @@ function compute(input: string, accuracy: number) {
 export function convertHoursToDays(
   input: string,
   accuracy: string,
-  daysFlag: boolean
+  daysFlag: boolean,
+  unit = 'days'
 ): string {
   if (!containsOnlyDigits(accuracy)) {
     throw new Error('Accuracy contains non digits.');
@@ -26,7 +27,7 @@ export function convertHoursToDays(
     const parts = line.split(' ');
     const hours = parts[0]; // Extract the number before the space
     const days = compute(hours, Number(accuracy));
-    result.push(daysFlag ? `${days} days` : `${days}`);
+    result.push(daysFlag ? `${days} ${unit}` : `${days}`);
   });
 
   return result.join('\n');

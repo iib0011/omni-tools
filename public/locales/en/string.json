@@ -11,17 +11,100 @@
     "toolInfo": {
       "description": "Base64 is an encoding scheme that represents data in an ASCII string format by translating it into a radix-64 representation. Although it can be used to encode strings, it is commonly used to encode binary data for transmission over media that are designed to deal with textual data.",
       "title": "What is Base64?"
+    },
+    "examples": {
+      "1": {
+        "title": "Encode data in UTF-8 with Base64",
+        "description": "This example shows how to encode a simple text using Base64.",
+        "sampleText": "Hello, World!",
+        "sampleResult": "SGVsbG8sIFdvcmxkIQ=="
+      },
+      "2": {
+        "title": "Decode Base64-encoded data to UTF-8",
+        "description": "This example shows how to decode data that was encoded with Base64.",
+        "sampleText": "SGVsbG8sIFdvcmxkIQ==",
+        "sampleResult": "Hello, World!"
+      }
     }
   },
   "censor": {
     "description": "utility for censoring words in text. Load your text in the input form on the left, specify all the bad words in the options, and you'll instantly get censored text in the output area.\", longDescription: 'With this online tool, you can censor certain words in any text. You can specify a list of unwanted words (such as swear words or secret words) and the program will replace them with alternative words and create a safe-to-read text. The words can be specified in a multi-line text field in the options by entering one word per line.', keywords: ['text', 'censor', 'words', 'characters'], component: lazy(() => import('./index')), i18n: { name: 'string:censor.title', description: 'string:censor.description",
     "shortDescription": "Quickly mask bad words or replace them with alternative words.",
-    "title": "Text Censor"
+    "title": "Text Censor",
+    "controls": {
+      "wordsToCensor": "Words to Censor",
+      "wordsDescription": "Specify all unwanted words that you want to hide in text (separated by a new line)",
+      "censorMode": "Censor Mode",
+      "bySymbol": "Censor by Symbol",
+      "byWord": "Censor by Word",
+      "modeDescription": "Select the censoring mode.",
+      "symbolDescription": "A symbol, character, or pattern to use for censoring.",
+      "maskEachLetter": "Mask each letter",
+      "maskEachDescription": "Put a masking symbol in place of each letter of the censored word.",
+      "wordDescription": "Replace all censored words with this word.",
+      "inputTitle": "Input text",
+      "resultTitle": "Censored text",
+      "defaultMask": "CENSORED"
+    },
+    "examples": {
+      "1": {
+        "title": "Censor a Word in a Quote",
+        "description": "In this example, we hide the unpleasant word \"idiot\" from Jim Rohn's quote. We specify this word in the words-to-censor option and mask it with a neat smiling face character \"☺\".",
+        "sampleText": "Motivation alone is not enough. If you have an idiot and you motivate him, now you have a motivated idiot. Jim Rohn",
+        "sampleResult": "Motivation alone is not enough. If you have an ☺ and you motivate him, now you have a motivated ☺. Jim Rohn",
+        "terms": "idiot"
+      },
+      "2": {
+        "title": "Censor an Excerpt",
+        "description": "In this example, we censor multiple words from an excerpt from the novel \"The Guns of Avalon\" by Roger Zelazny. To do this, we write out all unnecessary words in the multi-line text option and select the \"Use a Symbol to Censor\" censoring mode. We activate the \"Mask Each Letter\" option so that in place of each word exactly as many block characters \"█\" appeared as there are letters in that word.",
+        "sampleText": "“In the mirrors of the many judgments, my hands are the color of blood. I sometimes fancy myself an evil which exists to oppose other evils; and on that great Day of which the prophets speak but in which they do not truly believe, on the day the world is utterly cleansed of evil, then I too will go down into darkness, swallowing curses. Until then, I will not wash my hands nor let them hang useless.” ― Roger Zelazny, The Guns of Avalon",
+        "sampleResult": "“In the mirrors of the many judgments, my hands are the color of █████. I sometimes fancy myself an ████ which exists to oppose other █████; and on that great Day of which the prophets speak but in which they do not truly believe, on the day the world is utterly cleansed of ████, then I too will go down into ████████, swallowing ██████. Until then, I will not wash my hands nor let them hang useless.” ― Roger Zelazny, The Guns of Avalon",
+        "terms": "blood\nevil\ndarkness\ncurses"
+      },
+      "3": {
+        "title": "Censor Agent's Name",
+        "description": "In this example, we hide the name of an undercover FBI agent. We replace two words at once (first name and last name) with the code name \"Agent 007\"",
+        "sampleText": "My name is John and I am an undercover FBI agent. I usually write my name in lowercase as \"john\" because I find uppercase letters scary. Unfortunately, in documents, my name is properly capitalized as John and it makes me upset.",
+        "sampleResult": "My name is Agent 007 and I am an undercover FBI agent. I usually write my name in lowercase as \"Agent 007\" because I find uppercase letters scary. Unfortunately, in documents, my name is properly capitalized as Agent 007 and it makes me upset.",
+        "censorWord": "Agent 007",
+        "terms": "john"
+      }
+    }
   },
   "createPalindrome": {
     "description": "World's simplest browser-based utility for creating palindromes from any text. Input text and instantly transform it into a palindrome that reads the same forward and backward. Perfect for word games, creating symmetrical text patterns, or exploring linguistic curiosities.",
     "shortDescription": "Create text that reads the same forward and backward",
-    "title": "Create palindrome"
+    "title": "Create palindrome",
+    "controls": {
+      "palindromeOptions": "Palindrome options",
+      "includeLast": "Include last character",
+      "includeLastDescription": "Repeat the last character in the reversed part",
+      "multiLine": "Process multi-line text",
+      "multiLineDescription": "Create palindromes for each line independently",
+      "inputTitle": "Input text",
+      "resultTitle": "Palindrome text",
+      "infoTitle": "What Is a String Palindrome Creator?"
+    },
+    "examples": {
+      "1": {
+        "title": "Create Simple Palindrome",
+        "description": "Creates a palindrome by repeating the text in reverse order, including the last character.",
+        "sampleText": "level",
+        "sampleResult": "levellevel"
+      },
+      "2": {
+        "title": "Create Palindrome Without Last Character Duplication",
+        "description": "Creates a palindrome without repeating the last character in the reverse part.",
+        "sampleText": "radar",
+        "sampleResult": "radarada"
+      },
+      "3": {
+        "title": "Multi-line Palindrome Creation",
+        "description": "Creates palindromes for each line independently.",
+        "sampleText": "mom\ndad\nwow",
+        "sampleResult": "mommom\ndaddad\nwowwow"
+      }
+    }
   },
   "emailExtractor": {
     "description": "Extract all email addresses from any text. Simply paste your text and instantly get a clean list of the email addresses found.",
@@ -31,12 +114,59 @@
       "uniqueTitle": "Remove duplicates"
     },
     "shortDescription": "Extract email addresses from text",
-    "title": "Email Extractor"
+    "title": "Email Extractor",
+    "controls": {
+      "inputTitle": "Input text",
+      "resultTitle": "Extracted emails"
+    },
+    "examples": {
+      "1": {
+        "title": "Extract Emails from Text",
+        "description": "Extract all email addresses from a block of text.",
+        "sampleText": "Contact us at support@example.com or sales@example.org for more info. You can also reach john.doe@company.co.uk.",
+        "sampleResult": "support@example.com\nsales@example.org\njohn.doe@company.co.uk"
+      },
+      "2": {
+        "title": "Duplicate Removal",
+        "description": "When \"Unique results only\" is enabled, duplicate emails are removed."
+      }
+    }
   },
   "extractSubstring": {
     "description": "World's simplest browser-based utility for extracting substrings from text. Input your text and specify start and end positions to extract the desired portion. Perfect for data processing, text analysis, or extracting specific content from larger text blocks.",
     "shortDescription": "Extract a portion of text between specified positions",
-    "title": "Extract substring"
+    "title": "Extract substring",
+    "controls": {
+      "extractionOptions": "Extraction options",
+      "startPosition": "Start position (1-based index)",
+      "length": "Number of characters to extract",
+      "multiLine": "Process multi-line text",
+      "multiLineDescription": "Extract from each line independently",
+      "reverse": "Reverse output",
+      "reverseDescription": "Reverse the extracted substring",
+      "inputTitle": "Input text",
+      "resultTitle": "Extracted text"
+    },
+    "examples": {
+      "1": {
+        "title": "Extract First 5 Characters",
+        "description": "This example extracts the first 5 characters from the text.",
+        "sampleText": "The quick brown fox jumps over the lazy dog.",
+        "sampleResult": "The q"
+      },
+      "2": {
+        "title": "Extract Words from the Middle",
+        "description": "Extract a substring starting from position 11 with a length of 10 characters.",
+        "sampleText": "The quick brown fox jumps over the lazy dog.",
+        "sampleResult": "brown fox"
+      },
+      "3": {
+        "title": "Multi-line Extraction with Reversal",
+        "description": "Extract characters 1-3 from each line and reverse them.",
+        "sampleText": "First line\nSecond line\nThird line",
+        "sampleResult": "riF\nceS\nihT"
+      }
+    }
   },
   "hiddenCharacterDetector": {
     "analysisOptions": "Analysis Options",
@@ -61,7 +191,42 @@
     "totalChars": "Total hidden characters: {{count}}",
     "unicode": "Unicode",
     "zeroWidthChar": "Zero Width Character",
-    "zeroWidthFound": "Zero-width characters found"
+    "zeroWidthFound": "Zero-width characters found",
+    "controls": {
+      "infoDescription": "A tool to detect hidden Unicode characters, especially RTL Override characters that could be used in attacks."
+    },
+    "error": "Error: {{error}}",
+    "characters": {
+      "u202E": "Right-to-Left Override",
+      "u202D": "Left-to-Right Override",
+      "u202B": "Right-to-Left Embedding",
+      "u202A": "Left-to-Right Embedding",
+      "u200F": "Right-to-Left Mark",
+      "u200E": "Left-to-Right Mark",
+      "u200B": "Zero Width Space",
+      "u200C": "Zero Width Non-Joiner",
+      "u200D": "Zero Width Joiner",
+      "u2060": "Word Joiner",
+      "uFEFF": "Zero Width No-Break Space",
+      "u00A0": "Non-Breaking Space",
+      "u2000": "En Quad",
+      "u2001": "Em Quad",
+      "u2002": "En Space",
+      "u2003": "Em Space",
+      "u2004": "Three-Per-Em Space",
+      "u2005": "Four-Per-Em Space",
+      "u2006": "Six-Per-Em Space",
+      "u2007": "Figure Space",
+      "u2008": "Punctuation Space",
+      "u2009": "Thin Space",
+      "u200A": "Hair Space"
+    },
+    "categories": {
+      "RTL Override": "RTL Override",
+      "Invisible Character": "Invisible Character",
+      "Control Character": "Control Character",
+      "Regular": "Regular"
+    }
   },
   "join": {
     "blankLinesAndTrailingSpaces": "Blank Lines and Trailing Spaces",
@@ -80,12 +245,60 @@
     "toolInfo": {
       "description": "With this tool you can join parts of the text together. It takes a list of text values, separated by newlines, and merges them together. You can set the character that will be placed between the parts of the combined text. Also, you can ignore all empty lines and remove spaces and tabs at the end of all lines. Textabulous!",
       "title": "What Is a Text Joiner?"
+    },
+    "examples": {
+      "1": {
+        "title": "Merge a To-Do List",
+        "description": "In this example, we merge a bullet point list into one sentence, separating each item by the word 'and'. We also remove all empty lines and trailing spaces. If we didn't remove the empty lines, then they'd be joined with the separator word, making the separator word appear multiple times. If we didn't remove the trailing tabs and spaces, then they'd create extra spacing in the joined text and it wouldn't look nice.",
+        "sampleText": "clean the house\n\ngo shopping\nfeed the cat\n\nmake dinner\nbuild a rocket ship and fly away",
+        "sampleResult": "clean the house and go shopping and feed the cat and make dinner and build a rocket ship and fly away",
+        "joinCharacter": "and"
+      },
+      "2": {
+        "title": "Comma Separated List",
+        "description": "This example joins a column of words into a comma separated list of words.",
+        "sampleText": "computer\nmemory\nprocessor\nmouse\nkeyboard",
+        "sampleResult": "computer, memory, processor, mouse, keyboard"
+      },
+      "3": {
+        "title": "Vertical Word to Horizontal",
+        "description": "This example rotates words from a vertical position to horizontal. An empty separator is used for this purpose.",
+        "sampleText": "T\ne\nx\nt\na\nb\nu\nl\no\nu\ns\n!",
+        "sampleResult": "Textabulous!"
+      }
     }
   },
   "palindrome": {
     "description": "World's simplest browser-based utility for checking if text is a palindrome. Instantly verify if your text reads the same forward and backward. Perfect for word puzzles, linguistic analysis, or validating symmetrical text patterns. Supports various delimiters and multi-word palindrome detection.",
     "shortDescription": "Check if text reads the same forward and backward",
-    "title": "Palindrome"
+    "title": "Palindrome",
+    "controls": {
+      "splitSymbol": "Use a Symbol for Splitting",
+      "symbolDescription": "Character that will be used to split text into parts for palindrome checking.",
+      "splitRegex": "Use a Regex for Splitting",
+      "regexDescription": "Regular expression that will be used to split text into parts for palindrome checking.",
+      "splitOptions": "Splitting options",
+      "resultTitle": "Palindrome results"
+    },
+    "examples": {
+      "1": {
+        "title": "Check for Word Palindromes",
+        "description": "Checks if each word in the text is a palindrome. Returns \"true\" for palindromes and \"false\" for non-palindromes.",
+        "sampleText": "radar level hello anna"
+      },
+      "2": {
+        "title": "Check CSV Words",
+        "description": "Checks palindrome status for comma-separated words.",
+        "sampleText": "mom,dad,wow,test",
+        "sampleResult": "true true true false"
+      },
+      "3": {
+        "title": "Check with Regular Expression",
+        "description": "Use a regular expression to split text and check for palindromes.",
+        "sampleText": "level:madam;noon|test",
+        "sampleResult": "true true true false"
+      }
+    }
   },
   "passwordGenerator": {
     "avoidAmbiguous": "Avoid ambiguous characters (i, I, l, 0, O)",
@@ -103,6 +316,20 @@
     "toolInfo": {
       "description": "This tool generates secure random passwords based on your selected criteria. You can customize the length, include or exclude different character types, and avoid ambiguous characters for better readability. Perfect for creating strong passwords for accounts, applications, or any security needs.",
       "title": "About Password Generator"
+    },
+    "examples": {
+      "1": {
+        "title": "Strong Password (12 characters)",
+        "description": "Generate a secure password with all character types including symbols."
+      },
+      "2": {
+        "title": "Simple Password (8 characters)",
+        "description": "Generate a basic password with letters and numbers only."
+      },
+      "3": {
+        "title": "Clear Password (No ambiguous)",
+        "description": "Generate a password without ambiguous characters (i, I, l, 0, O)."
+      }
     }
   },
   "quote": {
@@ -120,17 +347,106 @@
     "toolInfo": {
       "description": "This tool allows you to add quotes around text. You can choose different quote characters, handle multi-line text, and control how empty lines are processed. It's useful for preparing text for programming, formatting data, or creating stylized text.",
       "title": "Text Quoter"
+    },
+    "examples": {
+      "1": {
+        "title": "Quote text with double quotes",
+        "description": "This example shows how to quote text with double quotes.",
+        "sampleText": "Hello World",
+        "sampleResult": "\"Hello World\""
+      },
+      "2": {
+        "title": "Quote multi-line text with single quotes",
+        "description": "This example shows how to quote multi-line text with single quotes.",
+        "sampleText": "Hello\nWorld",
+        "sampleResult": "'Hello'\n'World'"
+      },
+      "3": {
+        "title": "Quote with custom quotes",
+        "description": "This example shows how to quote text with custom quotes.",
+        "sampleText": "Hello World",
+        "sampleResult": "<<Hello World>>"
+      }
     }
   },
   "randomizeCase": {
     "description": "World's simplest browser-based utility for randomizing text case. Input your text and instantly transform it with random upper and lower case letters. Perfect for creating unique text effects, testing case sensitivity, or generating varied text patterns.",
     "shortDescription": "Randomize the case of letters in text",
-    "title": "Randomize case"
+    "title": "Randomize case",
+    "controls": {
+      "resultTitle": "Randomized text"
+    },
+    "examples": {
+      "1": {
+        "title": "Randomize Text Case",
+        "description": "This example turns normal text into a random mix of uppercase and lowercase letters.",
+        "sampleText": "The quick brown fox jumps over the lazy dog.",
+        "sampleResult": "tHe qUIcK BrOWn fOx JuMPs ovEr ThE LaZy Dog."
+      },
+      "2": {
+        "title": "Randomize Code Case",
+        "description": "Transform code identifiers with randomized case for a chaotic look."
+      },
+      "3": {
+        "title": "Randomize a Famous Quote",
+        "description": "Give a unique randomized case treatment to a well-known quote.",
+        "sampleText": "To be or not to be, that is the question.",
+        "sampleResult": "tO Be oR NoT To bE, ThAt iS ThE QueStIoN."
+      }
+    }
   },
   "removeDuplicateLines": {
     "description": "Load your text in the input form on the left and you'll instantly get text with no duplicate lines in the output area. Powerful, free, and fast. Load text lines – get unique text lines",
     "shortDescription": "Quickly delete all repeated lines from text",
-    "title": "Remove duplicate lines"
+    "title": "Remove duplicate lines",
+    "controls": {
+      "removeAll": "Remove All Duplicate Lines",
+      "removeAllDescription": "If this option is selected, then all repeated lines across entire text are removed, starting from the second occurrence.",
+      "removeConsecutive": "Remove Consecutive Duplicate Lines",
+      "removeConsecutiveDescription": "If this option is selected, then only consecutive repeated lines are removed.",
+      "uniqueOnly": "Leave Absolutely Unique Text Lines",
+      "uniqueOnlyDescription": "If this option is selected, then all lines that appear more than once are removed.",
+      "preserveEmpty": "Preserve All Newlines",
+      "preserveEmptyDescription": "Leave all empty lines in the output.",
+      "filterEmpty": "Filter All Newlines",
+      "filterEmptyDescription": "Process newlines as regular lines.",
+      "deleteEmpty": "Delete All Newlines",
+      "deleteEmptyDescription": "Before filtering uniques, remove all newlines.",
+      "resultTitle": "Text without duplicates",
+      "operationMode": "Operation Mode",
+      "whitespace": "Newlines, Tabs and Spaces",
+      "trim": "Trim Text Lines",
+      "trimDescription": "Before filtering uniques, remove tabs and spaces from the beginning and end of all lines.",
+      "sortOptions": "Sort Lines",
+      "sort": "Sort the Output Lines",
+      "sortDescription": "After removing the duplicates, sort the unique lines."
+    },
+    "examples": {
+      "1": {
+        "title": "Remove Duplicate Items from List",
+        "description": "Removes duplicate items from a shopping list, keeping only the first occurrence of each item.",
+        "sampleText": "Apples\nBananas\nMilk\nEggs\nBread\nMilk\nCheese\nApples\nYogurt",
+        "sampleResult": "Apples\nBananas\nMilk\nEggs\nBread\nCheese\nYogurt"
+      },
+      "2": {
+        "title": "Clean Consecutive Duplicates",
+        "description": "Removes consecutive duplicates from log entries, which often happen when a system repeatedly logs the same error.",
+        "sampleText": "[INFO] Application started\n[ERROR] Connection failed\n[ERROR] Connection failed\n[ERROR] Connection failed\n[INFO] Retrying connection\n[ERROR] Authentication error\n[ERROR] Authentication error\n[INFO] Connection established",
+        "sampleResult": "[INFO] Application started\n[ERROR] Connection failed\n[INFO] Retrying connection\n[ERROR] Authentication error\n[INFO] Connection established"
+      },
+      "3": {
+        "title": "Extract Unique Entries Only",
+        "description": "Filters a list to keep only entries that appear exactly once, removing any duplicated items entirely.",
+        "sampleText": "Red\nBlue\nGreen\nBlue\nYellow\nPurple\nRed\nOrange",
+        "sampleResult": "Green\nYellow\nPurple\nOrange"
+      },
+      "4": {
+        "title": "Sort and Clean Data",
+        "description": "Removes duplicate items from a list, trims whitespace, and sorts the results alphabetically.",
+        "sampleText": "  Apple\nBanana\n Cherry\nApple\n   Banana\nDragonfruit\n Elderberry ",
+        "sampleResult": "Apple\nBanana\nCherry\nDragonfruit\nElderberry"
+      }
+    }
   },
   "repeat": {
     "delimiterDescription": "Delimiter for output copies.",
@@ -147,6 +463,24 @@
     "toolInfo": {
       "description": "This tool allows you to repeat a given text multiple times with an optional separator.",
       "title": "Repeat text"
+    },
+    "examples": {
+      "1": {
+        "title": "Repeat word five times",
+        "description": "Repeats \"Hello!\" five times without any delimiter.",
+        "sampleText": "Hello! ",
+        "sampleResult": "Hello! Hello! Hello! Hello! Hello! "
+      },
+      "2": {
+        "title": "Repeat phrase with comma",
+        "description": "Repeats \"Good job\" three times, separated by commas and spaces.",
+        "sampleText": "Good job",
+        "sampleResult": "Good job, Good job, Good job"
+      },
+      "3": {
+        "title": "Repeat number with space",
+        "description": "Repeats the number \"42\" four times, separated by spaces."
+      }
     }
   },
   "reverse": {
@@ -161,7 +495,27 @@
     "skipEmptyLinesDescription": "Empty lines will be removed from the output",
     "title": "Reverse",
     "trimWhitespace": "Trim whitespace",
-    "trimWhitespaceDescription": "Remove leading and trailing whitespace from each line"
+    "trimWhitespaceDescription": "Remove leading and trailing whitespace from each line",
+    "examples": {
+      "1": {
+        "title": "Simple Text Reversal",
+        "description": "Reverses each character in the text. Perfect for creating mirror text.",
+        "sampleText": "Hello World",
+        "sampleResult": "dlroW olleH"
+      },
+      "2": {
+        "title": "Multi-line Reversal",
+        "description": "Reverses each line independently while preserving the line breaks.",
+        "sampleText": "First line\nSecond line\nThird line",
+        "sampleResult": "enil tsriF\nenil dnoceS\nenil drihT"
+      },
+      "3": {
+        "title": "Clean Reversed Text",
+        "description": "Trims whitespace and skips empty lines before reversing the text.",
+        "sampleText": "  Spaces removed  \n\nEmpty line skipped",
+        "sampleResult": "devomer secapS\ndeppiks enil ytpmE"
+      }
+    }
   },
   "rot13": {
     "description": "Encode or decode text using ROT13 cipher.",
@@ -172,6 +526,20 @@
     "toolInfo": {
       "description": "ROT13 (rotate by 13 places) is a simple letter substitution cipher that replaces a letter with the 13th letter after it in the alphabet. ROT13 is a special case of the Caesar cipher which was developed in ancient Rome. Because there are 26 letters in the English alphabet, ROT13 is its own inverse; that is, to undo ROT13, the same algorithm is applied, so the same action can be used for encoding and decoding.",
       "title": "What Is ROT13?"
+    },
+    "examples": {
+      "1": {
+        "title": "Encode a message with ROT13",
+        "description": "This example shows how to encode a simple message using ROT13 cipher.",
+        "sampleText": "Hello, World!",
+        "sampleResult": "Uryyb, Jbeyq!"
+      },
+      "2": {
+        "title": "Decode a ROT13 message",
+        "description": "This example shows how to decode a message that was encoded with ROT13.",
+        "sampleText": "Uryyb, Jbeyq!",
+        "sampleResult": "Hello, World!"
+      }
     }
   },
   "rotate": {
@@ -188,6 +556,26 @@
     "toolInfo": {
       "description": "This tool allows you to rotate characters in a string by a specified number of positions. You can rotate to the left or right, and process multi-line text by rotating each line separately. String rotation is useful for simple text transformations, creating patterns, or implementing basic encryption techniques.",
       "title": "String Rotation"
+    },
+    "examples": {
+      "1": {
+        "title": "Rotate text to the right",
+        "description": "This example shows how to rotate text to the right by 2 positions.",
+        "sampleText": "abcdef",
+        "sampleResult": "efabcd"
+      },
+      "2": {
+        "title": "Rotate text to the left",
+        "description": "This example shows how to rotate text to the left by 2 positions.",
+        "sampleText": "abcdef",
+        "sampleResult": "cdefab"
+      },
+      "3": {
+        "title": "Rotate multi-line text",
+        "description": "This example shows how to rotate each line of a multi-line text.",
+        "sampleText": "abcdef\nghijkl",
+        "sampleResult": "fabcde\nlghijk"
+      }
     }
   },
   "slugGenerator": {
@@ -201,7 +589,27 @@
     },
     "resultTitle": "URL Slugs",
     "shortDescription": "Generate URL-friendly slugs from text.",
-    "title": "Slug Generator"
+    "title": "Slug Generator",
+    "examples": {
+      "1": {
+        "title": "Slug (lowercase)",
+        "description": "Convert a title into a URL-friendly slug",
+        "sampleText": "Hello World! This is a test.",
+        "sampleResult": "hello-world-this-is-a-test"
+      },
+      "2": {
+        "title": "Slug (case preserved)",
+        "description": "Convert a title into a URL-friendly slug without any case change",
+        "sampleText": "Hello World! This is a test.",
+        "sampleResult": "Hello-World-This-is-a-test"
+      },
+      "3": {
+        "title": "Slugs (multi lines processing)",
+        "description": "Convert titles on each lines into a URL-friendly slugs",
+        "sampleText": "Hello World! This is a test.\nMultiples lines are processed",
+        "sampleResult": "Hello-World-This-is-a-test\nMultiples-lines-are-processed"
+      }
+    }
   },
   "split": {
     "charAfterChunkDescription": "Character after each chunk",
@@ -220,7 +628,23 @@
     "splitSeparatorOptions": "Split separator options",
     "symbolDescription": "Character that will be used to break text into parts. (Space by default.)",
     "symbolTitle": "Use a Symbol for Splitting",
-    "title": "Split"
+    "title": "Split",
+    "examples": {
+      "1": {
+        "title": "Split German Numbers",
+        "description": "In this example, we break the text into pieces by two characters – a comma and space. As a result, we get a column of numbers from 1 to 10 in German."
+      },
+      "2": {
+        "title": "Text Cleanup via a Regular Expression",
+        "description": "In this example, we use a super smart regular expression trick to clean-up the text. This regexp finds all non-alphabetic characters and splits the text into pieces by these non-alphabetic chars. As a result, we extract only those parts of the text that contain Latin letters and words."
+      },
+      "3": {
+        "title": "Three-dot Output Separator",
+        "description": "This example splits the text by spaces and then places three dots between the words.",
+        "sampleText": "If you started with $0.01 and doubled your money every day, it would take 27 days to become a millionaire.",
+        "sampleResult": "If...you...started...with...$0.01...and...doubled...your...money...every...day,...it...would...take...27...days...to...become...a...millionaire.!"
+      }
+    }
   },
   "statistic": {
     "characterFrequencyAnalysis": "Character Frequency Analysis",
@@ -243,7 +667,34 @@
     "wordDelimitersDescription": "Enter custom Regex to count Words or leave it blank for default.",
     "wordDelimitersPlaceholder": "eg. \\s.,;:!?\"«»()…",
     "wordFrequencyAnalysis": "Word Frequency Analysis",
-    "wordFrequencyAnalysisDescription": "Count how often each word appears in the text"
+    "wordFrequencyAnalysisDescription": "Count how often each word appears in the text",
+    "examples": {
+      "1": {
+        "title": "Text Statistics without any Flag",
+        "description": "This example shows basic text statistics without any additional flags.",
+        "sampleText": "Giraffes have long necks that can be up to 6 feet (1.8 meters) long, but they only have 7 neck vertebrae, the same as humans."
+      },
+      "2": {
+        "title": "Text Statistics with Characters Frequency",
+        "description": "This example shows basic text statistics with characters frequency.",
+        "sampleText": "The Great Barrier Reef is the world's largest coral reef system, located off the coast of Australia. It consists of over 2,900 individual reefs and 900 islands. The reef is home to thousands of species of marine life, including fish, sea turtles, sharks, and dolphins. It is also a popular tourist destination, attracting millions of visitors every year. However, the reef is facing many threats, including climate change, pollution, and overfishing. Conservation efforts are being made to protect this unique and valuable ecosystem for future generations."
+      },
+      "3": {
+        "title": "Text Statistics with Characters and Words Frequencies",
+        "description": "This example shows basic text statistics with characters and words frequencies.",
+        "sampleText": "The Great Barrier Reef is the world's largest coral reef system, located off the coast of Australia. It consists of over 2,900 individual reefs and 900 islands. The reef is home to thousands of species of marine life, including fish, sea turtles, sharks, and dolphins. It is also a popular tourist destination, attracting millions of visitors every year. However, the reef is facing many threats, including climate change, pollution, and overfishing. Conservation efforts are being made to protect this unique and valuable ecosystem for future generations."
+      }
+    },
+    "labels": {
+      "TextStatistics": "Text Statistics",
+      "Characters": "Characters",
+      "Words": "Words",
+      "Lines": "Lines",
+      "Sentences": "Sentences",
+      "Paragraphs": "Paragraphs",
+      "CharactersFrequency": "Characters Frequency",
+      "WordsFrequency": "Words Frequency"
+    }
   },
   "tableTextConverter": {
     "title": "Table Text Converter",
@@ -256,7 +707,27 @@
     "inputFormat": "Input format",
     "outputFormat": "Output format",
     "autoDetect": "Auto-detect Input format (recommanded)",
-    "error": "Error"
+    "error": "Error",
+    "examples": {
+      "1": {
+        "title": "Markdown table to CSV",
+        "description": "Convert a markdown table into CSV format.",
+        "sampleText": "| Name  | Age | City     |\n| ----- | --- | -------- |\n| John  | 30  | New York |\n| Alice | 25  | London   |",
+        "sampleResult": "Name,Age,City\nJohn,30,New York\nAlice,25,London"
+      },
+      "2": {
+        "title": "HTML table to Markdown",
+        "description": "Convert an HTML table into a markdown table.",
+        "sampleText": "<table>\n  <tr><th>Product</th><th>Price</th></tr>\n  <tr><td>Apple</td><td>1.99</td></tr>\n  <tr><td>Banana</td><td>0.99</td></tr>\n</table>",
+        "sampleResult": "| Product | Price |\n| --- | --- |\n| Apple | 1.99 |\n| Banana | 0.99 |"
+      },
+      "3": {
+        "title": "MySQL output to Markdown",
+        "description": "Convert a MySQL query result to a markdown table.",
+        "sampleText": "+----+-------+\n| id | name  |\n+----+-------+\n| 1  | John  |\n| 2  | Alice |\n+----+-------+",
+        "sampleResult": "| id | name |\n| --- | --- |\n| 1 | John |\n| 2 | Alice |"
+      }
+    }
   },
   "textCompare": {
     "description": "Analyze two text blocks to highlight differences, including additions, deletions, and changes.",
@@ -289,6 +760,29 @@
     "toolInfo": {
       "description": "Easily replace specific text in your content with this simple, browser-based tool. Just input your text, set the text you want to replace and the replacement value, and instantly get the updated version.",
       "title": "Text Replacer"
+    },
+    "examples": {
+      "1": {
+        "title": "Replace specific word in text",
+        "description": "In this example we will replace the word \"hello\" with the word \"hi\". This example doesn't use regular expressions.",
+        "sampleText": "hello, how are you today? hello!",
+        "sampleResult": "hi, how are you today? hi!",
+        "searchValue": "hello",
+        "replaceValue": "hi"
+      },
+      "2": {
+        "title": "Replace all numbers in text",
+        "description": "In this example we will replace all numbers in numbers with * using regexp. In the output we will get text with numbers replaced with *.",
+        "sampleText": "The price is 100$, and the discount is 20%.",
+        "sampleResult": "The price is X$, and the discount is X%."
+      },
+      "3": {
+        "title": "Replace all dates in text",
+        "description": "In this example we will replace all dates in the format YYYY-MM-DD with the word DATE using regexp. The output will have all the dates replaced with the word DATE.",
+        "sampleText": "The event will take place on 2025-03-10, and the deadline is 2025-03-15.",
+        "sampleResult": "The event will take place on DATE, and the deadline is DATE.",
+        "replaceValue": "DATE"
+      }
     }
   },
   "toMorse": {
@@ -324,7 +818,27 @@
       "description": "Load your text in the input form on the left and you will automatically get truncated text on the right.",
       "title": "Truncate text"
     },
-    "truncationSide": "Truncation Side"
+    "truncationSide": "Truncation Side",
+    "examples": {
+      "1": {
+        "title": "Basic Truncation on the Right",
+        "description": "Truncate text from the right side based on max length.",
+        "sampleText": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        "sampleResult": "Lorem ipsum dolor..."
+      },
+      "2": {
+        "title": "Truncation on the Left with Indicator",
+        "description": "Truncate text from the left side and add an indicator.",
+        "sampleText": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        "sampleResult": "...is dolor sit amet, consectetur adipiscing elit."
+      },
+      "3": {
+        "title": "Multi-line Truncation with Indicator",
+        "description": "Truncate text line by line, adding an indicator to each line.",
+        "sampleText": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\nUt enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\nDuis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+        "sampleResult": "Lorem ipsum dolor sit amet, consectetur...\nUt enim ad minim veniam, quis nostrud...\nDuis aute irure dolor in reprehenderit..."
+      }
+    }
   },
   "unicode": {
     "caseOptionsTitle": "Case Options",
@@ -340,14 +854,52 @@
       "description": "This tool lets you convert plain text into Unicode escape sequences (e.g., \\uXXXX) and decode Unicode escape sequences back into standard text. You can also choose whether the hexadecimal output is formatted in uppercase or lowercase when encoding.",
       "title": "Unicode Encoder / Decoder"
     },
-    "uppercase": "Uppercase Hex"
+    "uppercase": "Uppercase Hex",
+    "examples": {
+      "1": {
+        "title": "Encode to Unicode Escape",
+        "description": "Encode plain text to Unicode escape sequences.",
+        "sampleText": "Hello, World!",
+        "sampleResult": "\\u0048\\u0065\\u006c\\u006c\\u006f\\u002c\\u0020\\u0057\\u006f\\u0072\\u006c\\u0064\\u0021"
+      },
+      "2": {
+        "title": "Encode to Unicode Escape (Uppercase)",
+        "description": "Encode plain text to uppercase Unicode escape sequences.",
+        "sampleText": "Hello, World!",
+        "sampleResult": "\\u0048\\u0065\\u006C\\u006C\\u006F\\u002C\\u0020\\u0057\\u006F\\u0072\\u006C\\u0064\\u0021"
+      },
+      "3": {
+        "title": "Decode Unicode Escape",
+        "description": "Decode Unicode escape sequences back to plain text.",
+        "sampleText": "\\u0048\\u0065\\u006c\\u006c\\u006f\\u002c\\u0020\\u0057\\u006f\\u0072\\u006c\\u0064\\u0021",
+        "sampleResult": "Hello, World!"
+      }
+    }
   },
   "uppercase": {
     "description": "Convert text to uppercase letters.",
     "inputTitle": "Input text",
     "resultTitle": "Uppercase text",
     "shortDescription": "Convert text to uppercase",
-    "title": "Convert to Uppercase"
+    "title": "Convert to Uppercase",
+    "examples": {
+      "1": {
+        "title": "Convert Text to Uppercase",
+        "description": "This example transforms any text to ALL UPPERCASE format.",
+        "sampleText": "The quick brown fox jumps over the lazy dog.",
+        "sampleResult": "THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG."
+      },
+      "2": {
+        "title": "Uppercase Code",
+        "description": "Convert code to uppercase format. Note that this is for display only and would not maintain code functionality."
+      },
+      "3": {
+        "title": "Mixed Case to Uppercase",
+        "description": "Transform text with mixed casing to consistent all uppercase format.",
+        "sampleText": "ThIs Is MiXeD CaSe TeXt!",
+        "sampleResult": "THIS IS MIXED CASE TEXT!"
+      }
+    }
   },
   "urlDecode": {
     "inputTitle": "Input String(URL-escaped)",
@@ -357,6 +909,18 @@
       "longDescription": "This tool URL-decodes a previously URL-encoded string. URL-decoding is the inverse operation of URL-encoding. All percent-encoded characters get decoded to characters that you can understand. Some of the most well known percent-encoded values are %20 for a space, %3a for a colon, %2f for a slash, and %3f for a question mark. The two digits following the percent sign are character's char code values in hex.",
       "shortDescription": "Quickly URL-unescape a string.",
       "title": "String URL decoder"
+    },
+    "examples": {
+      "1": {
+        "title": "Decode an actual URL",
+        "description": "This example decodes a URL-encoded string back to its readable URL form."
+      },
+      "2": {
+        "title": "Decode All Characters",
+        "description": "This example decodes a string where every character has been URL-encoded, restoring the original readable text.",
+        "sampleText": "%49%20%63%61%6E%27%74%20%62%65%6C%69%65%76%65%20%69%74%27%73%20%6E%6F%74%20%62%75%74%74%65%72%21",
+        "sampleResult": "I can't believe it's not butter!"
+      }
     }
   },
   "urlEditor": {
@@ -402,6 +966,18 @@
       "longDescription": "This tool URL-encodes a string. Special URL characters get converted to percent-sign encoding. This encoding is called percent-encoding because each character's numeric value gets converted to a percent sign followed by a two-digit hexadecimal value. The hex values are determined based on the character's codepoint value. For example, a space gets escaped to %20, a colon to %3a, a slash to %2f. Characters that are not special stay unchanged. In case you also need to convert non-special characters to percent-encoding, then we've also added an extra option that lets you do that. Select the encode-non-special-chars option to enable this behavior.",
       "shortDescription": "Quickly URL-escape a string.",
       "title": "String URL encoder"
+    },
+    "examples": {
+      "1": {
+        "title": "Encode an actual URL",
+        "description": "This example URL-encodes a string that also happens to be a valid web link. Special characters in this example are a colon, slash, question mark and equals sign."
+      },
+      "2": {
+        "title": "Encode All Characters",
+        "description": "In this example, we've enabled the option that encodes absolutely all characters in a string to URL-encoding. This option makes non-special characters, such as letters get encoded to their hex codes prefixed by a percent sign.",
+        "sampleText": "I can't believe it's not butter!",
+        "sampleResult": "%49%20%63%61%6E%27%74%20%62%65%6C%69%65%76%65%20%69%74%27%73%20%6E%6F%74%20%62%75%74%74%65%72%21"
+      }
     }
   },
   "bcrypt": {
@@ -419,5 +995,10 @@
       "title": "What is Bcrypt?",
       "longDescription": "Bcrypt is a password hashing algorithm designed to securely hash passwords and other sensitive strings. The number of salt rounds controls the computational cost of the hashing process."
     }
+  },
+  "common": {
+    "infoTitle": "What is {{title}}?",
+    "error": "Error: {{message}}",
+    "unknown": "An unknown error occurred"
   }
 }

@@ -1,3 +1,5 @@
+import type { TFunction } from 'i18next';
+import { useTranslation } from 'react-i18next';
 import { Box } from '@mui/material';
 import React, { useState } from 'react';
 import ToolContent from '@components/ToolContent';
@@ -14,11 +16,12 @@ const initialValues: InitialValuesType = {
   decimalPlaces: '6'
 };
 
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'time'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Convert time to decimal',
-    description:
-      'This example shows how to convert a formatted time (HH:MM:SS) to a decimal version.',
+    title: t('convertTimeToDecimal.examples.1.title'),
+    description: t('convertTimeToDecimal.examples.1.description'),
     sampleText: '31:23:59',
     sampleResult: `31.399722`,
     sampleOptions: {
@@ -30,6 +33,8 @@ export default function ConvertTimeToDecimal({
   title,
   longDescription
 }: ToolComponentProps) {
+  const { t } = useTranslation('time');
+
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
 
@@ -42,11 +47,13 @@ export default function ConvertTimeToDecimal({
     updateField
   }) => [
     {
-      title: 'Decimal places',
+      title: t('convertTimeToDecimal.controls.decimalPlaces'),
       component: (
         <Box>
           <TextFieldWithDesc
-            description={'How many decimal places should the result contain?'}
+            description={t(
+              'convertTimeToDecimal.controls.decimalPlacesDescription'
+            )}
             value={values.decimalPlaces}
             onOwnChange={(val) => updateField('decimalPlaces', val)}
             type={'text'}
@@ -62,11 +69,14 @@ export default function ConvertTimeToDecimal({
       inputComponent={<ToolTextInput value={input} onChange={setInput} />}
       resultComponent={<ToolTextResult value={result} />}
       initialValues={initialValues}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
       getGroups={getGroups}
       setInput={setInput}
       compute={compute}
-      toolInfo={{ title: `What is a ${title}?`, description: longDescription }}
+      toolInfo={{
+        title: t('common.infoTitle', { title }),
+        description: longDescription
+      }}
     />
   );
 }

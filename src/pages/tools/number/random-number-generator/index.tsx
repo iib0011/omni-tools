@@ -52,7 +52,7 @@ export default function RandomNumberGenerator({
 
       // Validate input - this is the single source of truth for what
       // counts as valid, including range/count/domain-size checks.
-      const validationError = validateInput(values);
+      const validationError = validateInput(values, t);
       if (validationError) {
         setError(validationError);
         return;

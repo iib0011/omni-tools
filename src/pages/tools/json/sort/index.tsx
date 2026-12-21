@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { Box } from '@mui/material';
 import React, { useState } from 'react';
 import ToolCodeInput from '@components/input/ToolCodeInput';
@@ -19,11 +20,12 @@ const initialValues: InitialValuesType = {
   order: 'asc'
 };
 
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'json'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Sort by name ascending',
-    description:
-      'Sort a JSON array of objects alphabetically by the "name" key.',
+    title: t('sortJson.examples.1.title'),
+    description: t('sortJson.examples.1.description'),
     sampleText: `[{"name":"Charlie","age":30},{"name":"Alice","age":25},{"name":"Bob","age":35}]`,
     sampleResult: `[
   {
@@ -42,9 +44,8 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
     sampleOptions: { mode: 'value', key: 'name', order: 'asc' }
   },
   {
-    title: 'Sort object keys alphabetically',
-    description:
-      'Sort the keys of a JSON object alphabetically in ascending order.',
+    title: t('sortJson.examples.2.title'),
+    description: t('sortJson.examples.2.description'),
     sampleText: `{"zebra":1,"apple":2,"mango":3}`,
     sampleResult: `{
   "apple": 2,
@@ -117,7 +118,7 @@ export default function SortJson({
             <SelectWithDesc
               selected={values.key}
               options={[
-                { label: 'Please select a key', value: '' },
+                { label: t('sortJson.controls.selectKey'), value: '' },
                 ...keyOptions
               ]}
               onChange={(value) => updateField('key', value)}
@@ -167,8 +168,11 @@ export default function SortJson({
       compute={compute}
       input={input}
       setInput={setInput}
-      exampleCards={exampleCards}
-      toolInfo={{ title: `What is a ${title}?`, description: longDescription }}
+      exampleCards={getExampleCards(t)}
+      toolInfo={{
+        title: t('common.infoTitle', { title }),
+        description: longDescription
+      }}
     />
   );
 }

@@ -10,8 +10,8 @@ export function encodeString(
   }
 
   let result = '';
-  for (const char of input) {
-    const hex = char.codePointAt(0)!.toString(16).toUpperCase();
+  for (const char of new TextEncoder().encode(input)) {
+    const hex = char.toString(16).toUpperCase();
     result += '%' + hex.padStart(2, '0');
   }
   return result;

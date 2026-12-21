@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import React, { useState } from 'react';
 import ToolContent from '@components/ToolContent';
 import ToolTextInput from '@components/input/ToolTextInput';
@@ -11,21 +12,21 @@ type InitialValuesType = Record<string, never>;
 
 const initialValues: InitialValuesType = {};
 
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'string'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Encode a message with ROT13',
-    description:
-      'This example shows how to encode a simple message using ROT13 cipher.',
-    sampleText: 'Hello, World!',
-    sampleResult: 'Uryyb, Jbeyq!',
+    title: t('rot13.examples.1.title'),
+    description: t('rot13.examples.1.description'),
+    sampleText: t('rot13.examples.1.sampleText'),
+    sampleResult: t('rot13.examples.1.sampleResult'),
     sampleOptions: {}
   },
   {
-    title: 'Decode a ROT13 message',
-    description:
-      'This example shows how to decode a message that was encoded with ROT13.',
-    sampleText: 'Uryyb, Jbeyq!',
-    sampleResult: 'Hello, World!',
+    title: t('rot13.examples.2.title'),
+    description: t('rot13.examples.2.description'),
+    sampleText: t('rot13.examples.2.sampleText'),
+    sampleResult: t('rot13.examples.2.sampleResult'),
     sampleOptions: {}
   }
 ];
@@ -58,7 +59,7 @@ export default function Rot13({ title }: ToolComponentProps) {
         title: t('rot13.toolInfo.title'),
         description: t('rot13.toolInfo.description')
       }}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
       input={input}
       setInput={setInput}
       compute={compute}

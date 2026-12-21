@@ -1,0 +1,216 @@
+{
+  "addAudio": {
+    "audioFile": "音檔",
+    "audioInputTitle": "原始音檔",
+    "description": "在影片中加入新音軌，可取代原音或混合兩條音軌。支援常見的影音格式，能調整音量、設定重複播放，並指定音訊的開始與結束時間。",
+    "durationMode": "時間範圍",
+    "endTime": "結束時間",
+    "endTimeDesc": "新音軌停止播放的時間（HH:MM:SS.mm）。",
+    "loadingText": "正在為影片加入音訊…",
+    "loop": "重複播放至影片結束或指定時間",
+    "loopOption": "重複播放設定",
+    "mode": "音訊模式",
+    "modeMix": "混音（保留原音並加入新音軌）",
+    "modeReplace": "取代原音",
+    "noLoop": "只播放一次",
+    "resultTitle": "處理後的影片",
+    "shortDescription": "在影片中新增或取代音軌",
+    "startTime": "開始時間",
+    "startTimeDesc": "新音軌開始播放的時間（HH:MM:SS.mm）。",
+    "timing": "音訊播放時間",
+    "timingDefault": "預設（整部影片）",
+    "timingEnd": "指定結束時間",
+    "timingModeDesc": "選擇新音軌在影片中的播放時段。",
+    "timingStart": "指定開始時間",
+    "timingStartEnd": "指定開始和結束時間",
+    "title": "為影片加入音訊",
+    "videoInputTitle": "原始影片",
+    "volume": "新音軌音量",
+    "volumeDesc": "設定新音軌的音量。"
+  },
+  "changeSpeed": {
+    "description": "加快或放慢影片播放速度，並讓聲音與畫面保持同步。支援多種播放倍速和常見影片格式。",
+    "inputTitle": "原始影片",
+    "options": "選項",
+    "resultTitle": "編輯後的影片",
+    "shortDescription": "調整影片播放速度",
+    "speedLabel": "播放倍速 ×",
+    "title": "調整影片速度",
+    "toolInfo": {
+      "longDescription": "使用「{{title}}」直接在瀏覽器中調整播放速度，製作快轉或慢動作效果。可選擇 0.25 倍至 4 倍速，並維持影音同步。支援常見影片格式，處理時會盡量保留原始畫質，無須另外安裝軟體。",
+      "title": "「{{title}}」有什麼用途？"
+    }
+  },
+  "compress": {
+    "default": "預設",
+    "description": "將影片縮小到 240p、480p 或 720p 等解析度，在保留可接受畫質的情況下縮小檔案。支援 MP4、WebM 和 OGG 等格式。",
+    "inputTitle": "原始影片",
+    "loadingText": "正在壓縮影片…",
+    "lossless": "無失真",
+    "quality": "畫質（固定品質係數 CRF）",
+    "resolution": "解析度",
+    "resultTitle": "壓縮後的影片",
+    "shortDescription": "降低影片解析度以縮小檔案",
+    "title": "壓縮影片",
+    "worst": "最低",
+    "controls": {
+      "resolutionRequired": "請選擇標準解析度",
+      "widthRequired": "請輸入寬度",
+      "crfMin": "固定品質係數不得小於 0",
+      "crfMax": "固定品質係數不得大於 51",
+      "crfRequired": "請輸入固定品質係數"
+    }
+  },
+  "cropVideo": {
+    "cropCoordinates": "裁切座標",
+    "croppingVideo": "正在裁切影片",
+    "description": "裁切影片畫面，去除不需要的部分。",
+    "errorBeyondHeight": "裁切範圍超出影片高度（{{height}} 畫素）",
+    "errorBeyondWidth": "裁切範圍超出影片寬度（{{width}} 畫素）",
+    "errorCroppingVideo": "影片裁切失敗，請檢查裁切設定與影片檔案。",
+    "errorLoadingDimensions": "無法取得影片尺寸",
+    "errorNonNegativeCoordinates": "X 和 Y 座標不能是負數",
+    "errorPositiveDimensions": "寬度和高度都必須大於 0",
+    "height": "高度",
+    "inputTitle": "原始影片",
+    "loadVideoForDimensions": "載入影片後顯示尺寸",
+    "longDescription": "裁切影片畫面，移除黑邊、調整長寬比或保留畫面重點。支援 MP4、MOV 和 AVI 等影片格式。",
+    "resultTitle": "裁切後的影片",
+    "shortDescription": "裁掉影片畫面中不需要的部分",
+    "title": "裁切影片",
+    "toolInfo": {
+      "description": "指定裁切區域左上角的 X、Y 座標，再輸入寬度和高度，即可保留需要的畫面。",
+      "title": "裁切影片"
+    },
+    "videoDimensions": "影片尺寸為 {{width}} × {{height}} 畫素",
+    "videoInformation": "影片資訊",
+    "width": "寬度",
+    "xCoordinate": "X（距左側）",
+    "yCoordinate": "Y（距頂端）"
+  },
+  "flip": {
+    "description": "將影片左右對調或上下顛倒，修正畫面方向。",
+    "horizontalLabel": "水平翻轉（左右對調）",
+    "inputTitle": "原始影片",
+    "orientation": "頁面方向",
+    "resultTitle": "翻轉後的影片",
+    "shortDescription": "左右或上下翻轉影片",
+    "title": "翻轉影片",
+    "verticalLabel": "垂直翻轉（上下顛倒）",
+    "controls": {
+      "orientationFormat": "請選擇水平或垂直翻轉",
+      "orientationRequired": "請選擇翻轉方向"
+    }
+  },
+  "gif": {
+    "changeSpeed": {
+      "description": "加快或放慢 GIF 動畫的播放速度，保持畫面流暢。",
+      "inputTitle": "原始 GIF",
+      "options": {
+        "speedLabel": "播放倍速 ×",
+        "title": "選項"
+      },
+      "resultTitle": "輸出的 GIF",
+      "shortDescription": "調整 GIF 動畫的播放速度",
+      "title": "調整 GIF 速度"
+    },
+    "imagesToGif": {
+      "title": "圖片轉 GIF",
+      "description": "將多張圖片製成 GIF 動畫，排列影格順序並調整每張圖片的顯示時間。",
+      "shortDescription": "將多張圖片合成 GIF 動畫",
+      "inputTitle": "原始圖片",
+      "resultTitle": "GIF 動畫",
+      "loadingText": "正在製作 GIF…",
+      "frameOptions": "影格設定",
+      "frameDelayDescription": "每個影格顯示的毫秒數（例如 500 代表每格顯示 0.5 秒）",
+      "frameRateDescription": "以每秒影格數（FPS）設定動畫速度",
+      "frameRateValueDescription": "設定所需數值",
+      "frameDelay": "影格延遲時間",
+      "frameRate": "每秒影格數（FPS）"
+    }
+  },
+  "loop": {
+    "description": "將原始影片重複串接，製成可連續播放的影片。",
+    "inputTitle": "原始影片",
+    "loops": "重複次數",
+    "numberOfLoops": "重複播放次數",
+    "resultTitle": "重複串接後的影片",
+    "shortDescription": "製作重複播放的影片",
+    "title": "重複播放影片",
+    "toolInfo": {
+      "description": "設定影片要重複幾次，工具會將重複的片段串接成一部影片。",
+      "title": "「{{title}}」有什麼用途？"
+    },
+    "controls": {
+      "minLoops": "重複次數必須大於 1"
+    }
+  },
+  "mergeVideo": {
+    "description": "將多部影片依序合併成一部連續的影片。",
+    "inputTitle": "原始影片",
+    "longDescription": "加入多部影片，排好播放順序後，即可合併成一個檔案，方便分享或繼續剪輯。",
+    "resultTitle": "合併後的影片",
+    "shortDescription": "將多部影片依序串接。",
+    "title": "合併影片"
+  },
+  "resize": {
+    "customDimensions": "自訂尺寸",
+    "customMode": "自訂尺寸",
+    "customModeDesc": "自行指定寬度和高度",
+    "description": "將影片調整為 240p、360p、480p、720p、1080p 等解析度，也能自訂寬高。預設維持原始長寬比，避免畫面變形。支援 MP4、WebM 和 OGG 等格式。",
+    "height": "高度（畫素）",
+    "inputTitle": "原始影片",
+    "loadingText": "正在調整影片尺寸…",
+    "maintainAspectRatio": "維持長寬比",
+    "mode": "尺寸調整方式",
+    "presetMode": "預設解析度",
+    "presetModeDesc": "從常見的影片解析度中選擇",
+    "resolution": "解析度",
+    "resultTitle": "調整尺寸後的影片",
+    "shortDescription": "變更影片解析度",
+    "title": "調整影片尺寸",
+    "width": "寬度（畫素）",
+    "controls": {
+      "widthMin": "寬度不得小於 1",
+      "widthMax": "寬度不得超過 7680",
+      "widthRequired": "請輸入寬度",
+      "heightMin": "高度不得小於 1",
+      "heightMax": "高度不得超過 4320",
+      "heightRequired": "請輸入高度",
+      "hd": "720p（高畫質）",
+      "fullHd": "1080p（全高畫質）"
+    }
+  },
+  "rotate": {
+    "180Degrees": "旋轉 180°（上下顛倒）",
+    "270Degrees": "順時針 270°（逆時針 90°）",
+    "90Degrees": "順時針 90°",
+    "description": "將影片旋轉 90、180 或 270 度，修正拍攝方向或製作特殊效果。",
+    "inputTitle": "原始影片",
+    "resultTitle": "旋轉後的影片",
+    "rotation": "旋轉",
+    "shortDescription": "依指定角度旋轉影片",
+    "title": "旋轉影片",
+    "controls": {
+      "angleFormat": "請選擇 90、180 或 270 度",
+      "angleRequired": "請選擇旋轉角度"
+    }
+  },
+  "trim": {
+    "description": "指定開始和結束時間，剪掉影片開頭或結尾不需要的片段。",
+    "endTime": "結束時間",
+    "inputTitle": "原始影片",
+    "resultTitle": "剪輯後的影片",
+    "shortDescription": "剪掉影片中不需要的片段",
+    "startTime": "開始時間",
+    "timestamps": "時間戳記",
+    "title": "剪輯影片",
+    "controls": {
+      "startPositive": "開始時間須大於 0",
+      "endAfterStart": "結束時間必須晚於開始時間"
+    }
+  },
+  "common": {
+    "infoTitle": "{{title}}的用途"
+  }
+}

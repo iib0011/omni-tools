@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import React, { useState } from 'react';
 import ToolTextInput from '@components/input/ToolTextInput';
 import ToolTextResult from '@components/result/ToolTextResult';
@@ -13,20 +14,19 @@ const initialValues = {
   unique: true
 };
 
-const exampleCards: CardExampleType<typeof initialValues>[] = [
+const getExampleCards = (
+  t: TFunction<'string'>
+): CardExampleType<typeof initialValues>[] => [
   {
-    title: 'Extract Emails from Text',
-    description: 'Extract all email addresses from a block of text.',
-    sampleText:
-      'Contact us at support@example.com or sales@example.org for more info. You can also reach john.doe@company.co.uk.',
-    sampleResult:
-      'support@example.com\nsales@example.org\njohn.doe@company.co.uk',
+    title: t('emailExtractor.examples.1.title'),
+    description: t('emailExtractor.examples.1.description'),
+    sampleText: t('emailExtractor.examples.1.sampleText'),
+    sampleResult: t('emailExtractor.examples.1.sampleResult'),
     sampleOptions: { ...initialValues }
   },
   {
-    title: 'Duplicate Removal',
-    description:
-      'When "Unique results only" is enabled, duplicate emails are removed.',
+    title: t('emailExtractor.examples.2.title'),
+    description: t('emailExtractor.examples.2.description'),
     sampleText: 'admin@test.com, admin@test.com, user@test.com',
     sampleResult: 'admin@test.com\nuser@test.com',
     sampleOptions: { ...initialValues }
@@ -73,12 +73,19 @@ export default function EmailExtractor({ title }: ToolComponentProps) {
       input={input}
       setInput={setInput}
       inputComponent={
-        <ToolTextInput title={'Input text'} value={input} onChange={setInput} />
+        <ToolTextInput
+          title={t('emailExtractor.controls.inputTitle')}
+          value={input}
+          onChange={setInput}
+        />
       }
       resultComponent={
-        <ToolTextResult title={'Extracted emails'} value={result} />
+        <ToolTextResult
+          title={t('emailExtractor.controls.resultTitle')}
+          value={result}
+        />
       }
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
     />
   );
 }

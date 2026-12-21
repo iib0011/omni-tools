@@ -52,7 +52,14 @@
     "resultTitle": "Compressed Video",
     "shortDescription": "Compress videos by scaling to different resolutions",
     "title": "Compress Video",
-    "worst": "Worst"
+    "worst": "Worst",
+    "controls": {
+      "resolutionRequired": "Width must be one of the standard resolutions",
+      "widthRequired": "Width is required",
+      "crfMin": "CRF must be at least 0",
+      "crfMax": "CRF must be at most 51",
+      "crfRequired": "CRF is required"
+    }
   },
   "cropVideo": {
     "cropCoordinates": "Crop Coordinates",
@@ -89,7 +96,11 @@
     "resultTitle": "Flipped Video",
     "shortDescription": "Flip video horizontally or vertically",
     "title": "Flip Video",
-    "verticalLabel": "Vertical (Upside Down)"
+    "verticalLabel": "Vertical (Upside Down)",
+    "controls": {
+      "orientationFormat": "Orientation must be horizontal or vertical",
+      "orientationRequired": "Orientation is required"
+    }
   },
   "gif": {
     "changeSpeed": {
@@ -129,6 +140,9 @@
     "toolInfo": {
       "description": "This tool allows you to create a looping video by repeating the original video multiple times. You can specify how many times the video should loop.",
       "title": "What is {{title}}?"
+    },
+    "controls": {
+      "minLoops": "Number of loops must be greater than 1"
     }
   },
   "mergeVideo": {
@@ -155,7 +169,17 @@
     "resultTitle": "Resized Video",
     "shortDescription": "Resize videos to different resolutions",
     "title": "Resize Video",
-    "width": "Width (pixels)"
+    "width": "Width (pixels)",
+    "controls": {
+      "widthMin": "Width must be at least 1",
+      "widthMax": "Width must be at most 7680",
+      "widthRequired": "Width is required",
+      "heightMin": "Height must be at least 1",
+      "heightMax": "Height must be at most 4320",
+      "heightRequired": "Height is required",
+      "hd": "720p (HD)",
+      "fullHd": "1080p (Full HD)"
+    }
   },
   "rotate": {
     "180Degrees": "180° (Upside down)",
@@ -166,7 +190,11 @@
     "resultTitle": "Rotated Video",
     "rotation": "Rotation",
     "shortDescription": "Rotate video by specified degrees",
-    "title": "Rotate Video"
+    "title": "Rotate Video",
+    "controls": {
+      "angleFormat": "Rotation must be 90, 180, or 270 degrees",
+      "angleRequired": "Rotation is required"
+    }
   },
   "trim": {
     "description": "Trim video files by specifying start and end times. Remove unwanted sections from the beginning or end of videos.",
@@ -176,6 +204,13 @@
     "shortDescription": "Trim video by removing unwanted sections",
     "startTime": "Start Time",
     "timestamps": "Timestamps",
-    "title": "Trim Video"
+    "title": "Trim Video",
+    "controls": {
+      "startPositive": "Start time must be positive",
+      "endAfterStart": "End time must be greater than start time"
+    }
+  },
+  "common": {
+    "infoTitle": "What is {{title}}?"
   }
 }

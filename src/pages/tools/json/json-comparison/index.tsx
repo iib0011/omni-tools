@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useEffect, useState } from 'react';
 import ToolContent from '@components/ToolContent';
 import ToolCodeInput from '@components/input/ToolCodeInput';
@@ -11,6 +12,8 @@ type InitialValuesType = {};
 const initialValues: InitialValuesType = {};
 
 export default function JsonComparison({ title }: ToolComponentProps) {
+  const { t } = useTranslation('json');
+
   const [input1, setInput1] = useState<string>('');
   const [input2, setInput2] = useState<string>('');
   const [result, setResult] = useState<string>('');
@@ -23,7 +26,8 @@ export default function JsonComparison({ title }: ToolComponentProps) {
           const differences = compareJson(
             input1 || '{}',
             input2 || '{}',
-            'text'
+            'text',
+            t
           );
           setResult(differences);
         } else {
@@ -31,15 +35,18 @@ export default function JsonComparison({ title }: ToolComponentProps) {
         }
       } catch (error) {
         setResult(
-          `Error: ${
-            error instanceof Error ? error.message : 'Invalid JSON format'
-          }`
+          t('comparison.messages.error', {
+            message:
+              error instanceof Error
+                ? error.message
+                : t('comparison.messages.invalid')
+          })
         );
       }
     };
 
     compareInputs();
-  }, [input1, input2]);
+  }, [input1, input2, t]);
 
   const handleInput1Change = (value: string | undefined) => {
     setInput1(value ?? '');
@@ -61,7 +68,7 @@ export default function JsonComparison({ title }: ToolComponentProps) {
         <Grid container spacing={2}>
           <Grid item xs={12} md={6} lg={4}>
             <ToolCodeInput
-              title="First JSON"
+              title={t('comparison.controls.firstJson')}
               value={input1}
               onChange={handleInput1Change}
               language={'json'}
@@ -69,7 +76,7 @@ export default function JsonComparison({ title }: ToolComponentProps) {
           </Grid>
           <Grid item xs={12} md={6} lg={4}>
             <ToolCodeInput
-              title="Second JSON"
+              title={t('comparison.controls.secondJson')}
               language={'json'}
               value={input2}
               onChange={handleInput2Change}
@@ -77,7 +84,7 @@ export default function JsonComparison({ title }: ToolComponentProps) {
           </Grid>
           <Grid item xs={12} md={12} lg={4}>
             <ToolTextResult
-              title="Differences"
+              title={t('comparison.controls.differences')}
               value={result}
               extension={'txt'}
             />

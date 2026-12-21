@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Box } from '@mui/material';
 import ToolImageInput from 'components/input/ToolImageInput';
 import CheckboxWithDesc from 'components/options/CheckboxWithDesc';
@@ -17,6 +18,8 @@ const initialValues = {
 };
 
 export default function ConvertJgpToPng({ title }: ToolComponentProps) {
+  const { t } = useTranslation('image');
+
   const [input, setInput] = useState<File | null>(null);
   const [result, setResult] = useState<File | null>(null);
 
@@ -102,37 +105,43 @@ export default function ConvertJgpToPng({ title }: ToolComponentProps) {
           value={input}
           onChange={setInput}
           accept={['image/jpeg']}
-          title={'Input JPG'}
+          title={t('convertJgpToPng.controls.inputTitle')}
         />
       }
       resultComponent={
-        <ToolFileResult title={'Output PNG'} value={result} extension={'png'} />
+        <ToolFileResult
+          title={t('convertJgpToPng.controls.resultTitle')}
+          value={result}
+          extension={'png'}
+        />
       }
       initialValues={initialValues}
       getGroups={({ values, updateField }) => [
         {
-          title: 'PNG Transparency Color',
+          title: t('convertJgpToPng.controls.transparencyColor'),
           component: (
             <Box>
               <CheckboxWithDesc
                 key="enableTransparency"
-                title="Enable PNG Transparency"
+                title={t('convertJgpToPng.controls.enableTransparency')}
                 checked={!!values.enableTransparency}
                 onChange={(value) => updateField('enableTransparency', value)}
-                description="Make the color below transparent."
+                description={t(
+                  'convertJgpToPng.controls.enableTransparencyDescription'
+                )}
               />
               <ColorSelector
                 value={values.color}
                 onColorChange={(val) => updateField('color', val)}
-                description={'With this color (to color)'}
+                description={t('convertJgpToPng.controls.targetColor')}
                 inputProps={{ 'data-testid': 'color-input' }}
               />
               <TextFieldWithDesc
                 value={values.similarity}
                 onOwnChange={(val) => updateField('similarity', val)}
-                description={
-                  'Match this % of similar. For example, 10% white will match white and a little bit of gray.'
-                }
+                description={t(
+                  'convertJgpToPng.controls.similarityDescription'
+                )}
               />
             </Box>
           )

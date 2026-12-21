@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { Box, Typography } from '@mui/material';
 import { useEffect, useState } from 'react';
 import ToolFileResult from '@components/result/ToolFileResult';
@@ -18,29 +19,28 @@ const initialValues: InitialValuesType = {
   pageRanges: ''
 };
 
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'pdf'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Extract Specific Pages',
-    description: 'Extract pages 1, 5, 6, 7, and 8 from a PDF document.',
-    sampleText: '',
+    title: t('splitPdf.examples.1.title'),
+    description: t('splitPdf.examples.1.description'),
     sampleResult: '',
     sampleOptions: {
       pageRanges: '1,5-8'
     }
   },
   {
-    title: 'Extract First and Last Pages',
-    description: 'Extract only the first and last pages from a PDF document.',
-    sampleText: '',
+    title: t('splitPdf.examples.2.title'),
+    description: t('splitPdf.examples.2.description'),
     sampleResult: '',
     sampleOptions: {
       pageRanges: '1,10'
     }
   },
   {
-    title: 'Extract a Range of Pages',
-    description: 'Extract a continuous range of pages from a PDF document.',
-    sampleText: '',
+    title: t('splitPdf.examples.3.title'),
+    description: t('splitPdf.examples.3.description'),
     sampleResult: '',
     sampleOptions: {
       pageRanges: '3-7'
@@ -117,7 +117,7 @@ export default function SplitPdf({ title }: ToolComponentProps) {
       setInput={setInput}
       initialValues={initialValues}
       compute={compute}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
       inputComponent={
         <ToolPdfInput
           value={input}

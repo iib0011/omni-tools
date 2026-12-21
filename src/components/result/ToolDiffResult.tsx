@@ -14,7 +14,7 @@ const DOMPURIFY_CONFIG = {
 };
 
 export default function ToolDiffResult({
-  title = 'Differences',
+  title,
   value,
   loading,
   isHtml = false
@@ -65,7 +65,7 @@ export default function ToolDiffResult({
 
   return (
     <Box>
-      <InputHeader title={title} />
+      <InputHeader title={title ?? t('controls.differences')} />
       {loading ? (
         <Box
           sx={{

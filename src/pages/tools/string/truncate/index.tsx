@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { Box } from '@mui/material';
 import { useState } from 'react';
 import ToolTextResult from '@components/result/ToolTextResult';
@@ -13,16 +14,17 @@ import SimpleRadio from '@components/options/SimpleRadio';
 import CheckboxWithDesc from '@components/options/CheckboxWithDesc';
 import { useTranslation } from 'react-i18next';
 
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'string'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Basic Truncation on the Right',
-    description: 'Truncate text from the right side based on max length.',
-    sampleText: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-    sampleResult: 'Lorem ipsum dolor...',
+    title: t('truncate.examples.1.title'),
+    description: t('truncate.examples.1.description'),
+    sampleText: t('truncate.examples.1.sampleText'),
+    sampleResult: t('truncate.examples.1.sampleResult'),
     sampleOptions: {
       ...initialValues,
-      textToTruncate:
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+      textToTruncate: t('truncate.examples.1.sampleText'),
       maxLength: '20',
       truncationSide: 'right',
       addIndicator: true,
@@ -30,14 +32,13 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
     }
   },
   {
-    title: 'Truncation on the Left with Indicator',
-    description: 'Truncate text from the left side and add an indicator.',
-    sampleText: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-    sampleResult: '...is dolor sit amet, consectetur adipiscing elit.',
+    title: t('truncate.examples.2.title'),
+    description: t('truncate.examples.2.description'),
+    sampleText: t('truncate.examples.2.sampleText'),
+    sampleResult: t('truncate.examples.2.sampleResult'),
     sampleOptions: {
       ...initialValues,
-      textToTruncate:
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+      textToTruncate: t('truncate.examples.2.sampleText'),
       maxLength: '40',
       truncationSide: 'left',
       addIndicator: true,
@@ -45,20 +46,13 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
     }
   },
   {
-    title: 'Multi-line Truncation with Indicator',
-    description:
-      'Truncate text line by line, adding an indicator to each line.',
-    sampleText: `Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.`,
-    sampleResult: `Lorem ipsum dolor sit amet, consectetur...
-Ut enim ad minim veniam, quis nostrud...
-Duis aute irure dolor in reprehenderit...`,
+    title: t('truncate.examples.3.title'),
+    description: t('truncate.examples.3.description'),
+    sampleText: t('truncate.examples.3.sampleText'),
+    sampleResult: t('truncate.examples.3.sampleResult'),
     sampleOptions: {
       ...initialValues,
-      textToTruncate: `Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.`,
+      textToTruncate: t('truncate.examples.3.sampleText'),
       maxLength: '50',
       lineByLine: true,
       addIndicator: true,
@@ -163,7 +157,7 @@ export default function Truncate({ title }: ToolComponentProps) {
         title: t('truncate.toolInfo.title'),
         description: t('truncate.toolInfo.description')
       }}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
     />
   );
 }

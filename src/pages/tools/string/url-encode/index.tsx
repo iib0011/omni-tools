@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { Box } from '@mui/material';
 import { useState } from 'react';
 import ToolTextResult from '@components/result/ToolTextResult';
@@ -15,22 +16,21 @@ const initialValues: InitialValuesType = {
   nonSpecialChar: false
 };
 
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'string'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Encode an actual URL',
-    description:
-      'This example URL-encodes a string that also happens to be a valid web link. Special characters in this example are a colon, slash, question mark and equals sign.',
+    title: t('urlEncode.examples.1.title'),
+    description: t('urlEncode.examples.1.description'),
     sampleText: 'https://omnitools.app/',
     sampleResult: 'https%3A%2F%2Fomnitools.app%2F',
     sampleOptions: initialValues
   },
   {
-    title: 'Encode All Characters',
-    description:
-      "In this example, we've enabled the option that encodes absolutely all characters in a string to URL-encoding. This option makes non-special characters, such as letters get encoded to their hex codes prefixed by a percent sign.",
-    sampleText: "I can't believe it's not butter!",
-    sampleResult:
-      '%49%20%63%61%6E%27%74%20%62%65%6C%69%65%76%65%20%69%74%27%73%20%6E%6F%74%20%62%75%74%74%65%72%21',
+    title: t('urlEncode.examples.2.title'),
+    description: t('urlEncode.examples.2.description'),
+    sampleText: t('urlEncode.examples.2.sampleText'),
+    sampleResult: t('urlEncode.examples.2.sampleResult'),
     sampleOptions: {
       nonSpecialChar: true
     }
@@ -92,7 +92,7 @@ export default function EncodeString({
         title: t('urlEncode.toolInfo.title', { title }),
         description: longDescription
       }}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
     />
   );
 }

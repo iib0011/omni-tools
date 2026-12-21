@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import React, { useState } from 'react';
 import ToolContent from '@components/ToolContent';
 import ToolTextInput from '@components/input/ToolTextInput';
@@ -32,23 +33,14 @@ const initialValues: InitialValuesType = {
   spacesCount: 2
 };
 
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'csv'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Basic CSV to JSON Array',
-    description: 'Convert a simple CSV file into a JSON array structure.',
-    sampleText: 'name,age,city\nJohn,30,New York\nAlice,25,London',
-    sampleResult: `[
-  {
-    "name": "John",
-    "age": 30,
-    "city": "New York"
-  },
-  {
-    "name": "Alice",
-    "age": 25,
-    "city": "London"
-  }
-]`,
+    title: t('csvToJson.examples.1.title'),
+    description: t('csvToJson.examples.1.description'),
+    sampleText: t('csvToJson.examples.1.sampleText'),
+    sampleResult: t('csvToJson.examples.1.sampleResult'),
     sampleOptions: {
       ...initialValues,
       useHeaders: true,
@@ -56,54 +48,20 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
     }
   },
   {
-    title: 'CSV with Custom Delimiter',
-    description: 'Convert a CSV file that uses semicolons as separators.',
-    sampleText: 'product;price;quantity\nApple;1.99;50\nBanana;0.99;100',
-    sampleResult: `[
-  {
-    "product": "Apple",
-    "price": 1.99,
-    "quantity": 50
-  },
-  {
-    "product": "Banana",
-    "price": 0.99,
-    "quantity": 100
-  }
-]`,
+    title: t('csvToJson.examples.2.title'),
+    description: t('csvToJson.examples.2.description'),
+    sampleText: t('csvToJson.examples.2.sampleText'),
+    sampleResult: t('csvToJson.examples.2.sampleResult'),
     sampleOptions: {
       ...initialValues,
       delimiter: ';'
     }
   },
   {
-    title: 'CSV with Comments and Empty Lines',
-    description: 'Process CSV data while handling comments and empty lines.',
-    sampleText: `# This is a comment
-id,name,active
-1,John,true
-
-# Another comment
-2,Jane,false
-
-3,Bob,true`,
-    sampleResult: `[
-  {
-    "id": 1,
-    "name": "John",
-    "active": true
-  },
-  {
-    "id": 2,
-    "name": "Jane",
-    "active": false
-  },
-  {
-    "id": 3,
-    "name": "Bob",
-    "active": true
-  }
-]`,
+    title: t('csvToJson.examples.3.title'),
+    description: t('csvToJson.examples.3.description'),
+    sampleText: t('csvToJson.examples.3.sampleText'),
+    sampleResult: t('csvToJson.examples.3.sampleResult'),
     sampleOptions: {
       ...initialValues,
       skipEmptyLines: true,
@@ -148,7 +106,7 @@ export default function CsvToJson({ title }: ToolComponentProps) {
       setInput={setInput}
       initialValues={initialValues}
       compute={compute}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
       inputComponent={
         <ToolTextInput
           title={t('csvToJson.inputTitle')}

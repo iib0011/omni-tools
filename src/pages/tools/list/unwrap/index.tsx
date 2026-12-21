@@ -1,3 +1,5 @@
+import type { TFunction } from 'i18next';
+import { useTranslation } from 'react-i18next';
 import React, { useState } from 'react';
 import { Box } from '@mui/material';
 import ToolContent from '@components/ToolContent';
@@ -34,18 +36,14 @@ const initialValues: InitialValuesType = {
   right: ''
 };
 
-const validationSchema = Yup.object({
-  splitSeparator: Yup.string().required('The separator is required'),
-  joinSeparator: Yup.string().required('The join separator is required')
-});
-
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'list'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Unwrap quotes from list items',
-    description:
-      'This example shows how to remove quotes from each item in a list.',
-    sampleText: '"apple"\n"banana"\n"orange"',
-    sampleResult: 'apple\nbanana\norange',
+    title: t('unwrap.examples.1.title'),
+    description: t('unwrap.examples.1.description'),
+    sampleText: t('unwrap.examples.1.sampleText'),
+    sampleResult: t('unwrap.examples.1.sampleResult'),
     sampleOptions: {
       splitOperatorType: 'symbol',
       splitSeparator: '\n',
@@ -58,11 +56,10 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
     }
   },
   {
-    title: 'Unwrap multiple levels of characters',
-    description:
-      'This example shows how to remove multiple levels of the same character from each item.',
-    sampleText: '###Hello###\n##World##\n#Test#',
-    sampleResult: 'Hello\nWorld\nTest',
+    title: t('unwrap.examples.2.title'),
+    description: t('unwrap.examples.2.description'),
+    sampleText: t('unwrap.examples.2.sampleText'),
+    sampleResult: t('unwrap.examples.2.sampleResult'),
     sampleOptions: {
       splitOperatorType: 'symbol',
       splitSeparator: '\n',
@@ -75,11 +72,10 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
     }
   },
   {
-    title: 'Unwrap and join with custom separator',
-    description:
-      'This example shows how to unwrap items and join them with a custom separator.',
-    sampleText: '[item1]\n[item2]\n[item3]',
-    sampleResult: 'item1, item2, item3',
+    title: t('unwrap.examples.3.title'),
+    description: t('unwrap.examples.3.description'),
+    sampleText: t('unwrap.examples.3.sampleText'),
+    sampleResult: t('unwrap.examples.3.sampleResult'),
     sampleOptions: {
       splitOperatorType: 'symbol',
       splitSeparator: '\n',
@@ -94,6 +90,14 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
 ];
 
 export default function Unwrap({ title }: ToolComponentProps) {
+  const { t } = useTranslation('list');
+  const validationSchema = Yup.object({
+    splitSeparator: Yup.string().required(
+      t('unwrap.controls.separatorRequired')
+    ),
+    joinSeparator: Yup.string().required(t('unwrap.controls.joinRequired'))
+  });
+
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
 
@@ -115,9 +119,9 @@ export default function Unwrap({ title }: ToolComponentProps) {
         );
       } catch (error) {
         if (error instanceof Error) {
-          setResult(`Error: ${error.message}`);
+          setResult(t('common.error', { message: error.message }));
         } else {
-          setResult('An unknown error occurred');
+          setResult(t('common.unknown'));
         }
       }
     }
@@ -128,60 +132,60 @@ export default function Unwrap({ title }: ToolComponentProps) {
     updateField
   }) => [
     {
-      title: 'Split Options',
+      title: t('unwrap.controls.splitOptions'),
       component: (
         <Box>
           <SimpleRadio
             onClick={() => updateField('splitOperatorType', 'symbol')}
             checked={values.splitOperatorType === 'symbol'}
-            title={'Split by Symbol'}
+            title={t('unwrap.controls.splitSymbol')}
           />
           <SimpleRadio
             onClick={() => updateField('splitOperatorType', 'regex')}
             checked={values.splitOperatorType === 'regex'}
-            title={'Split by Regular Expression'}
+            title={t('unwrap.controls.splitRegex')}
           />
           <TextFieldWithDesc
             value={values.splitSeparator}
             onOwnChange={(val) => updateField('splitSeparator', val)}
-            description={'Separator to split the list'}
+            description={t('unwrap.controls.splitSeparator')}
           />
           <TextFieldWithDesc
             value={values.joinSeparator}
             onOwnChange={(val) => updateField('joinSeparator', val)}
-            description={'Separator to join the unwrapped list'}
+            description={t('unwrap.controls.joinSeparator')}
           />
         </Box>
       )
     },
     {
-      title: 'Unwrap Options',
+      title: t('unwrap.controls.unwrapOptions'),
       component: (
         <Box>
           <TextFieldWithDesc
             value={values.left}
             onOwnChange={(val) => updateField('left', val)}
-            description={'Characters to remove from the left side'}
+            description={t('unwrap.controls.leftCharacters')}
           />
           <TextFieldWithDesc
             value={values.right}
             onOwnChange={(val) => updateField('right', val)}
-            description={'Characters to remove from the right side'}
+            description={t('unwrap.controls.rightCharacters')}
           />
           <CheckboxWithDesc
             checked={values.multiLevel}
             onChange={(checked) => updateField('multiLevel', checked)}
-            title={'Remove multiple levels of wrapping'}
+            title={t('unwrap.controls.multipleLevels')}
           />
           <CheckboxWithDesc
             checked={values.trimItems}
             onChange={(checked) => updateField('trimItems', checked)}
-            title={'Trim whitespace from items'}
+            title={t('unwrap.controls.trimItems')}
           />
           <CheckboxWithDesc
             checked={values.deleteEmptyItems}
             onChange={(checked) => updateField('deleteEmptyItems', checked)}
-            title={'Remove empty items'}
+            title={t('unwrap.controls.removeEmpty')}
           />
         </Box>
       )
@@ -192,18 +196,26 @@ export default function Unwrap({ title }: ToolComponentProps) {
     <ToolContent
       title={title}
       inputComponent={
-        <ToolTextInput title="Input List" value={input} onChange={setInput} />
+        <ToolTextInput
+          title={t('unwrap.controls.inputTitle')}
+          value={input}
+          onChange={setInput}
+        />
       }
-      resultComponent={<ToolTextResult title="Unwrapped List" value={result} />}
+      resultComponent={
+        <ToolTextResult
+          title={t('unwrap.controls.resultTitle')}
+          value={result}
+        />
+      }
       initialValues={initialValues}
       getGroups={getGroups}
       validationSchema={validationSchema}
       toolInfo={{
-        title: 'List Unwrapping',
-        description:
-          "This tool allows you to remove wrapping characters from each item in a list. You can specify characters to remove from the left and right sides, handle multiple levels of wrapping, and control how the list is processed. It's useful for cleaning up data, removing quotes or brackets, and formatting lists."
+        title: t('unwrap.controls.infoTitle'),
+        description: t('unwrap.controls.infoDescription')
       }}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
       input={input}
       setInput={setInput}
       compute={compute}

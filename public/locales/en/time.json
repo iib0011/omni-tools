@@ -10,7 +10,15 @@
     "toolInfo": {
       "description": "A leap year is a year containing one additional day (February 29) to keep the calendar year synchronized with the astronomical year. Leap years occur every 4 years, except for years that are divisible by 100 but not by 400.",
       "title": "What is a Leap Year?"
-    }
+    },
+    "examples": {
+      "1": {
+        "sampleResult": "2025 is not a leap year.\n2026 is not a leap year.\n2027 is not a leap year.\n2028 is a leap year.\n2029 is not a leap year.\n2030 is not a leap year.\n2031 is not a leap year.\n2032 is a leap year.\n2033 is not a leap year.\n2034 is not a leap year.\n2035 is not a leap year.\n2036 is a leap year.\n2037 is not a leap year.\n2038 is not a leap year.\n2039 is not a leap year.\n2040 is a leap year."
+      }
+    },
+    "leap": "{{year}} is a leap year.",
+    "common": "{{year}} is not a leap year.",
+    "invalid": "{{year}}: Invalid year"
   },
   "convertDateToUnix": {
     "description": "Convert a human-readable date to a Unix Timestamp.",
@@ -35,7 +43,27 @@
     "toolInfo": {
       "description": "This tool allows you to convert days to hours. You can input days as numbers or with units, and the tool will convert them to hours. You can also choose to append the 'hours' suffix to the output values.",
       "title": "Convert Days to Hours"
-    }
+    },
+    "examples": {
+      "1": {
+        "title": "Full Days to Hours",
+        "description": "This example calculates how many hours there are in 1 day, in one week (7 days), in one month (30 days), and in even longer time periods. To see all the results at once, we enter each individual day value on a new line. We also use the \"days\" suffix in the input and add the \"hours\" suffix to the output.",
+        "sampleText": "1 day\n7 days\n30 days\n90 days\n125 days\n500 days",
+        "sampleResult": "24 hours\n168 hours\n720 hours\n2160 hours\n3000 hours\n12000 hours"
+      },
+      "2": {
+        "title": "Fractional Days to Hours",
+        "description": "In this example, we convert five decimal fraction day values to hours. Conversion of partial days is similar to the conversion of full days – they are all multiplied by 24. We turn off the option that appends the \"hours\" string after the converted values and get only the numerical hour values in the output.",
+        "sampleText": "0.2 d\n1.5 days\n25.25\n9.999\n350.401"
+      },
+      "3": {
+        "title": "Number of Hours in a Year",
+        "description": "In the modern Gregorian calendar, a common year has 365 days and a leap year has 366 days. This makes the true average length of a year to be 365.242199 days. In this example, we load this number in the input field and convert it to the hours. It turns out that there 8765.812776 hours in an average year.",
+        "sampleText": "365.242199 days",
+        "sampleResult": "8765.812776 hours"
+      }
+    },
+    "hourUnit": "hours"
   },
   "convertHoursToDays": {
     "addDaysName": "Add Days Name",
@@ -47,7 +75,33 @@
     "toolInfo": {
       "description": "This tool allows you to convert hours to days. You can input hours as numbers or with units, and the tool will convert them to days. You can also choose to append the 'days' suffix to the output values.",
       "title": "Convert Hours to Days"
-    }
+    },
+    "controls": {
+      "precision": "Day Value Accuracy",
+      "precisionDescription": "If the calculated days is a decimal number, then how many digits should be left after the decimal point?.",
+      "suffix": "Days Postfix",
+      "appendSuffix": "Append Days Postfix",
+      "suffixDescription": "Display numeric day values with the postfix \"days\"."
+    },
+    "examples": {
+      "1": {
+        "title": "Hours to Integer Days",
+        "description": "In this example, we convert ten hour values to ten day values. Each input hour is divisible by 24 without a remainder, so all converted output values are full days. To better communicate the time units, we use the word \"hours\" in the input data and also add the word \"days\" to the output data.",
+        "sampleText": "24 hours\n48 hours\n72 hours\n96 hours\n120 hours\n144 hours\n168 hours\n192 hours\n216 hours\n240 hours",
+        "sampleResult": "1 day\n2 days\n3 days\n4 days\n5 days\n6 days\n7 days\n8 days\n9 days\n10 days"
+      },
+      "2": {
+        "title": "Decimal Days",
+        "description": "In this example, we convert five decimal fraction day values to hours. Conversion of partial days is similar to the conversion of full days – they are all multiplied by 24. We turn off the option that appends the \"hours\" string after the converted values and get only the numerical hour values in the output.",
+        "sampleText": "1 hr\n100 hr\n9999 hr\n12345 hr\n333333 hr",
+        "sampleResult": "0.0417 days\n4.1667 days\n416.625 days\n514.375 days\n13888.875 days"
+      },
+      "3": {
+        "title": "Partial Hours",
+        "description": "In the modern Gregorian calendar, a common year has 365 days and a leap year has 366 days. This makes the true average length of a year to be 365.242199 days. In this example, we load this number in the input field and convert it to the hours. It turns out that there 8765.812776 hours in an average year."
+      }
+    },
+    "dayUnit": "days"
   },
   "convertSecondsToTime": {
     "addPadding": "Add Padding",
@@ -58,13 +112,37 @@
     "title": "Convert Seconds to Time",
     "toolInfo": {
       "title": "What is a {{title}}?"
+    },
+    "examples": {
+      "1": {
+        "title": "1 Second, 1 Minute, 1 Hour",
+        "description": "In this example, we convert 1 second, 60 seconds, and 3600 seconds to clock format. We don't use the zero-padding option and get three simple output values – 0:0:1 for 1 second, 0:1:0 for 60 seconds (1 minute), and 1:0:0 for 3600 seconds (1 hour)."
+      },
+      "2": {
+        "title": "HH:MM:SS Digital Clock",
+        "description": "In this example, we enable the padding option and output digital clock time in the format HH:MM:SS. The first two integer timestamps don't contain a full minute and the third timestamp doesn't contain a full hour, there we get zeros in the minutes or hours positions in output."
+      },
+      "3": {
+        "title": "More Than a Day",
+        "description": "The values of all input seconds in this example are greater than the number of seconds in a day (86400 seconds). As our algorithm doesn't limit the time to just 23:59:59 hours, it can find the exact number of hours in large inputs."
+      }
     }
   },
   "convertTimeToDecimal": {
     "description": "Convert a formatted time duration (HH:MM:SS) into a decimal hour value.",
     "longDescription": "Convert a formatted time string (HH:MM:SS or HH:MM) into its decimal-hour equivalent. Hours can be any positive number, while minutes and seconds accept values from 0-59 and can be single or double digits (e.g., '12:5' or '12:05'). This function interprets hours, minutes, and seconds, then calculates the total duration as a single decimal value. It is useful for productivity tracking, payroll calculations, time-based billing, data analysis, or any workflow that requires converting human-readable time into a numerical format that can be easily summed, compared, or processed. For example, '03:26:00' becomes 3.43 hours, and '12:5' becomes 12.08 hours.",
     "shortDescription": "Convert human time to decimal time",
-    "title": "Convert time to decimal"
+    "title": "Convert time to decimal",
+    "controls": {
+      "decimalPlaces": "Decimal places",
+      "decimalPlacesDescription": "How many decimal places should the result contain?"
+    },
+    "examples": {
+      "1": {
+        "title": "Convert time to decimal",
+        "description": "This example shows how to convert a formatted time (HH:MM:SS) to a decimal version."
+      }
+    }
   },
   "convertTimeToSeconds": {
     "description": "Convert formatted time (HH:MM:SS) to seconds.",
@@ -75,6 +153,20 @@
     "toolInfo": {
       "description": "This tool allows you to convert formatted time strings (HH:MM:SS) to seconds. It's useful for calculating durations and time intervals.",
       "title": "Convert Time to Seconds"
+    },
+    "examples": {
+      "1": {
+        "title": "Multiple Clock Times",
+        "description": "In this example, we convert multiple clock times to seconds. Each clock time is listed on a new line and the spacing between input times is preserved in the output."
+      },
+      "2": {
+        "title": "Partial Clock Times",
+        "description": "This example finds how many seconds there are in clock times that are partially written. Some of the clock times contain just the hours and some others contain just hours and minutes."
+      },
+      "3": {
+        "title": "Time Beyond 24 Hours",
+        "description": "In this example, we go beyond the regular 24-hour clock. In fact, we even go beyond 60 minutes and 60 seconds."
+      }
     }
   },
   "convertUnixToDate": {
@@ -93,13 +185,52 @@
     "unix-to-date": "Unix → Date",
     "useLocalTime": "Use Local Time",
     "useLocalTimeDescription": "Display the converted date in your local timezone instead of UTC",
-    "useUTC": "Use UTC"
+    "useUTC": "Use UTC",
+    "examples": {
+      "1": {
+        "title": "Basic Unix Time to Date",
+        "description": "This example shows how Unix timestamps are converted into human-readable dates. Each timestamp represents the number of seconds that have elapsed since January 1, 1970 (UTC)."
+      },
+      "2": {
+        "title": "Without UTC Suffix",
+        "description": "In this example, the UTC suffix is removed from the output. This might be useful for embedding timestamps into other formats or for cleaner display."
+      },
+      "3": {
+        "title": "Basic Date to Unix",
+        "description": "In this example, a plain human-readable timeframe is converted into a Unix timestamp. The UTC offset is treated as +00:00. "
+      },
+      "4": {
+        "title": "With UTC Offset Provided",
+        "description": "In this example, the UTC offset is provided after stating the timeframe with a space."
+      }
+    }
   },
   "crontabGuru": {
+    "invalidExpression": "Invalid crontab expression: \"{{expression}}\"",
+    "placeholder": "e.g. 35 16 * * 0-5",
+    "infoTitle": "What is a {{title}}?",
     "description": "Parse and explain cron expressions in plain English. Instantly understand what any cron schedule does, validate syntax, and process multiple expressions at once.",
     "longDescription": "Crontab Guru is a cron expression parser and validator that translates complex cron syntax into plain, human-readable descriptions. Whether you're scheduling automated backups, system maintenance tasks, or CI/CD pipelines, this tool helps you understand exactly when your jobs will run. Supports standard 5-field cron expressions, validates syntax in real time, and processes multiple expressions at once — one per line. Available in English, French, Spanish, German, Japanese, Chinese, Portuguese, Dutch, and Russian.",
     "shortDescription": "Parse and explain cron expressions in plain English",
-    "title": "Crontab Guru"
+    "title": "Crontab Guru",
+    "examples": {
+      "1": {
+        "title": "Every day at 16:35, Sunday to Friday (English)",
+        "description": "At 16:35 on every day-of-week from Sunday through Friday."
+      },
+      "2": {
+        "title": "Every minute (English)",
+        "description": "Runs every minute."
+      },
+      "3": {
+        "title": "Every 5 minutes (English)",
+        "description": "Runs every 5 minutes."
+      },
+      "4": {
+        "title": "At 12:00 PM on the 1st of every month (English)",
+        "description": "Runs at noon on the first day of each month."
+      }
+    }
   },
   "dateWeekdayCalculator": {
     "dateSelection": "Date",
@@ -153,7 +284,25 @@
       "tuesday": "Tuesday",
       "wednesday": "Wednesday"
     },
-    "yearRange": "Year range"
+    "yearRange": "Year range",
+    "examples": {
+      "1": {
+        "title": "July 23 on Friday",
+        "description": "Find every year between 2000 and 2050 where July 23 falls on a Friday.",
+        "sampleResult": "Found 7 matching years\n\nFriday, July 23, 2004\nFriday, July 23, 2010\nFriday, July 23, 2021\nFriday, July 23, 2027\nFriday, July 23, 2032\nFriday, July 23, 2038\nFriday, July 23, 2049"
+      },
+      "2": {
+        "title": "Leap day on Monday",
+        "description": "Find leap days (February 29) that fall on a Monday between 2000 and 2100. Non-leap years are skipped automatically.",
+        "sampleResult": "Found 3 matching years\n\nMonday, February 29, 2016\nMonday, February 29, 2044\nMonday, February 29, 2072"
+      },
+      "3": {
+        "title": "Single-year range",
+        "description": "Check whether a specific year matches the selected weekday.",
+        "sampleResult": "Found 1 matching year\n\nFriday, July 23, 2021"
+      }
+    },
+    "formattedDate": "{{weekday}}, {{month}} {{day}}, {{year}}"
   },
   "discordTimestamp": {
     "description": "Convert dates and times into Discord's special timestamp format that automatically adapts to each user's local timezone and language",
@@ -180,6 +329,20 @@
       "description": "Treat input datetimes as UTC. Disable to use your local timezone instead",
       "label": "Enforce UTC",
       "title": "Input Options"
+    },
+    "examples": {
+      "1": {
+        "title": "Convert a single datetime",
+        "description": "In this example, we convert a single datetime into a Discord timestamp using the Long Date & Time format (F). The input is an ISO 8601 datetime string and the output is a Discord timestamp that will display the full date and time in each viewer's local timezone."
+      },
+      "2": {
+        "title": "Convert multiple datetimes",
+        "description": "In this example, we convert multiple datetimes at once — one per line. Blank lines are preserved in the output. Each valid datetime is converted to a Discord timestamp using the Short Date & Time format (f)."
+      },
+      "3": {
+        "title": "Relative timestamps",
+        "description": "In this example, we use the Relative format (R) which displays how long ago or how far in the future a datetime is — for example \"2 hours ago\" or \"in 3 days\". This format is useful for countdowns or activity feeds and updates dynamically in Discord."
+      }
     }
   },
   "timeBetweenDates": {
@@ -197,7 +360,51 @@
     "toolInfo": {
       "description": "Calculate the exact time difference between two dates and times, with support for different timezones. This tool provides a detailed breakdown of the time difference in various units (years, months, days, hours, minutes, and seconds).",
       "title": "Time Between Dates Calculator"
-    }
+    },
+    "controls": {
+      "startDateRequired": "Start date is required",
+      "startTimeRequired": "Start time is required",
+      "endDateRequired": "End date is required",
+      "endTimeRequired": "End time is required",
+      "localTime": "Local Time",
+      "error": "Failed to calculate time difference"
+    },
+    "examples": {
+      "1": {
+        "title": "One Year Difference",
+        "description": "Calculate the time between dates that are one year apart",
+        "sampleResult": "1 year"
+      },
+      "2": {
+        "title": "Different Timezones",
+        "description": "Calculate the time difference between New York and London",
+        "sampleResult": "5 hours"
+      },
+      "3": {
+        "title": "Detailed Time Breakdown",
+        "description": "Show a detailed breakdown of a time difference",
+        "sampleResult": "2 days, 5 hours, 15 minutes"
+      }
+    },
+    "units": {
+      "year_one": "{{count}} year",
+      "year_other": "{{count}} years",
+      "month_one": "{{count}} month",
+      "month_other": "{{count}} months",
+      "week_one": "{{count}} week",
+      "week_other": "{{count}} weeks",
+      "day_one": "{{count}} day",
+      "day_other": "{{count}} days",
+      "hour_one": "{{count}} hour",
+      "hour_other": "{{count}} hours",
+      "minute_one": "{{count}} minute",
+      "minute_other": "{{count}} minutes",
+      "second_one": "{{count}} second",
+      "second_other": "{{count}} seconds",
+      "millisecond_one": "{{count}} millisecond",
+      "millisecond_other": "{{count}} milliseconds"
+    },
+    "unitSeparator": ", "
   },
   "truncateClockTime": {
     "description": "Truncate clock time to remove seconds or minutes. Round time to the nearest hour, minute, or custom interval.",
@@ -216,6 +423,23 @@
     "useZeroPadding": "Use Zero Padding",
     "zeroPaddingDescription": "Make all time components always be two digits wide.",
     "zeroPrintDescription": "Display the dropped parts as zero values \"00\".",
-    "zeroPrintTruncatedParts": "Zero-print Truncated Parts"
+    "zeroPrintTruncatedParts": "Zero-print Truncated Parts",
+    "examples": {
+      "1": {
+        "title": "Truncate Seconds",
+        "description": "In this example, we get rid of the seconds part from several timer values. We select the \"Truncate Only Seconds\" mode and get a list of timer values consisting only of hours and minutes in format \"hh:mm\" (the \":ss\" part is removed)."
+      },
+      "2": {
+        "title": "Truncate Minutes and Seconds",
+        "description": "This example truncates five clock times to an hour. It drops the minutes and seconds parts and only outputs the hours with zero padding."
+      },
+      "3": {
+        "title": "Set Seconds to Zero",
+        "description": "In this example, we set the seconds part of each time to zero by first truncating the time to minutes and then appending a zero at the end in place of the truncated seconds. To do this, we switch on the seconds-truncation mode and activate the option to print-zero-time-parts. We also turn off the padding option and get the output time in format \"h:m:s\", where the seconds are always zero so the final format is \"h:m:0\"."
+      }
+    }
+  },
+  "common": {
+    "infoTitle": "What is {{title}}?"
   }
 }

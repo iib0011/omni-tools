@@ -1,0 +1,625 @@
+{
+  "changeColors": {
+    "description": "選取圖片中要替換的顏色，再指定新顏色。",
+    "fromColor": {
+      "colorOption": "替換指定顏色",
+      "selectorDescription": "要替換的顏色",
+      "similarityDescription": "設定可接受的色差百分比。例如原色為白色，設為 10% 時也會選到接近白色的淺灰色。",
+      "title": "原色",
+      "transparentOption": "替換透明畫素"
+    },
+    "inputTitle": "原始圖片",
+    "resultTitle": "處理後的圖片",
+    "shortDescription": "替換圖片中的顏色",
+    "title": "更換圖片顏色",
+    "toColor": {
+      "colorOption": "換成指定顏色",
+      "selectorDescription": "替換後的顏色",
+      "title": "新顏色",
+      "transparentOption": "改為透明"
+    },
+    "controls": {
+      "similarityRange": "相似度須介於 0 到 100 之間"
+    }
+  },
+  "changeOpacity": {
+    "description": "選取圖片後，拖曳滑桿調整不透明度，再下載修改後的圖片。0 代表完全透明，1 代表完全不透明。",
+    "shortDescription": "調整圖片的透明程度",
+    "title": "調整圖片不透明度",
+    "inputTitle": "原始圖片",
+    "resultTitle": "處理後的圖片",
+    "options": {
+      "opacitySettings": "不透明度設定",
+      "opacityDescription": "設定 0（完全透明）到 1（完全不透明）之間的數值",
+      "solidOpacityTitle": "套用固定不透明度",
+      "solidOpacityDescription": "將所有畫素設為相同的不透明度",
+      "gradientOpacityTitle": "套用漸層不透明度",
+      "gradientOpacityDescription": "讓不透明度逐漸變化",
+      "gradientType": "漸層樣式",
+      "linearOpacity": "線性漸層",
+      "radialOpacity": "放射狀漸層",
+      "opacityArea": "套用範圍",
+      "leftPosition": "距左側",
+      "topPosition": "距頂端",
+      "width": "寬度",
+      "height": "高度",
+      "backgroundOptions": "背景設定",
+      "transparentAlpha": "透明（Alpha 色版）",
+      "transparentAlphaDescription": "保留圖片的透明度（預設）",
+      "solidColor": "純色",
+      "solidColorDescription": "將圖片疊在純色背景上",
+      "chooseBackgroundColor": "選擇背景顏色",
+      "insideOut": "由內向外",
+      "outsideIn": "由外向內",
+      "gradientDirection": "漸層方向"
+    }
+  },
+  "compress": {
+    "compressedSize": "壓縮後的總大小",
+    "compressing": "正在壓縮圖片…",
+    "compressionOptions": "壓縮設定",
+    "description": "縮小一張或多張圖片的檔案大小，盡量保留畫質。批次處理後，可一次下載所有圖片的 ZIP 壓縮檔。",
+    "failedToCompress": "圖片壓縮失敗，請再試一次。",
+    "fileSizes": "檔案大小",
+    "inputTitle": "原始圖片",
+    "maxFileSizeDescription": "每張圖片的檔案大小上限（MB）",
+    "originalSize": "原始檔案總大小",
+    "qualityDescription": "畫質百分比越低，檔案越小。",
+    "resultTitle": "壓縮後的圖片",
+    "shortDescription": "一次壓縮一張或多張圖片。",
+    "someFailedToCompress": "部分圖片無法壓縮，已略過。",
+    "title": "壓縮圖片"
+  },
+  "compressPng": {
+    "alreadyOptimized": "這張 PNG 已比壓縮結果更小，因此保留原檔。",
+    "alreadyOptimizedFiles": "以下檔案原本就比較小，已保留原檔。{{files}}",
+    "colors": "調色盤色數",
+    "compressedSize": "壓縮後大小",
+    "compressing": "正在壓縮 PNG…",
+    "compressionOptions": "壓縮設定",
+    "description": "減少調色盤的色數並重新編碼，在維持原始寬高的情況下壓縮一張或多張 PNG。可調整壓縮程度、指定檔案大小上限，並比較壓縮前後的大小。",
+    "dimensions": "圖片尺寸",
+    "dimensionsUnchanged": "（不變）",
+    "dithering": "抖色",
+    "ditheringDescription": "將色差分散到相鄰畫素，減少漸層中的色帶，但檔案會變大。",
+    "failed": "無法壓縮 PNG，請再試一次。",
+    "fileSizes": "檔案大小",
+    "inputTitle": "原始 PNG",
+    "maxOutputSizeDescription": "檔案大小上限（KB）。工具會逐步減少色數，直到符合限制。設為 0 表示不限大小。",
+    "noStatsYet": "加入 PNG 圖片後，就能看到省下多少空間",
+    "originalSize": "原始大小",
+    "qualityDescription": "畫質百分比（1 至 100）。數值越低，保留的顏色越少，檔案也越小。",
+    "resultTitle": "壓縮後的 PNG",
+    "shortDescription": "壓縮 PNG 圖片",
+    "someFailed": "以下檔案無法壓縮。{{files}}",
+    "targetNotReached": "已將色數降到最低，檔案仍超過上限。已保留最小的壓縮結果。",
+    "targetNotReachedFiles": "以下檔案已盡量壓縮，仍超過大小上限。{{files}}",
+    "title": "壓縮 PNG"
+  },
+  "convertJgpToPng": {
+    "description": "在輸入區加入 JPG 圖片即可轉成 PNG。",
+    "shortDescription": "將 JPG 圖片轉成 PNG",
+    "title": "JPG 轉 PNG",
+    "controls": {
+      "inputTitle": "輸入 JPG",
+      "resultTitle": "輸出 PNG",
+      "transparencyColor": "PNG 透明色",
+      "enableTransparency": "啟用透明色",
+      "enableTransparencyDescription": "將下方指定的顏色設為透明。",
+      "targetColor": "要設為透明的顏色",
+      "similarityDescription": "設定比對顏色的容許範圍。以白色為例，設為 10% 時，接近白色的淺灰色也會一併變透明。"
+    }
+  },
+  "createTransparent": {
+    "description": "選取要移除的背景顏色，將該顏色改為透明。",
+    "shortDescription": "將圖片背景改為透明",
+    "title": "製作透明 PNG",
+    "controls": {
+      "colorOptions": "原色與相似度",
+      "sourceColor": "要替換的顏色",
+      "similarityDescription": "設定比對顏色的容許範圍。以白色為例，設為 10% 時，接近白色的淺灰色也會一併替換。",
+      "backgroundColor": "替換後的背景色",
+      "inputTitle": "輸入圖片",
+      "resultTitle": "透明背景 PNG",
+      "infoTitle": "製作透明背景的 PNG 圖片",
+      "infoDescription": "選取要變透明的顏色，再調整容許範圍，即可一併移除相近的顏色。"
+    }
+  },
+  "crop": {
+    "description": "裁切圖片，去除不需要的部分。",
+    "inputTitle": "原始圖片",
+    "resultTitle": "裁切後的圖片",
+    "shortDescription": "裁切圖片並保留需要的部分。",
+    "title": "裁切圖片",
+    "controls": {
+      "xMin": "水平座標不能小於 0",
+      "xRequired": "請輸入水平座標",
+      "yMin": "垂直座標不能小於 0",
+      "yRequired": "請輸入垂直座標",
+      "widthMin": "寬度至少須為 1 畫素",
+      "widthRequired": "請輸入寬度",
+      "heightMin": "高度至少須為 1 畫素",
+      "heightRequired": "請輸入高度",
+      "cropBounds": "裁切位置與尺寸",
+      "positionX": "水平座標 X（畫素）",
+      "positionY": "垂直座標 Y（畫素）",
+      "cropWidth": "裁切寬度（畫素）",
+      "cropHeight": "裁切高度（畫素）",
+      "cropShape": "裁切形狀",
+      "rectangleDescription": "保留選取的矩形區域。",
+      "rectangle": "矩形裁切",
+      "circleDescription": "保留選取的圓形區域。",
+      "circle": "圓形裁切",
+      "infoTitle": "裁切圖片",
+      "infoDescription": "指定起始位置、寬度和高度，再選擇要裁成矩形或圓形。"
+    }
+  },
+  "editor": {
+    "description": "直接在瀏覽器裡裁切、旋轉圖片、加上註記、調整色彩或加入浮水印。",
+    "shortDescription": "使用多種編輯工具調整圖片",
+    "title": "圖片編輯器",
+    "controls": {
+      "uploadImage": "上傳要編輯的圖片",
+      "infoTitle": "圖片編輯器",
+      "infoDescription": "上傳圖片後，即可裁切、旋轉、調整顏色、套用濾鏡或加上文字。"
+    },
+    "actions": {
+      "name": "名稱",
+      "save": "儲存",
+      "saveAs": "另存新檔",
+      "back": "上一步",
+      "loading": "載入中…",
+      "resetOperations": "重設所有編輯操作",
+      "changesLoseWarningHint": "重設後，所有變更都會消失。確定要繼續嗎？",
+      "discardChangesWarningHint": "關閉視窗後，最後一次變更不會儲存。",
+      "cancel": "取消",
+      "apply": "套用",
+      "warning": "警告",
+      "confirm": "確認",
+      "discardChanges": "捨棄變更",
+      "undoTitle": "復原上一步",
+      "redoTitle": "重做上一步",
+      "showImageTitle": "檢視原圖",
+      "zoomInTitle": "放大",
+      "zoomOutTitle": "縮小",
+      "toggleZoomMenuTitle": "開啟或關閉縮放選單",
+      "adjustTab": "調整",
+      "finetuneTab": "微調",
+      "filtersTab": "濾鏡",
+      "watermarkTab": "浮水印",
+      "annotateTabLabel": "標註",
+      "resize": "調整尺寸",
+      "resizeTab": "調整尺寸",
+      "imageName": "圖片名稱",
+      "invalidImageError": "圖片格式無效",
+      "uploadImageError": "無法上傳圖片",
+      "areNotImages": "不是圖片",
+      "isNotImage": "不是圖片",
+      "toBeUploaded": "待上傳",
+      "cropTool": "裁切",
+      "original": "原始比例",
+      "custom": "自訂",
+      "square": "正方形",
+      "landscape": "橫向",
+      "portrait": "直向",
+      "ellipse": "橢圓形",
+      "classicTv": "傳統電視",
+      "cinemascope": "電影寬螢幕",
+      "arrowTool": "箭頭",
+      "blurTool": "模糊",
+      "brightnessTool": "亮度",
+      "contrastTool": "對比",
+      "ellipseTool": "橢圓形",
+      "unFlipX": "取消水平翻轉",
+      "flipX": "水平翻轉",
+      "unFlipY": "取消垂直翻轉",
+      "flipY": "垂直翻轉",
+      "hsvTool": "色相、飽和度與明度",
+      "hue": "色相",
+      "brightness": "亮度",
+      "saturation": "飽和度",
+      "value": "明度",
+      "imageTool": "圖片",
+      "importing": "匯入中",
+      "addImage": "加入圖片",
+      "uploadImage": "上傳圖片",
+      "fromGallery": "從圖庫選取",
+      "lineTool": "直線",
+      "penTool": "畫筆",
+      "polygonTool": "多邊形",
+      "sides": "邊數",
+      "rectangleTool": "矩形",
+      "cornerRadius": "圓角半徑",
+      "resizeWidthTitle": "寬度",
+      "resizeHeightTitle": "高度",
+      "toggleRatioLockTitle": "鎖定或解除長寬比",
+      "resetSize": "還原尺寸",
+      "rotateTool": "旋轉",
+      "textTool": "文字",
+      "textSpacings": "文字間距",
+      "textAlignment": "文字對齊",
+      "fontFamily": "字型",
+      "size": "大小",
+      "letterSpacing": "字距",
+      "lineHeight": "行高",
+      "warmthTool": "色溫",
+      "addWatermark": "加入浮水印",
+      "addTextWatermark": "加入文字浮水印",
+      "addWatermarkTitle": "加入浮水印",
+      "uploadWatermark": "上傳浮水印",
+      "addWatermarkAsText": "以文字加入浮水印",
+      "padding": "內距",
+      "paddings": "內距",
+      "shadow": "陰影",
+      "horizontal": "水平",
+      "vertical": "垂直",
+      "blur": "模糊",
+      "opacity": "不透明度",
+      "transparency": "透明度",
+      "position": "位置",
+      "stroke": "描邊",
+      "saveAsModalTitle": "另存新檔",
+      "extension": "副檔名",
+      "format": "格式",
+      "nameIsRequired": "請輸入名稱",
+      "quality": "品質",
+      "imageDimensionsHoverTitle": "圖片尺寸",
+      "cropSizeLowerThanResizedWarning": "裁切範圍小於調整後的尺寸，畫質可能會下降。",
+      "actualSize": "實際大小（100%）",
+      "fitSize": "符合視窗大小",
+      "addImageTitle": "加入圖片",
+      "mutualizedFailedToLoadImg": "無法載入圖片",
+      "tabsMenu": "工具選單",
+      "download": "下載",
+      "width": "寬度",
+      "height": "高度",
+      "plus": "加號",
+      "cropItemNoEffect": "這次裁切不會改變圖片。"
+    }
+  },
+  "imageToText": {
+    "description": "使用光學字元辨識（OCR）擷取 JPG 或 PNG 圖片中的文字。",
+    "shortDescription": "辨識圖片中的文字。",
+    "title": "圖片轉文字（OCR）",
+    "inputTitle": "原始圖片",
+    "resultTitle": "辨識出的文字",
+    "options": {
+      "title": "文字辨識設定",
+      "langDesc": "選擇圖片中的主要語言，讓辨識更準確。",
+      "paragraphTitle": "偵測段落",
+      "paragraphDesc": "盡量保留原文的段落結構"
+    },
+    "controls": {
+      "languageRequired": "請選擇語言"
+    },
+    "languages": {
+      "eng": "英文",
+      "fra": "法文",
+      "deu": "德文",
+      "spa": "西班牙文",
+      "ita": "義大利文",
+      "por": "葡萄牙文",
+      "rus": "俄文",
+      "jpn": "日文",
+      "chi_sim": "簡體中文",
+      "chi_tra": "正體中文",
+      "kor": "韓文",
+      "ara": "阿拉伯文",
+      "ukr": "烏克蘭文",
+      "ukr+eng": "烏克蘭文與英文"
+    },
+    "failure": "無法辨識圖片中的文字，請換一張較清晰的圖片再試。"
+  },
+  "qrCode": {
+    "description": "將網址、文字、電子郵件、電話、簡訊、Wi-Fi 連線資訊或電子名片等資料製成 QR Code。",
+    "groups": {
+      "details": {
+        "email": {
+          "address": {
+            "description": "電子郵件地址",
+            "placeholder": "example@example.com"
+          },
+          "body": {
+            "description": "郵件內容（選填）",
+            "placeholder": "郵件內文"
+          },
+          "subject": {
+            "description": "郵件主旨（選填）",
+            "placeholder": "主旨"
+          }
+        },
+        "phone": {
+          "description": "電話號碼",
+          "placeholder": "+886912345678"
+        },
+        "sms": {
+          "message": {
+            "description": "訊息（選填）",
+            "placeholder": "在這裡輸入訊息"
+          },
+          "number": {
+            "description": "電話號碼",
+            "placeholder": "+886912345678"
+          }
+        },
+        "text": {
+          "description": "輸入文字",
+          "placeholder": "在這裡輸入文字"
+        },
+        "title": "{{type}}詳細資料",
+        "url": {
+          "description": "輸入網址",
+          "placeholder": "https://example.com"
+        },
+        "vcard": {
+          "address": {
+            "description": "地址",
+            "placeholder": "台北市中正區範例路 123 號"
+          },
+          "company": {
+            "description": "公司（選填）",
+            "placeholder": "公司名稱"
+          },
+          "email": {
+            "description": "電子郵件",
+            "placeholder": "john@example.com"
+          },
+          "name": {
+            "description": "姓名",
+            "placeholder": "王小明"
+          },
+          "phone": {
+            "description": "電話",
+            "placeholder": "+886912345678"
+          },
+          "title": {
+            "description": "職稱（選填）",
+            "placeholder": "軟體工程師"
+          },
+          "website": {
+            "description": "網站（選填）",
+            "placeholder": "https://example.com"
+          }
+        },
+        "wifi": {
+          "encryption": {
+            "label": "加密方式",
+            "options": {
+              "none": "無",
+              "wep": "WEP",
+              "wpa": "WPA"
+            }
+          },
+          "password": {
+            "description": "密碼",
+            "placeholder": "密碼"
+          },
+          "ssid": {
+            "description": "網路名稱（SSID）",
+            "placeholder": "網路名稱"
+          }
+        }
+      },
+      "settings": {
+        "bgColor": "背景顏色",
+        "correctionLevel": {
+          "helperText": "等級越高，圖碼受損時越容易讀取，但能儲存的資料越少。",
+          "label": "容錯等級",
+          "options": {
+            "h": "H（約 30%）",
+            "l": "L（約 7%）",
+            "m": "M（約 15%）",
+            "q": "Q（約 25%）"
+          }
+        },
+        "fgColor": "前景顏色",
+        "size": {
+          "description": "尺寸（100 至 1000 畫素）"
+        },
+        "title": "QR Code 設定"
+      },
+      "type": {
+        "label": "選擇 QR Code 內容類別",
+        "options": {
+          "email": "電子郵件",
+          "phone": "電話",
+          "sms": "簡訊",
+          "text": "文字",
+          "url": "網址",
+          "vcard": "電子名片（vCard）",
+          "wifi": "Wi-Fi"
+        },
+        "title": "QR Code 內容類別"
+      }
+    },
+    "longDescription": "將網址、文字、電子郵件、電話、簡訊、Wi-Fi 連線資訊或電子名片製成 QR Code，並自訂尺寸和顏色。",
+    "options": {
+      "address": "地址",
+      "company": "公司（選填）",
+      "email": "電子郵件",
+      "emailBody": "郵件內容（選填）",
+      "emailSubject": "郵件主旨（選填）",
+      "encryptionType": "加密方式",
+      "fullName": "姓名",
+      "job": "職稱（選填）",
+      "message": "訊息（選填）",
+      "name": "名稱",
+      "password": "密碼",
+      "phone": "電話號碼",
+      "qrType": "選擇 QR Code 內容類別",
+      "size": "尺寸（100 至 1000 畫素）",
+      "ssid": "網路名稱（SSID）",
+      "text": "輸入文字",
+      "url": "輸入網址",
+      "website": "網站（選填）"
+    },
+    "result": {
+      "title": "產生的 QR Code"
+    },
+    "resultOutput": "產生的 QR Code",
+    "shortDescription": "將各種資料製成自訂的 QR Code。",
+    "title": "QR Code 產生器"
+  },
+  "removeBackground": {
+    "description": "移除圖片背景，保留主體，讓背景變成透明。",
+    "shortDescription": "自動移除圖片背景",
+    "title": "圖片去背",
+    "controls": {
+      "inputTitle": "輸入圖片",
+      "resultTitle": "透明背景 PNG",
+      "removingBackground": "正在移除背景",
+      "infoTitle": "圖片去背",
+      "infoDescription": "自動辨識圖片中的主體並移除背景，將結果另存為背景透明的 PNG 圖片。"
+    },
+    "failure": "無法移除背景，請換一張圖片或稍後再試。"
+  },
+  "resize": {
+    "description": "依畫素或百分比調整圖片尺寸。鎖定長寬比後，只要指定寬度或高度就會自動算出另一邊。可逐張下載，也能打包成 ZIP 壓縮檔。",
+    "dimensionType": "指定寬度或高度",
+    "heightDescription": "高度（畫素）",
+    "inputTitle": "原始圖片",
+    "maintainAspectRatio": "鎖定長寬比",
+    "maintainAspectRatioDescription": "維持圖片原本的長寬比。",
+    "percentage": "百分比",
+    "percentageDescription": "相對於原始尺寸的百分比，例如 50 表示縮小一半，200 表示放大為兩倍。",
+    "resizeByPercentage": "依百分比縮放",
+    "resizeByPercentageDescription": "依原始尺寸的百分比調整大小。",
+    "resizeByPixels": "依畫素縮放",
+    "resizeByPixelsDescription": "指定畫素數來調整尺寸。",
+    "resizeMethod": "縮放方式",
+    "resultTitle": "調整尺寸後的圖片",
+    "setHeight": "指定高度",
+    "setHeightDescription": "輸入高度的畫素數，依長寬比自動計算寬度。",
+    "setWidth": "指定寬度",
+    "setWidthDescription": "輸入寬度的畫素數，依長寬比自動計算高度。",
+    "shortDescription": "一次調整一張或多張圖片的尺寸。",
+    "title": "調整圖片尺寸",
+    "toolInfo": {
+      "description": "一次調整一張或多張 JPG、PNG、SVG 或 GIF 圖片的尺寸。可指定畫素數或縮放百分比，也能維持原始長寬比。批次處理的結果會打包成 ZIP 壓縮檔供下載。",
+      "title": "調整圖片尺寸"
+    },
+    "widthDescription": "寬度（畫素）",
+    "controls": {
+      "widthMin": "寬度至少須為 1 畫素",
+      "widthRequired": "請輸入寬度",
+      "heightMin": "高度至少須為 1 畫素",
+      "heightRequired": "請輸入高度",
+      "minPercentage": "比例至少須為 1%",
+      "maxPercentage": "比例不可超過 1000%",
+      "percentageRequired": "請輸入比例"
+    }
+  },
+  "rotate": {
+    "description": "依指定角度旋轉圖片。",
+    "inputTitle": "原始圖片",
+    "options": {
+      "angle": "角度",
+      "customDesc": "自訂旋轉角度（度）。",
+      "customTitle": "自訂角度",
+      "method": "旋轉方式",
+      "presetDesc": "選擇旋轉角度（度）。",
+      "presetTitle": "預設角度"
+    },
+    "resultTitle": "旋轉後的圖片",
+    "shortDescription": "將圖片轉到所需的角度。",
+    "title": "旋轉圖片",
+    "controls": {
+      "minAngle": "旋轉角度不能小於 -360 度",
+      "maxAngle": "旋轉角度不能超過 360 度",
+      "angleRequired": "請輸入旋轉角度",
+      "angle90": "90 度",
+      "angle180": "180 度",
+      "angle270": "270 度"
+    }
+  },
+  "split": {
+    "description": "依紙張規格和留白設定，將地圖或大型圖片分成多頁。輸入格數和對應的畫素數，讓列印比例符合實際需求。",
+    "inputTitle": "原始圖片",
+    "loadingText": "載入中，請稍候…",
+    "pageParameters": {
+      "padding": {
+        "description": "每頁地圖四周的留白寬度（依所選單位）",
+        "label": "留白"
+      },
+      "selectPageFormat": "選擇紙張規格",
+      "title": "頁面設定"
+    },
+    "resultTitle": "分割 PDF",
+    "scaleParameters": {
+      "pxPerSquareQuantity": {
+        "description": "原圖中指定格數所佔的水平或垂直畫素數",
+        "label": "指定格數的畫素數"
+      },
+      "squareQuantity": {
+        "description": "用來換算比例的水平或垂直遊戲格數",
+        "label": "格數"
+      },
+      "title": "比例設定",
+      "unitsPerOneSquare": {
+        "description": "每格的實際邊長（依所選單位）",
+        "label": "每格邊長"
+      }
+    },
+    "shortDescription": "將大圖分割成多頁 PDF。",
+    "title": "圖片分頁列印",
+    "units": {
+      "options": {
+        "in": "英吋（in）",
+        "mm": "毫米（mm）",
+        "pt": "點（pt）"
+      },
+      "select": "選擇度量單位",
+      "title": "單位"
+    },
+    "paper": {
+      "Executive": "行政用紙（Executive）",
+      "Folio": "對開紙（Folio）",
+      "Legal": "美式法律用紙（Legal）",
+      "Letter": "美式信紙（Letter）",
+      "Tabloid": "小報用紙（Tabloid）"
+    }
+  },
+  "watermark": {
+    "description": "使用檔名或自訂文字，為一張或多張圖片加上浮水印。",
+    "failedToProcess": "部分圖片無法加上浮水印，請再試一次。",
+    "inputTitle": "原始圖片",
+    "options": {
+      "color": "浮水印顏色",
+      "customStringWatermarkDesc": "每張圖片都使用相同的自訂文字。",
+      "customStringWatermarkTitle": "使用自訂浮水印",
+      "filenameWatermarkDesc": "將每張圖片的檔名當作浮水印。",
+      "filenameWatermarkTitle": "使用檔名",
+      "fontSize": "字型大小",
+      "opacity": "浮水印透明度",
+      "position": {
+        "bottomLeft": "左下角",
+        "bottomRight": "右下角",
+        "center": "中央",
+        "topLeft": "左上角",
+        "topRight": "右上角"
+      },
+      "positionTitle": "位置",
+      "styleTitle": "樣式",
+      "watermark": "浮水印文字",
+      "watermarkTitle": "來源"
+    },
+    "outputTitle": "加上浮水印的圖片",
+    "shortDescription": "為圖片加上文字浮水印",
+    "title": "圖片加浮水印",
+    "toolInfo": {
+      "longDescription": "為一張或多張圖片加上文字浮水印，標示作品歸屬、品牌或分類。可自動使用每張圖片的檔名，也能統一使用自訂文字，並調整字型大小、不透明度、顏色和位置。",
+      "title": "如何為圖片加上浮水印？"
+    },
+    "controls": {
+      "opacityRange": "不透明度須介於 0 到 1 之間",
+      "opacityRequired": "請輸入不透明度",
+      "minFontSize": "字級至少須為 8 畫素",
+      "maxFontSize": "字級過大",
+      "fontSizeRequired": "請輸入字級",
+      "colorRequired": "請選擇顏色"
+    }
+  },
+  "common": {
+    "infoTitle": "{{title}}的用途"
+  }
+}

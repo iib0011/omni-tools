@@ -61,7 +61,6 @@ export default function ExampleCard<T>({
           <Typography variant="body2" color="text.secondary">
             {description}
           </Typography>
-
           {sampleText && (
             <Box
               sx={{
@@ -92,37 +91,40 @@ export default function ExampleCard<T>({
               />
             </Box>
           )}
-
-          <ArrowDownwardIcon />
-          <Box
-            sx={{
-              display: 'flex',
-              zIndex: '2',
-              width: '100%',
-              height: '100%',
-              bgcolor: 'transparent',
-              padding: '5px 10px',
-              borderRadius: '5px',
-              cursor: 'pointer',
-              boxShadow: 'inset 2px 2px 5px #b8b9be, inset -3px -3px 7px #fff;'
-            }}
-          >
-            <TextField
-              value={sampleResult}
-              disabled
-              fullWidth
-              multiline
-              sx={{
-                '& .MuiOutlinedInput-root': {
-                  zIndex: '-1',
-                  '& fieldset': {
-                    border: 'none'
-                  }
-                }
-              }}
-            />
-          </Box>
-
+          {sampleResult && (
+            <>
+              <ArrowDownwardIcon />
+              <Box
+                sx={{
+                  display: 'flex',
+                  zIndex: '2',
+                  width: '100%',
+                  height: '100%',
+                  bgcolor: 'transparent',
+                  padding: '5px 10px',
+                  borderRadius: '5px',
+                  cursor: 'pointer',
+                  boxShadow:
+                    'inset 2px 2px 5px #b8b9be, inset -3px -3px 7px #fff;'
+                }}
+              >
+                <TextField
+                  value={sampleResult}
+                  disabled
+                  fullWidth
+                  multiline
+                  sx={{
+                    '& .MuiOutlinedInput-root': {
+                      zIndex: '-1',
+                      '& fieldset': {
+                        border: 'none'
+                      }
+                    }
+                  }}
+                />
+              </Box>
+            </>
+          )}{' '}
           <ExampleOptions options={sampleOptions} getGroups={getGroups} />
         </Stack>
       </CardContent>

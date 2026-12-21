@@ -1,3 +1,5 @@
+import type { TFunction } from 'i18next';
+import { useTranslation } from 'react-i18next';
 import React, { useState } from 'react';
 import ToolTextInput from '@components/input/ToolTextInput';
 import ToolTextResult from '@components/result/ToolTextResult';
@@ -13,34 +15,34 @@ const initialValues = {
   multiLine: false
 };
 
-const exampleCards: CardExampleType<typeof initialValues>[] = [
+const getExampleCards = (
+  t: TFunction<'string'>
+): CardExampleType<typeof initialValues>[] => [
   {
-    title: 'Create Simple Palindrome',
-    description:
-      'Creates a palindrome by repeating the text in reverse order, including the last character.',
-    sampleText: 'level',
-    sampleResult: 'levellevel',
+    title: t('createPalindrome.examples.1.title'),
+    description: t('createPalindrome.examples.1.description'),
+    sampleText: t('createPalindrome.examples.1.sampleText'),
+    sampleResult: t('createPalindrome.examples.1.sampleResult'),
     sampleOptions: {
       ...initialValues,
       lastChar: true
     }
   },
   {
-    title: 'Create Palindrome Without Last Character Duplication',
-    description:
-      'Creates a palindrome without repeating the last character in the reverse part.',
-    sampleText: 'radar',
-    sampleResult: 'radarada',
+    title: t('createPalindrome.examples.2.title'),
+    description: t('createPalindrome.examples.2.description'),
+    sampleText: t('createPalindrome.examples.2.sampleText'),
+    sampleResult: t('createPalindrome.examples.2.sampleResult'),
     sampleOptions: {
       ...initialValues,
       lastChar: false
     }
   },
   {
-    title: 'Multi-line Palindrome Creation',
-    description: 'Creates palindromes for each line independently.',
-    sampleText: 'mom\ndad\nwow',
-    sampleResult: 'mommom\ndaddad\nwowwow',
+    title: t('createPalindrome.examples.3.title'),
+    description: t('createPalindrome.examples.3.description'),
+    sampleText: t('createPalindrome.examples.3.sampleText'),
+    sampleResult: t('createPalindrome.examples.3.sampleResult'),
     sampleOptions: {
       ...initialValues,
       lastChar: true,
@@ -53,6 +55,8 @@ export default function CreatePalindrome({
   title,
   longDescription
 }: ToolComponentProps) {
+  const { t } = useTranslation('string');
+
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
 
@@ -69,20 +73,20 @@ export default function CreatePalindrome({
     updateField
   }) => [
     {
-      title: 'Palindrome options',
+      title: t('createPalindrome.controls.palindromeOptions'),
       component: [
         <CheckboxWithDesc
           key="lastChar"
           checked={values.lastChar}
-          title="Include last character"
-          description="Repeat the last character in the reversed part"
+          title={t('createPalindrome.controls.includeLast')}
+          description={t('createPalindrome.controls.includeLastDescription')}
           onChange={(val) => updateField('lastChar', val)}
         />,
         <CheckboxWithDesc
           key="multiLine"
           checked={values.multiLine}
-          title="Process multi-line text"
-          description="Create palindromes for each line independently"
+          title={t('createPalindrome.controls.multiLine')}
+          description={t('createPalindrome.controls.multiLineDescription')}
           onChange={(val) => updateField('multiLine', val)}
         />
       ]
@@ -98,16 +102,23 @@ export default function CreatePalindrome({
       input={input}
       setInput={setInput}
       inputComponent={
-        <ToolTextInput title={'Input text'} value={input} onChange={setInput} />
+        <ToolTextInput
+          title={t('createPalindrome.controls.inputTitle')}
+          value={input}
+          onChange={setInput}
+        />
       }
       resultComponent={
-        <ToolTextResult title={'Palindrome text'} value={result} />
+        <ToolTextResult
+          title={t('createPalindrome.controls.resultTitle')}
+          value={result}
+        />
       }
       toolInfo={{
-        title: 'What Is a String Palindrome Creator?',
+        title: t('createPalindrome.controls.infoTitle'),
         description: longDescription
       }}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
     />
   );
 }

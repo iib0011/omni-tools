@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import React, { useState } from 'react';
 import { Box } from '@mui/material';
 import ToolContent from '@components/ToolContent';
@@ -24,13 +25,14 @@ const initialValues: InitialValuesType = {
   multiLine: true
 };
 
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'string'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Rotate text to the right',
-    description:
-      'This example shows how to rotate text to the right by 2 positions.',
-    sampleText: 'abcdef',
-    sampleResult: 'efabcd',
+    title: t('rotate.examples.1.title'),
+    description: t('rotate.examples.1.description'),
+    sampleText: t('rotate.examples.1.sampleText'),
+    sampleResult: t('rotate.examples.1.sampleResult'),
     sampleOptions: {
       step: '2',
       direction: 'right',
@@ -38,11 +40,10 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
     }
   },
   {
-    title: 'Rotate text to the left',
-    description:
-      'This example shows how to rotate text to the left by 2 positions.',
-    sampleText: 'abcdef',
-    sampleResult: 'cdefab',
+    title: t('rotate.examples.2.title'),
+    description: t('rotate.examples.2.description'),
+    sampleText: t('rotate.examples.2.sampleText'),
+    sampleResult: t('rotate.examples.2.sampleResult'),
     sampleOptions: {
       step: '2',
       direction: 'left',
@@ -50,11 +51,10 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
     }
   },
   {
-    title: 'Rotate multi-line text',
-    description:
-      'This example shows how to rotate each line of a multi-line text.',
-    sampleText: 'abcdef\nghijkl',
-    sampleResult: 'fabcde\nlghijk',
+    title: t('rotate.examples.3.title'),
+    description: t('rotate.examples.3.description'),
+    sampleText: t('rotate.examples.3.sampleText'),
+    sampleResult: t('rotate.examples.3.sampleResult'),
     sampleOptions: {
       step: '1',
       direction: 'right',
@@ -129,7 +129,7 @@ export default function Rotate({ title }: ToolComponentProps) {
         title: t('rotate.toolInfo.title'),
         description: t('rotate.toolInfo.description')
       }}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
       input={input}
       setInput={setInput}
       compute={compute}

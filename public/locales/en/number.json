@@ -13,6 +13,28 @@
     "toolInfo": {
       "description": "An arithmetic sequence is a sequence of numbers where the difference between each consecutive term is constant. This constant difference is called the common difference. Given the first term (a₁) and the common difference (d), each term can be found by adding the common difference to the previous term.",
       "title": "What is an Arithmetic Sequence?"
+    },
+    "controls": {
+      "firstTermRequired": "First term is required",
+      "differenceRequired": "Common difference is required",
+      "minTerms": "Must generate at least 1 term",
+      "maxTerms": "Maximum 1000 terms allowed",
+      "termsRequired": "Number of terms is required",
+      "separatorRequired": "Separator is required"
+    },
+    "examples": {
+      "1": {
+        "title": "Basic Arithmetic Sequence",
+        "description": "Generate a sequence starting at 1, increasing by 2, for 5 terms"
+      },
+      "2": {
+        "title": "Negative Sequence",
+        "description": "Generate a decreasing sequence starting at 10"
+      },
+      "3": {
+        "title": "Decimal Sequence",
+        "description": "Generate a sequence with decimal numbers"
+      }
     }
   },
   "byteConverter": {
@@ -26,6 +48,24 @@
       "precision": "Number of decimal places to display in the converted output.",
       "title": "Conversion Options",
       "to": "Select the unit you want the input values to be converted into."
+    },
+    "examples": {
+      "1": {
+        "title": "Convert Gigabytes to Megabytes",
+        "description": "This example converts a list of storage values in Gigabytes (GB) into Megabytes (MB) using the SI system. Each line represents a different storage size. The output shows the same values converted to MB with the specified precision."
+      },
+      "2": {
+        "title": "Convert MiB to GiB (IEC System)",
+        "description": "This example converts values in Mebibytes (MiB) to Gibibytes (GiB) using the IEC binary system. Each line of input represents a different memory size, and the output shows the conversion rounded to 2 decimal places."
+      },
+      "3": {
+        "title": "Cross-System Conversion: GB to GiB",
+        "description": "This example demonstrates a cross-system conversion from SI units (GB) to IEC units (GiB). Since GB and GiB are slightly different, the output shows fractional values with high precision. This is useful when comparing storage reported by operating systems vs manufacturers."
+      },
+      "4": {
+        "title": "Convert Bytes to Bits",
+        "description": "This example converts values from Bytes (B) to Bits (b). Since 1 Byte = 8 Bits, each input value is multiplied by 8. The precision is set to 0 because the result is always an integer."
+      }
     }
   },
   "generate": {
@@ -60,6 +100,24 @@
     "toolInfo": {
       "description": "This tool converts numeric values into their written form. The output automatically follows your current app language, so no additional configuration is required. Enter one number per line to convert multiple values independently.",
       "title": "What Is a Number to Words Converter?"
+    },
+    "examples": {
+      "1": {
+        "title": "Spell Out a Large Number",
+        "description": "This example converts 1,234,567 into words. The output language matches your selected UI language automatically."
+      },
+      "2": {
+        "title": "Convert Decimal Numbers",
+        "description": "Decimal numbers are converted with the fractional part read after the decimal point word."
+      },
+      "3": {
+        "title": "Uppercase Output for Cheques",
+        "description": "Uppercase output is commonly required on bank cheques and legal documents to prevent alteration."
+      },
+      "4": {
+        "title": "Batch Convert a List of Numbers",
+        "description": "Each line is processed independently, preserving the line structure in the output."
+      }
     }
   },
   "ohmsLaw": {
@@ -71,7 +129,13 @@
   "randomNumberGenerator": {
     "description": "Generate random numbers within a specified range with customizable options.",
     "error": {
-      "generationFailed": "Failed to generate random numbers. Please check your input parameters."
+      "generationFailed": "Failed to generate random numbers. Please check your input parameters.",
+      "invalidNumbers": "Please enter valid numbers for min, max, and count",
+      "invalidRange": "Minimum value must be less than maximum value",
+      "minCount": "Count must be greater than 0",
+      "maxCount": "Count cannot exceed 10,000",
+      "rangeTooLarge": "Range cannot exceed 1,000,000",
+      "uniqueCount": "Count exceeds the number of unique values available in this range"
     },
     "info": {
       "description": "A random number generator creates unpredictable numbers within a specified range. This tool uses cryptographically secure random number generation to ensure truly random results. Useful for simulations, games, statistical sampling, and testing scenarios.",
@@ -118,7 +182,11 @@
   "randomPortGenerator": {
     "description": "Generate random network ports within specified ranges with customizable options.",
     "error": {
-      "generationFailed": "Failed to generate random ports. Please check your input parameters."
+      "generationFailed": "Failed to generate random ports. Please check your input parameters.",
+      "minCount": "Count must be greater than 0",
+      "maxCount": "Count cannot exceed 1,000",
+      "invalidRange": "Minimum port must be less than maximum port",
+      "invalidPorts": "Ports must be between 1 and 65535"
     },
     "info": {
       "description": "A random port generator creates unpredictable network port numbers within specified ranges. This tool follows IANA port number standards and includes identification of common services. Useful for development, testing, network configuration, and avoiding port conflicts.",
@@ -161,7 +229,25 @@
       "title": "Generated Random Ports"
     },
     "shortDescription": "Generate random network ports",
-    "title": "Random Port Generator"
+    "title": "Random Port Generator",
+    "ranges": {
+      "well-known": {
+        "name": "Well-Known Ports",
+        "description": "System ports (1-1023) - Reserved for common services like HTTP, HTTPS, SSH, etc."
+      },
+      "registered": {
+        "name": "Registered Ports",
+        "description": "User ports (1024-49151) - Available for applications and services"
+      },
+      "dynamic": {
+        "name": "Dynamic Ports",
+        "description": "Private ports (49152-65535) - Available for temporary or private use"
+      },
+      "custom": {
+        "name": "Custom Range",
+        "description": "Custom port range - Specify your own min and max values"
+      }
+    }
   },
   "slackline": {
     "description": "Calculates tension in a slackline",
@@ -212,6 +298,11 @@
     "toolInfo": {
       "description": "This is an online browser-based utility for calculating the sum of a bunch of numbers. You can enter the numbers separated by a comma, space, or any other character, including the line break. You can also simply paste a fragment of textual data that contains numerical values that you want to sum up and the utility will extract them and find their sum.",
       "title": "What Is a Number Sum Calculator?"
+    },
+    "examples": {
+      "2": {
+        "sampleText": "This year gardeners have planted 20 red maples, 35 sweetgum, 13 quaking aspen, and 7 white oaks in the central park of the city."
+      }
     }
   },
   "voltageDropInWire": {
@@ -219,5 +310,42 @@
     "longDescription": "This calculator helps determine the voltage drop and power loss in a two-conductor electrical cable. It takes into account the cable length, wire gauge (cross-sectional area), material resistivity, and current flow. The tool calculates the round-trip voltage drop, total resistance of the cable, and the power dissipated as heat. This is particularly useful for electrical engineers, electricians, and hobbyists when designing electrical systems to ensure voltage levels remain within acceptable limits at the load.",
     "shortDescription": "Calculate voltage drop and power loss in electrical cables based on length, material, and current",
     "title": "Round trip voltage drop in cable"
+  },
+  "genericCalc": {
+    "controls": {
+      "presets": "Presets",
+      "preset": "Preset",
+      "variables": "Variables",
+      "solveFor": "Solve for",
+      "extraOutputs": "Extra outputs"
+    },
+    "fields": {
+      "Voltage": "Voltage",
+      "Current": "Current",
+      "Resistance": "Resistance",
+      "Length": "Length",
+      "Weight": "Weight",
+      "Sag/Deflection": "Sag/Deflection",
+      "Tension": "Tension",
+      "Area": "Area",
+      "Radius": "Radius",
+      "Volume": "Volume",
+      "Diameter": "Diameter",
+      "Material": "Material",
+      "Wire Gauge": "Wire Gauge",
+      "Total Resistance": "Total Resistance",
+      "Total Power Dissipated": "Total Power Dissipated",
+      "Wire Area": "Wire Area",
+      "Resistivity": "Resistivity",
+      "Voltage Drop": "Voltage Drop"
+    },
+    "custom": "<custom>",
+    "copper": "Copper",
+    "aluminum": "Aluminum",
+    "chooseVariable": "Please select a solve for variable",
+    "noFormula": "No formula found",
+    "mathError": "Math fail",
+    "noSolution": "No solution found for this input",
+    "invalidPreset": "Preset \"{{preset}}\" is not valid for selection \"{{selection}}\""
   }
 }

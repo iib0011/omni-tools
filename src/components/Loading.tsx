@@ -1,8 +1,11 @@
+import { useTranslation } from 'react-i18next';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import './Loading.css';
 
 function Loading() {
+  const { t } = useTranslation('translation', { useSuspense: false });
+
   return (
     <Box
       sx={{
@@ -14,7 +17,9 @@ function Loading() {
         alignItems: 'center'
       }}
     >
-      <Typography color="primary">Loading</Typography>
+      <Typography color="primary">
+        {t('controls.loading', { defaultValue: '…' })}
+      </Typography>
       <Box
         id="spinner"
         sx={{

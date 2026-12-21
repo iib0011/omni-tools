@@ -37,22 +37,19 @@ export const extractTextFromImage = async (
   }
 };
 
-// Helper function to get available languages
-export const getAvailableLanguages = (): { value: string; label: string }[] => {
-  return [
-    { value: 'eng', label: 'English' },
-    { value: 'fra', label: 'French' },
-    { value: 'deu', label: 'German' },
-    { value: 'spa', label: 'Spanish' },
-    { value: 'ita', label: 'Italian' },
-    { value: 'por', label: 'Portuguese' },
-    { value: 'rus', label: 'Russian' },
-    { value: 'jpn', label: 'Japanese' },
-    { value: 'chi_sim', label: 'Chinese (Simplified)' },
-    { value: 'chi_tra', label: 'Chinese (Traditional)' },
-    { value: 'kor', label: 'Korean' },
-    { value: 'ara', label: 'Arabic' },
-    { value: 'ukr', label: 'Ukrainian' },
-    { value: 'ukr+eng', label: 'Ukrainian + English' }
-  ];
-};
+export const languageCodes = [
+  'eng',
+  'fra',
+  'deu',
+  'spa',
+  'ita',
+  'por',
+  'rus',
+  'jpn',
+  'chi_sim',
+  'chi_tra',
+  'kor',
+  'ara',
+  'ukr',
+  'ukr+eng'
+] as const;

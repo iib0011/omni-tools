@@ -1,0 +1,1004 @@
+{
+  "base64": {
+    "decode": "Base64 解碼",
+    "description": "使用 Base64 編碼或解碼文字。",
+    "encode": "Base64 編碼",
+    "inputTitle": "輸入資料",
+    "optionsTitle": "Base64 設定",
+    "resultTitle": "結果",
+    "shortDescription": "使用 Base64 編碼或解碼資料。",
+    "title": "Base64 編碼與解碼",
+    "toolInfo": {
+      "description": "Base64 使用 64 個基本字元將資料表示成 ASCII 字串。除了文字，也常用來將二進位資料轉成純文字，方便透過只能傳送文字的管道傳輸。",
+      "title": "什麼是 Base64？"
+    },
+    "examples": {
+      "1": {
+        "title": "將文字編碼為 Base64",
+        "description": "先將文字轉成 UTF-8 位元組，再以 Base64 表示。",
+        "sampleText": "你好，世界！",
+        "sampleResult": "5L2g5aW977yM5LiW55WM77yB"
+      },
+      "2": {
+        "title": "將 Base64 還原成文字",
+        "description": "解碼後，依 UTF-8 編碼讀取原文。",
+        "sampleText": "5L2g5aW977yM5LiW55WM77yB",
+        "sampleResult": "你好，世界！"
+      }
+    }
+  },
+  "censor": {
+    "description": "貼上文字，在設定中每行輸入一個要遮蔽的詞，例如敏感詞或機密用語。工具會找出這些詞，改用指定的內容取代。",
+    "shortDescription": "遮蔽指定詞語或換成其他文字。",
+    "title": "遮蔽敏感詞",
+    "controls": {
+      "wordsToCensor": "要遮住的詞語",
+      "wordsDescription": "輸入要隱藏的詞語，每行一個。",
+      "censorMode": "遮蔽方式",
+      "bySymbol": "以符號遮蔽",
+      "byWord": "以文字取代",
+      "modeDescription": "選擇要如何隱藏指定詞語。",
+      "symbolDescription": "輸入要用來遮蔽的符號或圖案。",
+      "maskEachLetter": "逐字遮蔽",
+      "maskEachDescription": "每個字元都換成一個遮蔽符號。",
+      "wordDescription": "用這段文字取代所有指定詞語。",
+      "inputTitle": "輸入文字",
+      "resultTitle": "遮蔽後的文字",
+      "defaultMask": "已遮蔽"
+    },
+    "examples": {
+      "1": {
+        "title": "遮住句子中的指定詞語",
+        "description": "將「機密」替換成笑臉符號，其他文字維持原樣。",
+        "sampleText": "這是一份機密文件，請勿轉寄機密資料。",
+        "sampleResult": "這是一份☺文件，請勿轉寄☺資料。",
+        "terms": "機密"
+      },
+      "2": {
+        "title": "一次遮住多個詞語",
+        "description": "每行輸入一個要遮住的詞，每個字都換成一個色塊。",
+        "sampleText": "請填寫姓名、電話和地址。",
+        "sampleResult": "請填寫██、██和██。",
+        "terms": "姓名\n電話\n地址"
+      },
+      "3": {
+        "title": "用代號取代姓名",
+        "description": "將句子中的姓名改成指定的代號。",
+        "sampleText": "這次任務由林小明負責。",
+        "sampleResult": "這次任務由特派員七號負責。",
+        "censorWord": "特派員七號",
+        "terms": "林小明"
+      }
+    }
+  },
+  "createPalindrome": {
+    "description": "輸入一段文字，工具會將它組成正著讀、倒著讀都一樣的迴文，可用來玩文字遊戲或設計對稱的文字圖案。",
+    "shortDescription": "產生正讀、倒讀都相同的文字",
+    "title": "產生迴文",
+    "controls": {
+      "palindromeOptions": "迴文設定",
+      "includeLast": "重複最後一個字元",
+      "includeLastDescription": "把原文倒過來接在後面，讓最後一個字元在中間出現兩次。",
+      "multiLine": "逐行處理",
+      "multiLineDescription": "分別為每一行建立迴文。",
+      "inputTitle": "輸入文字",
+      "resultTitle": "產生的迴文",
+      "infoTitle": "什麼是迴文產生器？"
+    },
+    "examples": {
+      "1": {
+        "title": "建立簡單的迴文",
+        "description": "在原文後面接上倒序的文字，正著讀、倒著讀都一樣。",
+        "sampleText": "春風",
+        "sampleResult": "春風風春"
+      },
+      "2": {
+        "title": "中間的字只保留一次",
+        "description": "把原文倒過來接在後面時，略過原文的最後一個字元。",
+        "sampleText": "上海自來水",
+        "sampleResult": "上海自來水來自海上"
+      },
+      "3": {
+        "title": "逐行建立迴文",
+        "description": "分別處理每一行，保留原本的換行位置。",
+        "sampleText": "春風\n夏雨\n秋月",
+        "sampleResult": "春風風春\n夏雨雨夏\n秋月月秋"
+      }
+    }
+  },
+  "emailExtractor": {
+    "description": "貼上文字，擷取其中所有電子郵件地址並整理成清單。",
+    "options": {
+      "title": "擷取設定",
+      "uniqueDesc": "相同的電子郵件地址只保留一筆",
+      "uniqueTitle": "移除重複項目"
+    },
+    "shortDescription": "從文字中擷取電子郵件地址",
+    "title": "擷取電子郵件地址",
+    "controls": {
+      "inputTitle": "輸入文字",
+      "resultTitle": "擷取的電子郵件地址"
+    },
+    "examples": {
+      "1": {
+        "title": "從內文擷取電子郵件地址",
+        "description": "找出聯絡資訊中的電子郵件地址，每行列出一筆。",
+        "sampleText": "操作問題請寄到 support@example.com，詢價請寄到 sales@example.org。",
+        "sampleResult": "support@example.com\nsales@example.org"
+      },
+      "2": {
+        "title": "移除重複的電子郵件地址",
+        "description": "同一個地址即使出現多次，也只列出一次。"
+      }
+    }
+  },
+  "extractSubstring": {
+    "description": "輸入文字並指定起點和終點，即可擷取兩者之間的字串，方便從長篇文字中取出需要的內容。",
+    "shortDescription": "擷取指定位置之間的文字",
+    "title": "擷取子字串",
+    "controls": {
+      "extractionOptions": "擷取設定",
+      "startPosition": "起始位置（從 1 開始）",
+      "length": "要擷取的字元數",
+      "multiLine": "逐行處理",
+      "multiLineDescription": "每行分別擷取。",
+      "reverse": "反轉結果",
+      "reverseDescription": "將擷取的字串倒序排列。",
+      "inputTitle": "輸入文字",
+      "resultTitle": "擷取的文字"
+    },
+    "examples": {
+      "1": {
+        "title": "擷取前五個字元",
+        "description": "從第 1 個字元開始，取出連續 5 個字元。",
+        "sampleText": "週末去爬山，記得帶水。",
+        "sampleResult": "週末去爬山"
+      },
+      "2": {
+        "title": "擷取句子中間的文字",
+        "description": "從第 11 個字元開始，取出連續 10 個字元。",
+        "sampleText": "今天我們搭火車出發前往台南參觀美術館展覽。",
+        "sampleResult": "往台南參觀美術館展覽"
+      },
+      "3": {
+        "title": "逐行擷取後反轉",
+        "description": "每行取出前 3 個字元，再分別倒序排列。",
+        "sampleText": "第一行文字\n第二行文字\n第三行文字",
+        "sampleResult": "行一第\n行二第\n行三第"
+      }
+    }
+  },
+  "hiddenCharacterDetector": {
+    "analysisOptions": "分析設定",
+    "category": "類別",
+    "description": "偵測隱藏的 Unicode 字元，特別是可能用來偽裝文字的由右至左覆寫字元。",
+    "foundChars": "找到 {{count}} 個隱藏字元",
+    "inputPlaceholder": "輸入要檢查的文字…",
+    "inputTitle": "待分析的文字",
+    "invisibleChar": "不可見字元",
+    "invisibleFound": "找到不可見字元",
+    "longDescription": "檢查文字中是否藏有不可見字元、零寬字元或其他可疑的 Unicode 序列，特別是會強制改變文字顯示方向的由右至左覆寫（RTL）字元。",
+    "noHiddenChars": "文字中未偵測到隱藏字元。",
+    "optionsDescription": "選擇要偵測哪些隱藏字元，以及如何顯示結果。",
+    "position": "位置",
+    "rtlAlert": "⚠️ 偵測到由右至左覆寫字元！文字中可能藏有惡意字元。",
+    "rtlFound": "找到由右至左覆寫字元",
+    "rtlOverride": "由右至左覆寫字元",
+    "rtlWarning": "警告！偵測到由右至左覆寫字元，可能有人藉此偽裝文字。",
+    "shortDescription": "找出文字中隱藏的 Unicode 字元",
+    "summary": "分析摘要",
+    "title": "隱藏字元偵測器",
+    "totalChars": "隱藏字元總數為 {{count}} 個",
+    "unicode": "Unicode",
+    "zeroWidthChar": "零寬字元",
+    "zeroWidthFound": "找到零寬字元",
+    "controls": {
+      "infoDescription": "找出隱藏的 Unicode 字元，尤其是可能改變文字顯示順序的由右至左覆寫字元。"
+    },
+    "error": "發生錯誤（{{error}}）",
+    "characters": {
+      "u202E": "由右至左覆寫",
+      "u202D": "由左至右覆寫",
+      "u202B": "由右至左嵌入",
+      "u202A": "由左至右嵌入",
+      "u200F": "由右至左標記",
+      "u200E": "由左至右標記",
+      "u200B": "零寬空格",
+      "u200C": "零寬不連接符",
+      "u200D": "零寬連接符",
+      "u2060": "單詞連接符",
+      "uFEFF": "零寬不換行空格",
+      "u00A0": "不換行空格",
+      "u2000": "半字寬空鉛",
+      "u2001": "全字寬空鉛",
+      "u2002": "半字寬空格",
+      "u2003": "全字寬空格",
+      "u2004": "三分之一字寬空格",
+      "u2005": "四分之一字寬空格",
+      "u2006": "六分之一字寬空格",
+      "u2007": "數字空格",
+      "u2008": "標點空格",
+      "u2009": "細空格",
+      "u200A": "極細空格"
+    },
+    "categories": {
+      "RTL Override": "文字方向控制字元",
+      "Invisible Character": "隱形字元",
+      "Control Character": "控制字元",
+      "Regular": "一般字元"
+    }
+  },
+  "join": {
+    "blankLinesAndTrailingSpaces": "空白行與行尾空白",
+    "deleteBlankDescription": "刪除不含文字的行。",
+    "deleteBlankTitle": "刪除空白行",
+    "deleteTrailingDescription": "移除每行末尾的空格和定位字元。",
+    "deleteTrailingTitle": "刪除行尾空白",
+    "description": "使用自訂分隔符號串接多段文字。",
+    "inputTitle": "文字片段",
+    "joinCharacterDescription": "用來串接各段文字的符號，預設為空格。",
+    "joinCharacterPlaceholder": "串接字元",
+    "resultTitle": "合併後的文字",
+    "shortDescription": "用指定的分隔符號合併文字",
+    "textMergedOptions": "文字合併設定",
+    "title": "合併文字",
+    "toolInfo": {
+      "description": "每行輸入一段文字，選擇要插在各段之間的字元，就能將多行合併成一段。也可略過空白行，並移除每行末尾的空格和定位字元。",
+      "title": "如何合併文字？"
+    },
+    "examples": {
+      "1": {
+        "title": "合併待辦事項",
+        "description": "先清除空白行和行尾空白，再用指定文字串起各項工作。",
+        "sampleText": "打掃房間  \n\n買菜\n餵貓\n準備晚餐",
+        "sampleResult": "打掃房間、買菜、餵貓、準備晚餐",
+        "joinCharacter": "、"
+      },
+      "2": {
+        "title": "用逗號連接清單",
+        "description": "將每行一個的項目合併成一行，項目之間以逗號分隔。",
+        "sampleText": "電腦\n記憶體\n處理器\n滑鼠\n鍵盤",
+        "sampleResult": "電腦,記憶體,處理器,滑鼠,鍵盤"
+      },
+      "3": {
+        "title": "將直排文字改成橫排",
+        "description": "移除換行，直接將各行的字元連在一起。",
+        "sampleText": "今\n天\n天\n氣\n真\n好",
+        "sampleResult": "今天天氣真好"
+      }
+    }
+  },
+  "palindrome": {
+    "description": "檢查文字正讀和倒讀是否相同。支援多種分隔符號，也能檢查由多個詞構成的迴文。",
+    "shortDescription": "檢查文字正讀和倒讀是否相同",
+    "title": "檢查迴文",
+    "controls": {
+      "splitSymbol": "用字元分割",
+      "symbolDescription": "以指定字元分割文字，逐段判斷是否為迴文。",
+      "splitRegex": "用正規表示式分割",
+      "regexDescription": "用正規表示式分割文字，逐段判斷是否為迴文。",
+      "splitOptions": "分割設定",
+      "resultTitle": "迴文判斷結果"
+    },
+    "examples": {
+      "1": {
+        "title": "逐行判斷迴文",
+        "description": "逐行比對正序和倒序的文字，相同會得到 true，不同則得到 false。",
+        "sampleText": "人人 山外山 天空 好好"
+      },
+      "2": {
+        "title": "檢查逗號分隔的詞語",
+        "description": "先以逗號拆開，再分別判斷每個詞是不是迴文。",
+        "sampleText": "人人,山外山,日月日,天空",
+        "sampleResult": "true,true,true,false"
+      },
+      "3": {
+        "title": "用正規表示式分隔詞語",
+        "description": "同時辨識冒號、分號和垂直線，再逐一判斷迴文。",
+        "sampleText": "人人:山外山;日月日|天空",
+        "sampleResult": "true[:|;]|\\|true[:|;]|\\|true[:|;]|\\|false"
+      }
+    }
+  },
+  "passwordGenerator": {
+    "avoidAmbiguous": "排除容易混淆的字元（i、I、l、0、O）",
+    "description": "自訂密碼長度和字元種類，產生隨機密碼。可選用大小寫字母、數字和特殊字元，也能排除容易看錯的字元。",
+    "includeLowercase": "包含小寫字母（a-z）",
+    "includeNumbers": "包含數字（0-9）",
+    "includeSymbols": "包含特殊字元",
+    "includeUppercase": "包含大寫字母（A-Z）",
+    "lengthDesc": "密碼長度（4 至 256 個字元）",
+    "lengthPlaceholder": "例如 12",
+    "optionsTitle": "密碼設定",
+    "resultTitle": "產生的密碼",
+    "shortDescription": "依自訂條件產生隨機密碼",
+    "title": "密碼產生器",
+    "toolInfo": {
+      "description": "設定密碼長度和要包含的字元種類，為帳號或應用程式產生隨機密碼。若需要手動輸入，可排除外觀相似的字元。",
+      "title": "關於密碼產生器"
+    },
+    "examples": {
+      "1": {
+        "title": "產生 12 個字元的密碼",
+        "description": "混用大小寫字母、數字和符號，每次產生的密碼都不同。"
+      },
+      "2": {
+        "title": "產生 8 個字元的密碼",
+        "description": "只使用大小寫字母和數字。"
+      },
+      "3": {
+        "title": "排除容易混淆的字元",
+        "description": "略過外形相近的字母和數字，方便辨識和抄寫。"
+      }
+    }
+  },
+  "quote": {
+    "allowDoubleQuotation": "允許重複加上引號",
+    "description": "在文字前後加上自訂引號。",
+    "inputTitle": "輸入文字",
+    "leftQuoteDescription": "左引號字元",
+    "processAsMultiLine": "逐行處理",
+    "quoteEmptyLines": "空白行也加上引號",
+    "quoteOptions": "引號設定",
+    "resultTitle": "加上引號的文字",
+    "rightQuoteDescription": "右引號字元",
+    "shortDescription": "為文字加上不同樣式的引號",
+    "title": "文字加引號",
+    "toolInfo": {
+      "description": "選擇文字左右兩側的引號，設定是否逐行處理，以及是否在空白行加上引號，方便整理程式碼或調整資料格式。",
+      "title": "文字加引號"
+    },
+    "examples": {
+      "1": {
+        "title": "加上雙引號",
+        "description": "用一對雙引號括住整段文字。",
+        "sampleText": "你好，世界",
+        "sampleResult": "\"你好，世界\""
+      },
+      "2": {
+        "title": "每行加上單引號",
+        "description": "逐行加上單引號，保留原有的換行位置。",
+        "sampleText": "早安\n晚安",
+        "sampleResult": "'早安'\n'晚安'"
+      },
+      "3": {
+        "title": "自訂左右引號",
+        "description": "在文字兩側分別加上指定的起始和結束符號。",
+        "sampleText": "你好，世界",
+        "sampleResult": "<<你好，世界>>"
+      }
+    }
+  },
+  "randomizeCase": {
+    "description": "將文字中的字母隨機轉成大寫或小寫，可用來製作文字效果或測試程式是否區分大小寫。",
+    "shortDescription": "隨機變換文字中的字母大小寫",
+    "title": "隨機切換大小寫",
+    "controls": {
+      "resultTitle": "隨機變換大小寫後的文字"
+    },
+    "examples": {
+      "1": {
+        "title": "隨機變換字母大小寫",
+        "description": "隨機決定每個英文字母的大小寫，保留空格和標點。",
+        "sampleText": "早安，Taipei！",
+        "sampleResult": "早安，tAiPeI！"
+      },
+      "2": {
+        "title": "變換程式碼的大小寫",
+        "description": "以程式碼示範字母變化。轉換後的識別字可能與原本不同。"
+      },
+      "3": {
+        "title": "變換英文引句的大小寫",
+        "description": "每次執行時，英文字母的大小寫可能不同，中文翻譯保持不變。",
+        "sampleText": "To be or not to be（生存或毀滅）",
+        "sampleResult": "tO Be oR NoT To Be（生存或毀滅）"
+      }
+    }
+  },
+  "removeDuplicateLines": {
+    "description": "貼上多行文字，內容相同的行只會保留一行。",
+    "shortDescription": "刪除文字中重複的行",
+    "title": "移除重複行",
+    "controls": {
+      "removeAll": "移除所有重複行",
+      "removeAllDescription": "內容相同的行只保留第一次出現的那一行。",
+      "removeConsecutive": "移除連續重複行",
+      "removeConsecutiveDescription": "只有相鄰且內容相同的行才合併為一行。",
+      "uniqueOnly": "只保留出現一次的行",
+      "uniqueOnlyDescription": "內容只要出現超過一次，所有相同的行都會移除。",
+      "preserveEmpty": "保留所有空白行",
+      "preserveEmptyDescription": "輸出時保留所有空白行。",
+      "filterEmpty": "一併比對空白行",
+      "filterEmptyDescription": "將空白行視為一般文字行，一併判斷是否重複。",
+      "deleteEmpty": "刪除所有空白行",
+      "deleteEmptyDescription": "比對前先移除所有空白行。",
+      "resultTitle": "移除重複行後的文字",
+      "operationMode": "處理方式",
+      "whitespace": "空白行、定位字元與空格",
+      "trim": "清除每行前後的空白",
+      "trimDescription": "比對前先移除行首和行尾的空格及定位字元。",
+      "sortOptions": "排序設定",
+      "sort": "排序輸出結果",
+      "sortDescription": "移除重複行後，將剩下的行依序排列。"
+    },
+    "examples": {
+      "1": {
+        "title": "清除購物清單中的重複項目",
+        "description": "每個品項只保留第一次出現的那一行。",
+        "sampleText": "蘋果\n香蕉\n牛奶\n雞蛋\n麵包\n牛奶\n蘋果\n起司",
+        "sampleResult": "蘋果\n香蕉\n牛奶\n雞蛋\n麵包\n起司"
+      },
+      "2": {
+        "title": "合併連續重複的紀錄",
+        "description": "只移除相鄰且相同的紀錄，隔行再出現的內容會保留。",
+        "sampleText": "程式啟動\n連線逾時\n連線逾時\n重新連線\n連線逾時",
+        "sampleResult": "程式啟動\n連線逾時\n重新連線\n連線逾時"
+      },
+      "3": {
+        "title": "只保留出現一次的項目",
+        "description": "凡是出現超過一次的顏色，一律從清單中移除。",
+        "sampleText": "紅\n藍\n綠\n藍\n黃\n紫\n紅\n橙",
+        "sampleResult": "綠\n黃\n紫\n橙"
+      },
+      "4": {
+        "title": "去除重複項目後排序",
+        "description": "先移除重複的水果名稱，再將剩下的項目排序。",
+        "sampleText": "蘋果\n香蕉\n櫻桃\n蘋果\n香蕉\n火龍果\n接骨木莓",
+        "sampleResult": "接骨木莓\n櫻桃\n火龍果\n蘋果\n香蕉"
+      }
+    }
+  },
+  "repeat": {
+    "delimiterDescription": "每次重複之間的分隔符號。",
+    "delimiterPlaceholder": "分隔符號",
+    "description": "重複指定的文字，並在每段之間加上自訂分隔符號。",
+    "inputTitle": "輸入文字",
+    "numberPlaceholder": "次數",
+    "repeatAmountDescription": "文字要重複的次數。",
+    "repetitionsDelimiter": "重複段落分隔符號",
+    "resultTitle": "重複後的文字",
+    "shortDescription": "將文字重複指定的次數",
+    "textRepetitions": "重複設定",
+    "title": "重複文字",
+    "toolInfo": {
+      "description": "指定文字要重複幾次，也可以在每次重複之間插入分隔符號。",
+      "title": "重複文字"
+    },
+    "examples": {
+      "1": {
+        "title": "重複五次",
+        "description": "將同一個詞重複五次。",
+        "sampleText": "你好！",
+        "sampleResult": "你好！你好！你好！你好！你好！"
+      },
+      "2": {
+        "title": "用逗號連接重複的短句",
+        "description": "重複三次，每兩句之間加上逗號和空格。",
+        "sampleText": "做得好",
+        "sampleResult": "做得好, 做得好, 做得好"
+      },
+      "3": {
+        "title": "用空格分隔重複的數字",
+        "description": "將同一個數字重複多次，每次之間留一個空格。"
+      }
+    }
+  },
+  "reverse": {
+    "description": "逐字反轉輸入的文字，保留空白和特殊字元，可用來檢查迴文或排列文字圖案。",
+    "inputTitle": "要反轉的文字",
+    "processMultiLine": "逐行處理",
+    "processMultiLineDescription": "分別反轉每一行的文字",
+    "resultTitle": "反轉後的文字",
+    "reversalOptions": "反轉設定",
+    "shortDescription": "逐字反轉文字",
+    "skipEmptyLines": "略過空白行",
+    "skipEmptyLinesDescription": "輸出時移除空白行",
+    "title": "反轉文字",
+    "trimWhitespace": "去除頭尾空白",
+    "trimWhitespaceDescription": "移除每行開頭和結尾的空白字元",
+    "examples": {
+      "1": {
+        "title": "反轉整段文字",
+        "description": "將最後一個字元移到最前面，依此類推。",
+        "sampleText": "你好，世界",
+        "sampleResult": "界世，好你"
+      },
+      "2": {
+        "title": "逐行反轉",
+        "description": "分別反轉每一行的內容，保留各行順序。",
+        "sampleText": "第一行\n第二行\n第三行",
+        "sampleResult": "行一第\n行二第\n行三第"
+      },
+      "3": {
+        "title": "清除空白再反轉",
+        "description": "去掉行首和行尾的空白，略過空白行，再把各行文字倒過來排列。",
+        "sampleText": "  清除空白  \n\n略過空行",
+        "sampleResult": "白空除清\n行空過略"
+      }
+    }
+  },
+  "rot13": {
+    "description": "使用 ROT13 編碼或解碼文字。",
+    "inputTitle": "輸入文字",
+    "resultTitle": "ROT13 轉換結果",
+    "shortDescription": "使用 ROT13 編碼或解碼文字。",
+    "title": "ROT13 編碼與解碼",
+    "toolInfo": {
+      "description": "ROT13 是凱撒密碼的一種，會將每個英文字母換成字母表中往後數第 13 個字母，超過 Z 就從 A 接著數。英文字母共有 26 個，因此連續轉換兩次就會還原原文。",
+      "title": "什麼是 ROT13？"
+    },
+    "examples": {
+      "1": {
+        "title": "用 ROT13 轉換英文訊息",
+        "description": "每個英文字母往後移 13 位，超過字母表末尾時從頭接續。",
+        "sampleText": "你好，World！",
+        "sampleResult": "你好，Jbeyq！"
+      },
+      "2": {
+        "title": "還原 ROT13 訊息",
+        "description": "對轉換後的文字再執行一次相同操作，即可還原原文。",
+        "sampleText": "你好，Jbeyq！",
+        "sampleResult": "你好，World！"
+      }
+    }
+  },
+  "rotate": {
+    "description": "將文字中的字元輪移指定位數。",
+    "inputTitle": "輸入文字",
+    "processAsMultiLine": "逐行處理（每行分別移位）",
+    "resultTitle": "移位後的文字",
+    "rotateLeft": "向左移",
+    "rotateRight": "向右移",
+    "rotationOptions": "移位設定",
+    "shortDescription": "依指定位數移動文字中的字元。",
+    "stepDescription": "移動位數",
+    "title": "文字輪移",
+    "toolInfo": {
+      "description": "將字串向左或向右移動指定位數，超出的一端會接到另一端。多行文字也能逐行處理，適合調整字元順序或產生重複圖案。",
+      "title": "字串輪移"
+    },
+    "examples": {
+      "1": {
+        "title": "向右輪移兩個字元",
+        "description": "將末尾兩個字元移到開頭，其餘字元依序右移。",
+        "sampleText": "一二三四五六",
+        "sampleResult": "五六一二三四"
+      },
+      "2": {
+        "title": "向左輪移兩個字元",
+        "description": "將開頭兩個字元移到末尾，其餘字元依序左移。",
+        "sampleText": "一二三四五六",
+        "sampleResult": "三四五六一二"
+      },
+      "3": {
+        "title": "逐行輪移",
+        "description": "把每行最後一個字元移到該行最前面。",
+        "sampleText": "一二三四五六\n春夏秋冬",
+        "sampleResult": "六一二三四五\n冬春夏秋"
+      }
+    }
+  },
+  "slugGenerator": {
+    "description": "將文字轉成適合放在網址中的代稱。",
+    "inputTitle": "輸入文字",
+    "longDescription": "將文章標題、商品名稱或網頁標題轉成容易閱讀的網址代稱（slug）。會處理空格、特殊字元和重音字母，支援一次轉換多行文字。",
+    "options": {
+      "caseDescription": "保留原本的大小寫，不統一改成小寫",
+      "caseLabel": "區分大小寫",
+      "title": "網址代稱設定"
+    },
+    "resultTitle": "網址代稱",
+    "shortDescription": "將文字轉成適合網址使用的代稱。",
+    "title": "網址代稱產生器",
+    "examples": {
+      "1": {
+        "title": "產生小寫網址代稱",
+        "description": "以「台北一日遊」的英文標題為例，將字母轉成小寫，再以連字號串接。",
+        "sampleText": "Taipei Day Trip!",
+        "sampleResult": "taipei-day-trip"
+      },
+      "2": {
+        "title": "保留網址代稱的大小寫",
+        "description": "以「台北一日遊」的英文標題為例，移除標點並保留原本的大小寫。",
+        "sampleText": "Taipei Day Trip!",
+        "sampleResult": "Taipei-Day-Trip"
+      },
+      "3": {
+        "title": "每行產生一個網址代稱",
+        "description": "將「台北一日遊」和「日月潭」的英文標題分行輸入，各自產生一段網址代稱。",
+        "sampleText": "Taipei Day Trip!\nSun Moon Lake",
+        "sampleResult": "Taipei-Day-Trip\nSun-Moon-Lake"
+      }
+    }
+  },
+  "split": {
+    "charAfterChunkDescription": "每段結尾的字元",
+    "charBeforeChunkDescription": "每段開頭的字元",
+    "chunksDescription": "要分成幾個等長的段落。",
+    "chunksTitle": "指定段數",
+    "description": "輸入文字並指定分隔符號，即可將長篇文字拆成多段，方便整理資料或擷取需要的部分。",
+    "lengthDescription": "每段要包含的字元數。",
+    "lengthTitle": "依長度分割",
+    "outputSeparatorDescription": "各段之間要插入的字元，預設為換行（\\n）。",
+    "outputSeparatorOptions": "輸出分隔符號設定",
+    "regexDescription": "用來分割文字的正規表示式，預設依連續空格分割。",
+    "regexTitle": "用正規表示式分割",
+    "resultTitle": "分割結果",
+    "shortDescription": "用分隔符號將文字拆成多段",
+    "splitSeparatorOptions": "分割方式設定",
+    "symbolDescription": "用來分割文字的字元，預設為空格。",
+    "symbolTitle": "用符號分割",
+    "title": "分割文字",
+    "examples": {
+      "1": {
+        "title": "拆開德文數字對照表",
+        "description": "以逗號分割清單，讓每個數字和對應的德文寫法各佔一行。"
+      },
+      "2": {
+        "title": "用正規表示式擷取英文單字",
+        "description": "將英文字母以外的連續字元視為分隔符號，留下各個單字。"
+      },
+      "3": {
+        "title": "以三個點連接各段",
+        "description": "先用空格拆開文字，再用三個半形句點串接。",
+        "sampleText": "春 夏 秋 冬",
+        "sampleResult": "春...夏...秋...冬"
+      }
+    }
+  },
+  "statistic": {
+    "characterFrequencyAnalysis": "字元頻率分析",
+    "characterFrequencyAnalysisDescription": "統計每個字元在文字中出現的次數",
+    "delimitersOptions": "分隔符號設定",
+    "description": "分析文字，列出各項統計結果。",
+    "includeEmptyLines": "計入空白行",
+    "includeEmptyLinesDescription": "計算行數時包含空白行",
+    "inputTitle": "輸入文字",
+    "resultTitle": "文字統計",
+    "sentenceDelimitersDescription": "輸入用來分隔句子的標點符號，多個符號請用半形逗號隔開。留空則使用預設值。",
+    "sentenceDelimitersPlaceholder": "例如 。,！,？,…",
+    "shortDescription": "統計文字中的字元、單字與行數",
+    "statisticsOptions": "統計設定",
+    "title": "文字統計",
+    "toolInfo": {
+      "description": "統計字元數、單字數與行數，並分析每個字元和單字出現的頻率。",
+      "title": "「{{title}}」有什麼用途？"
+    },
+    "wordDelimitersDescription": "輸入用來計算單字數的正規表示式。留空則使用預設值。",
+    "wordDelimitersPlaceholder": "例如 \\s.,;:!?\"«»()…",
+    "wordFrequencyAnalysis": "詞頻分析",
+    "wordFrequencyAnalysisDescription": "統計每個單字在文字中出現的次數",
+    "examples": {
+      "1": {
+        "title": "統計文字長度和段落數",
+        "description": "統計字元、詞語、行、句子和段落的數量。",
+        "sampleText": "長頸鹿的脖子很長。"
+      },
+      "2": {
+        "title": "統計各字元的出現次數",
+        "description": "除了基本統計，也列出各個字元出現的次數和比例。",
+        "sampleText": "春風 春雨"
+      },
+      "3": {
+        "title": "同時統計字元和詞頻",
+        "description": "依指定的分隔符號區分詞語，分別列出詞語和字元的使用頻率。",
+        "sampleText": "春風 春雨 春風"
+      }
+    },
+    "labels": {
+      "TextStatistics": "文字統計",
+      "Characters": "字元數",
+      "Words": "詞數",
+      "Lines": "行數",
+      "Sentences": "句數",
+      "Paragraphs": "段落數",
+      "CharactersFrequency": "字元頻率",
+      "WordsFrequency": "詞頻"
+    }
+  },
+  "tableTextConverter": {
+    "title": "表格文字轉換器",
+    "description": "在 Markdown、CSV、TSV、HTML、MySQL 查詢結果和 JSON 等表格格式之間轉換。",
+    "shortDescription": "將表格轉成 Markdown、CSV、HTML、MySQL 或 JSON 格式",
+    "longDescription": "貼上 Markdown 表格、CSV、TSV、HTML 表格、MySQL 命令列查詢結果或 JSON 陣列，選擇輸出格式即可轉換。輸入格式可自動偵測。例如可將查詢結果轉成文件用的 Markdown 表格，或將網頁表格轉成試算表可用的 CSV。",
+    "inputTitle": "輸入表格",
+    "resultTitle": "轉換後的表格",
+    "options": "轉換選項",
+    "inputFormat": "輸入格式",
+    "outputFormat": "輸出格式",
+    "autoDetect": "自動偵測輸入格式（建議）",
+    "error": "錯誤",
+    "examples": {
+      "1": {
+        "title": "將 Markdown 表格轉成 CSV",
+        "description": "移除表格的垂直線和標題分隔線，以逗號分隔各欄。",
+        "sampleText": "| 姓名  | 年齡 | 城市     |\n| ----- | --- | -------- |\n| 小明  | 30  | 紐約 |\n| 小美 | 25  | 倫敦   |",
+        "sampleResult": "姓名,年齡,城市\n小明,30,紐約\n小美,25,倫敦"
+      },
+      "2": {
+        "title": "將網頁表格轉成 Markdown",
+        "description": "讀取表格標籤中的品名和價格，轉成純文字表格。",
+        "sampleText": "<table>\n  <tr><th>產品</th><th>價格</th></tr>\n  <tr><td>蘋果</td><td>1.99</td></tr>\n  <tr><td>香蕉</td><td>0.99</td></tr>\n</table>",
+        "sampleResult": "| 產品 | 價格 |\n| --- | --- |\n| 蘋果 | 1.99 |\n| 香蕉 | 0.99 |"
+      },
+      "3": {
+        "title": "將 MySQL 查詢結果轉成 Markdown",
+        "description": "保留欄名和資料，將查詢結果的框線改成 Markdown 表格格式。",
+        "sampleText": "+----+-------+\n| 編號 | 姓名  |\n+----+-------+\n| 1  | 小明  |\n| 2  | 小美 |\n+----+-------+",
+        "sampleResult": "| 編號 | 姓名 |\n| --- | --- |\n| 1 | 小明 |\n| 2 | 小美 |"
+      }
+    }
+  },
+  "textCompare": {
+    "description": "比對兩段文字，標出新增、刪除和修改的內容。",
+    "inputTitle": "輸入文字",
+    "longDescription": "比對兩個版本的文字，標出新增、刪除及修改之處，方便校稿和追蹤變更。可逐字元或以單字為單位比對。",
+    "options": {
+      "charLevel": "逐字元",
+      "levelDesc": "選擇比對的精細程度。以單字為單位會標出整個詞，逐字元則可看出個別字元的變動。",
+      "title": "比對設定",
+      "wordLevel": "逐字詞"
+    },
+    "resultTitle": "標示差異",
+    "shortDescription": "比對兩段文字，找出不同之處",
+    "title": "文字比對"
+  },
+  "textReplacer": {
+    "description": "將符合條件的文字換成新內容。",
+    "findPatternInText": "尋找指定文字",
+    "findPatternUsingRegexp": "用正規表示式尋找",
+    "inputTitle": "要取代的文字",
+    "newTextPlaceholder": "新文字",
+    "regexpDescription": "輸入要比對的正規表示式。",
+    "replacePatternDescription": "輸入要用來取代的內容。",
+    "replaceText": "取代文字",
+    "resultTitle": "取代後的文字",
+    "searchPatternDescription": "輸入要尋找及取代的文字。",
+    "searchText": "搜尋文字",
+    "shortDescription": "將指定文字換成新內容",
+    "title": "文字取代工具",
+    "toolInfo": {
+      "description": "貼上原文，輸入要尋找的文字和新的內容，即可在瀏覽器中檢視取代後的結果。",
+      "title": "文字取代工具"
+    },
+    "examples": {
+      "1": {
+        "title": "替換指定詞語",
+        "description": "找出句子中所有符合的詞，換成指定文字。",
+        "sampleText": "今天好，明天也好。",
+        "sampleResult": "今天棒，明天也棒。",
+        "searchValue": "好",
+        "replaceValue": "棒"
+      },
+      "2": {
+        "title": "替換所有數字",
+        "description": "用正規表示式找出連續數字，逐一換成星號。",
+        "sampleText": "原價 100 元，折扣 20%。",
+        "sampleResult": "原價 * 元，折扣 *%。"
+      },
+      "3": {
+        "title": "替換所有日期",
+        "description": "找出年、月、日以連字號分隔的日期，統一換成指定文字。",
+        "sampleText": "活動日期為 2025-03-10，報名截止日為 2025-03-01。",
+        "sampleResult": "活動日期為 日期，報名截止日為 日期。",
+        "replaceValue": "日期"
+      }
+    }
+  },
+  "toMorse": {
+    "dashSymbolDescription": "摩斯電碼中代表長音的符號。",
+    "description": "將文字轉成摩斯電碼。",
+    "dotSymbolDescription": "摩斯電碼中代表短音的符號。",
+    "longSignal": "長音",
+    "resultTitle": "摩斯電碼",
+    "shortDescription": "將文字編成摩斯電碼",
+    "shortSignal": "短音",
+    "title": "文字轉摩斯電碼"
+  },
+  "truncate": {
+    "addTruncationIndicator": "加入省略標記",
+    "charactersPlaceholder": "字元數",
+    "description": "將文字縮短至指定長度。",
+    "indicatorDescription": "加在文字結尾或開頭的字元，也會計入總長度。",
+    "inputTitle": "輸入文字",
+    "leftSideDescription": "從文字開頭移除字元。",
+    "leftSideTruncation": "從左側截短",
+    "lengthAndLines": "長度與行數",
+    "lineByLineDescription": "每行分別截短。",
+    "lineByLineTruncating": "逐行截短",
+    "maxLengthDescription": "文字要保留的字元數。",
+    "numberPlaceholder": "字元數",
+    "resultTitle": "截短後的文字",
+    "rightSideDescription": "從文字結尾移除字元。",
+    "rightSideTruncation": "從右側截短",
+    "shortDescription": "將文字截短至指定長度",
+    "suffixAndAffix": "前後附加文字",
+    "title": "截短文字",
+    "toolInfo": {
+      "description": "貼上文字後，結果區會自動顯示截短後的內容。",
+      "title": "截短文字"
+    },
+    "truncationSide": "截短方向",
+    "examples": {
+      "1": {
+        "title": "從右側截短",
+        "description": "保留開頭的文字，在末尾加上省略記號。",
+        "sampleText": "週末我們從台北搭火車到花蓮，沿著海岸線旅行，途中經過好幾座隧道，窗外不時可以看見太平洋，傍晚才到達目的地。",
+        "sampleResult": "週末我們從台北搭火車到花蓮，沿著海..."
+      },
+      "2": {
+        "title": "從左側截短",
+        "description": "保留結尾的文字，在開頭加上省略記號。",
+        "sampleText": "週末我們從台北搭火車到花蓮，沿著海岸線旅行，途中經過好幾座隧道，窗外不時可以看見太平洋，傍晚才到達目的地。",
+        "sampleResult": "...海岸線旅行，途中經過好幾座隧道，窗外不時可以看見太平洋，傍晚才到達目的地。"
+      },
+      "3": {
+        "title": "逐行截短",
+        "description": "分別限制每一行的長度，在各行末尾加上省略記號。",
+        "sampleText": "週末我們從台北搭火車到花蓮，沿著海岸線旅行，途中經過好幾座隧道，窗外不時可以看見太平洋，傍晚才到達目的地。\n隔天一早，我們到海邊看日出，吃過早餐後租了幾輛腳踏車，沿著河堤慢慢騎回市區，還在回程買了幾盒麻糬當伴手禮。",
+        "sampleResult": "週末我們從台北搭火車到花蓮，沿著海岸線旅行，途中經過好幾座隧道，窗外不時可以看見太平洋，傍晚才...\n隔天一早，我們到海邊看日出，吃過早餐後租了幾輛腳踏車，沿著河堤慢慢騎回市區，還在回程買了幾盒麻..."
+      }
+    }
+  },
+  "unicode": {
+    "caseOptionsTitle": "大小寫設定",
+    "decode": "解碼",
+    "description": "將文字轉成 Unicode 跳脫序列，或還原成可讀的文字。",
+    "encode": "編碼",
+    "inputTitle": "輸入",
+    "optionsTitle": "模式",
+    "resultTitle": "處理結果",
+    "shortDescription": "使用 Unicode 跳脫序列編碼或解碼文字。",
+    "title": "Unicode 編碼與解碼",
+    "toolInfo": {
+      "description": "將純文字轉成 Unicode 跳脫序列（例如 \\uXXXX），或將跳脫序列還原成一般文字。編碼時可選擇十六進位數字中的字母要用大寫還是小寫。",
+      "title": "Unicode 編碼與解碼"
+    },
+    "uppercase": "十六進位字母大寫",
+    "examples": {
+      "1": {
+        "title": "轉成 Unicode 跳脫序列",
+        "description": "將每個字元轉成以反斜線和 u 開頭的十六進位表示法。",
+        "sampleText": "你好！",
+        "sampleResult": "\\u4f60\\u597d\\uff01"
+      },
+      "2": {
+        "title": "用大寫字母表示十六進位數字",
+        "description": "將跳脫序列中的 a 到 f 改用大寫表示。",
+        "sampleText": "你好！",
+        "sampleResult": "\\u4F60\\u597D\\uFF01"
+      },
+      "3": {
+        "title": "還原 Unicode 跳脫序列",
+        "description": "將各組十六進位數字還原成原本的字元。",
+        "sampleText": "\\u4f60\\u597d\\uff01",
+        "sampleResult": "你好！"
+      }
+    }
+  },
+  "uppercase": {
+    "description": "將文字中的字母轉成大寫。",
+    "inputTitle": "輸入文字",
+    "resultTitle": "大寫文字",
+    "shortDescription": "將字母轉成大寫",
+    "title": "轉成大寫",
+    "examples": {
+      "1": {
+        "title": "將中英文混排的句子轉成大寫",
+        "description": "將英文字母轉成大寫，中文、空格和標點都不變。",
+        "sampleText": "歡迎來到 Taipei City！",
+        "sampleResult": "歡迎來到 TAIPEI CITY！"
+      },
+      "2": {
+        "title": "將程式碼中的字母轉成大寫",
+        "description": "連同識別字與引號內的文字一起轉換，僅用來示範文字處理。"
+      },
+      "3": {
+        "title": "統一大小寫混雜的文字",
+        "description": "保留原有大寫字母，將其餘小寫字母轉成大寫。",
+        "sampleText": "產品編號 TwAbC-123",
+        "sampleResult": "產品編號 TWABC-123"
+      }
+    }
+  },
+  "urlDecode": {
+    "inputTitle": "輸入要解碼的字串",
+    "resultTitle": "解碼後的字串",
+    "toolInfo": {
+      "description": "輸入字串後會自動進行網址解碼。",
+      "longDescription": "將經過百分比編碼的網址字串還原成可讀的文字。百分比符號後的兩碼是十六進位數字，例如 %20 代表空格、%3a 代表冒號、%2f 代表斜線、%3f 代表問號。",
+      "shortDescription": "將網址編碼還原成文字。",
+      "title": "網址解碼"
+    },
+    "examples": {
+      "1": {
+        "title": "還原網址",
+        "description": "將百分比編碼的冒號和斜線還原成網址中的符號。"
+      },
+      "2": {
+        "title": "還原整段編碼文字",
+        "description": "依序解碼每個位元組，還原原文。",
+        "sampleText": "%E4%BD%A0%E5%A5%BD%EF%BC%8C%E4%B8%96%E7%95%8C%EF%BC%81",
+        "sampleResult": "你好，世界！"
+      }
+    }
+  },
+  "urlEditor": {
+    "addParameter": "新增參數",
+    "credentialsNotSupported": "不支援含有使用者名稱或密碼的網址。",
+    "delete": "刪除",
+    "deleteParamAriaLabel": "刪除第 {{row}} 列參數",
+    "generatedUrl": "產生的網址",
+    "hash": "片段識別碼",
+    "hashPlaceholder": "章節",
+    "host": "主機名稱",
+    "hostPlaceholder": "example.com",
+    "inputTitle": "輸入網址",
+    "invalidUrl": "網址格式有誤",
+    "key": "鍵",
+    "noParameters": "沒有查詢參數",
+    "paramKeyAriaLabel": "第 {{row}} 列參數名稱",
+    "paramValueAriaLabel": "第 {{row}} 列參數值",
+    "parseButton": "解析網址",
+    "path": "路徑",
+    "pathPlaceholder": "搜尋",
+    "protocol": "通訊協定",
+    "queryParameters": "查詢參數",
+    "toolInfo": {
+      "description": "貼上網址並按「解析網址」，即可檢視及編輯各個部分。",
+      "longDescription": "將網址拆成通訊協定、主機名稱、路徑、片段識別碼和查詢參數，方便逐項修改。更換輸入網址後，請再按一次「解析網址」。編輯完成後可複製新網址，過程中不會向伺服器發出請求。",
+      "shortDescription": "檢視及編輯網址各部分和查詢參數。",
+      "title": "網址編輯器"
+    },
+    "urlDetails": "網址詳細資料",
+    "value": "值"
+  },
+  "urlEncode": {
+    "encodingOption": {
+      "nonSpecialCharDescription": "勾選後，輸入字串中的每個字元都會轉成百分比編碼。",
+      "nonSpecialCharPlaceholder": "編碼所有字元",
+      "title": "編碼設定"
+    },
+    "inputTitle": "輸入要編碼的字串",
+    "resultTitle": "編碼後的字串",
+    "toolInfo": {
+      "description": "輸入字串後會自動進行網址編碼。",
+      "longDescription": "將網址中的特殊字元轉成百分比編碼，以百分比符號和兩位十六進位數字表示每個位元組。例如空格會轉成 %20、冒號轉成 %3a、斜線轉成 %2f。一般字元預設維持原樣，勾選「編碼所有字元」即可一併轉換。",
+      "shortDescription": "將字串轉成網址編碼。",
+      "title": "網址編碼"
+    },
+    "examples": {
+      "1": {
+        "title": "將網址編碼",
+        "description": "將網址中的特殊字元改成百分比編碼。"
+      },
+      "2": {
+        "title": "將所有字元編碼",
+        "description": "連同一般文字和標點一起轉成百分比編碼。",
+        "sampleText": "你好，世界！",
+        "sampleResult": "%E4%BD%A0%E5%A5%BD%EF%BC%8C%E4%B8%96%E7%95%8C%EF%BC%81"
+      }
+    }
+  },
+  "bcrypt": {
+    "title": "Bcrypt",
+    "inputTitle": "輸入字串",
+    "resultTitle": "雜湊結果",
+    "shortDescription": "使用 Bcrypt 計算字串的雜湊值",
+    "description": "使用 Bcrypt 演算法將字串轉成雜湊值。",
+    "options": {
+      "title": "選項",
+      "saltTitle": "成本參數",
+      "saltDesc": "設定雜湊運算的成本參數（Salt Rounds）。"
+    },
+    "toolInfo": {
+      "title": "什麼是 Bcrypt？",
+      "longDescription": "Bcrypt 是用來處理密碼等敏感字串的雜湊演算法。成本參數決定計算雜湊值所需的運算量。"
+    }
+  },
+  "common": {
+    "infoTitle": "{{title}}的用途",
+    "error": "發生錯誤（{{message}}）",
+    "unknown": "發生不明錯誤"
+  }
+}

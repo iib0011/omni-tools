@@ -20,13 +20,18 @@ const initialValues: InitialValuesType = {
   backgroundColor: '#ffffff'
 };
 
-const validationSchema = Yup.object({
-  quality: Yup.number().min(1).max(100).required('Quality is required'),
-  backgroundColor: Yup.string().required('Background color is required')
-});
-
 export default function ConvertToJpg({ title }: ToolComponentProps) {
   const { t } = useTranslation('converters');
+  const validationSchema = Yup.object({
+    quality: Yup.number()
+      .min(1)
+      .max(100)
+      .required(t('convertToJPG.controls.qualityRequired')),
+    backgroundColor: Yup.string().required(
+      t('convertToJPG.controls.backgroundRequired')
+    )
+  });
+
   const [input, setInput] = useState<MultiImageInput[]>([]);
   const [results, setResults] = useState<File[]>([]);
   const [zipFile, setZipFile] = useState<File | null>(null);

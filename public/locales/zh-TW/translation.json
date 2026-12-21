@@ -1,0 +1,361 @@
+{
+  "audio": {
+    "changeSpeed": {
+      "description": "調整音檔的播放速度，加快或放慢都能維持原本的音高。",
+      "name": "調整音訊速度",
+      "shortDescription": "加快或放慢音檔的播放速度"
+    },
+    "extractAudio": {
+      "description": "從影片擷取音軌，另存為 AAC、MP3 或 WAV 音檔。",
+      "name": "擷取音訊",
+      "shortDescription": "從 MP4、MOV 等影片擷取音訊，另存為 AAC、MP3 或 WAV。"
+    }
+  },
+  "baseFileInput": {
+    "copyFailed": "複製失敗，{{error}}",
+    "dropFileHere": "將 {{type}} 拖曳到這裡",
+    "fileCopied": "已複製檔案",
+    "selectFileDescription": "按一下選取裝置上的 {{type}}、按 Ctrl+V 貼上剪貼簿中的 {{type}}，或直接把檔案拖曳到這裡。",
+    "types": {
+      "audio": "音檔",
+      "image": "圖片",
+      "pdf": "PDF 檔",
+      "video": "影片"
+    },
+    "invalidFileType": "不支援這種檔案格式，請改用 {{formats}}。"
+  },
+  "categories": {
+    "audio": {
+      "description": "從影片擷取音訊、調整播放速度，或合併多個音檔。",
+      "title": "音訊工具"
+    },
+    "converters": {
+      "description": "轉換圖片、音訊、影片和文字等資料的格式。",
+      "title": "格式轉換工具"
+    },
+    "csv": {
+      "description": "轉換 CSV 格式、編輯表格資料，或檢查欄位是否完整。",
+      "title": "CSV 工具"
+    },
+    "gif": {
+      "description": "製作透明 GIF、擷取影格、加上文字，或裁切、旋轉、倒放動畫。",
+      "title": "GIF 動畫工具"
+    },
+    "image-generic": {
+      "description": "壓縮圖片、調整尺寸、裁切、轉成 JPG、旋轉或去背。",
+      "title": "圖片工具"
+    },
+    "json": {
+      "description": "排版或壓縮 JSON、攤平巢狀陣列、將值轉成字串，或分析資料結構。",
+      "title": "JSON 工具"
+    },
+    "list": {
+      "description": "將清單排序、反轉或打亂，找出重複和不重複的項目，或更換分隔符號。",
+      "title": "清單工具"
+    },
+    "number": {
+      "description": "產生數列、將數字與文字互轉、排序、四捨五入或分解因數。",
+      "title": "數字工具"
+    },
+    "pdf": {
+      "description": "擷取 PDF 文字、轉換檔案格式，或分割、合併及編輯頁面。",
+      "title": "PDF 工具"
+    },
+    "png": {
+      "description": "將 PNG 轉成 JPG、製作透明背景、更換顏色、裁切、旋轉或調整尺寸。",
+      "title": "PNG 圖片工具"
+    },
+    "seeAll": "瀏覽所有 {{title}}",
+    "string": {
+      "description": "將文字轉成圖片、尋找及取代文字、分割段落、合併多行或重複文字。",
+      "title": "文字工具"
+    },
+    "time": {
+      "description": "計算時間差、換算時區、變更日期格式或產生一系列日期。",
+      "title": "日期與時間工具"
+    },
+    "try": "試用「{{title}}」",
+    "video": {
+      "description": "擷取影片影格、將影片製成 GIF 動畫，或轉換影片格式。",
+      "title": "影片工具"
+    },
+    "xml": {
+      "description": "檢視 XML 內容、調整縮排或驗證語法。",
+      "title": "XML 工具"
+    }
+  },
+  "converters": {
+    "audioconverter": {
+      "description": "將音檔轉成其他格式。",
+      "longDescription": "選取音檔後，指定要輸出的格式，即可在多種常見音訊格式之間轉換。",
+      "shortDescription": "將音檔轉成所需的格式。",
+      "title": "音訊格式轉換"
+    }
+  },
+  "csv": {
+    "findIncompleteCsvRecords": {
+      "description": "選取 CSV 檔後，工具會逐列檢查缺漏的欄位。你可以指定分隔符號、引號和註解符號，選擇是否檢查空值、略過空白列，並限制顯示的錯誤訊息數量。",
+      "name": "檢查 CSV 資料缺漏",
+      "shortDescription": "找出 CSV 中缺少資料的列與欄位。"
+    }
+  },
+  "hero": {
+    "brand": "OmniTools",
+    "description": "直接在瀏覽器裡編輯圖片和文字、整理清單或轉換資料格式。",
+    "examples": {
+      "calculateNumberSum": "數字加總",
+      "changeGifSpeed": "調整 GIF 速度",
+      "compressPng": "壓縮 PNG",
+      "createTransparentImage": "製作透明圖片",
+      "prettifyJson": "美化 JSON",
+      "sortList": "清單排序",
+      "splitPdf": "分割 PDF",
+      "splitText": "分割文字",
+      "trimVideo": "剪輯影片"
+    },
+    "search": {
+      "noResult": "找不到符合的工具，請換個關鍵字或調整篩選條件。",
+      "placeholder": "搜尋所有工具"
+    },
+    "title": "日常工作交給"
+  },
+  "inputFooter": {
+    "clear": "清除",
+    "copyToClipboard": "複製到剪貼簿",
+    "importFromFile": "選取檔案"
+  },
+  "list": {
+    "group": {
+      "description": "輸入清單，設定分組條件，就能依照項目的共同特徵整理資料。你可以自訂分隔符號和分組方式。",
+      "name": "分組",
+      "shortDescription": "依共同特徵將清單項目分組"
+    },
+    "reverse": {
+      "description": "將清單項目從最後一項排回第一項。輸入和輸出可以使用不同的分隔符號。",
+      "name": "反轉清單",
+      "shortDescription": "反轉清單順序"
+    },
+    "sort": {
+      "description": "依字母、數值或項目長度遞增或遞減排序。可移除重複項目、空白項目和項目前後的空白。輸入時可用字元或正規表示式分隔項目，輸出時可另設分隔符號。",
+      "name": "清單排序",
+      "shortDescription": "為清單排序"
+    }
+  },
+  "navbar": {
+    "buyMeACoffee": "請我喝杯咖啡",
+    "helpTranslate": "協助翻譯",
+    "home": "首頁",
+    "tools": "工具",
+    "simplifiedChinese": "簡體中文"
+  },
+  "number": {
+    "generate": {
+      "description": "設定起始整數、每次增減的數值和總個數，即可在瀏覽器中產生整數數列。",
+      "name": "產生數列",
+      "shortDescription": "依起始值、間距和個數產生整數數列"
+    },
+    "sum": {
+      "description": "輸入一串數字即可算出總和，輸入和輸出的分隔符號可以分別設定。",
+      "name": "數字加總",
+      "shortDescription": "計算一串數字的總和"
+    }
+  },
+  "numericInputWithUnit": {
+    "unit": "單位",
+    "defaultPrefix": "原單位（×1）",
+    "units": {
+      "ampere": "安培",
+      "volt": "伏特",
+      "horsepower": "馬力",
+      "volt-ampere": "伏安",
+      "volt-ampere-reactive": "乏",
+      "watt": "瓦特",
+      "angstrom": "埃",
+      "AU": "天文單位",
+      "datamile": "資料英里",
+      "fathom": "英尋",
+      "foot": "英尺",
+      "furlong": "弗隆",
+      "inch": "英吋",
+      "league": "里格",
+      "light-minute": "光分",
+      "light-second": "光秒",
+      "light-year": "光年",
+      "meter": "公尺",
+      "mil": "密耳",
+      "mile": "英里",
+      "naut-mile": "海里",
+      "parsec": "秒差距",
+      "pica": "派卡",
+      "point": "點",
+      "redshift": "紅移",
+      "rod": "竿",
+      "yard": "碼",
+      "acre": "英畝",
+      "hectare": "公頃",
+      "sqft": "平方英尺",
+      "beerbarrel": "美制啤酒桶",
+      "beerbarrel-imp": "英制啤酒桶",
+      "bushel": "蒲式耳",
+      "cup": "杯",
+      "fluid-ounce": "美制液量盎司",
+      "fluid-ounce-imp": "英制液量盎司",
+      "gallon": "美制加侖",
+      "gallon-imp": "英制加侖",
+      "liter": "公升",
+      "oilbarrel": "石油桶",
+      "pint": "美制品脫",
+      "pint-imp": "英制品脫",
+      "quart": "夸脫",
+      "tablespoon": "大匙",
+      "teaspoon": "茶匙",
+      "ohm": "歐姆",
+      "AMU": "原子質量單位",
+      "carat": "克拉",
+      "dalton": "道爾頓",
+      "dram": "打蘭",
+      "grain": "格令",
+      "gram": "公克",
+      "kilogram": "公斤",
+      "metric-ton": "公噸",
+      "ounce": "盎司",
+      "pound": "磅",
+      "short-ton": "短噸",
+      "slug": "斯勒格",
+      "stone": "英石",
+      "dyne": "達因",
+      "newton": "牛頓",
+      "pound-force": "磅力",
+      "inch^2": "平方英吋",
+      "mile^2": "平方英里"
+    }
+  },
+  "pdf": {
+    "compressPdf": {
+      "description": "使用 Ghostscript 縮小 PDF 檔案，盡量保留原有畫質。",
+      "name": "壓縮 PDF",
+      "shortDescription": "直接在瀏覽器中壓縮 PDF 檔"
+    },
+    "mergePdf": {
+      "description": "將多個 PDF 檔合併成一份文件。",
+      "name": "合併 PDF",
+      "shortDescription": "將多個 PDF 檔合併成一份文件"
+    },
+    "pdfToEpub": {
+      "description": "將 PDF 檔轉成適合在電子書閱讀器上閱讀的 EPUB 電子書。",
+      "name": "PDF 轉 EPUB",
+      "shortDescription": "將 PDF 檔轉成 EPUB 電子書"
+    },
+    "protectPdf": {
+      "description": "在瀏覽器中為 PDF 檔設定開啟密碼。",
+      "name": "保護 PDF",
+      "shortDescription": "為 PDF 設定密碼"
+    },
+    "splitPdf": {
+      "description": "輸入頁碼或範圍（例如 1,5-8），擷取 PDF 中的指定頁面。",
+      "name": "分割 PDF",
+      "shortDescription": "擷取 PDF 中的指定頁面"
+    }
+  },
+  "resultFooter": {
+    "copy": "複製到剪貼簿",
+    "download": "下載"
+  },
+  "string": {
+    "createPalindrome": {
+      "description": "輸入一段文字，工具會將它組成正著讀、倒著讀都一樣的迴文，可用來玩文字遊戲或設計對稱的文字圖案。",
+      "name": "產生迴文",
+      "shortDescription": "產生正讀、倒讀都相同的文字"
+    },
+    "palindrome": {
+      "description": "檢查文字正讀和倒讀是否相同。支援多種分隔符號，也能檢查由多個詞構成的迴文。",
+      "name": "檢查迴文",
+      "shortDescription": "檢查文字正讀和倒讀是否相同"
+    },
+    "repeat": {
+      "description": "指定文字要重複幾次，也可以在每次重複之間插入分隔符號。",
+      "name": "重複文字",
+      "shortDescription": "將文字重複指定的次數"
+    },
+    "reverse": {
+      "description": "逐字反轉輸入的文字，保留空白和特殊字元，可用來檢查迴文或排列文字圖案。",
+      "name": "反轉文字",
+      "shortDescription": "逐字反轉文字"
+    },
+    "toMorse": {
+      "description": "在輸入區貼上文字，結果區就會顯示對應的摩斯電碼。",
+      "name": "文字轉摩斯電碼",
+      "shortDescription": "將文字編成摩斯電碼"
+    },
+    "uppercase": {
+      "description": "將文字中的英文字母全部轉成大寫，保留特殊字元，方便統一標題或內文的格式。",
+      "name": "轉成大寫",
+      "shortDescription": "將字母轉成大寫"
+    }
+  },
+  "toolExamples": {
+    "subtitle": "點選範例試試看",
+    "title": "「{{title}}」範例"
+  },
+  "toolFileResult": {
+    "copied": "已複製檔案",
+    "copyFailed": "複製失敗，{{error}}",
+    "loading": "載入中，請稍候…",
+    "result": "結果",
+    "ready": "檔案已處理完成，請按「下載」儲存結果。"
+  },
+  "toolHeader": {
+    "seeExamples": "看範例",
+    "allTools": "所有工具",
+    "useTool": "使用這項工具"
+  },
+  "toolLayout": {
+    "allToolsTitle": "所有 {{type}}"
+  },
+  "toolMultiFileResult": {
+    "copied": "已複製檔案",
+    "copyFailed": "複製失敗，{{error}}",
+    "loading": "載入中，請稍候…",
+    "result": "結果",
+    "ready": "檔案已備妥，點選下方按鈕即可下載。",
+    "downloadAll": "打包下載全部檔案（ZIP）"
+  },
+  "toolMultipleInput": {
+    "deleteFile": "刪除檔案",
+    "dropFilesHere": "將檔案拖曳到這裡",
+    "inputTitle": "輸入 {{type}}",
+    "invalidFileType": "不支援這種檔案格式，請選取其他檔案。",
+    "noFilesSelected": "尚未選取檔案",
+    "selectFilesDescription": "按一下選取裝置上的檔案，或將檔案拖曳到這裡。"
+  },
+  "toolOptions": {
+    "title": "工具設定"
+  },
+  "toolTextInput": {
+    "copied": "已複製文字",
+    "copyFailed": "複製失敗，{{error}}",
+    "input": "輸入文字",
+    "placeholder": "在這裡輸入文字…"
+  },
+  "toolTextResult": {
+    "copied": "已複製文字",
+    "copyFailed": "複製失敗，{{error}}",
+    "loading": "載入中，請稍候…",
+    "result": "結果"
+  },
+  "userTypes": {
+    "developers": "開發人員",
+    "generalUsers": "一般使用者"
+  },
+  "controls": {
+    "loading": "載入中",
+    "scrollToTop": "回到頁首",
+    "dropAudio": "將音訊檔拖到這裡，或點選匯入",
+    "preview": "預覽",
+    "start": "起點",
+    "end": "終點",
+    "result": "結果",
+    "previewNumber": "預覽第 {{idx}} 項",
+    "differences": "差異"
+  }
+}

@@ -1,8 +1,11 @@
+import { useTranslation } from 'react-i18next';
 import { useState, useEffect } from 'react';
 import Button from '@mui/material/Button';
 import { Icon } from '@iconify/react';
 
 export default function ScrollToTopButton() {
+  const { t } = useTranslation('translation');
+
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -39,7 +42,7 @@ export default function ScrollToTopButton() {
         alignItems: 'center',
         justifyContent: 'center'
       }}
-      aria-label="Scroll to top"
+      aria-label={t('controls.scrollToTop')}
     >
       <Icon icon="mdi:arrow-up" fontSize={24} style={{ color: 'white' }} />
     </Button>

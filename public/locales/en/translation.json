@@ -15,7 +15,14 @@
     "copyFailed": "Failed to copy: {{error}}",
     "dropFileHere": "Drop your {{type}} here",
     "fileCopied": "File copied",
-    "selectFileDescription": "Click here to select a {{type}} from your device, press Ctrl+V to use a {{type}} from your clipboard, or drag and drop a file from desktop"
+    "selectFileDescription": "Click here to select a {{type}} from your device, press Ctrl+V to use a {{type}} from your clipboard, or drag and drop a file from desktop",
+    "types": {
+      "audio": "Audio",
+      "image": "Image",
+      "pdf": "PDF",
+      "video": "Video"
+    },
+    "invalidFileType": "Invalid file type. Please use {{formats}}"
   },
   "categories": {
     "audio": {
@@ -138,7 +145,8 @@
     "buyMeACoffee": "Buy me a coffee",
     "helpTranslate": "Help translate",
     "home": "Home",
-    "tools": "Tools"
+    "tools": "Tools",
+    "simplifiedChinese": "Simplified Chinese"
   },
   "number": {
     "generate": {
@@ -153,7 +161,74 @@
     }
   },
   "numericInputWithUnit": {
-    "unit": "Unit"
+    "unit": "Unit",
+    "defaultPrefix": "Default prefix",
+    "units": {
+      "ampere": "ampere",
+      "volt": "volt",
+      "horsepower": "horsepower",
+      "volt-ampere": "volt-ampere",
+      "volt-ampere-reactive": "volt-ampere-reactive",
+      "watt": "watt",
+      "angstrom": "angstrom",
+      "AU": "AU",
+      "datamile": "datamile",
+      "fathom": "fathom",
+      "foot": "foot",
+      "furlong": "furlong",
+      "inch": "inch",
+      "league": "league",
+      "light-minute": "light-minute",
+      "light-second": "light-second",
+      "light-year": "light-year",
+      "meter": "meter",
+      "mil": "mil",
+      "mile": "mile",
+      "naut-mile": "naut-mile",
+      "parsec": "parsec",
+      "pica": "pica",
+      "point": "point",
+      "redshift": "redshift",
+      "rod": "rod",
+      "yard": "yard",
+      "acre": "acre",
+      "hectare": "hectare",
+      "sqft": "sqft",
+      "beerbarrel": "beerbarrel",
+      "beerbarrel-imp": "beerbarrel-imp",
+      "bushel": "bushel",
+      "cup": "cup",
+      "fluid-ounce": "fluid-ounce",
+      "fluid-ounce-imp": "fluid-ounce-imp",
+      "gallon": "gallon",
+      "gallon-imp": "gallon-imp",
+      "liter": "liter",
+      "oilbarrel": "oilbarrel",
+      "pint": "pint",
+      "pint-imp": "pint-imp",
+      "quart": "quart",
+      "tablespoon": "tablespoon",
+      "teaspoon": "teaspoon",
+      "ohm": "ohm",
+      "AMU": "AMU",
+      "carat": "carat",
+      "dalton": "dalton",
+      "dram": "dram",
+      "grain": "grain",
+      "gram": "gram",
+      "kilogram": "kilogram",
+      "metric-ton": "metric-ton",
+      "ounce": "ounce",
+      "pound": "pound",
+      "short-ton": "short-ton",
+      "slug": "slug",
+      "stone": "stone",
+      "dyne": "dyne",
+      "newton": "newton",
+      "pound-force": "pound-force",
+      "inch^2": "inch^2",
+      "mile^2": "mile^2"
+    }
   },
   "pdf": {
     "compressPdf": {
@@ -226,10 +301,13 @@
     "copied": "File copied",
     "copyFailed": "Failed to copy: {{error}}",
     "loading": "Loading... This may take a moment.",
-    "result": "Result"
+    "result": "Result",
+    "ready": "File processed successfully. Click download to save the result."
   },
   "toolHeader": {
-    "seeExamples": "See Examples"
+    "seeExamples": "See Examples",
+    "allTools": "All tools",
+    "useTool": "Use This Tool"
   },
   "toolLayout": {
     "allToolsTitle": "All {{type}}"
@@ -238,7 +316,9 @@
     "copied": "File copied",
     "copyFailed": "Failed to copy: {{error}}",
     "loading": "Loading... This may take a moment.",
-    "result": "Result"
+    "result": "Result",
+    "ready": "File ready. Click below to download.",
+    "downloadAll": "Download All as ZIP"
   },
   "toolMultipleInput": {
     "deleteFile": "Delete file",
@@ -266,5 +346,16 @@
   "userTypes": {
     "developers": "Developers",
     "generalUsers": "General users"
+  },
+  "controls": {
+    "loading": "Loading",
+    "scrollToTop": "Scroll to top",
+    "dropAudio": "Drag & drop or import an audio file",
+    "preview": "Preview",
+    "start": "Start:",
+    "end": "End:",
+    "result": "Result",
+    "previewNumber": "Preview {{idx}}",
+    "differences": "Differences"
   }
 }
