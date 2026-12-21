@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { Box } from '@mui/material';
 import { useState } from 'react';
 import ToolContent from '@components/ToolContent';
@@ -17,35 +18,34 @@ const initialValues: InitialValuesType = {
   uppercase: false
 };
 
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'string'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Encode to Unicode Escape',
-    description: 'Encode plain text to Unicode escape sequences.',
-    sampleText: 'Hello, World!',
-    sampleResult:
-      '\\u0048\\u0065\\u006c\\u006c\\u006f\\u002c\\u0020\\u0057\\u006f\\u0072\\u006c\\u0064\\u0021',
+    title: t('unicode.examples.1.title'),
+    description: t('unicode.examples.1.description'),
+    sampleText: t('unicode.examples.1.sampleText'),
+    sampleResult: t('unicode.examples.1.sampleResult'),
     sampleOptions: {
       mode: 'encode',
       uppercase: false
     }
   },
   {
-    title: 'Encode to Unicode Escape (Uppercase)',
-    description: 'Encode plain text to uppercase Unicode escape sequences.',
-    sampleText: 'Hello, World!',
-    sampleResult:
-      '\\u0048\\u0065\\u006c\\u006c\\u006f\\u002c\\u0020\\u0057\\u006f\\u0072\\u006c\\u0064\\u0021'.toUpperCase(),
+    title: t('unicode.examples.2.title'),
+    description: t('unicode.examples.2.description'),
+    sampleText: t('unicode.examples.2.sampleText'),
+    sampleResult: t('unicode.examples.2.sampleResult'),
     sampleOptions: {
       mode: 'encode',
       uppercase: true
     }
   },
   {
-    title: 'Decode Unicode Escape',
-    description: 'Decode Unicode escape sequences back to plain text.',
-    sampleText:
-      '\\u0048\\u0065\\u006c\\u006c\\u006f\\u002c\\u0020\\u0057\\u006f\\u0072\\u006c\\u0064\\u0021',
-    sampleResult: 'Hello, World!',
+    title: t('unicode.examples.3.title'),
+    description: t('unicode.examples.3.description'),
+    sampleText: t('unicode.examples.3.sampleText'),
+    sampleResult: t('unicode.examples.3.sampleResult'),
     sampleOptions: {
       mode: 'decode',
       uppercase: false
@@ -110,7 +110,7 @@ export default function Unicode({ title }: ToolComponentProps) {
         <ToolTextResult value={result} title={t('unicode.resultTitle')} />
       }
       initialValues={initialValues}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
       getGroups={getGroups}
       setInput={setInput}
       compute={compute}

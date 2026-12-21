@@ -21,7 +21,11 @@
     },
     "resultTitle": "JPG 圖片",
     "shortDescription": "將圖片轉成 JPG 並調整畫質",
-    "title": "圖片轉 JPG"
+    "title": "圖片轉 JPG",
+    "controls": {
+      "qualityRequired": "請指定品質",
+      "backgroundRequired": "請選擇背景色"
+    }
   },
   "convertToWebp": {
     "description": "將多種格式的圖片轉成 WebP，可調整畫質和背景顏色。",
@@ -35,7 +39,12 @@
     },
     "resultTitle": "WebP 圖片",
     "shortDescription": "將圖片轉成 WebP 並調整畫質。",
-    "title": "圖片轉 WebP"
+    "title": "圖片轉 WebP",
+    "controls": {
+      "qualityRequired": "請指定品質",
+      "backgroundRequired": "請選擇背景色",
+      "sizeRequired": "請指定檔案大小上限"
+    }
   },
   "videoToGif": {
     "description": "將影片中的指定片段轉成方便分享的 GIF 動畫。",

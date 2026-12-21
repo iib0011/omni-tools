@@ -65,6 +65,9 @@
     "toolInfo": {
       "description": "設定原始音訊要重複幾次，工具會將重複的片段串接成一個音檔。",
       "title": "「{{title}}」有什麼用途？"
+    },
+    "controls": {
+      "minLoops": "循環次數必須大於 1"
     }
   }
 }

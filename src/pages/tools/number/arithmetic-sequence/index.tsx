@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { Box } from '@mui/material';
 import React, { useState } from 'react';
 import ToolContent from '@components/ToolContent';
@@ -23,21 +24,12 @@ const initialValues: InitialValuesType = {
   separator: ', '
 };
 
-const validationSchema = Yup.object({
-  firstTerm: Yup.number().required('First term is required'),
-  commonDifference: Yup.number().required('Common difference is required'),
-  numberOfTerms: Yup.number()
-    .min(1, 'Must generate at least 1 term')
-    .max(1000, 'Maximum 1000 terms allowed')
-    .required('Number of terms is required'),
-  separator: Yup.string().required('Separator is required')
-});
-
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'number'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Basic Arithmetic Sequence',
-    description:
-      'Generate a sequence starting at 1, increasing by 2, for 5 terms',
+    title: t('arithmeticSequence.examples.1.title'),
+    description: t('arithmeticSequence.examples.1.description'),
     sampleOptions: {
       firstTerm: '1',
       commonDifference: '2',
@@ -47,8 +39,8 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
     sampleResult: '1, 3, 5, 7, 9'
   },
   {
-    title: 'Negative Sequence',
-    description: 'Generate a decreasing sequence starting at 10',
+    title: t('arithmeticSequence.examples.2.title'),
+    description: t('arithmeticSequence.examples.2.description'),
     sampleOptions: {
       firstTerm: '10',
       commonDifference: '-3',
@@ -58,8 +50,8 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
     sampleResult: '10 → 7 → 4 → 1'
   },
   {
-    title: 'Decimal Sequence',
-    description: 'Generate a sequence with decimal numbers',
+    title: t('arithmeticSequence.examples.3.title'),
+    description: t('arithmeticSequence.examples.3.description'),
     sampleOptions: {
       firstTerm: '0.5',
       commonDifference: '0.5',
@@ -72,6 +64,22 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
 
 export default function ArithmeticSequence({ title }: ToolComponentProps) {
   const { t } = useTranslation('number');
+  const validationSchema = Yup.object({
+    firstTerm: Yup.number().required(
+      t('arithmeticSequence.controls.firstTermRequired')
+    ),
+    commonDifference: Yup.number().required(
+      t('arithmeticSequence.controls.differenceRequired')
+    ),
+    numberOfTerms: Yup.number()
+      .min(1, t('arithmeticSequence.controls.minTerms'))
+      .max(1000, t('arithmeticSequence.controls.maxTerms'))
+      .required(t('arithmeticSequence.controls.termsRequired')),
+    separator: Yup.string().required(
+      t('arithmeticSequence.controls.separatorRequired')
+    )
+  });
+
   const [result, setResult] = useState<string>('');
 
   return (
@@ -86,7 +94,7 @@ export default function ArithmeticSequence({ title }: ToolComponentProps) {
       }
       initialValues={initialValues}
       validationSchema={validationSchema}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
       toolInfo={{
         title: t('arithmeticSequence.toolInfo.title'),
         description: t('arithmeticSequence.toolInfo.description')

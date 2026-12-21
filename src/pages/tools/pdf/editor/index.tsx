@@ -1,6 +1,10 @@
 import { useState, useEffect, useRef } from 'react';
 import { Box, Button } from '@mui/material';
-import { PDFViewer } from '@embedpdf/react-pdf-viewer';
+import {
+  PDFViewer,
+  type PDFViewerRef,
+  type I18nPlugin
+} from '@embedpdf/react-pdf-viewer';
 import { useTranslation } from 'react-i18next';
 
 const DEFAULT_FONT_COLOR = '#000000';
@@ -22,9 +26,28 @@ const annotationsConfig = {
 };
 
 export default function PdfEditor() {
-  const { t } = useTranslation('pdf');
+  const { t, i18n } = useTranslation('pdf');
+  const viewer = useRef<PDFViewerRef>(null);
+  const language = i18n.resolvedLanguage || 'en';
+  const locale =
+    language === 'zh' ? 'zh-CN' : language === 'pt' ? 'pt-BR' : language;
   const [src, setSrc] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // Update the embedded viewer in place to preserve unsaved annotations.
+  useEffect(() => {
+    let active = true;
+    viewer.current?.registry?.then((registry) => {
+      if (!active) return;
+      const translations = registry.getPlugin<I18nPlugin>('i18n')?.provides();
+      if (translations) {
+        translations.setLocale(translations.hasLocale(locale) ? locale : 'en');
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [src, locale]);
 
   const handleUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -68,8 +91,10 @@ export default function PdfEditor() {
         <Box sx={{ flex: 1, minHeight: 0, overflow: 'hidden' }}>
           <PDFViewer
             key={src}
+            ref={viewer}
             config={{
               src,
+              i18n: { defaultLocale: locale, fallbackLocale: 'en' },
               theme: { preference: 'system' },
               annotations: annotationsConfig
             }}

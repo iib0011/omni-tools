@@ -52,7 +52,14 @@
     "resultTitle": "壓縮後的影片",
     "shortDescription": "降低影片解析度以縮小檔案",
     "title": "壓縮影片",
-    "worst": "最低"
+    "worst": "最低",
+    "controls": {
+      "resolutionRequired": "請選擇標準解析度",
+      "widthRequired": "請輸入寬度",
+      "crfMin": "固定品質因數不得小於 0",
+      "crfMax": "固定品質因數不得大於 51",
+      "crfRequired": "請輸入固定品質因數"
+    }
   },
   "cropVideo": {
     "cropCoordinates": "裁切座標",
@@ -89,7 +96,11 @@
     "resultTitle": "翻轉後的影片",
     "shortDescription": "左右或上下翻轉影片",
     "title": "翻轉影片",
-    "verticalLabel": "垂直翻轉（上下顛倒）"
+    "verticalLabel": "垂直翻轉（上下顛倒）",
+    "controls": {
+      "orientationFormat": "請選擇水平或垂直翻轉",
+      "orientationRequired": "請選擇翻轉方向"
+    }
   },
   "gif": {
     "changeSpeed": {
@@ -129,6 +140,9 @@
     "toolInfo": {
       "description": "設定影片要重複幾次，工具會將重複的片段串接成一部影片。",
       "title": "「{{title}}」有什麼用途？"
+    },
+    "controls": {
+      "minLoops": "循環次數必須大於 1"
     }
   },
   "mergeVideo": {
@@ -155,7 +169,17 @@
     "resultTitle": "調整尺寸後的影片",
     "shortDescription": "變更影片解析度",
     "title": "調整影片尺寸",
-    "width": "寬度（像素）"
+    "width": "寬度（像素）",
+    "controls": {
+      "widthMin": "寬度不得小於 1",
+      "widthMax": "寬度不得超過 7680",
+      "widthRequired": "請輸入寬度",
+      "heightMin": "高度不得小於 1",
+      "heightMax": "高度不得超過 4320",
+      "heightRequired": "請輸入高度",
+      "hd": "720p（高畫質）",
+      "fullHd": "1080p（全高畫質）"
+    }
   },
   "rotate": {
     "180Degrees": "旋轉 180°（上下顛倒）",
@@ -166,7 +190,11 @@
     "resultTitle": "旋轉後的影片",
     "rotation": "旋轉",
     "shortDescription": "依指定角度旋轉影片",
-    "title": "旋轉影片"
+    "title": "旋轉影片",
+    "controls": {
+      "angleFormat": "請選擇 90、180 或 270 度",
+      "angleRequired": "請選擇旋轉角度"
+    }
   },
   "trim": {
     "description": "指定開始和結束時間，剪掉影片開頭或結尾不需要的片段。",
@@ -176,6 +204,13 @@
     "shortDescription": "剪掉影片中不需要的片段",
     "startTime": "開始時間",
     "timestamps": "時間戳記",
-    "title": "剪輯影片"
+    "title": "剪輯影片",
+    "controls": {
+      "startPositive": "開始時間須大於 0",
+      "endAfterStart": "結束時間必須晚於開始時間"
+    }
+  },
+  "common": {
+    "infoTitle": "{{title}}的用途"
   }
 }

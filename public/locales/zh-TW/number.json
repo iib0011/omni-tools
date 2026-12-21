@@ -13,6 +13,28 @@
     "toolInfo": {
       "description": "等差數列中，每一項減去前一項的差都是固定的，稱為公差。知道首項（a₁）和公差（d）後，將前一項加上公差，就能得到下一項。",
       "title": "什麼是等差數列？"
+    },
+    "controls": {
+      "firstTermRequired": "請輸入首項",
+      "differenceRequired": "請輸入公差",
+      "minTerms": "至少要產生 1 項",
+      "maxTerms": "最多可產生 1,000 項",
+      "termsRequired": "請輸入項數",
+      "separatorRequired": "請輸入分隔符號"
+    },
+    "examples": {
+      "1": {
+        "title": "建立等差數列",
+        "description": "從 1 開始，每次加 2，共列出 5 項。"
+      },
+      "2": {
+        "title": "公差為負數",
+        "description": "從 10 開始，每次減 3，共列出 4 項。"
+      },
+      "3": {
+        "title": "公差為小數",
+        "description": "從 0.5 開始，每次加 0.5，共列出 6 項。"
+      }
     }
   },
   "byteConverter": {
@@ -26,6 +48,24 @@
       "precision": "換算結果要顯示的小數位數。",
       "title": "轉換選項",
       "to": "選擇要換算成的單位。"
+    },
+    "examples": {
+      "1": {
+        "title": "將 GB 換算成 MB",
+        "description": "採十進位制，每 1 GB 等於 1,000 MB。"
+      },
+      "2": {
+        "title": "將 MiB 換算成 GiB",
+        "description": "採二進位制，每 1,024 MiB 等於 1 GiB。"
+      },
+      "3": {
+        "title": "比較十進位與二進位容量",
+        "description": "將十進位的 GB 換算成二進位的 GiB，兩者表示的資料量相同。"
+      },
+      "4": {
+        "title": "將位元組換算成位元",
+        "description": "每個位元組含有 8 個位元，請留意單位 B 和 b 的大小寫。"
+      }
     }
   },
   "generate": {
@@ -49,10 +89,10 @@
     "inputTitle": "數字",
     "options": {
       "title": "選項",
-      "uppercase": "轉成大寫",
+      "uppercase": "英文轉大寫",
       "uppercaseDescription": "將轉換後的字母改成大寫，常用於英文支票、發票和法律文件。",
-      "useAnd": "加上「and」",
-      "useAndDescription": "在適當的位置加上「and」，例如英文的「One Hundred and Twenty」。"
+      "useAnd": "英文數字加上「and」",
+      "useAndDescription": "英文可在百位與十位之間加上 and，例如 One Hundred and Twenty。這個選項不影響中文。"
     },
     "outputTitle": "文字",
     "shortDescription": "將數字轉成文字",
@@ -60,6 +100,24 @@
     "toolInfo": {
       "description": "將數字轉成目前介面語言的文字寫法，無須另外選擇語言。每行輸入一個數字，即可一次轉換多筆資料。",
       "title": "數字轉文字有什麼用途？"
+    },
+    "examples": {
+      "1": {
+        "title": "將大數字寫成文字",
+        "description": "依目前選用的語言，將整數轉成文字。"
+      },
+      "2": {
+        "title": "讀出小數",
+        "description": "將整數部分和小數部分一起轉成文字。"
+      },
+      "3": {
+        "title": "將英文金額轉成大寫",
+        "description": "使用英文時，可將金額轉為大寫字母。中文沒有大小寫之分，勾選後文字不變。"
+      },
+      "4": {
+        "title": "一次轉換多個數字",
+        "description": "每行輸入一個數字，分別轉換正數、零和負數。"
+      }
     }
   },
   "ohmsLaw": {
@@ -71,7 +129,13 @@
   "randomNumberGenerator": {
     "description": "指定範圍和產生條件，取得隨機數字。",
     "error": {
-      "generationFailed": "無法產生隨機數字，請檢查輸入的設定。"
+      "generationFailed": "無法產生隨機數字，請檢查輸入的設定。",
+      "invalidNumbers": "請為最小值、最大值和數量輸入有效數字",
+      "invalidRange": "最小值須小於最大值",
+      "minCount": "數量須大於 0",
+      "maxCount": "數量不可超過 10,000",
+      "rangeTooLarge": "範圍不可超過 1,000,000",
+      "uniqueCount": "要求的數量超過範圍內不重複的數值個數"
     },
     "info": {
       "description": "隨機數產生器會在指定範圍內取出隨機數字。這個工具使用密碼學等級的亂數來源，適用於模擬、遊戲、統計抽樣和測試。",
@@ -118,7 +182,11 @@
   "randomPortGenerator": {
     "description": "指定範圍和條件，隨機產生網路連接埠號碼。",
     "error": {
-      "generationFailed": "無法產生隨機連接埠號碼，請檢查輸入的設定。"
+      "generationFailed": "無法產生隨機連接埠號碼，請檢查輸入的設定。",
+      "minCount": "數量須大於 0",
+      "maxCount": "數量不可超過 1,000",
+      "invalidRange": "連接埠下限須小於上限",
+      "invalidPorts": "連接埠號碼須介於 1 到 65535 之間"
     },
     "info": {
       "description": "在指定範圍內隨機產生網路連接埠號碼，依網際網路號碼分配局（IANA）的分類標示常見服務，方便開發、測試與網路設定。",
@@ -161,7 +229,25 @@
       "title": "隨機產生的連接埠號碼"
     },
     "shortDescription": "隨機產生網路連接埠號碼",
-    "title": "隨機連接埠產生器"
+    "title": "隨機連接埠產生器",
+    "ranges": {
+      "well-known": {
+        "name": "常用連接埠",
+        "description": "1 到 1023 為系統連接埠，保留給網頁、遠端登入等常用服務。"
+      },
+      "registered": {
+        "name": "已註冊連接埠",
+        "description": "1024 到 49151 為使用者連接埠，供應用程式和服務使用。"
+      },
+      "dynamic": {
+        "name": "動態連接埠",
+        "description": "49152 到 65535 為動態或私用連接埠，適合暫時使用。"
+      },
+      "custom": {
+        "name": "自訂範圍",
+        "description": "自行設定連接埠號碼的上限和下限。"
+      }
+    }
   },
   "slackline": {
     "description": "估算扁帶的張力",
@@ -212,6 +298,11 @@
     "toolInfo": {
       "description": "用逗號、空格、換行或其他字元分隔數字，即可算出總和。也可以直接貼上含有數字的文字，讓工具自動找出數值並加總。",
       "title": "如何使用數字加總工具？"
+    },
+    "examples": {
+      "2": {
+        "sampleText": "今年園丁在公園種了 20 棵紅楓、35 棵楓香、13 棵白楊和 7 棵白橡樹。"
+      }
     }
   },
   "voltageDropInWire": {
@@ -219,5 +310,42 @@
     "longDescription": "依電纜長度、導線截面積、材料電阻率與電流，計算雙芯電纜往返迴路的壓降、總電阻及發熱所消耗的功率，方便估算負載端的電壓。",
     "shortDescription": "依電纜長度、材質和電流計算壓降與功率損耗",
     "title": "電纜迴路壓降"
+  },
+  "genericCalc": {
+    "controls": {
+      "presets": "預設組合",
+      "preset": "預設值",
+      "variables": "變數",
+      "solveFor": "待求變數",
+      "extraOutputs": "其他計算結果"
+    },
+    "fields": {
+      "Voltage": "電壓",
+      "Current": "電流",
+      "Resistance": "電阻",
+      "Length": "長度",
+      "Weight": "重量",
+      "Sag/Deflection": "垂度／撓度",
+      "Tension": "張力",
+      "Area": "面積",
+      "Radius": "半徑",
+      "Volume": "體積",
+      "Diameter": "直徑",
+      "Material": "材質",
+      "Wire Gauge": "線規",
+      "Total Resistance": "總電阻",
+      "Total Power Dissipated": "總功率損耗",
+      "Wire Area": "導線截面積",
+      "Resistivity": "電阻率",
+      "Voltage Drop": "電壓降"
+    },
+    "custom": "自訂",
+    "copper": "銅",
+    "aluminum": "鋁",
+    "chooseVariable": "請選擇要計算的變數",
+    "noFormula": "找不到對應的公式",
+    "mathError": "無法計算，請檢查輸入值",
+    "noSolution": "依目前的輸入值無法求得解",
+    "invalidPreset": "「{{preset}}」不適用於「{{selection}}」。"
   }
 }

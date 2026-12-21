@@ -1,5 +1,6 @@
+import type { TFunction } from 'i18next';
 import React, { useState } from 'react';
-import * as Yup from 'yup';
+
 import ToolTextInput from '@components/input/ToolTextInput';
 import ToolTextResult from '@components/result/ToolTextResult';
 import ToolContent from '@components/ToolContent';
@@ -17,65 +18,26 @@ const initialValues = {
   deleteTrailing: true
 };
 type InitialValuesType = typeof initialValues;
-const validationSchema = Yup.object().shape({
-  joinCharacter: Yup.string().required('Join character is required'),
-  deleteBlank: Yup.boolean().required('Delete blank is required'),
-  deleteTrailing: Yup.boolean().required('Delete trailing is required')
-});
-
-const mergeOptions = {
-  placeholder: 'Join Character',
-  description:
-    'Symbol that connects broken\n' + 'pieces of text. (Space by default.)\n',
-  accessor: 'joinCharacter' as keyof InitialValuesType
-};
-
-const blankTrailingOptions: {
-  title: string;
-  description: string;
-  accessor: keyof Omit<InitialValuesType, 'joinCharacter'>;
-}[] = [
+const blankTrailingOptions = ['deleteBlank', 'deleteTrailing'] as const;
+const getExampleCards = (
+  t: TFunction<'string'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Delete Blank Lines',
-    description: "Delete lines that don't have\n text symbols.\n",
-    accessor: 'deleteBlank'
-  },
-  {
-    title: 'Delete Trailing Spaces',
-    description: 'Remove spaces and tabs at\n the end of the lines.\n',
-    accessor: 'deleteTrailing'
-  }
-];
-
-const exampleCards: CardExampleType<InitialValuesType>[] = [
-  {
-    title: 'Merge a To-Do List',
-    description:
-      "In this example, we merge a bullet point list into one sentence, separating each item by the word 'and'. We also remove all empty lines and trailing spaces. If we didn't remove the empty lines, then they'd be joined with the separator word, making the separator word appear multiple times. If we didn't remove the trailing tabs and spaces, then they'd create extra spacing in the joined text and it wouldn't look nice.",
-    sampleText: `clean the house
-
-go shopping
-feed the cat
-
-make dinner
-build a rocket ship and fly away`,
-    sampleResult: `clean the house and go shopping and feed the cat and make dinner and build a rocket ship and fly away`,
+    title: t('join.examples.1.title'),
+    description: t('join.examples.1.description'),
+    sampleText: t('join.examples.1.sampleText'),
+    sampleResult: t('join.examples.1.sampleResult'),
     sampleOptions: {
-      joinCharacter: 'and',
+      joinCharacter: t('join.examples.1.joinCharacter'),
       deleteBlank: true,
       deleteTrailing: true
     }
   },
   {
-    title: 'Comma Separated List',
-    description:
-      'This example joins a column of words into a comma separated list of words.',
-    sampleText: `computer
-memory
-processor
-mouse
-keyboard`,
-    sampleResult: `computer, memory, processor, mouse, keyboard`,
+    title: t('join.examples.2.title'),
+    description: t('join.examples.2.description'),
+    sampleText: t('join.examples.2.sampleText'),
+    sampleResult: t('join.examples.2.sampleResult'),
     sampleOptions: {
       joinCharacter: ',',
       deleteBlank: false,
@@ -83,22 +45,10 @@ keyboard`,
     }
   },
   {
-    title: 'Vertical Word to Horizontal',
-    description:
-      'This example rotates words from a vertical position to horizontal. An empty separator is used for this purpose.',
-    sampleText: `T
-e
-x
-t
-a
-b
-u
-l
-o
-u
-s
-!`,
-    sampleResult: `Textabulous!`,
+    title: t('join.examples.3.title'),
+    description: t('join.examples.3.description'),
+    sampleText: t('join.examples.3.sampleText'),
+    sampleResult: t('join.examples.3.sampleResult'),
     sampleOptions: {
       joinCharacter: '',
       deleteBlank: false,
@@ -126,7 +76,7 @@ export default function JoinText({ title }: ToolComponentProps) {
         <TextFieldWithDesc
           placeholder={t('join.joinCharacterPlaceholder')}
           value={values['joinCharacter']}
-          onOwnChange={(value) => updateField(mergeOptions.accessor, value)}
+          onOwnChange={(value) => updateField('joinCharacter', value)}
           description={t('join.joinCharacterDescription')}
         />
       )
@@ -135,11 +85,11 @@ export default function JoinText({ title }: ToolComponentProps) {
       title: t('join.blankLinesAndTrailingSpaces'),
       component: blankTrailingOptions.map((option) => (
         <CheckboxWithDesc
-          key={option.accessor}
-          title={t(`join.${option.accessor}Title`)}
-          checked={!!values[option.accessor]}
-          onChange={(value) => updateField(option.accessor, value)}
-          description={t(`join.${option.accessor}Description`)}
+          key={option}
+          title={t(`join.${option}Title`)}
+          checked={!!values[option]}
+          onChange={(value) => updateField(option, value)}
+          description={t(`join.${option}Description`)}
         />
       ))
     }
@@ -166,7 +116,7 @@ export default function JoinText({ title }: ToolComponentProps) {
         title: t('join.toolInfo.title'),
         description: t('join.toolInfo.description')
       }}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
     />
   );
 }

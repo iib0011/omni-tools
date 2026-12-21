@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc';
 import timezone from 'dayjs/plugin/timezone';
@@ -110,7 +111,8 @@ export const getDuration = (
 
 export const formatTimeDifference = (
   difference: TimeDifference,
-  includeUnits: TimeUnit[] = unitHierarchy.slice(0, -2)
+  includeUnits: TimeUnit[] = unitHierarchy.slice(0, -2),
+  t?: TFunction<'time'>
 ): string => {
   // First normalize the values (convert 24 hours to 1 day, etc.)
   const normalized = { ...difference };
@@ -143,7 +145,18 @@ export const formatTimeDifference = (
     normalized.hours %= 24;
   }
 
-  const timeUnits: { key: TimeUnit; value: number; label: string }[] = [
+  const timeUnits: {
+    key: TimeUnit;
+    value: number;
+    label:
+      | 'year'
+      | 'month'
+      | 'day'
+      | 'hour'
+      | 'minute'
+      | 'second'
+      | 'millisecond';
+  }[] = [
     { key: 'years', value: normalized.years, label: 'year' },
     { key: 'months', value: normalized.months, label: 'month' },
     { key: 'days', value: normalized.days, label: 'day' },
@@ -161,15 +174,16 @@ export const formatTimeDifference = (
     .filter(({ key }) => includeUnits.includes(key))
     .map(({ value, label }) => {
       if (value === 0) return '';
+      if (t) return t(`timeBetweenDates.units.${label}`, { count: value });
       return `${value} ${label}${value === 1 ? '' : 's'}`;
     })
     .filter(Boolean);
 
   if (parts.length === 0) {
-    return '0 minutes';
+    return t?.('timeBetweenDates.units.minute', { count: 0 }) ?? '0 minutes';
   }
 
-  return parts.join(', ');
+  return parts.join(t?.('timeBetweenDates.unitSeparator') ?? ', ');
 };
 
 export const getTimeWithTimezone = (
@@ -214,12 +228,13 @@ export const getTimeWithTimezone = (
 
 export const formatTimeWithLargestUnit = (
   difference: TimeDifference,
-  largestUnit: TimeUnit
+  largestUnit: TimeUnit,
+  t?: TFunction<'time'>
 ): string => {
   const largestUnitIndex = unitHierarchy.indexOf(largestUnit);
   const unitsToInclude = unitHierarchy.slice(
     largestUnitIndex,
     unitHierarchy.length // Include milliseconds if it's the largest unit requested
   );
-  return formatTimeDifference(difference, unitsToInclude);
+  return formatTimeDifference(difference, unitsToInclude, t);
 };

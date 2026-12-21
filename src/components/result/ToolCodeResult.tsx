@@ -119,6 +119,7 @@ export default function ToolCodeResult({
             })}
           >
             <Editor
+              loading={t('controls.loading')}
               height="100%"
               language={language}
               theme={theme.palette.mode === 'dark' ? 'vs-dark' : 'light'}

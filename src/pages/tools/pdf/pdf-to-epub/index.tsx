@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useState, useEffect } from 'react';
 import ToolFileResult from '@components/result/ToolFileResult';
 import ToolContent from '@components/ToolContent';
@@ -6,6 +7,8 @@ import ToolPdfInput from '@components/input/ToolPdfInput';
 import { convertPdfToEpub } from './service';
 
 export default function PdfToEpub({ title }: ToolComponentProps) {
+  const { t } = useTranslation('pdf');
+
   const [input, setInput] = useState<File | null>(null);
   const [result, setResult] = useState<File | null>(null);
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
@@ -36,22 +39,22 @@ export default function PdfToEpub({ title }: ToolComponentProps) {
           value={input}
           onChange={(file) => setInput(file)}
           accept={['application/pdf']}
-          title={'Input PDF'}
+          title={t('pdfToEpub.controls.inputTitle')}
         />
       }
       getGroups={null}
       resultComponent={
         <ToolFileResult
-          title={'EPUB Output'}
+          title={t('pdfToEpub.controls.resultTitle')}
           value={result}
           extension={'epub'}
           loading={isProcessing}
-          loadingText={'Converting PDF to EPUB...'}
+          loadingText={t('pdfToEpub.controls.converting')}
         />
       }
       toolInfo={{
-        title: 'How to Use PDF to EPUB?',
-        description: `Upload a PDF file and this tool will convert it into an EPUB format, suitable for most e-reader devices.`
+        title: t('pdfToEpub.controls.infoTitle'),
+        description: t('pdfToEpub.controls.infoDescription')
       }}
     />
   );

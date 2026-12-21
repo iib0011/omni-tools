@@ -17,6 +17,9 @@
       "selectorDescription": "With this color (to color)",
       "title": "To color",
       "transparentOption": "Replace with transparent"
+    },
+    "controls": {
+      "similarityRange": "Similarity must be between 0 and 100"
     }
   },
   "changeOpacity": {
@@ -96,24 +99,183 @@
   "convertJgpToPng": {
     "description": "Quickly convert your JPG images to PNG. Just import your PNG image in the editor on the left",
     "shortDescription": "Quickly convert your JPG images to PNG",
-    "title": "Convert JPG to PNG"
+    "title": "Convert JPG to PNG",
+    "controls": {
+      "inputTitle": "Input JPG",
+      "resultTitle": "Output PNG",
+      "transparencyColor": "PNG Transparency Color",
+      "enableTransparency": "Enable PNG Transparency",
+      "enableTransparencyDescription": "Make the color below transparent.",
+      "targetColor": "With this color (to color)",
+      "similarityDescription": "Match this % of similar. For example, 10% white will match white and a little bit of gray."
+    }
   },
   "createTransparent": {
     "description": "Create a transparent version of an image by removing the chosen background color.",
     "shortDescription": "Quickly make an image transparent",
-    "title": "Create transparent PNG"
+    "title": "Create transparent PNG",
+    "controls": {
+      "colorOptions": "From color and similarity",
+      "sourceColor": "Replace this color (from color)",
+      "similarityDescription": "Match this % of similar colors of the from color. For example, 10% white will match white and a little bit of gray.",
+      "backgroundColor": "Background color for replaced pixels",
+      "inputTitle": "Input image",
+      "resultTitle": "Transparent PNG",
+      "infoTitle": "Create Transparent PNG",
+      "infoDescription": "This tool allows you to make specific colors in an image transparent. You can select the color to replace and adjust the similarity threshold to include similar colors."
+    }
   },
   "crop": {
     "description": "Crop images to remove unwanted areas.",
     "inputTitle": "Input image",
     "resultTitle": "Cropped image",
     "shortDescription": "Crop images quickly.",
-    "title": "Crop Image"
+    "title": "Crop Image",
+    "controls": {
+      "xMin": "X position must be positive",
+      "xRequired": "X position is required",
+      "yMin": "Y position must be positive",
+      "yRequired": "Y position is required",
+      "widthMin": "Width must be at least 1px",
+      "widthRequired": "Width is required",
+      "heightMin": "Height must be at least 1px",
+      "heightRequired": "Height is required",
+      "cropBounds": "Crop Position and Size",
+      "positionX": "X position (in pixels)",
+      "positionY": "Y position (in pixels)",
+      "cropWidth": "Crop width (in pixels)",
+      "cropHeight": "Crop height (in pixels)",
+      "cropShape": "Crop Shape",
+      "rectangleDescription": "Crop a rectangular fragment from an image.",
+      "rectangle": "Rectangular Crop Shape",
+      "circleDescription": "Crop a circular fragment from an image.",
+      "circle": "Circular Crop Shape",
+      "infoTitle": "Crop Image",
+      "infoDescription": "This tool allows you to crop an image by specifying the position, size, and shape of the crop area. You can choose between rectangular or circular cropping."
+    }
   },
   "editor": {
     "description": "Advanced image editor with tools for cropping, rotating, annotating, adjusting colors, and adding watermarks. Edit your images with professional-grade tools directly in your browser.",
     "shortDescription": "Edit images with advanced tools and features",
-    "title": "Image Editor"
+    "title": "Image Editor",
+    "controls": {
+      "uploadImage": "Upload Image to Edit",
+      "infoTitle": "Image Editor",
+      "infoDescription": "A powerful image editing tool that provides professional-grade features including cropping, rotating, color adjustments, text annotations, drawing tools, and watermarking. Edit your images directly in your browser without the need for external software."
+    },
+    "actions": {
+      "name": "Name",
+      "save": "Save",
+      "saveAs": "Save as",
+      "back": "Back",
+      "loading": "Loading...",
+      "resetOperations": "Reset/delete all operations",
+      "changesLoseWarningHint": "If you press button “reset” your changes will lost. Would you like to continue?",
+      "discardChangesWarningHint": "If you close modal, your last change will not be saved.",
+      "cancel": "Cancel",
+      "apply": "Apply",
+      "warning": "Warning",
+      "confirm": "Confirm",
+      "discardChanges": "Discard changes",
+      "undoTitle": "Undo last operation",
+      "redoTitle": "Redo last operation",
+      "showImageTitle": "Show original image",
+      "zoomInTitle": "Zoom in",
+      "zoomOutTitle": "Zoom out",
+      "toggleZoomMenuTitle": "Toggle zoom menu",
+      "adjustTab": "Adjust",
+      "finetuneTab": "Finetune",
+      "filtersTab": "Filters",
+      "watermarkTab": "Watermark",
+      "annotateTabLabel": "Annotate",
+      "resize": "Resize",
+      "resizeTab": "Resize",
+      "imageName": "Image name",
+      "invalidImageError": "Invalid image provided.",
+      "uploadImageError": "Error while uploading the image.",
+      "areNotImages": "are not images",
+      "isNotImage": "is not image",
+      "toBeUploaded": "to be uploaded",
+      "cropTool": "Crop",
+      "original": "Original",
+      "custom": "Custom",
+      "square": "Square",
+      "landscape": "Landscape",
+      "portrait": "Portrait",
+      "ellipse": "Ellipse",
+      "classicTv": "Classic TV",
+      "cinemascope": "Cinemascope",
+      "arrowTool": "Arrow",
+      "blurTool": "Blur",
+      "brightnessTool": "Brightness",
+      "contrastTool": "Contrast",
+      "ellipseTool": "Ellipse",
+      "unFlipX": "Un-Flip X",
+      "flipX": "Flip X",
+      "unFlipY": "Un-Flip Y",
+      "flipY": "Flip Y",
+      "hsvTool": "HSV",
+      "hue": "Hue",
+      "brightness": "Brightness",
+      "saturation": "Saturation",
+      "value": "Value",
+      "imageTool": "Image",
+      "importing": "Importing...",
+      "addImage": "+ Add image",
+      "uploadImage": "Upload image",
+      "fromGallery": "From gallery",
+      "lineTool": "Line",
+      "penTool": "Pen",
+      "polygonTool": "Polygon",
+      "sides": "Sides",
+      "rectangleTool": "Rectangle",
+      "cornerRadius": "Corner Radius",
+      "resizeWidthTitle": "Width in pixels",
+      "resizeHeightTitle": "Height in pixels",
+      "toggleRatioLockTitle": "Toggle ratio lock",
+      "resetSize": "Reset to original image size",
+      "rotateTool": "Rotate",
+      "textTool": "Text",
+      "textSpacings": "Text spacings",
+      "textAlignment": "Text alignment",
+      "fontFamily": "Font family",
+      "size": "Size",
+      "letterSpacing": "Letter Spacing",
+      "lineHeight": "Line height",
+      "warmthTool": "Warmth",
+      "addWatermark": "+ Add watermark",
+      "addTextWatermark": "+ Add text watermark",
+      "addWatermarkTitle": "Choose the watermark type",
+      "uploadWatermark": "Upload watermark",
+      "addWatermarkAsText": "Add as text",
+      "padding": "Padding",
+      "paddings": "Paddings",
+      "shadow": "Shadow",
+      "horizontal": "Horizontal",
+      "vertical": "Vertical",
+      "blur": "Blur",
+      "opacity": "Opacity",
+      "transparency": "Transparency",
+      "position": "Position",
+      "stroke": "Stroke",
+      "saveAsModalTitle": "Save as",
+      "extension": "Extension",
+      "format": "Format",
+      "nameIsRequired": "Name is required.",
+      "quality": "Quality",
+      "imageDimensionsHoverTitle": "Saved image size (width x height)",
+      "cropSizeLowerThanResizedWarning": "Note, the selected crop area is lower than the applied resize which might cause quality decrease",
+      "actualSize": "Actual size (100%)",
+      "fitSize": "Fit size",
+      "addImageTitle": "Select image to add...",
+      "mutualizedFailedToLoadImg": "Failed to load image.",
+      "tabsMenu": "Menu",
+      "download": "Download",
+      "width": "Width",
+      "height": "Height",
+      "plus": "+",
+      "cropItemNoEffect": "No preview available for this crop item"
+    }
   },
   "imageToText": {
     "description": "Extract text from images (JPG, PNG) using optical character recognition (OCR).",
@@ -126,7 +288,27 @@
       "langDesc": "Select the primary language in the image for better accuracy",
       "paragraphTitle": "Detect Paragraphs",
       "paragraphDesc": "Attempt to preserve paragraph structure in the extracted text"
-    }
+    },
+    "controls": {
+      "languageRequired": "Language is required"
+    },
+    "languages": {
+      "eng": "English",
+      "fra": "French",
+      "deu": "German",
+      "spa": "Spanish",
+      "ita": "Italian",
+      "por": "Portuguese",
+      "rus": "Russian",
+      "jpn": "Japanese",
+      "chi_sim": "Chinese (Simplified)",
+      "chi_tra": "Chinese (Traditional)",
+      "kor": "Korean",
+      "ara": "Arabic",
+      "ukr": "Ukrainian",
+      "ukr+eng": "Ukrainian + English"
+    },
+    "failure": "Failed to extract text from image. Please try again with a clearer image."
   },
   "qrCode": {
     "description": "Generate QR codes for different data types: URL, Text, Email, Phone, SMS, WiFi, vCard, and more.",
@@ -281,7 +463,15 @@
   "removeBackground": {
     "description": "Remove the background from an image to isolate the main subject with transparency.",
     "shortDescription": "Automatically remove backgrounds from images",
-    "title": "Remove Background from Image"
+    "title": "Remove Background from Image",
+    "controls": {
+      "inputTitle": "Input Image",
+      "resultTitle": "Transparent PNG",
+      "removingBackground": "Removing background",
+      "infoTitle": "Remove Background from Image",
+      "infoDescription": "This tool uses AI to automatically remove the background from your images, creating a transparent PNG. Perfect for product photos, profile pictures, and design assets."
+    },
+    "failure": "Failed to remove background. Please try a different image or try again later."
   },
   "resize": {
     "description": "Resize images using pixel dimensions or percentage scaling. Maintain aspect ratio and set width or height with automatic adjustment. Download results individually or as a ZIP archive.",
@@ -308,7 +498,16 @@
       "description": "This tool allows you to resize one or multiple JPG, PNG, SVG, or GIF images at once. Upload a single image or a batch of images and resize them by specifying dimensions in pixels or by percentage, with options to maintain the original aspect ratio. When processing multiple images, results are bundled into a ZIP file for easy download.",
       "title": "Resize Image(s)"
     },
-    "widthDescription": "Width (in pixels)"
+    "widthDescription": "Width (in pixels)",
+    "controls": {
+      "widthMin": "Width must be at least 1px",
+      "widthRequired": "Width is required",
+      "heightMin": "Height must be at least 1px",
+      "heightRequired": "Height is required",
+      "minPercentage": "Percentage must be at least 1%",
+      "maxPercentage": "Percentage must be at most 1000%",
+      "percentageRequired": "Percentage is required"
+    }
   },
   "rotate": {
     "description": "Rotate an image by a specified angle.",
@@ -323,7 +522,15 @@
     },
     "resultTitle": "Rotated images",
     "shortDescription": "Rotate an image easily.",
-    "title": "Rotate Image"
+    "title": "Rotate Image",
+    "controls": {
+      "minAngle": "Rotate angle must be at least -360",
+      "maxAngle": "Rotate angle must be at most 360",
+      "angleRequired": "Rotate angle is required",
+      "angle90": "90 degrees",
+      "angle180": "180 degrees",
+      "angle270": "270 degrees"
+    }
   },
   "split": {
     "description": "Split a map or large image into pages matching the selected paper format and padding. Specify pixels per printing square and square count to scale the image correctly.",
@@ -363,6 +570,13 @@
       },
       "select": "Select measurement units",
       "title": "Units"
+    },
+    "paper": {
+      "Executive": "Executive",
+      "Folio": "Folio",
+      "Legal": "Legal",
+      "Letter": "Letter",
+      "Tabloid": "Tabloid"
     }
   },
   "watermark": {
@@ -395,6 +609,17 @@
     "toolInfo": {
       "longDescription": "An image watermark tool lets you add customizable text watermarks to one or more images. You can automatically use each image's filename as the watermark or apply the same custom text to every image. Watermarks help protect your work, identify ownership, promote your brand, and organize image collections. Customize the font size, opacity, color, and position while preserving the original image quality.",
       "title": "What is Watermark Images ?"
+    },
+    "controls": {
+      "opacityRange": "Opacity must be between 0 and 1",
+      "opacityRequired": "Opacity is required",
+      "minFontSize": "Font size must be at least 8px",
+      "maxFontSize": "Font size is too large",
+      "fontSizeRequired": "Font size is required",
+      "colorRequired": "Color is required"
     }
+  },
+  "common": {
+    "infoTitle": "What is {{title}}?"
   }
 }

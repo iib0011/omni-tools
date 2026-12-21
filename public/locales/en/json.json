@@ -2,7 +2,20 @@
   "comparison": {
     "description": "Compare two JSON objects to identify differences in structure and values.",
     "shortDescription": "Find differences between two JSON objects",
-    "title": "Compare JSON"
+    "title": "Compare JSON",
+    "controls": {
+      "firstJson": "First JSON",
+      "secondJson": "Second JSON",
+      "differences": "Differences"
+    },
+    "messages": {
+      "identical": "No differences found",
+      "missingFirst": "Missing in first JSON",
+      "missingSecond": "Missing in second JSON",
+      "mismatch": "Mismatch",
+      "error": "Error: {{message}}",
+      "invalid": "Invalid JSON format"
+    }
   },
   "escapeJson": {
     "description": "Escape special characters in JSON strings. Convert JSON data to properly escaped format for safe transmission or storage.",
@@ -12,7 +25,25 @@
     "shortDescription": "Escape special characters in JSON",
     "title": "Escape JSON",
     "wrapOutputDescription": "Add double quotes around the escaped JSON output to create a JSON string.",
-    "wrapOutputTitle": "Wrap Output In Quotes"
+    "wrapOutputTitle": "Wrap Output In Quotes",
+    "examples": {
+      "1": {
+        "title": "Escape a Simple JSON Object",
+        "description": "In this example, we escape all double quotes in a JSON object. This makes the JSON safe to use as a string inside another JSON object or in source code.",
+        "sampleText": "{\"country\": \"Spain\", \"capital\": \"Madrid\"}",
+        "sampleResult": "{\\\"country\\\": \\\"Spain\\\", \\\"capital\\\": \\\"Madrid\\\"}"
+      },
+      "2": {
+        "title": "Escape a Complex JSON Object",
+        "description": "In this example, we escape quotes and line breaks from a formatted JSON object. The output is wrapped in double quotes to create a JSON string value.",
+        "sampleText": "{\n  \"name\": \"Pizza Margherita\",\n  \"ingredients\": [\n    \"tomato sauce\",\n    \"mozzarella cheese\",\n    \"fresh basil\"\n  ],\n  \"price\": 12.50,\n  \"vegetarian\": true\n}",
+        "sampleResult": "\"{\\n  \\\"name\\\": \\\"Pizza Margherita\\\",\\n  \\\"ingredients\\\": [\\n    \\\"tomato sauce\\\",\\n    \\\"mozzarella cheese\\\",\\n    \\\"fresh basil\\\"\\n  ],\\n  \\\"price\\\": 12.50,\\n  \\\"vegetarian\\\": true\\n}\""
+      },
+      "3": {
+        "title": "Escape a JSON Array",
+        "description": "This example shows that JSON arrays containing only numbers do not require escaping because they do not contain characters that need special handling."
+      }
+    }
   },
   "jsonToCsv": {
     "delimiterOption": "Delimiter",
@@ -37,7 +68,27 @@
     "outputTitle": "Output CSV",
     "quotingOption": "String Quoting",
     "shortDescription": "Convert JSON to CSV format",
-    "title": "JSON to CSV"
+    "title": "JSON to CSV",
+    "examples": {
+      "1": {
+        "title": "Array of objects",
+        "description": "Convert multiple JSON objects into CSV rows, one row per object.",
+        "sampleText": "[\n  { \"name\": \"John Doe\", \"age\": 25, \"city\": \"New York\" },\n  { \"name\": \"Jane Doe\", \"age\": 30, \"city\": \"Los Angeles\" },\n  { \"name\": \"Bob Smith\", \"age\": 22, \"city\": \"Chicago\" }\n]",
+        "sampleResult": "name,age,city\nJohn Doe,25,New York\nJane Doe,30,Los Angeles\nBob Smith,22,Chicago"
+      },
+      "2": {
+        "title": "Nested object (dot notation)",
+        "description": "Nested keys are flattened using dot notation (e.g. address.city).",
+        "sampleText": "[\n  {\n    \"name\": \"John Doe\",\n    \"age\": 25,\n    \"address\": {\n      \"street\": \"123 Main St\",\n      \"city\": \"New York\",\n      \"state\": \"NY\",\n      \"postalCode\": \"10001\"\n    },\n    \"hobbies\": [\"reading\", \"running\"]\n  }\n]",
+        "sampleResult": "name,age,address.street,address.city,address.state,address.postalCode,hobbies[0],hobbies[1]\nJohn Doe,25,123 Main St,New York,NY,10001,reading,running"
+      },
+      "3": {
+        "title": "Sparse rows",
+        "description": "Missing keys are filled with empty values to keep columns aligned.",
+        "sampleText": "[\n  { \"name\": \"Alice\", \"age\": 30 },\n  { \"name\": \"Bob\", \"city\": \"Paris\" },\n  { \"name\": \"Carol\", \"age\": 25, \"city\": \"Rome\" }\n]",
+        "sampleResult": "name,age,city\nAlice,30,\nBob,,Paris\nCarol,25,Rome"
+      }
+    }
   },
   "jsonToXml": {
     "description": "Convert JSON data to XML format. Transform structured JSON objects into well-formed XML documents.",
@@ -56,7 +107,18 @@
     },
     "outputTitle": "Output XML",
     "shortDescription": "Convert JSON to XML format",
-    "title": "JSON to XML"
+    "title": "JSON to XML",
+    "controls": {
+      "indentation": "Output XML Indentation"
+    },
+    "examples": {
+      "1": {
+        "title": "Basic JSON to XML",
+        "description": "Convert a simple JSON object into an XML format.",
+        "sampleText": "\n{\n  \"users\": [\n    {\n      \"name\": \"John\",\n      \"age\": 30,\n      \"city\": \"New York\"\n    },\n    {\n      \"name\": \"Alice\",\n      \"age\": 25,\n      \"city\": \"London\"\n    }\n  ]\n}",
+        "sampleResult": "<root>\n\t<users>\n\t\t<name>John</name>\n\t\t<age>30</age>\n\t\t<city>New York</city>\n\t</users>\n\t<users>\n\t\t<name>Alice</name>\n\t\t<age>25</age>\n\t\t<city>London</city>\n\t</users>\n</root>"
+      }
+    }
   },
   "minify": {
     "description": "Remove all unnecessary whitespace from JSON.",
@@ -67,6 +129,20 @@
     "toolInfo": {
       "description": "JSON minification is the process of removing all unnecessary whitespace characters from JSON data while maintaining its validity. This includes removing spaces, newlines, and indentation that aren't required for the JSON to be parsed correctly. Minification reduces the size of JSON data, making it more efficient for storage and transmission while keeping the exact same data structure and values.",
       "title": "What Is JSON Minification?"
+    },
+    "examples": {
+      "1": {
+        "title": "Minify a Simple JSON Object",
+        "description": "This example shows how to minify a simple JSON object by removing all unnecessary whitespace.",
+        "sampleText": "{\n  \"name\": \"John Doe\",\n  \"age\": 30,\n  \"city\": \"New York\"\n}",
+        "sampleResult": "{\"name\":\"John Doe\",\"age\":30,\"city\":\"New York\"}"
+      },
+      "2": {
+        "title": "Minify a Nested JSON Structure",
+        "description": "This example demonstrates minification of a complex nested JSON structure with arrays and objects.",
+        "sampleText": "{\n  \"users\": [\n    {\n      \"id\": 1,\n      \"name\": \"Alice\",\n      \"hobbies\": [\"reading\", \"gaming\"]\n    },\n    {\n      \"id\": 2,\n      \"name\": \"Bob\",\n      \"hobbies\": [\"swimming\", \"coding\"]\n    }\n  ]\n}",
+        "sampleResult": "{\"users\":[{\"id\":1,\"name\":\"Alice\",\"hobbies\":[\"reading\",\"gaming\"]},{\"id\":2,\"name\":\"Bob\",\"hobbies\":[\"swimming\",\"coding\"]}]}"
+      }
     }
   },
   "prettify": {
@@ -83,7 +159,25 @@
     "useSpaces": "Use Spaces",
     "useSpacesDescription": "Indent output with spaces",
     "useTabs": "Use Tabs",
-    "useTabsDescription": "Indent output with tabs."
+    "useTabsDescription": "Indent output with tabs.",
+    "examples": {
+      "1": {
+        "title": "Beautify an Ugly JSON Array",
+        "description": "In this example, we prettify an ugly JSON array. The input data is a one-dimensional array of numbers [1,2,3] but they are all over the place. This array gets cleaned up and transformed into a more readable format where each element is on a new line with an appropriate indentation using four spaces."
+      },
+      "2": {
+        "title": "Prettify a Complex JSON Object",
+        "description": "In this example, we prettify a complex JSON data structure consisting of arrays and objects. The input data is a minified JSON object with multiple data structure depth levels. To make it neat and readable, we add two spaces for indentation to each depth level, making the JSON structure clear and easy to understand.",
+        "sampleText": "{\"names\":[\"jack\",\"john\",\"alex\"],\"hobbies\":{\"jack\":[\"programming\",\"rock climbing\"],\"john\":[\"running\",\"racing\"],\"alex\":[\"dancing\",\"fencing\"]}}",
+        "sampleResult": "{\n  \"names\": [\n    \"jack\",\n    \"john\",\n    \"alex\"\n  ],\n  \"hobbies\": {\n    \"jack\": [\n      \"programming\",\n      \"rock climbing\"\n    ],\n    \"john\": [\n      \"running\",\n      \"racing\"\n    ],\n    \"alex\": [\n      \"dancing\",\n      \"fencing\"\n    ]\n  }\n}"
+      },
+      "3": {
+        "title": "Beautify a JSON with Excessive Whitespace",
+        "description": "In this example, we show how the JSON prettify tool can handle code with excessive whitespace. The input file has many leading and trailing spaces as well as spaces within the objects. The excessive whitespace makes the file bulky and hard to read and leads to a bad impression of the programmer who wrote it. The program removes all these unnecessary spaces and creates a proper data hierarchy that's easy to work with by adding indentation via tabs.",
+        "sampleText": "\n{\n     \"name\":  \"The Name of the Wind\",\n \"author\"  : \"Patrick Rothfuss\",\n     \"genre\"  :  \"Fantasy\",\n     \"published\"   : 2007,\n   \"rating\"    :  {\n \"average\"   :   4.6,\n \"goodreads\"         :   4.58,\n      \"amazon\"   :  4.4\n },\n      \"is_fiction\" : true\n    }\n\n\n",
+        "sampleResult": "{\n\t\"name\": \"The Name of the Wind\",\n\t\"author\": \"Patrick Rothfuss\",\n\t\"genre\": \"Fantasy\",\n\t\"published\": 2007,\n\t\"rating\": {\n\t\t\"average\": 4.6,\n\t\t\"goodreads\": 4.58,\n\t\t\"amazon\": 4.4\n\t},\n\t\"is_fiction\": true\n}"
+      }
+    }
   },
   "sortJson": {
     "description": "Sort JSON data by organizing arrays of objects based on a selected key in ascending or descending order, or alphabetically sort the keys of a JSON object.",
@@ -101,7 +195,20 @@
     },
     "resultTitle": "Sorted JSON",
     "shortDescription": "Sort JSON arrays by value or object keys alphabetically",
-    "title": "Sort JSON"
+    "title": "Sort JSON",
+    "controls": {
+      "selectKey": "Please select a key"
+    },
+    "examples": {
+      "1": {
+        "title": "Sort by name ascending",
+        "description": "Sort a JSON array of objects alphabetically by the \"name\" key."
+      },
+      "2": {
+        "title": "Sort object keys alphabetically",
+        "description": "Sort the keys of a JSON object alphabetically in ascending order."
+      }
+    }
   },
   "stringify": {
     "description": "Convert JavaScript objects to JSON string format. Serialize data structures into JSON strings for storage or transmission.",
@@ -122,6 +229,29 @@
     "toolInfo": {
       "description": "JSON Stringify is a tool that converts JavaScript objects and arrays into their JSON string representation. It properly formats the output with customizable indentation and offers the option to escape HTML special characters, making it safe for web usage. This tool is particularly useful when you need to serialize data structures for storage or transmission, or when you need to prepare JSON data for HTML embedding.",
       "title": "What Is JSON Stringify ?"
+    },
+    "controls": {
+      "indentTabs": "Indent output with tabs"
+    },
+    "examples": {
+      "1": {
+        "title": "Simple Object to JSON",
+        "description": "Convert a basic JavaScript object into a JSON string.",
+        "sampleText": "{ name: \"John\", age: 30 }",
+        "sampleResult": "{\n  \"name\": \"John\",\n  \"age\": 30\n}"
+      },
+      "2": {
+        "title": "Array with Mixed Types",
+        "description": "Convert an array containing different types of values into JSON.",
+        "sampleText": "[1, \"hello\", true, null, { x: 10 }]",
+        "sampleResult": "[\n    1,\n    \"hello\",\n    true,\n    null,\n    {\n        \"x\": 10\n    }\n]"
+      },
+      "3": {
+        "title": "HTML-Escaped JSON",
+        "description": "Convert an object to JSON with HTML characters escaped.",
+        "sampleText": "{\n  html: \"<div>Hello & Welcome</div>\",\n  message: \"Special chars: < > & ' \\\"\"\n}",
+        "sampleResult": "{\n  &quot;html&quot;: &quot;&lt;div&gt;Hello &amp; Welcome&lt;/div&gt;&quot;,\n  &quot;message&quot;: &quot;Special chars: &lt; &gt; &amp; &#039; &quot;&quot;\n}"
+      }
     }
   },
   "tsvToJson": {
@@ -140,6 +270,31 @@
       "description": "JSON (JavaScript Object Notation) is a lightweight data-interchange format. JSON validation ensures that the structure of the data conforms to the JSON standard. A valid JSON object must have: - Property names enclosed in double quotes. - Properly balanced curly braces {}. - No trailing commas after the last key-value pair. - Proper nesting of objects and arrays. This tool checks the input JSON and provides feedback to help identify and fix common errors.",
       "title": "What is JSON Validation?"
     },
-    "validJson": "✅ Valid JSON"
+    "validJson": "✅ Valid JSON",
+    "examples": {
+      "1": {
+        "title": "Valid JSON Object",
+        "description": "This example shows a correctly formatted JSON object. All property names and string values are enclosed in double quotes, and the overall structure is properly balanced with opening and closing braces.",
+        "sampleText": "{\n  \"name\": \"John\",\n  \"age\": 30,\n  \"city\": \"New York\"\n}",
+        "sampleResult": "✅ Valid JSON"
+      },
+      "2": {
+        "title": "Invalid JSON Missing Quotes",
+        "description": "This example demonstrates an invalid JSON object where the property names are not enclosed in double quotes. According to the JSON standard, property names must always be enclosed in double quotes. Omitting the quotes will result in a syntax error.",
+        "sampleText": "{\n  name: \"John\",\n  age: 30,\n  city: \"New York\"\n}",
+        "sampleResult": "❌ Error: Expected property name or '}' in JSON"
+      },
+      "3": {
+        "title": "Invalid JSON with Trailing Comma",
+        "description": "This example shows an invalid JSON object with a trailing comma after the last key-value pair. In JSON, trailing commas are not allowed because they create ambiguity when parsing the data structure.",
+        "sampleText": "{\n  \"name\": \"John\",\n  \"age\": 30,\n  \"city\": \"New York\",\n}",
+        "sampleResult": "❌ Error: Expected double-quoted property name"
+      }
+    },
+    "missingQuotes": "Property names must be enclosed in double quotes.",
+    "trailingComma": "Unexpected trailing comma."
+  },
+  "common": {
+    "infoTitle": "What is {{title}}?"
   }
 }

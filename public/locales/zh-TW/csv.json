@@ -2,13 +2,75 @@
   "changeCsvSeparator": {
     "description": "變更 CSV 的欄位分隔符號，可選擇逗號、分號、定位字元或自訂符號。",
     "shortDescription": "變更 CSV 檔案的分隔符號",
-    "title": "更換 CSV 分隔符號"
+    "title": "更換 CSV 分隔符號",
+    "controls": {
+      "inputOptions": "CSV 輸入設定",
+      "inputDelimiter": "輸入用來分隔各欄的字元。",
+      "inputQuote": "輸入用來括住欄位內容的引號。",
+      "commentPrefix": "輸入註解行的起始字元。以此字元開頭的行會略過。",
+      "deleteEmptyLines": "刪除空白列",
+      "deleteEmptyLinesDescription": "移除輸入資料中的空白列。",
+      "outputOptions": "輸出設定",
+      "outputDelimiter": "輸入要用來分隔輸出資料各欄的字元。",
+      "quoteAllFields": "所有欄位都加上引號",
+      "quoteAllFieldsDescription": "輸出時，將每個欄位的內容都用引號括起來。",
+      "outputQuote": "指定輸出時使用的引號。",
+      "inputTitle": "輸入 CSV",
+      "resultTitle": "輸出 CSV"
+    },
+    "examples": {
+      "1": {
+        "title": "用分號分隔欄位",
+        "description": "將人口資料的欄位分隔符號由逗號改為分號。",
+        "sampleText": "國家,人口,密度\n中國,1412,152\n印度,1408,428\n美國,331,37\n印尼,273,145\n巴基斯坦,231,232\n巴西,214,26",
+        "sampleResult": "國家;人口;密度\n中國;1412;152\n印度;1408;428\n美國;331;37\n印尼;273;145\n巴基斯坦;231;232\n巴西;214;26"
+      },
+      "2": {
+        "title": "將分隔符號改回逗號",
+        "description": "讀取以直線符號分隔的植物資料，改用逗號分隔，並替每個欄位加上引號。",
+        "sampleText": "種類|高度|天數|溫度\n\n向日葵|50cm|30|25°C\n玫瑰|40cm|25|22°C\n鬱金香|35cm|20|18°C\n水仙|30cm|15|20°C\n\n百合|45cm|28|23°C\n#南瓜",
+        "sampleResult": "'種類','高度','天數','溫度'\n'向日葵','50cm','30','25°C'\n'玫瑰','40cm','25','22°C'\n'鬱金香','35cm','20','18°C'\n'水仙','30cm','15','20°C'\n'百合','45cm','28','23°C'"
+      },
+      "3": {
+        "title": "用斜線分隔遊戲資料",
+        "description": "將殭屍的名稱、出現時間和能力值等欄位改用斜線分隔。",
+        "sampleText": "殭屍名稱,首次出現,生命值,傷害,速度\n一般殭屍,關卡 1-1,181,100,4.7\n路障殭屍,關卡 1-3,551,100,4.7\n鐵桶殭屍,關卡 1-8,1281,100,4.7\n報紙殭屍,關卡 2-1,331,100,4.7\n美式足球殭屍,關卡 2-6,1581,100,2.5\n舞王殭屍,關卡 2-8,335,100,1.5\n冰車殭屍,關卡 3-6,1151,一擊擊倒,不定\n投石車殭屍,關卡 5-6,651,75,2.5\n巨型殭屍,關卡 5-8,3000,一擊擊倒,4.7",
+        "sampleResult": "殭屍名稱/首次出現/生命值/傷害/速度\n一般殭屍/關卡 1-1/181/100/4.7\n路障殭屍/關卡 1-3/551/100/4.7\n鐵桶殭屍/關卡 1-8/1281/100/4.7\n報紙殭屍/關卡 2-1/331/100/4.7\n美式足球殭屍/關卡 2-6/1581/100/2.5\n舞王殭屍/關卡 2-8/335/100/1.5\n冰車殭屍/關卡 3-6/1151/一擊擊倒/不定\n投石車殭屍/關卡 5-6/651/75/2.5\n巨型殭屍/關卡 5-8/3000/一擊擊倒/4.7"
+      }
+    }
   },
   "csvRowsToColumns": {
     "description": "將 CSV 的每一列轉成一欄，依序由上往下排列。缺少的欄位可留空或補上指定內容，例如「?」。工具會略過空白列和註解，你可以指定用 # 或 // 等符號標示註解。",
     "longDescription": "將 CSV 的列轉成欄。例如原本有 6 列，轉換後就會有 6 欄，每列的資料依序由上往下排列。若各列的欄位數不同，可將缺少的欄位留空或填入自訂值。",
     "shortDescription": "將 CSV 的列轉成欄。",
-    "title": "CSV 列轉欄"
+    "title": "CSV 列轉欄",
+    "controls": {
+      "fillOptions": "補齊缺漏資料",
+      "fillEmpty": "留空",
+      "fillCustom": "填入自訂值",
+      "fillDescription": "資料缺少欄位時，可留空或填入指定的值。",
+      "customValue": "選擇「填入自訂值」後，缺少的欄位會填入這個值。",
+      "commentLines": "註解行",
+      "commentPrefix": "輸入註解行的起始符號。以此符號開頭的行會略過。"
+    },
+    "examples": {
+      "1": {
+        "title": "把一列轉成一欄",
+        "description": "將同一列中的六個值分開，每列各放一個值。"
+      },
+      "2": {
+        "title": "將咖啡品種與產地的列、欄互換",
+        "description": "轉換後，第一列列出各個品種，第二列列出對應的產地。",
+        "sampleText": "品種,產地\n阿拉比卡,衣索比亞\n\n羅布斯塔,非洲\n賴比瑞亞種,菲律賓\n\n摩卡,葉門\n//green tea",
+        "sampleResult": "品種,阿拉比卡,羅布斯塔,賴比瑞亞種,摩卡\n產地,衣索比亞,非洲,菲律賓,葉門"
+      },
+      "3": {
+        "title": "補齊缺漏的欄位",
+        "description": "先用指定值補齊運動項目的資料，再將列與欄互換。",
+        "sampleText": "運動,器材,人數\n籃球,球,5\n美式足球,球,11\n足球,球,11\n棒球,球棒與球",
+        "sampleResult": "運動,籃球,美式足球,足球,棒球\n器材,球,球,球,球棒與球\n人數,5,11,11,NA"
+      }
+    }
   },
   "csvToJson": {
     "columnSeparator": "欄位分隔符號（例如 , ; \\t）",
@@ -33,24 +95,131 @@
       "title": "CSV 轉 JSON 有什麼用途？"
     },
     "useHeaders": "使用標題列",
-    "useHeadersDescription": "將第一列當作欄位名稱"
+    "useHeadersDescription": "將第一列當作欄位名稱",
+    "examples": {
+      "1": {
+        "title": "將表格轉成物件陣列",
+        "description": "以第一列的欄名作為屬性名稱，每筆資料轉成一個物件。",
+        "sampleText": "姓名,年齡,城市\n小明,30,紐約\n小美,25,倫敦",
+        "sampleResult": "[\n  {\n    \"姓名\": \"小明\",\n    \"年齡\": 30,\n    \"城市\": \"紐約\"\n  },\n  {\n    \"姓名\": \"小美\",\n    \"年齡\": 25,\n    \"城市\": \"倫敦\"\n  }\n]"
+      },
+      "2": {
+        "title": "用分號分隔商品資料",
+        "description": "指定分號為欄位分隔符號，讀取品名、單價和數量。",
+        "sampleText": "商品;單價;數量\n蘋果;1.99;50\n香蕉;0.99;100",
+        "sampleResult": "[\n  {\n    \"商品\": \"蘋果\",\n    \"單價\": 1.99,\n    \"數量\": 50\n  },\n  {\n    \"商品\": \"香蕉\",\n    \"單價\": 0.99,\n    \"數量\": 100\n  }\n]"
+      },
+      "3": {
+        "title": "略過註解和空白列",
+        "description": "忽略以井字號開頭的註解及空白列，只轉換實際資料。",
+        "sampleText": "# 這是註解\n編號,姓名,啟用\n1,小明,true\n\n# 另一行註解\n2,小玲,false\n\n3,小華,true",
+        "sampleResult": "[\n  {\n    \"編號\": 1,\n    \"姓名\": \"小明\",\n    \"啟用\": true\n  },\n  {\n    \"編號\": 2,\n    \"姓名\": \"小玲\",\n    \"啟用\": false\n  },\n  {\n    \"編號\": 3,\n    \"姓名\": \"小華\",\n    \"啟用\": true\n  }\n]"
+      }
+    }
   },
   "csvToTsv": {
     "description": "選取 CSV 檔後即可轉成 TSV。可指定分隔符號、引號及註解符號，選擇是否略過空白列或保留欄名。",
     "longDescription": "將以逗號分隔欄位的 CSV 資料，轉成以定位字元分隔欄位的 TSV 表格。",
     "shortDescription": "將 CSV 資料轉成 TSV。",
-    "title": "CSV 轉 TSV"
+    "title": "CSV 轉 TSV",
+    "controls": {
+      "formatOptions": "CSV 格式設定",
+      "delimiter": "輸入用來分隔各欄的字元。",
+      "quote": "輸入用來括住欄位內容的引號。",
+      "commentPrefix": "輸入註解行的起始字元。以此字元開頭的行會略過。",
+      "conversionOptions": "轉換設定",
+      "useHeaders": "使用欄名",
+      "useHeadersDescription": "保留第一列作為欄名。",
+      "ignoreEmptyLines": "略過空白列",
+      "ignoreEmptyLinesDescription": "不轉換輸入資料中的空白列。"
+    },
+    "examples": {
+      "1": {
+        "title": "將比賽紀錄改用定位字元分隔",
+        "description": "保留欄名，將選手、得分、時間等欄位之間的逗號換成定位字元。",
+        "sampleText": "選手,得分,時間,進球數\n林冠廷,2500,30:00,15\n王志明,1800,25:00,12\n李承恩,3200,40:00,20\n陳怡君,2100,35:00,17\n張家豪,1500,20:00,10",
+        "sampleResult": "選手\t得分\t時間\t進球數\n林冠廷\t2500\t30:00\t15\n王志明\t1800\t25:00\t12\n李承恩\t3200\t40:00\t20\n陳怡君\t2100\t35:00\t17\n張家豪\t1500\t20:00\t10"
+      },
+      "2": {
+        "title": "轉換神話生物資料",
+        "description": "以分號讀取各欄，輸出時略過欄名，改用定位字元分隔。",
+        "sampleText": "生物;起源;棲地;能力\n獨角獸;神話;森林;魔法獸角\n美人魚;神話;海洋;催眠歌聲\n吸血鬼;神話;城堡;永生\n鳳凰;神話;沙漠;浴火重生\n\n#龍;神話;山區;噴火\n#狼人;神話;森林;變形",
+        "sampleResult": "獨角獸\t神話\t森林\t魔法獸角\n美人魚\t神話\t海洋\t催眠歌聲\n吸血鬼\t神話\t城堡\t永生\n鳳凰\t神話\t沙漠\t浴火重生"
+      },
+      "3": {
+        "title": "轉換運動紀錄",
+        "description": "將每日步數、距離和消耗的熱量轉成可貼入試算表的資料。",
+        "sampleText": "日期,步數,距離,熱量\n\n週一,7500,3.75,270\n週二,12000,6.00,420\n\n週三,8000,4.00,300\n週四,9500,4.75,330\n週五,10000,5.00,350",
+        "sampleResult": "日期\t步數\t距離\t熱量\n週一\t7500\t3.75\t270\n週二\t12000\t6.00\t420\n週三\t8000\t4.00\t300\n週四\t9500\t4.75\t330\n週五\t10000\t5.00\t350"
+      }
+    }
   },
   "csvToXml": {
     "description": "將 CSV 檔轉成 XML，可自訂轉換選項。",
     "shortDescription": "將 CSV 資料轉成 XML。",
-    "title": "CSV 轉 XML"
+    "title": "CSV 轉 XML",
+    "controls": {
+      "inputTitle": "輸入 CSV",
+      "resultTitle": "輸出 XML",
+      "inputFormat": "CSV 輸入格式",
+      "columnSeparator": "欄位分隔符號",
+      "fieldQuote": "欄位引號",
+      "commentSymbol": "註解符號",
+      "conversionOptions": "轉換設定",
+      "useHeaders": "使用欄名",
+      "firstRowAsHeaders": "將第一列視為欄名。",
+      "skipEmptyLines": "略過空白列",
+      "skipEmptyLinesDescription": "不處理 CSV 中的空白列。"
+    },
+    "examples": {
+      "1": {
+        "title": "將表格轉成 XML",
+        "description": "每筆資料轉成一個 row 元素，並以欄名作為子元素名稱。",
+        "sampleText": "姓名,年齡,城市\n小明,30,紐約\n小美,25,倫敦",
+        "sampleResult": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<root>\n  <row id=\"0\">\n    <__>小明</__>\n    <__>30</__>\n    <__>紐約</__>\n  </row>\n  <row id=\"1\">\n    <__>小美</__>\n    <__>25</__>\n    <__>倫敦</__>\n  </row>\n</root>"
+      }
+    }
   },
   "csvToYaml": {
     "description": "選取 CSV 檔後即可轉成 YAML。可設定欄位分隔符號、引號與註解符號，並選擇是否使用標題列。",
     "longDescription": "將 CSV 表格轉成支援清單、字典與巢狀物件的 YAML 資料。預設用逗號分隔欄位、用雙引號包住欄位內容，也可改用分號或其他符號。設定註解符號後，工具會略過對應的註解列。輸出時，可將每列轉成清單，或用第一列的欄名當作物件的鍵。縮排的空格數也能自行指定。反向轉換請使用「YAML 轉 CSV」。",
     "shortDescription": "將 CSV 檔轉成 YAML 檔。",
-    "title": "CSV 轉 YAML"
+    "title": "CSV 轉 YAML",
+    "controls": {
+      "inputOptions": "CSV 輸入設定",
+      "delimiter": "輸入用來分隔各欄的字元。",
+      "quote": "輸入用來括住欄位內容的引號。",
+      "commentPrefix": "輸入註解行的起始字元。以此字元開頭的行會略過。",
+      "conversionOptions": "轉換設定",
+      "useHeaders": "使用欄名",
+      "useHeadersDescription": "保留第一列作為欄名。",
+      "ignoreEmptyLines": "略過空白列",
+      "ignoreEmptyLinesDescription": "不轉換輸入資料中的空白列。",
+      "indentOptions": "YAML 縮排設定",
+      "indentSpaces": "每一層縮排使用的空格數。",
+      "inputTitle": "輸入 CSV",
+      "resultTitle": "輸出 YAML"
+    },
+    "examples": {
+      "1": {
+        "title": "轉換播放清單",
+        "description": "將沒有欄名的歌手、曲名和曲風資料轉成巢狀清單。",
+        "sampleText": "春風樂團,\"海邊的風\",流行\n星空樂團,\"夜車\",搖滾\n林小雨,\"午後\",民謠",
+        "sampleResult": "-\n  - 春風樂團\n  - 海邊的風\n  - 流行\n-\n  - 星空樂團\n  - 夜車\n  - 搖滾\n-\n  - 林小雨\n  - 午後\n  - 民謠"
+      },
+      "2": {
+        "title": "轉換行星資料",
+        "description": "以第一列為欄名，依序列出各行星的相對質量和衛星數。",
+        "sampleText": "行星,相對質量,衛星數\n金星,0.815,0\n地球,1.000,1\n火星,0.107,2",
+        "sampleResult": "-\n  行星: 金星\n  相對質量: 0.815\n  衛星數: 0\n-\n  行星: 地球\n  相對質量: 1.000\n  衛星數: 1\n-\n  行星: 火星\n  相對質量: 0.107\n  衛星數: 2"
+      },
+      "3": {
+        "title": "自訂分隔符號和縮排",
+        "description": "以分號分隔商品資料，略過註解，再依指定的空格數縮排。",
+        "sampleText": "品項;數量;單價\n牛奶;2;3.50\n\n#雞蛋;12;2.99\n麵包;1;4.25\n#蘋果;4;1.99\n起司;1;8.99",
+        "sampleResult": "-\n  品項: 牛奶\n  數量: 2\n  單價: 3.50\n-\n  品項: 麵包\n  數量: 1\n  單價: 4.25\n-\n  品項: 起司\n  數量: 1\n  單價: 8.99"
+      }
+    }
   },
   "findIncompleteCsvRecords": {
     "checkingOptions": "檢查選項",
@@ -71,6 +240,35 @@
     "title": "檢查 CSV 資料缺漏",
     "toolInfo": {
       "title": "「{{title}}」有什麼用途？"
+    },
+    "examples": {
+      "1": {
+        "title": "檢查資料是否完整",
+        "description": "逐列檢查姓名和出生日期，確認每列都有完整的欄位和內容。",
+        "sampleText": "名,姓,出生日期\n小明,王,1990-05-15\n怡君,陳,1985-12-20\n志明,林,1993-01-23\n嘉玲,張,2000-11-07\n家豪,黃,2013-04-10",
+        "sampleResult": "CSV 資料完整。"
+      },
+      "2": {
+        "title": "找出缺少欄位的列",
+        "description": "比對城市和時區資料的欄位數，列出欄位不足的行號。",
+        "sampleText": "城市,時區,標準時間\n倫敦,UTC+00:00,GMT\n芝加哥,UTC-06:00\n東京,UTC+09:00,JST\n雪梨\n柏林,UTC+01:00,CET",
+        "sampleResult": "第 3 列缺少 1 欄。\n\n第 5 列缺少 2 欄。"
+      },
+      "3": {
+        "title": "區分空值與缺欄",
+        "description": "檢查以分號分隔的星座資料，指出哪些欄位沒有值、哪些列缺少欄位。",
+        "sampleText": "縮寫;星座;主要恆星數\n\nCas;仙后座;5\nCep;仙王座;7\n;仙女座;16\n\nCyg;;\nDel;海豚座",
+        "sampleResult": "第 4 列有空值（第 1 欄）。\n\n第 5 列有空值（第 2 欄、第 3 欄）。\n\n第 6 列缺少 1 欄。"
+      }
+    },
+    "messages": {
+      "complete": "CSV 資料完整。",
+      "empty": "第 {{line}} 列是空白列。",
+      "columns": "第 {{line}} 列缺少 {{amount}} 欄。",
+      "values": "第 {{line}} 列有空值（{{columns}}）。",
+      "column": "第 {{index}} 欄",
+      "separator": "、",
+      "limit": "訊息數量上限須大於 0"
     }
   },
   "insertCsvColumns": {
@@ -103,23 +301,167 @@
     "toolInfo": {
       "description": "可在 CSV 最前面或最後面加入欄位，也可依欄名或欄號指定插入位置。",
       "title": "插入 CSV 欄位"
+    },
+    "examples": {
+      "1": {
+        "title": "依位置插入一欄",
+        "description": "在汽車品牌和車型之間插入城市欄，並用指定值補齊缺少的資料。",
+        "sampleText": "品牌,車型\nToyota,Camry\nFord,Mustang\nHonda,Accord\nChevrolet,Malibu",
+        "sampleResult": "品牌,城市,車型\nToyota,達拉斯,Camry\nFord,休士頓,Mustang\nHonda,k,Accord\nChevrolet,k,Malibu",
+        "csvToInsert": "城市\n達拉斯\n休士頓"
+      },
+      "2": {
+        "title": "依欄名插入多欄",
+        "description": "找到車型欄，在旁邊插入年份和價格。",
+        "sampleText": "品牌,車型\nToyota,Camry\nFord,Mustang\nHonda,Accord\nChevrolet,Malibu",
+        "sampleResult": "品牌,車型,年份,價格\nToyota,Camry,2022,25000\nFord,Mustang,2021,35000\nHonda,Accord,2022,27000\nChevrolet,Malibu,2021,28000",
+        "csvToInsert": "年份,價格\n2022,25000\n2021,35000\n2022,27000\n2021,28000",
+        "headerName": "車型"
+      },
+      "3": {
+        "title": "在最後加上多欄",
+        "description": "保留原有欄位的順序，在表格最右邊加上年份和價格。",
+        "sampleText": "品牌,車型\nToyota,Camry\nFord,Mustang\nHonda,Accord\nChevrolet,Malibu",
+        "sampleResult": "品牌,車型,年份,價格\nToyota,Camry,2022,25000\nFord,Mustang,2021,35000\nHonda,Accord,2022,27000\nChevrolet,Malibu,2021,28000",
+        "csvToInsert": "年份,價格\n2022,25000\n2021,35000\n2022,27000\n2021,28000"
+      }
     }
   },
   "swapCsvColumns": {
     "description": "選取 CSV 檔後，依欄號或欄名指定要互換的兩欄。還能補齊缺漏的欄位、移除空白列或略過註解列。",
     "longDescription": "交換兩欄的位置，將常用欄位移到前面或放在一起，方便比對和編輯。例如將第一欄與最後一欄互換，或對調第二欄與第三欄。",
     "shortDescription": "調整 CSV 的欄位順序。",
-    "title": "交換 CSV 欄位"
+    "title": "交換 CSV 欄位",
+    "controls": {
+      "fromColumn": "第一個要交換的欄位",
+      "fromPosition": "依位置指定第一欄",
+      "fromPositionDescription": "輸入第一個要交換的欄位位置。",
+      "fromHeader": "依欄名指定第一欄",
+      "fromHeaderDescription": "選擇第一個要交換的欄名。",
+      "toColumn": "第二個要交換的欄位",
+      "toPosition": "依位置指定第二欄",
+      "toPositionDescription": "輸入第二個要交換的欄位位置。",
+      "toHeader": "依欄名指定第二欄",
+      "toHeaderDescription": "選擇第二個要交換的欄名。",
+      "incompleteData": "缺漏資料",
+      "fillEmpty": "留空",
+      "fillCustom": "填入自訂值",
+      "fillDescription": "缺少的欄位可留空，或填入指定的字元。",
+      "customFillValue": "輸入要填入缺漏欄位的字元。",
+      "commentsAndEmptyLines": "註解和空白列",
+      "deleteComments": "刪除註解",
+      "deleteCommentsDescription": "移除以指定字元開頭的註解行。",
+      "commentPrefix": "輸入註解的起始字元。",
+      "deleteEmptyLines": "刪除空白列",
+      "deleteEmptyLinesDescription": "輸出時略過空白列。"
+    },
+    "examples": {
+      "1": {
+        "title": "將要比對的欄位移到第一欄",
+        "description": "交換公園名稱與所在地，讓所在地排在最前面。",
+        "sampleText": "公園名稱,所在地\n黃石,懷俄明州\n優勝美地,加州\n大峽谷,亞利桑那州\n洛磯山,科羅拉多州\n錫安,猶他州",
+        "sampleResult": "所在地,公園名稱\n懷俄明州,黃石\n加州,優勝美地\n亞利桑那州,大峽谷\n科羅拉多州,洛磯山\n猶他州,錫安",
+        "fromHeader": "公園名稱",
+        "toHeader": "所在地"
+      },
+      "2": {
+        "title": "重新排列維生素資料",
+        "description": "將維生素名稱與功能互換，方便先看名稱再查功能。",
+        "sampleText": "功能,脂溶性,維生素,來源\n維持視力,脂溶性,A,胡蘿蔔\n免疫功能,水溶性,C,柑橘類水果\n維持骨骼健康,脂溶性,D,油脂豐富的魚類\n抗氧化,脂溶性,E,堅果\n凝血,脂溶性,K,綠葉蔬菜\n能量代謝,水溶性,B1\n能量代謝,水溶性,B2\n能量代謝,水溶性,B3,肉類\n蛋白質代謝,水溶性,B6,家禽\n神經系統,水溶性,B12,肉類",
+        "sampleResult": "維生素,脂溶性,功能,來源\nA,脂溶性,維持視力,胡蘿蔔\nC,水溶性,免疫功能,柑橘類水果\nD,脂溶性,維持骨骼健康,油脂豐富的魚類\nE,脂溶性,抗氧化,堅果\nK,脂溶性,凝血,綠葉蔬菜\nB1,水溶性,能量代謝,*\nB2,水溶性,能量代謝,*\nB3,水溶性,能量代謝,肉類\nB6,水溶性,蛋白質代謝,家禽\nB12,水溶性,神經系統,肉類",
+        "fromHeader": "維生素",
+        "toHeader": "功能"
+      },
+      "3": {
+        "title": "將要比較的欄位排在一起",
+        "description": "交換螢幕尺寸與作業系統，讓尺寸和價格相鄰。",
+        "sampleText": "品牌,車型,螢幕尺寸,作業系統,價格\n\nApple,iPhone 15 Pro Max,6.7″,iOS,$1299\nSamsung,Galaxy S23 Ultra,6.8″,Android,$1199\nGoogle,Pixel 7 Pro,6.4″,Android,$899\n\n#OnePlus,11 Pro,6.7″,Android,$949\nXiaomi,13 Ultra,6.6″,Android,$849",
+        "sampleResult": "品牌,車型,作業系統,螢幕尺寸,價格\nApple,iPhone 15 Pro Max,iOS,6.7″,$1299\nSamsung,Galaxy S23 Ultra,Android,6.8″,$1199\nGoogle,Pixel 7 Pro,Android,6.4″,$899\nXiaomi,13 Ultra,Android,6.6″,$849",
+        "fromHeader": "螢幕尺寸",
+        "toHeader": "作業系統"
+      }
+    }
   },
   "transposeCsv": {
     "description": "選取 CSV 檔即可將列和欄互換。可指定註解的起始符號來移除註解列，缺少的欄位則可留空或填入自訂值。",
     "longDescription": "將 CSV 表格沿主對角線翻轉，原本的列變成欄，欄變成列。例如 3 列 4 欄會變成 4 列 3 欄。轉換時會移除空白列及以指定符號開頭的註解列，缺少的欄位可留空或填入自訂值。",
     "shortDescription": "互換 CSV 的列與欄。",
-    "title": "轉置 CSV"
+    "title": "轉置 CSV",
+    "controls": {
+      "inputOptions": "CSV 輸入設定",
+      "inputDelimiter": "輸入用來分隔各欄的字元。",
+      "inputQuote": "輸入用來括住欄位內容的引號。",
+      "commentPrefix": "輸入註解行的起始字元。以此字元開頭的行會略過。",
+      "fillOptions": "補齊缺漏資料",
+      "fillEmpty": "留空",
+      "fillCustom": "填入自訂值",
+      "fillDescription": "缺少的欄位可留空，或填入自訂值。",
+      "customFillValue": "輸入要填入缺漏欄位的字元。",
+      "inputTitle": "輸入 CSV",
+      "resultTitle": "轉置後的 CSV"
+    },
+    "examples": {
+      "1": {
+        "title": "將兩列三欄轉成三列兩欄",
+        "description": "原本每一欄的兩個值，轉置後會排在同一列。"
+      },
+      "2": {
+        "title": "把直排清單改成橫排",
+        "description": "將每列一種的水果清單轉成一列，各項以逗號分隔。",
+        "sampleText": "水果清單\n🍑 水蜜桃\n🍒 櫻桃\n🥝 奇異果",
+        "sampleResult": "水果清單,🍑 水蜜桃,🍒 櫻桃,🥝 奇異果"
+      },
+      "3": {
+        "title": "整理魚類資料再轉置",
+        "description": "先處理註解和缺漏的資料，再將魚種、顏色和棲地的列與欄互換。",
+        "sampleText": "魚種,顏色,棲地\n金魚,金色,淡水\n\n#小丑魚,橘色,珊瑚礁\n鮪魚,銀色,海水\n\n鯊魚,灰色,海水\n鮭魚,銀色",
+        "sampleResult": "魚種,金魚,鮪魚,鯊魚,鮭魚\n顏色,金色,銀色,灰色,銀色\n棲地,淡水,海水,海水,•"
+      }
+    }
   },
   "tsvToJson": {
     "description": "將以定位字元分隔的 TSV 表格轉成結構化的 JSON 物件。",
     "shortDescription": "將 TSV 轉成 JSON 格式",
-    "title": "TSV 轉 JSON"
+    "title": "TSV 轉 JSON",
+    "controls": {
+      "inputFormat": "TSV 輸入格式",
+      "fieldQuote": "括住欄位內容的引號",
+      "commentSymbol": "標示註解的符號",
+      "conversionOptions": "轉換設定",
+      "useHeaders": "使用欄名",
+      "firstRowAsHeaders": "將第一列視為欄名。",
+      "dynamicTypes": "自動判斷資料型別",
+      "dynamicTypesDescription": "將數字和布林值轉成對應的資料型別。",
+      "outputFormatting": "輸出格式",
+      "indentSpaces": "使用空格縮排",
+      "spaceCount": "每層縮排的空格數",
+      "indentTabs": "使用定位字元縮排",
+      "minify": "精簡 JSON",
+      "inputTitle": "輸入 TSV",
+      "resultTitle": "輸出 JSON"
+    },
+    "examples": {
+      "1": {
+        "title": "將定位字元分隔的資料轉成陣列",
+        "description": "以首列為欄名，將每筆姓名、年齡和城市資料轉成一個物件。",
+        "sampleText": "姓名\t年齡\t城市\n小明\t30\t紐約\n小美\t25\t倫敦",
+        "sampleResult": "[\n  {\n    \"姓名\": \"小明\",\n    \"年齡\": 30,\n    \"城市\": \"紐約\"\n  },\n  {\n    \"姓名\": \"小美\",\n    \"年齡\": 25,\n    \"城市\": \"倫敦\"\n  }\n]"
+      },
+      "2": {
+        "title": "轉換沒有欄名的表格",
+        "description": "將每一列的圖形名稱轉成陣列，保留第一列資料。",
+        "sampleText": "正方形\t三角形\t圓形\n立方體\t圓錐體\t球體\n#橢圓形",
+        "sampleResult": "[[\"正方形\",\"三角形\",\"圓形\"],[\"立方體\",\"圓錐體\",\"球體\"]]"
+      },
+      "3": {
+        "title": "使用首列的欄名",
+        "description": "以品項、材質和數量為屬性名稱，將各列轉成物件。",
+        "sampleText": "品項\t材質\t數量\n\n\n帽子\t羊毛\t3\n手套\t皮革\t5\n蠟燭\t蠟\t4\n花瓶\t玻璃\t2\n\n雕像\t青銅\t1\n桌子\t木材\t1\n\n書架\t木材\t2",
+        "sampleResult": "[\n  {\n    \"品項\": \"帽子\",\n    \"材質\": \"羊毛\",\n    \"數量\": 3\n  },\n  {\n    \"品項\": \"手套\",\n    \"材質\": \"皮革\",\n    \"數量\": 5\n  },\n  {\n    \"品項\": \"蠟燭\",\n    \"材質\": \"蠟\",\n    \"數量\": 4\n  },\n  {\n    \"品項\": \"花瓶\",\n    \"材質\": \"玻璃\",\n    \"數量\": 2\n  },\n  {\n    \"品項\": \"雕像\",\n    \"材質\": \"青銅\",\n    \"數量\": 1\n  },\n  {\n    \"品項\": \"桌子\",\n    \"材質\": \"木材\",\n    \"數量\": 1\n  },\n  {\n    \"品項\": \"書架\",\n    \"材質\": \"木材\",\n    \"數量\": 2\n  }\n]"
+      }
+    }
+  },
+  "common": {
+    "infoTitle": "{{title}}的用途"
   }
 }

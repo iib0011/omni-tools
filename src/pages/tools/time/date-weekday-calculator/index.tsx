@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { Box } from '@mui/material';
 import { useState } from 'react';
 import ToolContent from '@components/ToolContent';
@@ -72,11 +73,12 @@ const ERROR_I18N_KEYS = {
   [DATE_WEEKDAY_ERRORS.EMPTY_INPUT]: 'dateWeekdayCalculator.errors.emptyInput'
 } as const;
 
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'time'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'July 23 on Friday',
-    description:
-      'Find every year between 2000 and 2050 where July 23 falls on a Friday.',
+    title: t('dateWeekdayCalculator.examples.1.title'),
+    description: t('dateWeekdayCalculator.examples.1.description'),
     sampleOptions: {
       month: '7',
       day: '23',
@@ -84,20 +86,11 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
       startYear: '2000',
       endYear: '2050'
     },
-    sampleResult: `Found 7 matching years
-
-Friday, July 23, 2004
-Friday, July 23, 2010
-Friday, July 23, 2021
-Friday, July 23, 2027
-Friday, July 23, 2032
-Friday, July 23, 2038
-Friday, July 23, 2049`
+    sampleResult: t('dateWeekdayCalculator.examples.1.sampleResult')
   },
   {
-    title: 'Leap day on Monday',
-    description:
-      'Find leap days (February 29) that fall on a Monday between 2000 and 2100. Non-leap years are skipped automatically.',
+    title: t('dateWeekdayCalculator.examples.2.title'),
+    description: t('dateWeekdayCalculator.examples.2.description'),
     sampleOptions: {
       month: '2',
       day: '29',
@@ -105,15 +98,11 @@ Friday, July 23, 2049`
       startYear: '2000',
       endYear: '2100'
     },
-    sampleResult: `Found 3 matching years
-
-Monday, February 29, 2016
-Monday, February 29, 2044
-Monday, February 29, 2072`
+    sampleResult: t('dateWeekdayCalculator.examples.2.sampleResult')
   },
   {
-    title: 'Single-year range',
-    description: 'Check whether a specific year matches the selected weekday.',
+    title: t('dateWeekdayCalculator.examples.3.title'),
+    description: t('dateWeekdayCalculator.examples.3.description'),
     sampleOptions: {
       month: '7',
       day: '23',
@@ -121,9 +110,7 @@ Monday, February 29, 2072`
       startYear: '2021',
       endYear: '2021'
     },
-    sampleResult: `Found 1 matching year
-
-Friday, July 23, 2021`
+    sampleResult: t('dateWeekdayCalculator.examples.3.sampleResult')
   }
 ];
 
@@ -155,7 +142,7 @@ export default function DateWeekdayCalculator({
         />
       }
       initialValues={initialValues}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
       toolInfo={{
         title: t('dateWeekdayCalculator.toolInfo.title', { title }),
         description: longDescription
@@ -232,6 +219,21 @@ export default function DateWeekdayCalculator({
           setResult(
             formatMatchingYearsResult(matches, {
               noMatches: t('dateWeekdayCalculator.noMatches'),
+              formatDate: (date) =>
+                t('dateWeekdayCalculator.formattedDate', {
+                  year: date.getFullYear(),
+                  month: t(
+                    `dateWeekdayCalculator.months.${
+                      values.month as (typeof MONTH_VALUES)[number]
+                    }`
+                  ),
+                  day: date.getDate(),
+                  weekday: t(
+                    `dateWeekdayCalculator.weekdays.${
+                      values.weekday as (typeof WEEKDAY_VALUES)[number]
+                    }`
+                  )
+                }),
               foundMatches: (count) =>
                 t('dateWeekdayCalculator.foundMatches', { count })
             })

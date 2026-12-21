@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 const fixTrailingCommas = (json: string): string => {
   // Replace trailing commas in objects and arrays with proper JSON syntax
   return json
@@ -39,7 +40,8 @@ const tryParseJSON = (
 export const compareJson = (
   json1: string,
   json2: string,
-  format: 'text' | 'json'
+  format: 'text' | 'json',
+  t?: TFunction<'json'>
 ): string => {
   // Handle empty inputs
   if (!json1.trim() && !json2.trim()) return '';
@@ -52,10 +54,18 @@ export const compareJson = (
   if (!parsed1.valid || !parsed2.valid) {
     const errors = [];
     if (!parsed1.valid) {
-      errors.push(`First JSON: ${parsed1.error}`);
+      errors.push(
+        `${t?.('comparison.controls.firstJson') ?? 'First JSON'}: ${
+          parsed1.error
+        }`
+      );
     }
     if (!parsed2.valid) {
-      errors.push(`Second JSON: ${parsed2.error}`);
+      errors.push(
+        `${t?.('comparison.controls.secondJson') ?? 'Second JSON'}: ${
+          parsed2.error
+        }`
+      );
     }
     throw new Error(errors.join('\n\n'));
   }
@@ -65,9 +75,9 @@ export const compareJson = (
     const diffs = findDifferencesJSON(parsed1.data, parsed2.data);
     return JSON.stringify(diffs);
   } else {
-    const differences = findDifferencesText(parsed1.data, parsed2.data);
+    const differences = findDifferencesText(parsed1.data, parsed2.data, [], t);
     if (differences.length === 0) {
-      return 'No differences found';
+      return t?.('comparison.messages.identical') ?? 'No differences found';
     }
     return differences.join('\n');
   }
@@ -76,7 +86,8 @@ export const compareJson = (
 const findDifferencesText = (
   obj1: any,
   obj2: any,
-  path: string[] = []
+  path: string[] = [],
+  t?: TFunction<'json'>
 ): string[] => {
   const differences: string[] = [];
   const processPath = (p: string[]): string =>
@@ -87,7 +98,11 @@ const findDifferencesText = (
     const currentPath = [...path, key];
 
     if (!(key in obj2)) {
-      differences.push(`${processPath(currentPath)}: Missing in second JSON`);
+      differences.push(
+        `${processPath(currentPath)}: ${
+          t?.('comparison.messages.missingSecond') ?? 'Missing in second JSON'
+        }`
+      );
       continue;
     }
 
@@ -100,10 +115,12 @@ const findDifferencesText = (
       typeof value2 === 'object' &&
       value2 !== null
     ) {
-      differences.push(...findDifferencesText(value1, value2, currentPath));
+      differences.push(...findDifferencesText(value1, value2, currentPath, t));
     } else if (value1 !== value2) {
       differences.push(
-        `${processPath(currentPath)}: Mismatch: ${value1} != ${value2}`
+        `${processPath(currentPath)}: ${
+          t?.('comparison.messages.mismatch') ?? 'Mismatch'
+        }: ${value1} != ${value2}`
       );
     }
   }
@@ -112,7 +129,11 @@ const findDifferencesText = (
   for (const key in obj2) {
     if (!(key in obj1)) {
       const currentPath = [...path, key];
-      differences.push(`${processPath(currentPath)}: Missing in first JSON`);
+      differences.push(
+        `${processPath(currentPath)}: ${
+          t?.('comparison.messages.missingFirst') ?? 'Missing in first JSON'
+        }`
+      );
     }
   }
 

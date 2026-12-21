@@ -18,7 +18,13 @@
     "useSpaces": "Use Spaces",
     "useSpacesDescription": "Indent output with spaces",
     "useTabs": "Use Tabs",
-    "useTabsDescription": "Indent output with tabs."
+    "useTabsDescription": "Indent output with tabs.",
+    "examples": {
+      "1": {
+        "title": "Beautify XML",
+        "description": "Beautify a compact XML string for readability."
+      }
+    }
   },
   "xmlValidator": {
     "description": "Validate XML syntax and structure.",
@@ -28,6 +34,24 @@
     "toolInfo": {
       "description": "This tool allows you to validate XML syntax and structure. It checks if the XML is well-formed and provides detailed error messages for any issues found.",
       "title": "XML Validator"
+    },
+    "examples": {
+      "1": {
+        "title": "Validate XML",
+        "description": "Check if an XML string is well-formed.",
+        "sampleResult": "Valid XML"
+      },
+      "2": {
+        "title": "Invalid XML",
+        "description": "Example of malformed XML.",
+        "sampleResult": "Invalid XML: ..."
+      }
+    },
+    "messages": {
+      "valid": "Valid XML",
+      "invalid": "Invalid XML: {{message}} (line {{line}}, col {{col}})",
+      "unknown": "Invalid XML: Unknown error",
+      "expectedClosing": "Expected closing tag {{tag}}."
     }
   },
   "xmlViewer": {

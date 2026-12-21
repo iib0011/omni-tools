@@ -19,7 +19,22 @@
     "pages": "頁數",
     "resultTitle": "壓縮後的 PDF",
     "shortDescription": "直接在瀏覽器中壓縮 PDF 檔",
-    "title": "壓縮 PDF"
+    "title": "壓縮 PDF",
+    "examples": {
+      "1": {
+        "title": "低度壓縮",
+        "description": "優先保留圖片細節，適合在意畫質的文件。"
+      },
+      "2": {
+        "title": "中度壓縮",
+        "description": "兼顧檔案大小與圖片清晰度。"
+      },
+      "3": {
+        "title": "高度壓縮",
+        "description": "優先縮小檔案，圖片可能較不清晰。"
+      }
+    },
+    "bytes": "位元組"
   },
   "convertToPdf": {
     "description": "將 PNG、GIF、JPG、WebP、HEIC 或 HEIF 等圖片轉成 PDF，可調整圖片比例和頁面方向。",
@@ -60,7 +75,11 @@
     "file": {
       "upload": "上傳 PDF",
       "export": "匯出並下載",
-      "clear": "清除輸入內容"
+      "clear": "清除輸入內容",
+      "loading": "正在載入 PDF…"
+    },
+    "controls": {
+      "remove": "移除"
     }
   },
   "extractImagesFromPdf": {
@@ -100,18 +119,47 @@
   "pdfToEpub": {
     "description": "將 PDF 文件轉成適合在電子書閱讀器上閱讀的 EPUB 電子書。",
     "shortDescription": "將 PDF 檔轉成 EPUB 電子書",
-    "title": "PDF 轉 EPUB"
+    "title": "PDF 轉 EPUB",
+    "controls": {
+      "inputTitle": "輸入 PDF",
+      "resultTitle": "輸出 EPUB 電子書",
+      "converting": "正在將 PDF 轉成 EPUB 電子書…",
+      "infoTitle": "如何將 PDF 轉成 EPUB 電子書？",
+      "infoDescription": "上傳 PDF 檔，即可轉成適合在電子書閱讀器上閱讀的 EPUB 檔。"
+    }
   },
   "pdfToPng": {
     "description": "將 PDF 文件逐頁轉成 PNG 圖片。",
     "longDescription": "在瀏覽器內將 PDF 的每一頁轉成高畫質 PNG，方便擷取圖像或分享個別頁面。整個過程都在裝置上完成，不會上傳檔案。",
     "shortDescription": "將 PDF 轉成 PNG 圖片",
-    "title": "PDF 轉 PNG"
+    "title": "PDF 轉 PNG",
+    "controls": {
+      "upload": "上傳 PDF",
+      "resultTitle": "轉換後的 PNG 圖片",
+      "converting": "正在轉換 PDF 頁面",
+      "infoTitle": "將 PDF 各頁轉成 PNG 圖片",
+      "infoDescription": "上傳 PDF 檔，每一頁都會轉成一張 PNG 圖片。"
+    }
   },
   "protectPdf": {
     "description": "在瀏覽器中為 PDF 檔設定開啟密碼。",
     "shortDescription": "為 PDF 設定密碼",
-    "title": "保護 PDF"
+    "title": "保護 PDF",
+    "controls": {
+      "inputTitle": "輸入 PDF",
+      "resultTitle": "已加密的 PDF",
+      "protecting": "正在為 PDF 加上密碼",
+      "passwordSettings": "密碼設定",
+      "password": "密碼",
+      "passwordDescription": "設定開啟這份 PDF 時要輸入的密碼。",
+      "passwordPlaceholder": "請輸入密碼",
+      "confirmPassword": "確認密碼",
+      "confirmDescription": "再輸入一次密碼，確認兩次輸入相同。",
+      "confirmPlaceholder": "請再次輸入密碼",
+      "mismatch": "兩次輸入的密碼不同",
+      "empty": "請輸入密碼",
+      "failed": "無法為 PDF 加上密碼（{{error}}）"
+    }
   },
   "rotatePdf": {
     "allPagesWillBeRotated": "將旋轉全部 {{count}} 頁",
@@ -137,6 +185,20 @@
     "toolInfo": {
       "description": "選擇順時針 90°、180° 或順時針 270°（逆時針 90°）。若只要旋轉部分頁面，請取消勾選「套用至所有頁面」，再輸入頁碼或範圍，並用逗號分隔，例如 1,3,5-7。",
       "title": "如何旋轉 PDF 頁面？"
+    },
+    "examples": {
+      "1": {
+        "title": "所有頁面旋轉 90 度",
+        "description": "將整份文件的每一頁都旋轉四分之一圈。"
+      },
+      "2": {
+        "title": "指定頁面旋轉 180 度",
+        "description": "只將選取的頁面上下顛倒，其餘頁面維持原方向。"
+      },
+      "3": {
+        "title": "指定範圍旋轉 270 度",
+        "description": "對連續數頁套用相同的旋轉角度。"
+      }
     }
   },
   "splitPdf": {
@@ -154,6 +216,20 @@
     "toolInfo": {
       "description": "輸入個別頁碼或連續的頁碼範圍，即可將選取的頁面另存成 PDF。",
       "title": "分割 PDF"
+    },
+    "examples": {
+      "1": {
+        "title": "擷取指定頁面",
+        "description": "以逗號列出要保留的頁碼，另存為一份文件。"
+      },
+      "2": {
+        "title": "擷取十頁文件的首頁和末頁",
+        "description": "以十頁文件為例，輸入 1,10 即可擷取第一頁和第十頁。"
+      },
+      "3": {
+        "title": "擷取連續頁面",
+        "description": "用連字號指定起訖頁碼，取出範圍內的所有頁面。"
+      }
     }
   }
 }

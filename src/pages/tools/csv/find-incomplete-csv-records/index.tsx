@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { Box } from '@mui/material';
 import React, { useState } from 'react';
 import ToolContent from '@components/ToolContent';
@@ -22,18 +23,14 @@ const initialValues: InitialValuesType = {
   messageNumber: 10
 };
 
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'csv'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'CSV Completeness Check',
-    description:
-      'In this example, we upload a simple CSV file containing names, surnames, and dates of birth. The tool analyzes the data and displays a green "Complete CSV" badge as it finds that there are no missing values or empty records. To say it differently, this check confirms that all rows and columns have the expected number of values in the data and the file is ready for use in any software that imports CSV files without hiccups.',
-    sampleText: `name,surname,dob
-John,Warner,1990-05-15
-Lily,Meadows,1985-12-20
-Jaime,Crane,1993-01-23
-Jeri,Carroll,2000-11-07
-Simon,Harper,2013-04-10`,
-    sampleResult: `The Csv input is complete.`,
+    title: t('findIncompleteCsvRecords.examples.1.title'),
+    description: t('findIncompleteCsvRecords.examples.1.description'),
+    sampleText: t('findIncompleteCsvRecords.examples.1.sampleText'),
+    sampleResult: t('findIncompleteCsvRecords.examples.1.sampleResult'),
     sampleOptions: {
       csvSeparator: ',',
       quoteCharacter: '"',
@@ -45,20 +42,10 @@ Simon,Harper,2013-04-10`,
     }
   },
   {
-    title: 'Find Missing Fields in Broken CSV',
-    description:
-      'In this example, we find the missing fields in a CSV file containing city names, time zones, and standard time information. As a result of the analysis, we see a red badge in the output and a text list of missing values in the dataset. The file has missing values on two rows: row 3 lacks standard time data (column 3), and row 5 lacks time zone and standard time data (columns 2 and 3).',
-    sampleText: `City,Time Zone,Standard Time
-London,UTC+00:00,GMT
-Chicago,UTC-06:00
-Tokyo,UTC+09:00,JST
-Sydney
-Berlin,UTC+01:00,CET`,
-    sampleResult: `Title: Found missing column(s) on line 3
-Message: Line 3 has 1 missing column(s).
-
-Title: Found missing column(s) on line 5
-Message: Line 5 has 2 missing column(s).`,
+    title: t('findIncompleteCsvRecords.examples.2.title'),
+    description: t('findIncompleteCsvRecords.examples.2.description'),
+    sampleText: t('findIncompleteCsvRecords.examples.2.sampleText'),
+    sampleResult: t('findIncompleteCsvRecords.examples.2.sampleResult'),
     sampleOptions: {
       csvSeparator: ',',
       quoteCharacter: '"',
@@ -70,25 +57,10 @@ Message: Line 5 has 2 missing column(s).`,
     }
   },
   {
-    title: 'Detect Empty and Missing Values',
-    description:
-      'This example checks a data file containing information astronomical data about constellations. Not only does it find incomplete records but also detects all empty fields by activating the "Find Empty Values" checkbox. The empty fields are those that have zero length or contain just whitespace. Such fields contain no information. Additionally, since this file uses semicolons instead of commas for separators, we specify the ";" symbol in the options to make the program work with SSV (Semicolon-Separated Values) data. As a result, the program identifies three empty fields and one row with missing data.',
-    sampleText: `Abbreviation;Constellation;Main stars
-
-Cas;Cassiopeia;5
-Cep;Cepheus;7
-;Andromeda;16
-
-Cyg;;
-Del;Delphinus`,
-    sampleResult: `Title: Found missing values on line 4
-Message: Empty values on line 4: column 1.
-
-Title: Found missing values on line 5
-Message: Empty values on line 5: column 2, column 3.
-
-Title: Found missing column(s) on line 6
-Message: Line 6 has 1 missing column(s).`,
+    title: t('findIncompleteCsvRecords.examples.3.title'),
+    description: t('findIncompleteCsvRecords.examples.3.description'),
+    sampleText: t('findIncompleteCsvRecords.examples.3.sampleText'),
+    sampleResult: t('findIncompleteCsvRecords.examples.3.sampleResult'),
     sampleOptions: {
       csvSeparator: ';',
       quoteCharacter: '"',
@@ -109,7 +81,7 @@ export default function FindIncompleteCsvRecords({
   const [result, setResult] = useState<string>('');
 
   const compute = (values: InitialValuesType, input: string) => {
-    setResult(findIncompleteCsvRecords(input, values));
+    setResult(findIncompleteCsvRecords(input, values, t));
   };
 
   const getGroups: GetGroupsType<InitialValuesType> | null = ({
@@ -203,7 +175,7 @@ export default function FindIncompleteCsvRecords({
         />
       }
       initialValues={initialValues}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
       getGroups={getGroups}
       setInput={setInput}
       compute={compute}

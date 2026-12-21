@@ -1,3 +1,5 @@
+import type { TFunction } from 'i18next';
+import { useTranslation } from 'react-i18next';
 import { Box } from '@mui/material';
 import React, { useState, useRef } from 'react';
 import ToolTextInput from '@components/input/ToolTextInput';
@@ -19,31 +21,13 @@ const initialValues = {
   regexValue: '\\s+'
 };
 
-const splitOperators: {
-  title: string;
-  description: string;
-  type: SplitOperatorType;
-}[] = [
+const getExampleCards = (
+  t: TFunction<'string'>
+): CardExampleType<typeof initialValues>[] => [
   {
-    title: 'Use a Symbol for Splitting',
-    description:
-      'Character that will be used to split text into parts for palindrome checking.',
-    type: 'symbol'
-  },
-  {
-    title: 'Use a Regex for Splitting',
-    type: 'regex',
-    description:
-      'Regular expression that will be used to split text into parts for palindrome checking.'
-  }
-];
-
-const exampleCards: CardExampleType<typeof initialValues>[] = [
-  {
-    title: 'Check for Word Palindromes',
-    description:
-      'Checks if each word in the text is a palindrome. Returns "true" for palindromes and "false" for non-palindromes.',
-    sampleText: 'radar level hello anna',
+    title: t('palindrome.examples.1.title'),
+    description: t('palindrome.examples.1.description'),
+    sampleText: t('palindrome.examples.1.sampleText'),
     sampleResult: 'true true false true',
     sampleOptions: {
       ...initialValues,
@@ -51,21 +35,20 @@ const exampleCards: CardExampleType<typeof initialValues>[] = [
     }
   },
   {
-    title: 'Check CSV Words',
-    description: 'Checks palindrome status for comma-separated words.',
-    sampleText: 'mom,dad,wow,test',
-    sampleResult: 'true true true false',
+    title: t('palindrome.examples.2.title'),
+    description: t('palindrome.examples.2.description'),
+    sampleText: t('palindrome.examples.2.sampleText'),
+    sampleResult: t('palindrome.examples.2.sampleResult'),
     sampleOptions: {
       ...initialValues,
       symbolValue: ','
     }
   },
   {
-    title: 'Check with Regular Expression',
-    description:
-      'Use a regular expression to split text and check for palindromes.',
-    sampleText: 'level:madam;noon|test',
-    sampleResult: 'true true true false',
+    title: t('palindrome.examples.3.title'),
+    description: t('palindrome.examples.3.description'),
+    sampleText: t('palindrome.examples.3.sampleText'),
+    sampleResult: t('palindrome.examples.3.sampleResult'),
     sampleOptions: {
       ...initialValues,
       splitOperatorType: 'regex',
@@ -75,6 +58,24 @@ const exampleCards: CardExampleType<typeof initialValues>[] = [
 ];
 
 export default function Palindrome({ title }: ToolComponentProps) {
+  const { t } = useTranslation('string');
+  const splitOperators: {
+    title: string;
+    description: string;
+    type: SplitOperatorType;
+  }[] = [
+    {
+      title: t('palindrome.controls.splitSymbol'),
+      description: t('palindrome.controls.symbolDescription'),
+      type: 'symbol'
+    },
+    {
+      title: t('palindrome.controls.splitRegex'),
+      type: 'regex',
+      description: t('palindrome.controls.regexDescription')
+    }
+  ];
+
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
 
@@ -92,7 +93,7 @@ export default function Palindrome({ title }: ToolComponentProps) {
     updateField
   }) => [
     {
-      title: 'Splitting options',
+      title: t('palindrome.controls.splitOptions'),
       component: splitOperators.map(({ title, description, type }) => (
         <RadioWithTextField
           key={type}
@@ -118,9 +119,12 @@ export default function Palindrome({ title }: ToolComponentProps) {
       setInput={setInput}
       inputComponent={<ToolTextInput value={input} onChange={setInput} />}
       resultComponent={
-        <ToolTextResult title={'Palindrome results'} value={result} />
+        <ToolTextResult
+          title={t('palindrome.controls.resultTitle')}
+          value={result}
+        />
       }
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
     />
   );
 }

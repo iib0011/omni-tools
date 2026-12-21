@@ -21,7 +21,11 @@
     },
     "resultTitle": "JPG Images",
     "shortDescription": "Convert images to JPG Format with quality control",
-    "title": "Convert Images to JPG"
+    "title": "Convert Images to JPG",
+    "controls": {
+      "qualityRequired": "Quality is required",
+      "backgroundRequired": "Background color is required"
+    }
   },
   "convertToWebp": {
     "description": "Convert various image formats to WebP format with customizable quality and background color settings.",
@@ -35,7 +39,12 @@
     },
     "resultTitle": "WEBP Images",
     "shortDescription": "Convert Images to WebP Format with quality control.",
-    "title": "Convert Images to WebP"
+    "title": "Convert Images to WebP",
+    "controls": {
+      "qualityRequired": "Quality is required",
+      "backgroundRequired": "Background color is required",
+      "sizeRequired": "Maximum file size is required"
+    }
   },
   "videoToGif": {
     "description": "Convert video files to animated GIF format. Extract specific time ranges and create shareable animated images.",

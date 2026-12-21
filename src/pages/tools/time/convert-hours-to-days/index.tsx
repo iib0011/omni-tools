@@ -1,3 +1,5 @@
+import type { TFunction } from 'i18next';
+import { useTranslation } from 'react-i18next';
 import { Box } from '@mui/material';
 import React, { useState } from 'react';
 import ToolContent from '@components/ToolContent';
@@ -15,53 +17,26 @@ const initialValues = {
   accuracy: '1'
 };
 type InitialValuesType = typeof initialValues;
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'time'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Hours to Integer Days',
-    description:
-      'In this example, we convert ten hour values to ten day values. Each input hour is divisible by 24 without a remainder, so all converted output values are full days. To better communicate the time units, we use the word "hours" in the input data and also add the word "days" to the output data.',
-    sampleText: `24 hours
-48 hours
-72 hours
-96 hours
-120 hours
-144 hours
-168 hours
-192 hours
-216 hours
-240 hours`,
-    sampleResult: `1 day
-2 days
-3 days
-4 days
-5 days
-6 days
-7 days
-8 days
-9 days
-10 days`,
+    title: t('convertHoursToDays.examples.1.title'),
+    description: t('convertHoursToDays.examples.1.description'),
+    sampleText: t('convertHoursToDays.examples.1.sampleText'),
+    sampleResult: t('convertHoursToDays.examples.1.sampleResult'),
     sampleOptions: { daysFlag: true, accuracy: '2' }
   },
   {
-    title: 'Decimal Days',
-    description:
-      'In this example, we convert five decimal fraction day values to hours. Conversion of partial days is similar to the conversion of full days – they are all multiplied by 24. We turn off the option that appends the "hours" string after the converted values and get only the numerical hour values in the output.',
-    sampleText: `1 hr
-100 hr
-9999 hr
-12345 hr
-333333 hr`,
-    sampleResult: `0.0417 days
-4.1667 days
-416.625 days
-514.375 days
-13888.875 days`,
+    title: t('convertHoursToDays.examples.2.title'),
+    description: t('convertHoursToDays.examples.2.description'),
+    sampleText: t('convertHoursToDays.examples.2.sampleText'),
+    sampleResult: t('convertHoursToDays.examples.2.sampleResult'),
     sampleOptions: { daysFlag: true, accuracy: '4' }
   },
   {
-    title: 'Partial Hours',
-    description:
-      'In the modern Gregorian calendar, a common year has 365 days and a leap year has 366 days. This makes the true average length of a year to be 365.242199 days. In this example, we load this number in the input field and convert it to the hours. It turns out that there 8765.812776 hours in an average year.',
+    title: t('convertHoursToDays.examples.3.title'),
+    description: t('convertHoursToDays.examples.3.description'),
     sampleText: `0.5
 0.01
 0.99`,
@@ -76,12 +51,19 @@ export default function ConvertDaysToHours({
   title,
   longDescription
 }: ToolComponentProps) {
+  const { t } = useTranslation('time');
+
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
 
   const compute = (optionsValues: typeof initialValues, input: string) => {
     setResult(
-      convertHoursToDays(input, optionsValues.accuracy, optionsValues.daysFlag)
+      convertHoursToDays(
+        input,
+        optionsValues.accuracy,
+        optionsValues.daysFlag,
+        t('convertHoursToDays.dayUnit')
+      )
     );
   };
 
@@ -90,13 +72,11 @@ export default function ConvertDaysToHours({
     updateField
   }) => [
     {
-      title: 'Day Value Accuracy',
+      title: t('convertHoursToDays.controls.precision'),
       component: (
         <Box>
           <TextFieldWithDesc
-            description={
-              'If the calculated days is a decimal number, then how many digits should be left after the decimal point?.'
-            }
+            description={t('convertHoursToDays.controls.precisionDescription')}
             value={values.accuracy}
             onOwnChange={(val) => updateField('accuracy', val)}
             type={'text'}
@@ -105,14 +85,14 @@ export default function ConvertDaysToHours({
       )
     },
     {
-      title: 'Days Postfix',
+      title: t('convertHoursToDays.controls.suffix'),
       component: (
         <Box>
           <CheckboxWithDesc
             onChange={(val) => updateField('daysFlag', val)}
             checked={values.daysFlag}
-            title={'Append Days Postfix'}
-            description={'Display numeric day values with the postfix "days".'}
+            title={t('convertHoursToDays.controls.appendSuffix')}
+            description={t('convertHoursToDays.controls.suffixDescription')}
           />
         </Box>
       )
@@ -129,8 +109,11 @@ export default function ConvertDaysToHours({
       getGroups={getGroups}
       setInput={setInput}
       compute={compute}
-      toolInfo={{ title: `What is a ${title}?`, description: longDescription }}
-      exampleCards={exampleCards}
+      toolInfo={{
+        title: t('common.infoTitle', { title }),
+        description: longDescription
+      }}
+      exampleCards={getExampleCards(t)}
     />
   );
 }

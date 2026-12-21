@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { useState } from 'react';
 import ToolContent from '@components/ToolContent';
 import ToolTextInput from '@components/input/ToolTextInput';
@@ -15,20 +16,21 @@ const initialValues: InitialValuesType = {
   mode: 'encode'
 };
 
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'string'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Encode data in UTF-8 with Base64',
-    description: 'This example shows how to encode a simple text using Base64.',
-    sampleText: 'Hello, World!',
-    sampleResult: 'SGVsbG8sIFdvcmxkIQ==',
+    title: t('base64.examples.1.title'),
+    description: t('base64.examples.1.description'),
+    sampleText: t('base64.examples.1.sampleText'),
+    sampleResult: t('base64.examples.1.sampleResult'),
     sampleOptions: { mode: 'encode' }
   },
   {
-    title: 'Decode Base64-encoded data to UTF-8',
-    description:
-      'This example shows how to decode data that was encoded with Base64.',
-    sampleText: 'SGVsbG8sIFdvcmxkIQ==',
-    sampleResult: 'Hello, World!',
+    title: t('base64.examples.2.title'),
+    description: t('base64.examples.2.description'),
+    sampleText: t('base64.examples.2.sampleText'),
+    sampleResult: t('base64.examples.2.sampleResult'),
     sampleOptions: { mode: 'decode' }
   }
 ];
@@ -84,7 +86,7 @@ export default function Base64({ title }: ToolComponentProps) {
         title: t('base64.toolInfo.title'),
         description: t('base64.toolInfo.description')
       }}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
       input={input}
       setInput={setInput}
       compute={compute}

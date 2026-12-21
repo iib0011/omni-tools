@@ -1,3 +1,5 @@
+import type { TFunction } from 'i18next';
+import { useTranslation } from 'react-i18next';
 import { Box } from '@mui/material';
 import React, { useState } from 'react';
 import ToolContent from '@components/ToolContent';
@@ -19,11 +21,12 @@ const initialValues: InitialValuesType = {
   quoteChar: '"'
 };
 
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'csv'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Transpose a 2x3 CSV',
-    description:
-      'This example transposes a CSV with 2 rows and 3 columns. The tool splits the input data by the comma character, creating a 2 by 3 matrix. It then exchanges elements, turning columns into rows and vice versa. The output is a transposed CSV with flipped dimensions',
+    title: t('transposeCsv.examples.1.title'),
+    description: t('transposeCsv.examples.1.description'),
     sampleText: `foo,bar,baz
 val1,val2,val3`,
     sampleResult: `foo,val1
@@ -38,23 +41,10 @@ baz,val3`,
     }
   },
   {
-    title: 'Transpose a Long CSV',
-    description:
-      'In this example, we flip a vertical single-column CSV file containing a list of our favorite fruits and their emojis. This single column is transformed into a single-row CSV file and the rows length matches the height of the original CSV.',
-    sampleText: `Tasty Fruit
-🍑 peaches
-🍒 cherries
-🥝 kiwis
-🍓 strawberries
-🍎 apples
-🍐 pears
-🥭 mangos
-🍍 pineapples
-🍌 bananas
-🍊 tangerines
-🍉 watermelons
-🍇 grapes`,
-    sampleResult: `fTasty Fruit,🍑 peaches,🍒 cherries,🥝 kiwis,🍓 strawberries,🍎 apples,🍐 pears,🥭 mangos,🍍 pineapples,🍌 bananas,🍊 tangerines,🍉 watermelons,🍇 grapes`,
+    title: t('transposeCsv.examples.2.title'),
+    description: t('transposeCsv.examples.2.description'),
+    sampleText: t('transposeCsv.examples.2.sampleText'),
+    sampleResult: t('transposeCsv.examples.2.sampleResult'),
     sampleOptions: {
       separator: ',',
       commentCharacter: '#',
@@ -64,20 +54,10 @@ baz,val3`,
     }
   },
   {
-    title: 'Clean and Transpose CSV Data',
-    description:
-      'In this example, we perform three tasks simultaneously: transpose a CSV file, remove comments and empty lines, and fix missing data. The transposition operation is the same as flipping a matrix across its diagonal and it is done automatically by the program. Additionally, the program automatically removes all empty lines as they cannot be transposed. The comments are removed by specifying the "#" symbol in the options. The program also fixes missing data using a custom bullet symbol "•", which is specified in the options.',
-    sampleText: `Fish Type,Color,Habitat
-Goldfish,Gold,Freshwater
-
-#Clownfish,Orange,Coral Reefs
-Tuna,Silver,Saltwater
-
-Shark,Grey,Saltwater
-Salmon,Silver`,
-    sampleResult: `Fish Type,Goldfish,Tuna,Shark,Salmon
-Color,Gold,Silver,Grey,Silver
-Habitat,Freshwater,Saltwater,Saltwater,•`,
+    title: t('transposeCsv.examples.3.title'),
+    description: t('transposeCsv.examples.3.description'),
+    sampleText: t('transposeCsv.examples.3.sampleText'),
+    sampleResult: t('transposeCsv.examples.3.sampleResult'),
     sampleOptions: {
       separator: ',',
       commentCharacter: '#',
@@ -91,6 +71,8 @@ export default function TransposeCsv({
   title,
   longDescription
 }: ToolComponentProps) {
+  const { t } = useTranslation('csv');
+
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
 
@@ -103,56 +85,46 @@ export default function TransposeCsv({
     updateField
   }) => [
     {
-      title: 'Csv input Options',
+      title: t('transposeCsv.controls.inputOptions'),
       component: (
         <Box>
           <TextFieldWithDesc
             value={values.separator}
             onOwnChange={(val) => updateField('separator', val)}
-            description={
-              'Enter the character used to delimit columns in the CSV input file.'
-            }
+            description={t('transposeCsv.controls.inputDelimiter')}
           />
           <TextFieldWithDesc
             value={values.quoteChar}
             onOwnChange={(val) => updateField('quoteChar', val)}
-            description={
-              'Enter the quote character used to quote the CSV input fields.'
-            }
+            description={t('transposeCsv.controls.inputQuote')}
           />
           <TextFieldWithDesc
             value={values.commentCharacter}
             onOwnChange={(val) => updateField('commentCharacter', val)}
-            description={
-              'Enter the character indicating the start of a comment line. Lines starting with this symbol will be skipped.'
-            }
+            description={t('transposeCsv.controls.commentPrefix')}
           />
         </Box>
       )
     },
     {
-      title: 'Fixing CSV Options',
+      title: t('transposeCsv.controls.fillOptions'),
       component: (
         <Box>
           <SelectWithDesc
             selected={values.customFill}
             options={[
-              { label: 'Fill With Empty Values', value: false },
-              { label: 'Fill with Custom Values', value: true }
+              { label: t('transposeCsv.controls.fillEmpty'), value: false },
+              { label: t('transposeCsv.controls.fillCustom'), value: true }
             ]}
             onChange={(value) => updateField('customFill', value)}
-            description={
-              'Insert empty fields or custom values where the CSV data is missing (not empty).'
-            }
+            description={t('transposeCsv.controls.fillDescription')}
           />
 
           {values.customFill && (
             <TextFieldWithDesc
               value={values.customFillValue}
               onOwnChange={(val) => updateField('customFillValue', val)}
-              description={
-                'Enter the character used to fill missing values in the CSV input file.'
-              }
+              description={t('transposeCsv.controls.customFillValue')}
             />
           )}
         </Box>
@@ -164,15 +136,27 @@ export default function TransposeCsv({
       title={title}
       input={input}
       inputComponent={
-        <ToolTextInput title="Input CSV" value={input} onChange={setInput} />
+        <ToolTextInput
+          title={t('transposeCsv.controls.inputTitle')}
+          value={input}
+          onChange={setInput}
+        />
       }
-      resultComponent={<ToolTextResult title="Transposed CSV" value={result} />}
+      resultComponent={
+        <ToolTextResult
+          title={t('transposeCsv.controls.resultTitle')}
+          value={result}
+        />
+      }
       initialValues={initialValues}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
       getGroups={getGroups}
       setInput={setInput}
       compute={compute}
-      toolInfo={{ title: `What is a ${title}?`, description: longDescription }}
+      toolInfo={{
+        title: t('common.infoTitle', { title }),
+        description: longDescription
+      }}
     />
   );
 }

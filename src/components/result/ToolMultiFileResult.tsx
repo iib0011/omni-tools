@@ -126,7 +126,7 @@ export default function ToolMultiFileResult({
                 {fileType === 'image' && (
                   <img
                     src={preview}
-                    alt={`Preview ${idx}`}
+                    alt={t('controls.previewNumber', { idx })}
                     style={{ maxWidth: '100%', maxHeight: 300 }}
                   />
                 )}

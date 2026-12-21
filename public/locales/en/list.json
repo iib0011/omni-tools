@@ -28,7 +28,23 @@
       }
     },
     "splitSeparatorDescription": "Delimiter symbol or regular expression used to split input items.",
-    "title": "Chunk List"
+    "title": "Chunk List",
+    "examples": {
+      "1": {
+        "title": "Group Hexagon Coordinates",
+        "description": "In this example, we group the coordinates of a regular hexagon. The input coordinates are given as a space-separated list \"x1 y1 x2 y2 x3 y3 …\". What we want to do is create vector point pairs such as \"(x1, y1); (x2, y2); (x3, y3); …\". To do that, we use the space character as the input coordinate separator, and to create vectors, we group them by pairs. We wrap the coordinates in parentheses, put a comma between the x and y group items, and a semicolon between individual groups."
+      },
+      "2": {
+        "title": "Chunks of Size 3",
+        "description": "This example demonstrates grouping of list items and creates 9 groups of 3 items. The input list contains all alphabet letters (26 letters, separated by a semicolon) and the output is groups of letter trigrams. As the last group is missing one letter, we enable padding and add the underscore symbol as the padding element."
+      },
+      "3": {
+        "title": "Convert a List to a TSV",
+        "description": "In this example, we use our list item grouper to convert a food list to tab-separated values (TSV). As spaces are chaotically used between the items of the input list, we use the item separating regular expression \"\\s+\" to match them. We create a TSV with three columns (three groups), separate them with a tab character, and put newlines between the groups.",
+        "sampleText": "beef\t  buns\n  cake\t \tcorn\n crab\ndill  \nfish\n\tkiwi \tkale\n\n  lime  \tmeat\nmint\n   milk\n  pear\tplum\n\t  \tpate\n  pork\t   \trice  \nsoup\n  tuna   \n  tart",
+        "sampleResult": "beef\tbuns\tcake\ncorn\tcrab\tdill\nfish\tkiwi\tkale\nlime\tmeat\tmint\nmilk\tpear  plum\npate\tpork\trice\nsoup\ttuna\ttart"
+      }
+    }
   },
   "duplicate": {
     "concatenate": "Concatenate",
@@ -61,6 +77,22 @@
       "simple": {
         "description": "This example shows how to duplicate a list of words.",
         "title": "Simple duplication"
+      },
+      "1": {
+        "sampleText": "Hello World",
+        "sampleResult": "Hello World Hello World"
+      },
+      "2": {
+        "sampleText": "Hello World",
+        "sampleResult": "Hello World World Hello"
+      },
+      "3": {
+        "sampleText": "Hello World",
+        "sampleResult": "Hello Hello World World"
+      },
+      "4": {
+        "sampleText": "apple banana cherry",
+        "sampleResult": "apple banana cherry apple banana"
       }
     },
     "inputTitle": "Input List",
@@ -85,6 +117,13 @@
       "copyRequired": "Number of copies is required",
       "joinSeparatorRequired": "The join separator is required",
       "separatorRequired": "The separator is required"
+    },
+    "controls": {
+      "separatorRequired": "The separator is required",
+      "joinRequired": "The join separator is required",
+      "copiesNumber": "Number of copies must be a number",
+      "copiesPositive": "Number of copies must be positive",
+      "copiesRequired": "Number of copies is required"
     }
   },
   "findMostPopular": {
@@ -168,12 +207,44 @@
     "toolInfo": {
       "description": "With this utility, you can reverse the order of items in a list. The utility first splits the input list into individual items and then iterates through them from the last item to the first item, printing each item to the output during the iteration. The input list may contain anything that can be represented as textual data, which includes digits, numbers, strings, words, sentences, etc. The input item separator can also be a regular expression. For example, the regex /[;,]/ will allow you to use items that are either comma- or semicolon-separated. The input and output list items delimiters can be customized in the options. By default, both input and output lists are comma-separated. Listabulous!",
       "title": "What Is a List Reverser?"
+    },
+    "examples": {
+      "1": {
+        "title": "Reverse a List of Digits",
+        "description": "In this example, we load a list of digits in the input. The digits are separated by a mix of dot, comma, and semicolon characters, so we use the regular expression split mode and enter a regular expression that matches all these characters as the input item separator. In the output, we get a reversed list of digits that all use the semicolon as a separator."
+      },
+      "2": {
+        "title": "Reverse a Column of Words",
+        "description": "This example reverses a column of twenty three-syllable nouns and prints all the words from the bottom to top. To separate the list items, it uses the \n character as input item separator, which means that each item is on its own line..",
+        "sampleText": "argument\npollution\nemphasis\nvehicle\nfamily\nproperty\npreference\nstudio\nsuggestion\naccident\nanalyst\npermission\nreaction\npromotion\nquantity\ninspection\nchemistry\nconclusion\nconfusion\nmemory",
+        "sampleResult": "memory\nconfusion\nconclusion\nchemistry\ninspection\nquantity\npromotion\nreaction\npermission\nanalyst\naccident\nsuggestion\nstudio\npreference\nproperty\nfamily\nvehicle\nemphasis\npollution\nargument"
+      },
+      "3": {
+        "title": "Reverse a Random List",
+        "description": "In this example, the list elements are random cities, zip codes, and weather conditions. To reverse list elements, we first need to identify them and separate them apart. The input list incorrectly uses the dash symbol to separate the elements but the output list fixes this and uses commas.",
+        "sampleText": "Hamburg-21334-Dhaka-Sunny-Managua-Rainy-Chongqing-95123-Oakland",
+        "sampleResult": "Oakland, 95123, Chongqing, Rainy, Managua, Sunny, Dhaka, 21334, Hamburg"
+      }
     }
   },
   "rotate": {
     "description": "World's simplest browser-based utility for rotating list items. Input your list and specify rotation amount to shift items by a specified number of positions. Perfect for data manipulation, circular shifts, or reordering lists.",
     "shortDescription": "Rotate list items by specified positions",
-    "title": "Rotate"
+    "title": "Rotate",
+    "controls": {
+      "forward": "Rotate forward",
+      "forwardDescription": "Rotate list items to the right. (Down if a vertical column list.)",
+      "backward": "Rotate backward",
+      "backwardDescription": "Rotate list items to the left. (Up if a vertical column list.)",
+      "inputTitle": "Input list",
+      "resultTitle": "Rotated list",
+      "splitMode": "Item split mode",
+      "delimiter": "Set a delimiting symbol or regular expression.",
+      "rotationOptions": "Rotation Direction and Count",
+      "rotationCount": "Number of items to rotate",
+      "joinOptions": "Rotated List Joining Symbol",
+      "joinDescription": "Enter the character that goes between items in the rotated list."
+    }
   },
   "shuffle": {
     "delimiterDescription": "Set a delimiting symbol or regular expression.",
@@ -228,12 +299,91 @@
   "truncate": {
     "description": "World's simplest browser-based utility for truncating lists. Input your list and specify the maximum number of items to keep. Perfect for data processing, list management, or limiting content length.",
     "shortDescription": "Truncate list to specified number of items",
-    "title": "Truncate"
+    "title": "Truncate",
+    "controls": {
+      "separatorRequired": "The separator is required",
+      "joinRequired": "The join separator is required",
+      "lengthNumber": "Length must be a number",
+      "lengthPositive": "Length must be a positive number",
+      "lengthRequired": "Length is required",
+      "splitOptions": "Split Options",
+      "splitSymbol": "Split by Symbol",
+      "splitRegex": "Split by Regular Expression",
+      "splitSeparator": "Separator to split the list",
+      "joinSeparator": "Separator to join the truncated list",
+      "truncateOptions": "Truncation Options",
+      "itemCount": "Number of items to keep",
+      "keepFirst": "Keep items from the beginning",
+      "keepLast": "Keep items from the end",
+      "inputTitle": "Input List",
+      "resultTitle": "Truncated List",
+      "infoTitle": "List Truncation",
+      "infoDescription": "This tool allows you to truncate a list to a specific number of items. You can choose to keep items from the beginning or the end of the list, and specify custom separators for splitting and joining. It's useful for limiting the size of lists, creating previews, or extracting specific portions of data."
+    },
+    "examples": {
+      "1": {
+        "title": "Keep first 3 items in a list",
+        "description": "This example shows how to keep only the first 3 items in a comma-separated list.",
+        "sampleText": "apple, pineapple, lemon, orange, mango",
+        "sampleResult": "apple,pineapple,lemon"
+      },
+      "2": {
+        "title": "Keep last 2 items in a list",
+        "description": "This example shows how to keep only the last 2 items in a comma-separated list.",
+        "sampleText": "apple, pineapple, lemon, orange, mango",
+        "sampleResult": "orange,mango"
+      },
+      "3": {
+        "title": "Truncate a list with custom separators",
+        "description": "This example shows how to truncate a list with custom separators.",
+        "sampleText": "apple | pineapple | lemon | orange | mango",
+        "sampleResult": "apple - pineapple - lemon"
+      }
+    }
   },
   "unwrap": {
     "description": "World's simplest browser-based utility for unwrapping list items. Input your wrapped list and specify unwrapping criteria to flatten organized items. Perfect for data processing, text manipulation, or extracting content from structured lists.",
     "shortDescription": "Unwrap list items from structured format",
-    "title": "Unwrap"
+    "title": "Unwrap",
+    "controls": {
+      "separatorRequired": "The separator is required",
+      "joinRequired": "The join separator is required",
+      "splitOptions": "Split Options",
+      "splitSymbol": "Split by Symbol",
+      "splitRegex": "Split by Regular Expression",
+      "splitSeparator": "Separator to split the list",
+      "joinSeparator": "Separator to join the unwrapped list",
+      "unwrapOptions": "Unwrap Options",
+      "leftCharacters": "Characters to remove from the left side",
+      "rightCharacters": "Characters to remove from the right side",
+      "multipleLevels": "Remove multiple levels of wrapping",
+      "trimItems": "Trim whitespace from items",
+      "removeEmpty": "Remove empty items",
+      "inputTitle": "Input List",
+      "resultTitle": "Unwrapped List",
+      "infoTitle": "List Unwrapping",
+      "infoDescription": "This tool allows you to remove wrapping characters from each item in a list. You can specify characters to remove from the left and right sides, handle multiple levels of wrapping, and control how the list is processed. It's useful for cleaning up data, removing quotes or brackets, and formatting lists."
+    },
+    "examples": {
+      "1": {
+        "title": "Unwrap quotes from list items",
+        "description": "This example shows how to remove quotes from each item in a list.",
+        "sampleText": "\"apple\"\n\"banana\"\n\"orange\"",
+        "sampleResult": "apple\nbanana\norange"
+      },
+      "2": {
+        "title": "Unwrap multiple levels of characters",
+        "description": "This example shows how to remove multiple levels of the same character from each item.",
+        "sampleText": "###Hello###\n##World##\n#Test#",
+        "sampleResult": "Hello\nWorld\nTest"
+      },
+      "3": {
+        "title": "Unwrap and join with custom separator",
+        "description": "This example shows how to unwrap items and join them with a custom separator.",
+        "sampleText": "[item1]\n[item2]\n[item3]",
+        "sampleResult": "item1, item2, item3"
+      }
+    }
   },
   "wrap": {
     "description": "Add text before and after each list item.",
@@ -253,6 +403,40 @@
       "description": "This tool allows you to add text before and after each item in a list. You can specify different text for the left and right sides, and control how the list is processed. It's useful for adding quotes, brackets, or other formatting to list items, preparing data for different formats, or creating structured text.",
       "title": "List Wrapping"
     },
-    "wrapOptions": "Wrap Options"
+    "wrapOptions": "Wrap Options",
+    "controls": {
+      "separatorRequired": "The separator is required",
+      "joinRequired": "The join separator is required"
+    },
+    "examples": {
+      "1": {
+        "title": "Wrap list items with quotes",
+        "description": "This example shows how to wrap each item in a list with quotes.",
+        "sampleText": "apple,banana,orange",
+        "sampleResult": "\"apple\",\"banana\",\"orange\""
+      },
+      "2": {
+        "title": "Wrap list items with brackets",
+        "description": "This example shows how to wrap each item in a list with brackets.",
+        "sampleText": "item1,item2,item3",
+        "sampleResult": "[item1],[item2],[item3]"
+      },
+      "3": {
+        "title": "Wrap list items with custom text",
+        "description": "This example shows how to wrap each item with different text on each side.",
+        "sampleText": "apple,banana,orange",
+        "sampleResult": "prefix-apple-suffix,prefix-banana-suffix,prefix-orange-suffix",
+        "left": "prefix-",
+        "right": "-suffix"
+      }
+    }
+  },
+  "common": {
+    "splitSymbol": "Use a Symbol for Splitting",
+    "splitSymbolDescription": "Delimit input list items with a character.",
+    "splitRegex": "Use a Regex for Splitting",
+    "splitRegexDescription": "Delimit input list items with a regular expression.",
+    "error": "Error: {{message}}",
+    "unknown": "An unknown error occurred"
   }
 }

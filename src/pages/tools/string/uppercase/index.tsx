@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import React, { useState } from 'react';
 import ToolTextInput from '@components/input/ToolTextInput';
 import ToolTextResult from '@components/result/ToolTextResult';
@@ -9,28 +10,28 @@ import { useTranslation } from 'react-i18next';
 
 const initialValues = {};
 
-const exampleCards: CardExampleType<typeof initialValues>[] = [
+const getExampleCards = (
+  t: TFunction<'string'>
+): CardExampleType<typeof initialValues>[] => [
   {
-    title: 'Convert Text to Uppercase',
-    description: 'This example transforms any text to ALL UPPERCASE format.',
-    sampleText: 'The quick brown fox jumps over the lazy dog.',
-    sampleResult: 'THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG.',
+    title: t('uppercase.examples.1.title'),
+    description: t('uppercase.examples.1.description'),
+    sampleText: t('uppercase.examples.1.sampleText'),
+    sampleResult: t('uppercase.examples.1.sampleResult'),
     sampleOptions: {}
   },
   {
-    title: 'Uppercase Code',
-    description:
-      'Convert code to uppercase format. Note that this is for display only and would not maintain code functionality.',
+    title: t('uppercase.examples.2.title'),
+    description: t('uppercase.examples.2.description'),
     sampleText: 'function example() { return "hello world"; }',
     sampleResult: 'FUNCTION EXAMPLE() { RETURN "HELLO WORLD"; }',
     sampleOptions: {}
   },
   {
-    title: 'Mixed Case to Uppercase',
-    description:
-      'Transform text with mixed casing to consistent all uppercase format.',
-    sampleText: 'ThIs Is MiXeD CaSe TeXt!',
-    sampleResult: 'THIS IS MIXED CASE TEXT!',
+    title: t('uppercase.examples.3.title'),
+    description: t('uppercase.examples.3.description'),
+    sampleText: t('uppercase.examples.3.sampleText'),
+    sampleResult: t('uppercase.examples.3.sampleResult'),
     sampleOptions: {}
   }
 ];
@@ -65,7 +66,7 @@ export default function Uppercase({ title }: ToolComponentProps) {
       resultComponent={
         <ToolTextResult title={t('uppercase.resultTitle')} value={result} />
       }
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
     />
   );
 }

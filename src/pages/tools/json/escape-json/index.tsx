@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import React, { useState } from 'react';
 import { Box } from '@mui/material';
 import { useTranslation } from 'react-i18next';
@@ -16,40 +17,30 @@ const initialValues = {
 
 type InitialValuesType = typeof initialValues;
 
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'json'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Escape a Simple JSON Object',
-    description:
-      'In this example, we escape all double quotes in a JSON object. This makes the JSON safe to use as a string inside another JSON object or in source code.',
-    sampleText: `{"country": "Spain", "capital": "Madrid"}`,
-    sampleResult: `{\\"country\\": \\"Spain\\", \\"capital\\": \\"Madrid\\"}`,
+    title: t('escapeJson.examples.1.title'),
+    description: t('escapeJson.examples.1.description'),
+    sampleText: t('escapeJson.examples.1.sampleText'),
+    sampleResult: t('escapeJson.examples.1.sampleResult'),
     sampleOptions: {
       wrapInQuotesFlag: false
     }
   },
   {
-    title: 'Escape a Complex JSON Object',
-    description:
-      'In this example, we escape quotes and line breaks from a formatted JSON object. The output is wrapped in double quotes to create a JSON string value.',
-    sampleText: `{
-  "name": "Pizza Margherita",
-  "ingredients": [
-    "tomato sauce",
-    "mozzarella cheese",
-    "fresh basil"
-  ],
-  "price": 12.50,
-  "vegetarian": true
-}`,
-    sampleResult: `"{\\n  \\"name\\": \\"Pizza Margherita\\",\\n  \\"ingredients\\": [\\n    \\"tomato sauce\\",\\n    \\"mozzarella cheese\\",\\n    \\"fresh basil\\"\\n  ],\\n  \\"price\\": 12.50,\\n  \\"vegetarian\\": true\\n}"`,
+    title: t('escapeJson.examples.2.title'),
+    description: t('escapeJson.examples.2.description'),
+    sampleText: t('escapeJson.examples.2.sampleText'),
+    sampleResult: t('escapeJson.examples.2.sampleResult'),
     sampleOptions: {
       wrapInQuotesFlag: true
     }
   },
   {
-    title: 'Escape a JSON Array',
-    description:
-      'This example shows that JSON arrays containing only numbers do not require escaping because they do not contain characters that need special handling.',
+    title: t('escapeJson.examples.3.title'),
+    description: t('escapeJson.examples.3.description'),
     sampleText: `[1, 2, 3]`,
     sampleResult: `[1, 2, 3]`,
     sampleOptions: {
@@ -111,7 +102,7 @@ export default function EscapeJsonTool({ title }: ToolComponentProps) {
         title: t('escapeJson.title'),
         description: t('escapeJson.longDescription')
       }}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
       input={input}
       setInput={setInput}
       compute={compute}

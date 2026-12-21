@@ -28,7 +28,23 @@
       }
     },
     "splitSeparatorDescription": "用來分割輸入項目的符號或正規表示式。",
-    "title": "清單分組"
+    "title": "清單分組",
+    "examples": {
+      "1": {
+        "title": "將六邊形頂點的座標配對",
+        "description": "每兩個數字分成一組，分別代表水平和垂直座標。"
+      },
+      "2": {
+        "title": "每三項分成一組",
+        "description": "以分號拆開清單，再將每三個字母放進一對方括號。"
+      },
+      "3": {
+        "title": "將清單排成表格",
+        "description": "先以空白字元分割食材清單，同一組的項目用定位字元分隔，每組各占一列。",
+        "sampleText": "牛肉\t  麵包\n  蛋糕\t \t玉米\n 螃蟹\n蒔蘿  \n魚\n\t奇異果 \t羽衣甘藍\n\n  萊姆  \t肉\n薄荷\n   牛奶\n  梨子\t李子\n\t  \t肝醬\n  豬肉\t   \t米  \n湯\n  鮪魚   \n  水果塔",
+        "sampleResult": "牛肉\t麵包\t蛋糕\n玉米\t螃蟹\t蒔蘿\n魚\t奇異果\t羽衣甘藍\n萊姆\t肉\t薄荷\n牛奶\t梨子\t李子\n肝醬\t豬肉\t米\n湯\t鮪魚\t水果塔"
+      }
+    }
   },
   "duplicate": {
     "concatenate": "串接",
@@ -61,6 +77,22 @@
       "simple": {
         "description": "這個範例會複製一份單字清單。",
         "title": "基本複製"
+      },
+      "1": {
+        "sampleText": "你好 世界",
+        "sampleResult": "你好 世界 你好 世界"
+      },
+      "2": {
+        "sampleText": "你好 世界",
+        "sampleResult": "你好 世界 世界 你好"
+      },
+      "3": {
+        "sampleText": "你好 世界",
+        "sampleResult": "你好 你好 世界 世界"
+      },
+      "4": {
+        "sampleText": "蘋果 香蕉 櫻桃",
+        "sampleResult": "蘋果 香蕉 櫻桃 蘋果 香蕉"
       }
     },
     "inputTitle": "輸入清單",
@@ -85,6 +117,13 @@
       "copyRequired": "請輸入複製份數",
       "joinSeparatorRequired": "請輸入串接用的分隔符號",
       "separatorRequired": "請輸入分隔符號"
+    },
+    "controls": {
+      "separatorRequired": "請輸入分隔符號",
+      "joinRequired": "請輸入連接符號",
+      "copiesNumber": "份數須為數字",
+      "copiesPositive": "份數須大於 0",
+      "copiesRequired": "請輸入份數"
     }
   },
   "findMostPopular": {
@@ -168,12 +207,44 @@
     "toolInfo": {
       "description": "將清單分成個別項目，再從最後一項排回第一項。項目可以是數字、單字或句子。輸入與輸出預設都以逗號分隔，可分別修改。輸入時也可使用正規表示式，例如 /[;,]/ 可同時辨識逗號和分號。",
       "title": "如何反轉清單？"
+    },
+    "examples": {
+      "1": {
+        "title": "反轉數字清單",
+        "description": "以正規表示式辨識不同分隔符號，再將數字倒序排列。"
+      },
+      "2": {
+        "title": "反轉直排清單",
+        "description": "將最後一行移到最前面，依此類推，每個項目仍各占一行。",
+        "sampleText": "記憶\n化學\n結論\n家庭\n分析師",
+        "sampleResult": "分析師\n家庭\n結論\n化學\n記憶"
+      },
+      "3": {
+        "title": "反轉並更換分隔符號",
+        "description": "先用連字號分割清單，倒序排列後以逗號和空格連接。",
+        "sampleText": "台北-21334-達卡-晴天-馬拿瓜-雨天-重慶-95123-奧克蘭",
+        "sampleResult": "奧克蘭, 95123, 重慶, 雨天, 馬拿瓜, 晴天, 達卡, 21334, 台北"
+      }
     }
   },
   "rotate": {
     "description": "設定要移動的位數，讓清單項目循環移位。超出清單一端的項目會從另一端接續排列。",
     "shortDescription": "將清單項目循環移動指定位數",
-    "title": "循環移位"
+    "title": "循環移位",
+    "controls": {
+      "forward": "向右輪移",
+      "forwardDescription": "將項目向右移，直排清單則向下移。",
+      "backward": "向左輪移",
+      "backwardDescription": "將項目向左移，直排清單則向上移。",
+      "inputTitle": "輸入清單",
+      "resultTitle": "輪移後的清單",
+      "splitMode": "項目分割方式",
+      "delimiter": "輸入分隔字元或正規表示式。",
+      "rotationOptions": "輪移方向與項目數",
+      "rotationCount": "要移動的項目數",
+      "joinOptions": "輪移後的連接符號",
+      "joinDescription": "輸入輪移後用來連接各項目的字元。"
+    }
   },
   "shuffle": {
     "delimiterDescription": "設定分隔符號或正規表示式。",
@@ -228,12 +299,91 @@
   "truncate": {
     "description": "設定最多要保留幾個項目，移除清單中超過上限的部分。",
     "shortDescription": "只保留指定數量的清單項目",
-    "title": "截短清單"
+    "title": "截短清單",
+    "controls": {
+      "separatorRequired": "請輸入分隔符號",
+      "joinRequired": "請輸入連接符號",
+      "lengthNumber": "長度須為數字",
+      "lengthPositive": "長度須大於 0",
+      "lengthRequired": "請輸入長度",
+      "splitOptions": "分割設定",
+      "splitSymbol": "用字元分割",
+      "splitRegex": "用正規表示式分割",
+      "splitSeparator": "分割清單用的分隔符號",
+      "joinSeparator": "截短後連接各項目的符號",
+      "truncateOptions": "截短設定",
+      "itemCount": "要保留的項目數",
+      "keepFirst": "從開頭保留",
+      "keepLast": "從末尾保留",
+      "inputTitle": "輸入清單",
+      "resultTitle": "截短後的清單",
+      "infoTitle": "截短清單",
+      "infoDescription": "指定要保留的項目數，從清單開頭或末尾取出這些項目。"
+    },
+    "examples": {
+      "1": {
+        "title": "保留前三項",
+        "description": "從水果清單開頭取出三項，其餘移除。",
+        "sampleText": "蘋果, 鳳梨, 檸檬, 柳橙, 芒果",
+        "sampleResult": "蘋果,鳳梨,檸檬"
+      },
+      "2": {
+        "title": "保留最後兩項",
+        "description": "從水果清單末尾取出兩項，保留原本的順序。",
+        "sampleText": "蘋果, 鳳梨, 檸檬, 柳橙, 芒果",
+        "sampleResult": "柳橙,芒果"
+      },
+      "3": {
+        "title": "自訂分隔符號",
+        "description": "以直線符號分割清單，保留前三項，再用連字號連接。",
+        "sampleText": "蘋果 | 鳳梨 | 檸檬 | 柳橙 | 芒果",
+        "sampleResult": "蘋果 - 鳳梨 - 檸檬"
+      }
+    }
   },
   "unwrap": {
     "description": "指定要移除的前後文字，從有固定格式的清單中取出各項目的內容。",
     "shortDescription": "去除清單項目外層的文字",
-    "title": "移除前後文字"
+    "title": "移除前後文字",
+    "controls": {
+      "separatorRequired": "請輸入分隔符號",
+      "joinRequired": "請輸入連接符號",
+      "splitOptions": "分割設定",
+      "splitSymbol": "用字元分割",
+      "splitRegex": "用正規表示式分割",
+      "splitSeparator": "分割清單用的分隔符號",
+      "joinSeparator": "移除包覆字元後連接各項目的符號",
+      "unwrapOptions": "移除包覆字元",
+      "leftCharacters": "要從左側移除的字元",
+      "rightCharacters": "要從右側移除的字元",
+      "multipleLevels": "移除多層包覆字元",
+      "trimItems": "清除各項目前後的空白",
+      "removeEmpty": "移除空白項目",
+      "inputTitle": "輸入清單",
+      "resultTitle": "移除包覆字元後的清單",
+      "infoTitle": "移除清單項目兩側的字元",
+      "infoDescription": "逐一移除每個項目兩側的引號、括號或其他指定字元。"
+    },
+    "examples": {
+      "1": {
+        "title": "移除項目兩側的引號",
+        "description": "逐一去掉每個項目開頭和結尾的雙引號。",
+        "sampleText": "\"蘋果\"\n\"香蕉\"\n\"柳橙\"",
+        "sampleResult": "蘋果\n香蕉\n柳橙"
+      },
+      "2": {
+        "title": "移除多層包覆字元",
+        "description": "反覆移除每個項目兩側的井字號，直到只剩下內容。",
+        "sampleText": "###你好###\n##世界##\n#測試#",
+        "sampleResult": "你好\n世界\n測試"
+      },
+      "3": {
+        "title": "移除括號後重新連接",
+        "description": "去掉每個項目的方括號，再用逗號和空格連接。",
+        "sampleText": "[品項一]\n[品項二]\n[品項三]",
+        "sampleResult": "品項一, 品項二, 品項三"
+      }
+    }
   },
   "wrap": {
     "description": "在每個清單項目的前後加上文字。",
@@ -253,6 +403,40 @@
       "description": "分別指定每個項目開頭和結尾要加上的文字，例如引號或括號。也能設定分割和串接方式，將清單整理成需要的格式。",
       "title": "為清單項目加上前後文字"
     },
-    "wrapOptions": "前後文字設定"
+    "wrapOptions": "前後文字設定",
+    "controls": {
+      "separatorRequired": "請輸入分隔符號",
+      "joinRequired": "請輸入連接符號"
+    },
+    "examples": {
+      "1": {
+        "title": "替每個項目加上引號",
+        "description": "在每個水果名稱的兩側加上雙引號。",
+        "sampleText": "蘋果,香蕉,柳橙",
+        "sampleResult": "\"蘋果\",\"香蕉\",\"柳橙\""
+      },
+      "2": {
+        "title": "替每個項目加上括號",
+        "description": "將每個項目分別放進一對方括號。",
+        "sampleText": "品項一,品項二,品項三",
+        "sampleResult": "[品項一],[品項二],[品項三]"
+      },
+      "3": {
+        "title": "加上自訂前綴和後綴",
+        "description": "在每個項目的前後加上指定文字，再以逗號連接。",
+        "sampleText": "蘋果,香蕉,柳橙",
+        "sampleResult": "前綴-蘋果-後綴,前綴-香蕉-後綴,前綴-柳橙-後綴",
+        "left": "前綴-",
+        "right": "-後綴"
+      }
+    }
+  },
+  "common": {
+    "splitSymbol": "用字元分割",
+    "splitSymbolDescription": "用指定字元分隔清單中的項目。",
+    "splitRegex": "用正規表示式分割",
+    "splitRegexDescription": "以正規表示式比對清單的分隔位置。",
+    "error": "發生錯誤（{{message}}）",
+    "unknown": "發生不明錯誤"
   }
 }

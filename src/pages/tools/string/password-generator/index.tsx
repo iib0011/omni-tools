@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import React, { useState } from 'react';
 import { Box, Checkbox, FormControlLabel, FormGroup } from '@mui/material';
 import { generatePassword } from './service';
@@ -10,11 +11,12 @@ import { GetGroupsType } from '@components/options/ToolOptions';
 import { CardExampleType } from '@components/examples/ToolExamples';
 import { useTranslation } from 'react-i18next';
 
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'string'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Strong Password (12 characters)',
-    description:
-      'Generate a secure password with all character types including symbols.',
+    title: t('passwordGenerator.examples.1.title'),
+    description: t('passwordGenerator.examples.1.description'),
     sampleText: '',
     sampleResult: 'A7#mK9$pL2@x',
     sampleOptions: {
@@ -27,8 +29,8 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
     }
   },
   {
-    title: 'Simple Password (8 characters)',
-    description: 'Generate a basic password with letters and numbers only.',
+    title: t('passwordGenerator.examples.2.title'),
+    description: t('passwordGenerator.examples.2.description'),
     sampleText: '',
     sampleResult: 'Ab3mK9pL',
     sampleOptions: {
@@ -41,9 +43,8 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
     }
   },
   {
-    title: 'Clear Password (No ambiguous)',
-    description:
-      'Generate a password without ambiguous characters (i, I, l, 0, O).',
+    title: t('passwordGenerator.examples.3.title'),
+    description: t('passwordGenerator.examples.3.description'),
     sampleText: '',
     sampleResult: 'A7#mK9$pL2@x',
     sampleOptions: {
@@ -177,7 +178,7 @@ export default function PasswordGenerator({ title }: ToolComponentProps) {
         title: t('passwordGenerator.toolInfo.title'),
         description: t('passwordGenerator.toolInfo.description')
       }}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
     />
   );
 }

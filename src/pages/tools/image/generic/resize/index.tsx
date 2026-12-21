@@ -25,31 +25,33 @@ const initialValues: InitialValuesType = {
   maintainAspectRatio: true
 };
 
-const validationSchema = Yup.object({
-  width: Yup.number().when('resizeMethod', {
-    is: 'pixels',
-    then: (schema) =>
-      schema.min(1, 'Width must be at least 1px').required('Width is required')
-  }),
-  height: Yup.number().when('resizeMethod', {
-    is: 'pixels',
-    then: (schema) =>
-      schema
-        .min(1, 'Height must be at least 1px')
-        .required('Height is required')
-  }),
-  percentage: Yup.number().when('resizeMethod', {
-    is: 'percentage',
-    then: (schema) =>
-      schema
-        .min(1, 'Percentage must be at least 1%')
-        .max(1000, 'Percentage must be at most 1000%')
-        .required('Percentage is required')
-  })
-});
-
 export default function ResizeImage({ title }: ToolComponentProps) {
   const { t } = useTranslation('image');
+  const validationSchema = Yup.object({
+    width: Yup.number().when('resizeMethod', {
+      is: 'pixels',
+      then: (schema) =>
+        schema
+          .min(1, t('resize.controls.widthMin'))
+          .required(t('resize.controls.widthRequired'))
+    }),
+    height: Yup.number().when('resizeMethod', {
+      is: 'pixels',
+      then: (schema) =>
+        schema
+          .min(1, t('resize.controls.heightMin'))
+          .required(t('resize.controls.heightRequired'))
+    }),
+    percentage: Yup.number().when('resizeMethod', {
+      is: 'percentage',
+      then: (schema) =>
+        schema
+          .min(1, t('resize.controls.minPercentage'))
+          .max(1000, t('resize.controls.maxPercentage'))
+          .required(t('resize.controls.percentageRequired'))
+    })
+  });
+
   const [input, setInput] = useState<MultiImageInput[]>([]);
   const [results, setResults] = useState<File[]>([]);
   const [zipFile, setZipFile] = useState<File | null>(null);

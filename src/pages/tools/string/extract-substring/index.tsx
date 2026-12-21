@@ -1,3 +1,5 @@
+import type { TFunction } from 'i18next';
+import { useTranslation } from 'react-i18next';
 import React, { useState } from 'react';
 import ToolTextInput from '@components/input/ToolTextInput';
 import ToolTextResult from '@components/result/ToolTextResult';
@@ -16,12 +18,14 @@ const initialValues = {
   reverse: false
 };
 
-const exampleCards: CardExampleType<typeof initialValues>[] = [
+const getExampleCards = (
+  t: TFunction<'string'>
+): CardExampleType<typeof initialValues>[] => [
   {
-    title: 'Extract First 5 Characters',
-    description: 'This example extracts the first 5 characters from the text.',
-    sampleText: 'The quick brown fox jumps over the lazy dog.',
-    sampleResult: 'The q',
+    title: t('extractSubstring.examples.1.title'),
+    description: t('extractSubstring.examples.1.description'),
+    sampleText: t('extractSubstring.examples.1.sampleText'),
+    sampleResult: t('extractSubstring.examples.1.sampleResult'),
     sampleOptions: {
       ...initialValues,
       start: '1',
@@ -29,11 +33,10 @@ const exampleCards: CardExampleType<typeof initialValues>[] = [
     }
   },
   {
-    title: 'Extract Words from the Middle',
-    description:
-      'Extract a substring starting from position 11 with a length of 10 characters.',
-    sampleText: 'The quick brown fox jumps over the lazy dog.',
-    sampleResult: 'brown fox',
+    title: t('extractSubstring.examples.2.title'),
+    description: t('extractSubstring.examples.2.description'),
+    sampleText: t('extractSubstring.examples.2.sampleText'),
+    sampleResult: t('extractSubstring.examples.2.sampleResult'),
     sampleOptions: {
       ...initialValues,
       start: '11',
@@ -41,10 +44,10 @@ const exampleCards: CardExampleType<typeof initialValues>[] = [
     }
   },
   {
-    title: 'Multi-line Extraction with Reversal',
-    description: 'Extract characters 1-3 from each line and reverse them.',
-    sampleText: 'First line\nSecond line\nThird line',
-    sampleResult: 'riF\nceS\nihT',
+    title: t('extractSubstring.examples.3.title'),
+    description: t('extractSubstring.examples.3.description'),
+    sampleText: t('extractSubstring.examples.3.sampleText'),
+    sampleResult: t('extractSubstring.examples.3.sampleResult'),
     sampleOptions: {
       ...initialValues,
       start: '1',
@@ -56,6 +59,8 @@ const exampleCards: CardExampleType<typeof initialValues>[] = [
 ];
 
 export default function ExtractSubstring({ title }: ToolComponentProps) {
+  const { t } = useTranslation('string');
+
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
 
@@ -76,9 +81,9 @@ export default function ExtractSubstring({ title }: ToolComponentProps) {
       );
     } catch (error) {
       if (error instanceof Error) {
-        setResult(`Error: ${error.message}`);
+        setResult(t('common.error', { message: error.message }));
       } else {
-        setResult('An unknown error occurred');
+        setResult(t('common.unknown'));
       }
     }
   };
@@ -88,34 +93,34 @@ export default function ExtractSubstring({ title }: ToolComponentProps) {
     updateField
   }) => [
     {
-      title: 'Extraction options',
+      title: t('extractSubstring.controls.extractionOptions'),
       component: [
         <TextFieldWithDesc
           key="start"
           value={values.start}
           onOwnChange={(value) => updateField('start', value)}
-          description="Start position (1-based index)"
+          description={t('extractSubstring.controls.startPosition')}
           type="number"
         />,
         <TextFieldWithDesc
           key="length"
           value={values.length}
           onOwnChange={(value) => updateField('length', value)}
-          description="Number of characters to extract"
+          description={t('extractSubstring.controls.length')}
           type="number"
         />,
         <CheckboxWithDesc
           key="multiLine"
           checked={values.multiLine}
-          title="Process multi-line text"
-          description="Extract from each line independently"
+          title={t('extractSubstring.controls.multiLine')}
+          description={t('extractSubstring.controls.multiLineDescription')}
           onChange={(val) => updateField('multiLine', val)}
         />,
         <CheckboxWithDesc
           key="reverse"
           checked={values.reverse}
-          title="Reverse output"
-          description="Reverse the extracted substring"
+          title={t('extractSubstring.controls.reverse')}
+          description={t('extractSubstring.controls.reverseDescription')}
           onChange={(val) => updateField('reverse', val)}
         />
       ]
@@ -131,12 +136,19 @@ export default function ExtractSubstring({ title }: ToolComponentProps) {
       input={input}
       setInput={setInput}
       inputComponent={
-        <ToolTextInput title={'Input text'} value={input} onChange={setInput} />
+        <ToolTextInput
+          title={t('extractSubstring.controls.inputTitle')}
+          value={input}
+          onChange={setInput}
+        />
       }
       resultComponent={
-        <ToolTextResult title={'Extracted text'} value={result} />
+        <ToolTextResult
+          title={t('extractSubstring.controls.resultTitle')}
+          value={result}
+        />
       }
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
     />
   );
 }

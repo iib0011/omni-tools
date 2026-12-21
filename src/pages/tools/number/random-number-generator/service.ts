@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { InitialValuesType, RandomNumberResult } from './types';
 
 /**
@@ -207,27 +208,45 @@ export function formatNumbers(
  * enforced both here (for early/explicit checks) and internally by
  * generateRandomNumbers (so it's safe to call standalone).
  */
-export function validateInput(options: InitialValuesType): string | null {
+export function validateInput(
+  options: InitialValuesType,
+  t?: TFunction<'number'>
+): string | null {
   const { minValue, maxValue, count } = options;
 
   if (Number.isNaN(minValue) || Number.isNaN(maxValue) || Number.isNaN(count)) {
-    return 'Please enter valid numbers for min, max, and count';
+    return (
+      t?.('randomNumberGenerator.error.invalidNumbers') ??
+      'Please enter valid numbers for min, max, and count'
+    );
   }
 
   if (minValue >= maxValue) {
-    return 'Minimum value must be less than maximum value';
+    return (
+      t?.('randomNumberGenerator.error.invalidRange') ??
+      'Minimum value must be less than maximum value'
+    );
   }
 
   if (count <= 0) {
-    return 'Count must be greater than 0';
+    return (
+      t?.('randomNumberGenerator.error.minCount') ??
+      'Count must be greater than 0'
+    );
   }
 
   if (count > 10000) {
-    return 'Count cannot exceed 10,000';
+    return (
+      t?.('randomNumberGenerator.error.maxCount') ??
+      'Count cannot exceed 10,000'
+    );
   }
 
   if (maxValue - minValue > 1000000) {
-    return 'Range cannot exceed 1,000,000';
+    return (
+      t?.('randomNumberGenerator.error.rangeTooLarge') ??
+      'Range cannot exceed 1,000,000'
+    );
   }
 
   if (!options.allowDuplicates) {
@@ -238,7 +257,10 @@ export function validateInput(options: InitialValuesType): string | null {
     );
 
     if (count > domainSize) {
-      return 'Count exceeds the number of unique values available in this range';
+      return (
+        t?.('randomNumberGenerator.error.uniqueCount') ??
+        'Count exceeds the number of unique values available in this range'
+      );
     }
   }
 

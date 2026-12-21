@@ -135,7 +135,7 @@ export default function ToolFileResult({
               {fileType === 'image' && (
                 <img
                   src={preview}
-                  alt="Result"
+                  alt={t('controls.result')}
                   style={{ maxWidth: '100%', maxHeight: globalInputHeight }}
                 />
               )}

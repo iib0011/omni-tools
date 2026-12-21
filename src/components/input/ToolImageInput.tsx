@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import React, { useEffect, useRef, useState } from 'react';
 import { Box } from '@mui/material';
 import ReactCrop, { Crop, PixelCrop } from 'react-image-crop';
@@ -25,6 +26,8 @@ export default function ToolImageInput({
   onCropChange,
   ...props
 }: ImageFileInputProps) {
+  const { t } = useTranslation('translation');
+
   const imageRef = useRef<HTMLImageElement>(null);
   const [imgWidth, setImgWidth] = useState(0);
   const [imgHeight, setImgHeight] = useState(0);
@@ -121,7 +124,7 @@ export default function ToolImageInput({
               <img
                 ref={imageRef}
                 src={preview}
-                alt="Preview"
+                alt={t('controls.preview')}
                 style={{ maxWidth: '100%', maxHeight: globalInputHeight }}
                 onLoad={onImageLoad}
               />
@@ -130,7 +133,7 @@ export default function ToolImageInput({
             <img
               ref={imageRef}
               src={preview}
-              alt="Preview"
+              alt={t('controls.preview')}
               style={{ maxWidth: '100%', maxHeight: globalInputHeight }}
               onLoad={onImageLoad}
             />

@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import React, { useState } from 'react';
 import { Box, FormControlLabel, Switch } from '@mui/material';
 import ToolContent from '@components/ToolContent';
@@ -25,17 +26,14 @@ const formatOptions: { label: string; value: TableFormat }[] = [
   { label: 'JSON', value: 'json' }
 ];
 
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'string'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Markdown table to CSV',
-    description: 'Convert a markdown table into CSV format.',
-    sampleText: `| Name  | Age | City     |
-| ----- | --- | -------- |
-| John  | 30  | New York |
-| Alice | 25  | London   |`,
-    sampleResult: `Name,Age,City
-John,30,New York
-Alice,25,London`,
+    title: t('tableTextConverter.examples.1.title'),
+    description: t('tableTextConverter.examples.1.description'),
+    sampleText: t('tableTextConverter.examples.1.sampleText'),
+    sampleResult: t('tableTextConverter.examples.1.sampleResult'),
     sampleOptions: {
       autodetect: false,
       inputFormat: 'markdown',
@@ -43,17 +41,10 @@ Alice,25,London`,
     }
   },
   {
-    title: 'HTML table to Markdown',
-    description: 'Convert an HTML table into a markdown table.',
-    sampleText: `<table>
-  <tr><th>Product</th><th>Price</th></tr>
-  <tr><td>Apple</td><td>1.99</td></tr>
-  <tr><td>Banana</td><td>0.99</td></tr>
-</table>`,
-    sampleResult: `| Product | Price |
-| --- | --- |
-| Apple | 1.99 |
-| Banana | 0.99 |`,
+    title: t('tableTextConverter.examples.2.title'),
+    description: t('tableTextConverter.examples.2.description'),
+    sampleText: t('tableTextConverter.examples.2.sampleText'),
+    sampleResult: t('tableTextConverter.examples.2.sampleResult'),
     sampleOptions: {
       autodetect: false,
       inputFormat: 'html',
@@ -61,18 +52,10 @@ Alice,25,London`,
     }
   },
   {
-    title: 'MySQL output to Markdown',
-    description: 'Convert a MySQL query result to a markdown table.',
-    sampleText: `+----+-------+
-| id | name  |
-+----+-------+
-| 1  | John  |
-| 2  | Alice |
-+----+-------+`,
-    sampleResult: `| id | name |
-| --- | --- |
-| 1 | John |
-| 2 | Alice |`,
+    title: t('tableTextConverter.examples.3.title'),
+    description: t('tableTextConverter.examples.3.description'),
+    sampleText: t('tableTextConverter.examples.3.sampleText'),
+    sampleResult: t('tableTextConverter.examples.3.sampleResult'),
     sampleOptions: {
       autodetect: false,
       inputFormat: 'mysql',
@@ -164,7 +147,7 @@ export default function TableTextConverter({
       setInput={setInput}
       initialValues={initialValues}
       compute={compute}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
       inputComponent={
         <ToolTextInput
           title={t('tableTextConverter.inputTitle')}
@@ -181,7 +164,7 @@ export default function TableTextConverter({
       }
       getGroups={getGroups}
       toolInfo={{
-        title: `What is a ${title}?`,
+        title: t('common.infoTitle', { title }),
         description: longDescription
       }}
     />

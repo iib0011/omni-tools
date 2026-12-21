@@ -158,7 +158,13 @@ export default function QRCodeGenerator({ title }: ToolComponentProps) {
       },
       // Dynamic form fields based on QR code type
       {
-        title: t('qrCode.groups.details.title', { type: values.qrCodeType }),
+        title: t('qrCode.groups.details.title', {
+          type: t(
+            `qrCode.groups.type.options.${
+              values.qrCodeType.toLowerCase() as Lowercase<QRCodeType>
+            }`
+          )
+        }),
         component: (
           <Box>
             {values.qrCodeType === 'URL' && (
