@@ -64,7 +64,8 @@
         "toggle": "滑鼠指標"
       },
       "capture": {
-        "title": "擷取的 PDF 範圍"
+        "title": "擷取的 PDF 範圍",
+        "dragTip": "拖曳滑鼠，選取要擷取的範圍。"
       },
       "emptyState": {
         "description": "按一下「＋ 開啟檔案」，選取要開啟的 PDF 檔。"
@@ -76,14 +77,32 @@
         "noBookmarks": "這份檔案沒有書籤。"
       },
       "form": {
-        "radio": "選項按鈕"
+        "radio": "選項按鈕",
+        "addOption": "新增選項",
+        "comb": "每格填一個字元",
+        "combobox": "下拉式方塊",
+        "defaultValue": "預設值",
+        "fieldName": "欄位名稱",
+        "maxLength": "字元數上限",
+        "multiSelect": "允許複選",
+        "multiline": "允許輸入多行文字",
+        "options": "選項",
+        "properties": "屬性",
+        "radiobutton": "選項按鈕",
+        "readOnly": "唯讀",
+        "removeOption": "移除選項",
+        "required": "必填",
+        "toggleFillMode": "切換表單填寫模式"
       },
       "annotation": {
         "font": "字型",
         "replaceText": "取代文字",
         "noStyles": "這則註解沒有可調整的樣式。",
         "noStylesStamp": "圖片沒有可調整的樣式。",
-        "selectAnnotation": "選取註解後，就能在這裡檢視樣式。"
+        "selectAnnotation": "選取註解後，就能在這裡檢視樣式。",
+        "lineEndings": "線條端點樣式",
+        "link": "連結",
+        "widgetEdit": "編輯表單欄位"
       },
       "redaction": {
         "emptyState": "目前沒有待處理的遮蔽項目",
@@ -109,14 +128,23 @@
         "back": "上一步"
       },
       "stamp": {
-        "emptyState": "找不到印章。"
+        "emptyState": "找不到印章。",
+        "rubberStamp": "印章"
       },
       "signature": {
         "emptyState": "尚無簽章，請先建立簽章。",
         "create": {
           "uploadPlaceholder": "按一下選取圖片，或將圖片拖曳到這裡。",
           "font": "字型"
-        }
+        },
+        "ink": "手寫簽名",
+        "stamp": "簽名章"
+      },
+      "selection": {
+        "copyToClipboard": "複製到剪貼簿"
+      },
+      "tabs": {
+        "overflowMenu": "更多分頁"
       }
     }
   },

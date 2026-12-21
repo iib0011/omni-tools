@@ -64,7 +64,8 @@
         "toggle": "Pointer mode"
       },
       "capture": {
-        "title": "Captured PDF area"
+        "title": "Captured PDF area",
+        "dragTip": "Drag to select an area to capture."
       },
       "emptyState": {
         "description": "Click “+ Open file” to select a PDF."
@@ -76,14 +77,32 @@
         "noBookmarks": "This file has no bookmarks."
       },
       "form": {
-        "radio": "Radio button"
+        "radio": "Radio button",
+        "addOption": "Add option",
+        "comb": "Comb",
+        "combobox": "Combo box",
+        "defaultValue": "Default value",
+        "fieldName": "Field name",
+        "maxLength": "Maximum length",
+        "multiSelect": "Allow multiple selections",
+        "multiline": "Multiline",
+        "options": "Options",
+        "properties": "Properties",
+        "radiobutton": "Radio button",
+        "readOnly": "Read only",
+        "removeOption": "Remove option",
+        "required": "Required",
+        "toggleFillMode": "Toggle form filling mode"
       },
       "annotation": {
         "font": "Font",
         "replaceText": "Replace text",
         "noStyles": "No styles are available for this annotation.",
         "noStylesStamp": "Images have no style settings.",
-        "selectAnnotation": "Select an annotation to see its style here."
+        "selectAnnotation": "Select an annotation to see its style here.",
+        "lineEndings": "Line endings",
+        "link": "Link",
+        "widgetEdit": "Edit form field"
       },
       "redaction": {
         "emptyState": "No pending redactions",
@@ -109,14 +128,23 @@
         "back": "Back"
       },
       "stamp": {
-        "emptyState": "No stamps found."
+        "emptyState": "No stamps found.",
+        "rubberStamp": "Rubber stamp"
       },
       "signature": {
         "emptyState": "No signatures yet. Create a signature to get started.",
         "create": {
           "uploadPlaceholder": "Click to select an image or drag it here.",
           "font": "Font"
-        }
+        },
+        "ink": "Handwritten signature",
+        "stamp": "Signature stamp"
+      },
+      "selection": {
+        "copyToClipboard": "Copy to clipboard"
+      },
+      "tabs": {
+        "overflowMenu": "More tabs"
       }
     }
   },

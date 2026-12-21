@@ -307,14 +307,14 @@
   "discordTimestamp": {
     "description": "將日期和時間轉成 Discord 時間戳記，依每位讀者的時區和語言自動調整顯示方式。",
     "formats": {
-      "description": "選擇時間戳記在 Discord 中的顯示方式。將游標移到選項上即可預覽。",
-      "long_date": "完整日期（例如 2025 年 1 月 1 日）",
-      "long_datetime": "完整日期和時間（例如 2025 年 1 月 1 日星期三 14:30）",
-      "long_time": "完整時間（例如 14:30:00）",
-      "relative": "相對時間（例如 2 小時前）",
-      "short_date": "簡短日期（例如 2025/01/01）",
-      "short_datetime": "簡短日期和時間（例如 2025 年 1 月 1 日 14:30）",
-      "short_time": "簡短時間（例如 14:30）",
+      "description": "選擇要顯示的日期和時間格式。讀者會看到自己時區的時間。",
+      "long_date": "完整日期（2025年1月1日）",
+      "long_datetime": "日期和時間（含星期）",
+      "long_time": "時、分、秒（14:30:00）",
+      "relative": "相對時間（2 小時前）",
+      "short_date": "簡短日期（2025/01/01）",
+      "short_datetime": "日期和時間（不含星期）",
+      "short_time": "時、分（14:30）",
       "title": "時間戳記格式"
     },
     "inputTitle": "輸入日期和時間",
