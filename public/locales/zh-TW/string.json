@@ -76,30 +76,30 @@
     "shortDescription": "產生正讀、倒讀都相同的文字",
     "title": "產生迴文",
     "controls": {
-      "palindromeOptions": "回文設定",
+      "palindromeOptions": "迴文設定",
       "includeLast": "重複最後一個字元",
-      "includeLastDescription": "倒序接回文字時，再加上原文的最後一個字元。",
+      "includeLastDescription": "把原文倒過來接在後面，讓最後一個字元在中間出現兩次。",
       "multiLine": "逐行處理",
-      "multiLineDescription": "分別為每一行建立回文。",
+      "multiLineDescription": "分別為每一行建立迴文。",
       "inputTitle": "輸入文字",
-      "resultTitle": "產生的回文",
-      "infoTitle": "什麼是回文產生器？"
+      "resultTitle": "產生的迴文",
+      "infoTitle": "什麼是迴文產生器？"
     },
     "examples": {
       "1": {
-        "title": "建立簡單的回文",
+        "title": "建立簡單的迴文",
         "description": "在原文後面接上倒序的文字，正著讀、倒著讀都一樣。",
         "sampleText": "春風",
         "sampleResult": "春風風春"
       },
       "2": {
         "title": "中間的字只保留一次",
-        "description": "倒序接回原文時，略過原文最後一個字元。",
+        "description": "把原文倒過來接在後面時，略過原文的最後一個字元。",
         "sampleText": "上海自來水",
         "sampleResult": "上海自來水來自海上"
       },
       "3": {
-        "title": "逐行建立回文",
+        "title": "逐行建立迴文",
         "description": "分別處理每一行，保留原本的換行位置。",
         "sampleText": "春風\n夏雨\n秋月",
         "sampleResult": "春風風春\n夏雨雨夏\n秋月月秋"
@@ -179,7 +179,7 @@
     "invisibleFound": "找到不可見字元",
     "longDescription": "檢查文字中是否藏有不可見字元、零寬字元或其他可疑的 Unicode 序列，特別是會強制改變文字顯示方向的由右至左覆寫（RTL）字元。",
     "noHiddenChars": "文字中未偵測到隱藏字元。",
-    "optionsDescription": "選擇要偵測的隱藏字元類型和結果顯示方式。",
+    "optionsDescription": "選擇要偵測哪些隱藏字元，以及如何顯示結果。",
     "position": "位置",
     "rtlAlert": "⚠️ 偵測到由右至左覆寫字元！文字中可能藏有惡意字元。",
     "rtlFound": "找到由右至左覆寫字元",
@@ -269,32 +269,32 @@
     }
   },
   "palindrome": {
-    "description": "檢查文字正讀和倒讀是否相同。支援多種分隔符號，也能檢查由多個詞組成的迴文。",
+    "description": "檢查文字正讀和倒讀是否相同。支援多種分隔符號，也能檢查由多個詞構成的迴文。",
     "shortDescription": "檢查文字正讀和倒讀是否相同",
     "title": "檢查迴文",
     "controls": {
       "splitSymbol": "用字元分割",
-      "symbolDescription": "以指定字元分割文字，逐段判斷是否為回文。",
+      "symbolDescription": "以指定字元分割文字，逐段判斷是否為迴文。",
       "splitRegex": "用正規表示式分割",
-      "regexDescription": "用正規表示式分割文字，逐段判斷是否為回文。",
+      "regexDescription": "用正規表示式分割文字，逐段判斷是否為迴文。",
       "splitOptions": "分割設定",
-      "resultTitle": "回文判斷結果"
+      "resultTitle": "迴文判斷結果"
     },
     "examples": {
       "1": {
-        "title": "逐行判斷回文",
+        "title": "逐行判斷迴文",
         "description": "逐行比對正序和倒序的文字，相同會得到 true，不同則得到 false。",
         "sampleText": "人人 山外山 天空 好好"
       },
       "2": {
         "title": "檢查逗號分隔的詞語",
-        "description": "先以逗號拆開，再分別判斷每個詞是不是回文。",
+        "description": "先以逗號拆開，再分別判斷每個詞是不是迴文。",
         "sampleText": "人人,山外山,日月日,天空",
         "sampleResult": "true,true,true,false"
       },
       "3": {
         "title": "用正規表示式分隔詞語",
-        "description": "同時辨識冒號、分號和直線符號，再逐一判斷回文。",
+        "description": "同時辨識冒號、分號和垂直線，再逐一判斷迴文。",
         "sampleText": "人人:山外山;日月日|天空",
         "sampleResult": "true[:|;]|\\|true[:|;]|\\|true[:|;]|\\|false"
       }
@@ -543,7 +543,7 @@
     }
   },
   "rotate": {
-    "description": "將文字中的字元循環移動指定位數。",
+    "description": "將文字中的字元輪移指定位數。",
     "inputTitle": "輸入文字",
     "processAsMultiLine": "逐行處理（每行分別移位）",
     "resultTitle": "移位後的文字",
@@ -552,10 +552,10 @@
     "rotationOptions": "移位設定",
     "shortDescription": "依指定位數移動文字中的字元。",
     "stepDescription": "移動位數",
-    "title": "文字循環移位",
+    "title": "文字輪移",
     "toolInfo": {
       "description": "將字串向左或向右移動指定位數，超出的一端會接到另一端。多行文字也能逐行處理，適合調整字元順序或產生重複圖案。",
-      "title": "字串循環移位"
+      "title": "字串輪移"
     },
     "examples": {
       "1": {
@@ -579,7 +579,7 @@
     }
   },
   "slugGenerator": {
-    "description": "將文字轉成適合放在網址中的短名稱。",
+    "description": "將文字轉成適合放在網址中的代稱。",
     "inputTitle": "輸入文字",
     "longDescription": "將文章標題、商品名稱或網頁標題轉成容易閱讀的網址代稱（slug）。會處理空格、特殊字元和重音字母，支援一次轉換多行文字。",
     "options": {
@@ -592,20 +592,20 @@
     "title": "網址代稱產生器",
     "examples": {
       "1": {
-        "title": "產生小寫網址短名",
+        "title": "產生小寫網址代稱",
         "description": "以「台北一日遊」的英文標題為例，將字母轉成小寫，再以連字號串接。",
         "sampleText": "Taipei Day Trip!",
         "sampleResult": "taipei-day-trip"
       },
       "2": {
-        "title": "保留網址短名的大小寫",
+        "title": "保留網址代稱的大小寫",
         "description": "以「台北一日遊」的英文標題為例，移除標點並保留原本的大小寫。",
         "sampleText": "Taipei Day Trip!",
         "sampleResult": "Taipei-Day-Trip"
       },
       "3": {
-        "title": "每行產生一個網址短名",
-        "description": "將「台北一日遊」和「日月潭」的英文標題分行輸入，各自產生一段網址短名。",
+        "title": "每行產生一個網址代稱",
+        "description": "將「台北一日遊」和「日月潭」的英文標題分行輸入，各自產生一段網址代稱。",
         "sampleText": "Taipei Day Trip!\nSun Moon Lake",
         "sampleResult": "Taipei-Day-Trip\nSun-Moon-Lake"
       }
@@ -632,7 +632,7 @@
     "examples": {
       "1": {
         "title": "拆開德文數字對照表",
-        "description": "以逗號分割清單，讓每個數字和對應的德文寫法各占一行。"
+        "description": "以逗號分割清單，讓每個數字和對應的德文寫法各佔一行。"
       },
       "2": {
         "title": "用正規表示式擷取英文單字",
@@ -671,7 +671,7 @@
     "examples": {
       "1": {
         "title": "統計文字長度和段落數",
-        "description": "查看字元、詞、行、句子和段落的數量。",
+        "description": "統計字元、詞語、行、句子和段落的數量。",
         "sampleText": "長頸鹿的脖子很長。"
       },
       "2": {
@@ -711,7 +711,7 @@
     "examples": {
       "1": {
         "title": "將 Markdown 表格轉成 CSV",
-        "description": "移除表格的直線符號和標題分隔線，以逗號分隔各欄。",
+        "description": "移除表格的垂直線和標題分隔線，以逗號分隔各欄。",
         "sampleText": "| 姓名  | 年齡 | 城市     |\n| ----- | --- | -------- |\n| 小明  | 30  | 紐約 |\n| 小美 | 25  | 倫敦   |",
         "sampleResult": "姓名,年齡,城市\n小明,30,紐約\n小美,25,倫敦"
       },
@@ -758,7 +758,7 @@
     "shortDescription": "將指定文字換成新內容",
     "title": "文字取代工具",
     "toolInfo": {
-      "description": "貼上原文，輸入要尋找的文字和新的內容，即可在瀏覽器中查看取代後的結果。",
+      "description": "貼上原文，輸入要尋找的文字和新的內容，即可在瀏覽器中檢視取代後的結果。",
       "title": "文字取代工具"
     },
     "examples": {
@@ -835,8 +835,8 @@
       "3": {
         "title": "逐行截短",
         "description": "分別限制每一行的長度，在各行末尾加上省略記號。",
-        "sampleText": "週末我們從台北搭火車到花蓮，沿著海岸線旅行，途中經過好幾座隧道，窗外不時可以看見太平洋，傍晚才到達目的地。\n隔天一早，我們到海邊看日出，吃過早餐後租了幾輛自行車，沿著河堤慢慢騎回市區，還在回程買了幾盒麻糬當伴手禮。",
-        "sampleResult": "週末我們從台北搭火車到花蓮，沿著海岸線旅行，途中經過好幾座隧道，窗外不時可以看見太平洋，傍晚才...\n隔天一早，我們到海邊看日出，吃過早餐後租了幾輛自行車，沿著河堤慢慢騎回市區，還在回程買了幾盒麻..."
+        "sampleText": "週末我們從台北搭火車到花蓮，沿著海岸線旅行，途中經過好幾座隧道，窗外不時可以看見太平洋，傍晚才到達目的地。\n隔天一早，我們到海邊看日出，吃過早餐後租了幾輛腳踏車，沿著河堤慢慢騎回市區，還在回程買了幾盒麻糬當伴手禮。",
+        "sampleResult": "週末我們從台北搭火車到花蓮，沿著海岸線旅行，途中經過好幾座隧道，窗外不時可以看見太平洋，傍晚才...\n隔天一早，我們到海邊看日出，吃過早餐後租了幾輛腳踏車，沿著河堤慢慢騎回市區，還在回程買了幾盒麻..."
       }
     }
   },
@@ -857,19 +857,19 @@
     "uppercase": "十六進位字母大寫",
     "examples": {
       "1": {
-        "title": "轉成 Unicode 逸出序列",
+        "title": "轉成 Unicode 跳脫序列",
         "description": "將每個字元轉成以反斜線和 u 開頭的十六進位表示法。",
         "sampleText": "你好！",
         "sampleResult": "\\u4f60\\u597d\\uff01"
       },
       "2": {
         "title": "用大寫字母表示十六進位數字",
-        "description": "將逸出序列中的 a 到 f 改用大寫表示。",
+        "description": "將跳脫序列中的 a 到 f 改用大寫表示。",
         "sampleText": "你好！",
         "sampleResult": "\\u4F60\\u597D\\uFF01"
       },
       "3": {
-        "title": "還原 Unicode 逸出序列",
+        "title": "還原 Unicode 跳脫序列",
         "description": "將各組十六進位數字還原成原本的字元。",
         "sampleText": "\\u4f60\\u597d\\uff01",
         "sampleResult": "你好！"
@@ -902,8 +902,8 @@
     }
   },
   "urlDecode": {
-    "inputTitle": "輸入已做網址編碼的字串",
-    "resultTitle": "輸出字串",
+    "inputTitle": "輸入要解碼的字串",
+    "resultTitle": "解碼後的字串",
     "toolInfo": {
       "description": "輸入字串後會自動進行網址解碼。",
       "longDescription": "將經過百分比編碼的網址字串還原成可讀的文字。百分比符號後的兩碼是十六進位數字，例如 %20 代表空格、%3a 代表冒號、%2f 代表斜線、%3f 代表問號。",
@@ -955,15 +955,15 @@
   },
   "urlEncode": {
     "encodingOption": {
-      "nonSpecialCharDescription": "勾選後，輸入字串中的所有字元都會進行網址編碼。",
-      "nonSpecialCharPlaceholder": "一般字元也編碼",
+      "nonSpecialCharDescription": "勾選後，輸入字串中的每個字元都會轉成百分比編碼。",
+      "nonSpecialCharPlaceholder": "編碼所有字元",
       "title": "編碼設定"
     },
-    "inputTitle": "輸入已做網址編碼的字串",
-    "resultTitle": "輸出字串",
+    "inputTitle": "輸入要編碼的字串",
+    "resultTitle": "編碼後的字串",
     "toolInfo": {
       "description": "輸入字串後會自動進行網址編碼。",
-      "longDescription": "將網址中的特殊字元轉成百分比編碼，以百分比符號和兩位十六進位數字表示每個位元組。例如空格會轉成 %20、冒號轉成 %3a、斜線轉成 %2f。一般字元預設維持原樣，勾選「一般字元也編碼」即可一併轉換。",
+      "longDescription": "將網址中的特殊字元轉成百分比編碼，以百分比符號和兩位十六進位數字表示每個位元組。例如空格會轉成 %20、冒號轉成 %3a、斜線轉成 %2f。一般字元預設維持原樣，勾選「編碼所有字元」即可一併轉換。",
       "shortDescription": "將字串轉成網址編碼。",
       "title": "網址編碼"
     },

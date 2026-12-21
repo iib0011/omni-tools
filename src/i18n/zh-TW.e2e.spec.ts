@@ -11,7 +11,8 @@ test('detects Traditional Chinese and remembers the selected Chinese variant', a
   await expect(page.getByPlaceholder('搜尋所有工具')).toBeVisible();
 
   await selector.click();
-  await page.getByRole('option', { name: '简体中文' }).click();
+  await expect(page.getByRole('listbox')).not.toContainText('简体');
+  await page.getByRole('option', { name: '簡體中文', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh');
   await page.reload();
   await expect(selector).toHaveText('简体中文');
@@ -70,4 +71,17 @@ test('translates the port range details and the language choices', async ({
   await expect(
     page.getByRole('combobox').filter({ hasText: /^正體中文$/ })
   ).toBeVisible();
+});
+
+test('uses the Taiwanese affixes from the selected example in the result', async ({
+  page
+}) => {
+  await page.goto('/list/wrap');
+  await page
+    .locator('#examples h2')
+    .filter({ hasText: '加上自訂字首和字尾' })
+    .click();
+  await expect(page.getByTestId('text-result')).toHaveValue(
+    '字首-蘋果-字尾,字首-香蕉-字尾,字首-柳橙-字尾'
+  );
 });

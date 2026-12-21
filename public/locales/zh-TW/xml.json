@@ -60,7 +60,7 @@
     "resultTitle": "XML 樹狀檢視",
     "title": "XML 檢視器",
     "toolInfo": {
-      "description": "將 XML 資料顯示成可展開的樹狀結構，方便逐層查看文件內容。",
+      "description": "將 XML 資料顯示成可展開的樹狀結構，方便逐層檢視文件內容。",
       "title": "XML 檢視器"
     }
   }

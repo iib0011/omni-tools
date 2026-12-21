@@ -23,7 +23,7 @@
     "shortDescription": "將圖片轉成 JPG 並調整畫質",
     "title": "圖片轉 JPG",
     "controls": {
-      "qualityRequired": "請指定品質",
+      "qualityRequired": "請設定畫質",
       "backgroundRequired": "請選擇背景色"
     }
   },
@@ -41,7 +41,7 @@
     "shortDescription": "將圖片轉成 WebP 並調整畫質。",
     "title": "圖片轉 WebP",
     "controls": {
-      "qualityRequired": "請指定品質",
+      "qualityRequired": "請設定畫質",
       "backgroundRequired": "請選擇背景色",
       "sizeRequired": "請指定檔案大小上限"
     }

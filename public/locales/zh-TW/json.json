@@ -28,19 +28,19 @@
     "wrapOutputTitle": "用雙引號包住輸出內容",
     "examples": {
       "1": {
-        "title": "逸出物件中的引號",
+        "title": "跳脫物件中的引號",
         "description": "在雙引號前加上反斜線，讓這段資料能放進字串。",
         "sampleText": "{\"country\": \"西班牙\", \"capital\": \"馬德里\"}",
         "sampleResult": "{\\\"country\\\": \\\"西班牙\\\", \\\"capital\\\": \\\"馬德里\\\"}"
       },
       "2": {
-        "title": "逸出巢狀物件",
+        "title": "跳脫巢狀物件",
         "description": "處理食譜中的引號和換行字元，保留原本的巢狀結構。",
         "sampleText": "{\n  \"name\": \"瑪格麗特披薩\",\n  \"ingredients\": [\n    \"番茄醬\",\n    \"莫札瑞拉起司\",\n    \"新鮮羅勒\"\n  ],\n  \"price\": 12.50,\n  \"vegetarian\": true\n}",
         "sampleResult": "\"{\\n  \\\"name\\\": \\\"瑪格麗特披薩\\\",\\n  \\\"ingredients\\\": [\\n    \\\"番茄醬\\\",\\n    \\\"莫札瑞拉起司\\\",\\n    \\\"新鮮羅勒\\\"\\n  ],\\n  \\\"price\\\": 12.50,\\n  \\\"vegetarian\\\": true\\n}\""
       },
       "3": {
-        "title": "逸出陣列",
+        "title": "跳脫陣列",
         "description": "將陣列轉成可嵌入其他字串的文字。"
       }
     }
@@ -59,7 +59,7 @@
         "description": "只有儲存格包含分隔符號、雙引號或換行時，才會加上雙引號。",
         "label": "自動（建議）"
       },
-      "delimiter": "用來分隔每列資料的字元，例如逗號、分號或定位字元。",
+      "delimiter": "用來分隔各欄的字元，例如逗號、分號或定位字元。",
       "header": {
         "description": "使用 JSON 的鍵作為第一列的欄名，方便閱讀和匯入。",
         "label": "包含標題列"
@@ -72,7 +72,7 @@
     "examples": {
       "1": {
         "title": "將物件陣列轉成表格",
-        "description": "以物件的屬性名稱作為欄名，每個物件各占一列。",
+        "description": "以物件的屬性名稱作為欄名，每個物件佔一列。",
         "sampleText": "[\n  { \"name\": \"陳小明\", \"age\": 25, \"city\": \"紐約\" },\n  { \"name\": \"Jane Doe\", \"age\": 30, \"city\": \"Los Angeles\" },\n  { \"name\": \"小華 Smith\", \"age\": 22, \"city\": \"芝加哥\" }\n]",
         "sampleResult": "name,age,city\n陳小明,25,紐約\nJane Doe,30,Los Angeles\n小華 Smith,22,芝加哥"
       },
@@ -127,7 +127,7 @@
     "shortDescription": "刪除多餘空白以縮小 JSON",
     "title": "精簡 JSON",
     "toolInfo": {
-      "description": "移除 JSON 中不必要的空格、換行和縮排，保留資料結構和所有值。精簡後的 JSON 仍可正常解析，儲存和傳輸時占用的空間更少。",
+      "description": "移除 JSON 中不必要的空格、換行和縮排，保留資料結構和所有值。精簡後的 JSON 仍可正常解析，儲存和傳輸時佔用的空間更少。",
       "title": "什麼是 JSON 精簡？"
     },
     "examples": {
@@ -247,7 +247,7 @@
         "sampleResult": "[\n    1,\n    \"你好\",\n    true,\n    null,\n    {\n        \"x\": 10\n    }\n]"
       },
       "3": {
-        "title": "逸出網頁特殊字元",
+        "title": "跳脫網頁特殊字元",
         "description": "將引號、角括號及 & 轉成對應的字元實體。",
         "sampleText": "{\n  html: \"<div>你好 & 歡迎</div>\",\n  message: \"特殊字元： < > & ' \\\"\"\n}",
         "sampleResult": "{\n  &quot;html&quot;: &quot;&lt;div&gt;你好 &amp; 歡迎&lt;/div&gt;&quot;,\n  &quot;message&quot;: &quot;特殊字元： &lt; &gt; &amp; &#039; \\&quot;&quot;\n}"
@@ -286,7 +286,7 @@
       },
       "3": {
         "title": "最後一項多了逗號",
-        "description": "最後一個屬性後面不能加逗號，移除後即可通過驗證。",
+        "description": "刪除最後一個屬性後面多出的逗號，格式就正確了。",
         "sampleText": "{\n  \"name\": \"小明\",\n  \"age\": 30,\n  \"city\": \"紐約\",\n}",
         "sampleResult": "❌ 最後一個屬性後面不能有逗號。"
       }

@@ -38,7 +38,7 @@
     }
   },
   "byteConverter": {
-    "description": "換算資料容量單位，支援十進位（SI）和二進位（IEC）兩種制式，可一次換算多行資料。",
+    "description": "換算資料容量單位，支援十進位（SI）和二進位（IEC）兩種表示方式，可一次換算多行資料。",
     "inputTitle": "輸入數值",
     "outputTitle": "換算結果",
     "shortDescription": "換算不同的資料容量單位",
@@ -52,11 +52,11 @@
     "examples": {
       "1": {
         "title": "將 GB 換算成 MB",
-        "description": "採十進位制，每 1 GB 等於 1,000 MB。"
+        "description": "採十進位，每 1 GB 等於 1,000 MB。"
       },
       "2": {
         "title": "將 MiB 換算成 GiB",
-        "description": "採二進位制，每 1,024 MiB 等於 1 GiB。"
+        "description": "採二進位，每 1,024 MiB 等於 1 GiB。"
       },
       "3": {
         "title": "比較十進位與二進位容量",
@@ -75,7 +75,7 @@
     "resultTitle": "產生的數字",
     "separator": "分隔符號",
     "separatorDescription": "使用這個字元分隔等差數列的各項。",
-    "shortDescription": "產生指定範圍內的隨機數字",
+    "shortDescription": "依起始值、間距和個數產生數列",
     "startSequenceDescription": "數列從這個數字開始。",
     "stepDescription": "每一項比前一項增加的數值",
     "title": "產生數列",
@@ -275,7 +275,7 @@
     "example2Title": "計算公園裡的樹木總數",
     "example3Description": "用逗號分隔 90 個數值，其中有正數、負數、整數和小數，加總結果為 0。",
     "example3Title": "加總整數和小數",
-    "example4Description": "將 0 到 9 依序相加，勾選「顯示累計值」即可查看每一步的總和，依序為 0、1、3、6、10，直到 45。",
+    "example4Description": "將 0 到 9 依序相加，勾選「顯示累計值」即可看到每一步的總和，依序為 0、1、3、6、10，直到 45。",
     "example4Title": "逐筆累計",
     "extractionTypes": {
       "delimiter": {

@@ -58,7 +58,67 @@
     "shortDescription": "Edit PDFs with advanced annotation, signing and editing tools",
     "title": "PDF Editor",
     "upload": "Upload PDF",
-    "clear": "Clear Input"
+    "clear": "Clear Input",
+    "viewer": {
+      "pointer": {
+        "toggle": "Pointer mode"
+      },
+      "capture": {
+        "title": "Captured PDF area"
+      },
+      "emptyState": {
+        "description": "Click “+ Open file” to select a PDF."
+      },
+      "passwordPrompt": {
+        "required": "Enter the password to open this file."
+      },
+      "outline": {
+        "noBookmarks": "This file has no bookmarks."
+      },
+      "form": {
+        "radio": "Radio button"
+      },
+      "annotation": {
+        "font": "Font",
+        "replaceText": "Replace text",
+        "noStyles": "No styles are available for this annotation.",
+        "noStylesStamp": "Images have no style settings.",
+        "selectAnnotation": "Select an annotation to see its style here."
+      },
+      "redaction": {
+        "emptyState": "No pending redactions",
+        "panel": {
+          "itemCount": "{count} pending redaction",
+          "itemCountPlural": "{count} pending redactions"
+        }
+      },
+      "history": {
+        "undo": "Undo",
+        "redo": "Redo"
+      },
+      "comments": {
+        "showLess": "Show less",
+        "emptyState": "Add a comment to edit it here."
+      },
+      "security": {
+        "protected": {
+          "description": "Some features are disabled. Choose Document protection in the document menu to review or change permissions."
+        }
+      },
+      "common": {
+        "back": "Back"
+      },
+      "stamp": {
+        "emptyState": "No stamps found."
+      },
+      "signature": {
+        "emptyState": "No signatures yet. Create a signature to get started.",
+        "create": {
+          "uploadPlaceholder": "Click to select an image or drag it here.",
+          "font": "Font"
+        }
+      }
+    }
   },
   "formBuilder": {
     "title": "PDF Form Builder",

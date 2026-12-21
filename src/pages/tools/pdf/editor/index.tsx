@@ -5,7 +5,12 @@ import {
   type PDFViewerRef,
   type I18nPlugin
 } from '@embedpdf/react-pdf-viewer';
+import merge from 'lodash/merge';
 import { useTranslation } from 'react-i18next';
+
+// EmbedPDF keeps its built-in locales read-only. Register a private variant
+// so the editor can reuse its translations with our Taiwan terminology.
+const TAIWAN_VIEWER_LOCALE = 'zh-TW-x-omni';
 
 const DEFAULT_FONT_COLOR = '#000000';
 
@@ -40,14 +45,31 @@ export default function PdfEditor() {
     viewer.current?.registry?.then((registry) => {
       if (!active) return;
       const translations = registry.getPlugin<I18nPlugin>('i18n')?.provides();
-      if (translations) {
-        translations.setLocale(translations.hasLocale(locale) ? locale : 'en');
+      if (!translations) return;
+      if (locale === 'zh-TW') {
+        const base = translations.getLocaleInfo(locale);
+        if (base && !translations.hasLocale(TAIWAN_VIEWER_LOCALE)) {
+          translations.registerLocale({
+            ...base,
+            code: TAIWAN_VIEWER_LOCALE,
+            translations: merge(
+              {},
+              base.translations,
+              t('editor.viewer', { returnObjects: true })
+            )
+          });
+        }
+        if (base) {
+          translations.setLocale(TAIWAN_VIEWER_LOCALE);
+          return;
+        }
       }
+      translations.setLocale(translations.hasLocale(locale) ? locale : 'en');
     });
     return () => {
       active = false;
     };
-  }, [src, locale]);
+  }, [src, locale, t]);
 
   const handleUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];

@@ -47,7 +47,7 @@
       "orientation": "頁面方向",
       "portrait": "直向",
       "scale": "縮放比例",
-      "type": "PDF 類型"
+      "type": "PDF 頁面大小"
     },
     "resultTitle": "輸出 PDF",
     "shortDescription": "將圖片轉成 PDF，並設定縮放比例與頁面方向",
@@ -58,7 +58,67 @@
     "shortDescription": "編輯 PDF、加入註解或簽名",
     "title": "PDF 編輯器",
     "upload": "上傳 PDF",
-    "clear": "清除輸入內容"
+    "clear": "清除輸入內容",
+    "viewer": {
+      "pointer": {
+        "toggle": "滑鼠指標"
+      },
+      "capture": {
+        "title": "擷取的 PDF 範圍"
+      },
+      "emptyState": {
+        "description": "按一下「＋ 開啟檔案」，選取要開啟的 PDF 檔。"
+      },
+      "passwordPrompt": {
+        "required": "這份檔案設有密碼，請輸入密碼才能開啟。"
+      },
+      "outline": {
+        "noBookmarks": "這份檔案沒有書籤。"
+      },
+      "form": {
+        "radio": "選項按鈕"
+      },
+      "annotation": {
+        "font": "字型",
+        "replaceText": "取代文字",
+        "noStyles": "這則註解沒有可調整的樣式。",
+        "noStylesStamp": "圖片沒有可調整的樣式。",
+        "selectAnnotation": "選取註解後，就能在這裡檢視樣式。"
+      },
+      "redaction": {
+        "emptyState": "目前沒有待處理的遮蔽項目",
+        "panel": {
+          "itemCount": "有 {count} 處待遮蔽",
+          "itemCountPlural": "有 {count} 處待遮蔽"
+        }
+      },
+      "history": {
+        "undo": "復原",
+        "redo": "重做"
+      },
+      "comments": {
+        "showLess": "收合",
+        "emptyState": "新增註解後，就能在這裡編輯。"
+      },
+      "security": {
+        "protected": {
+          "description": "這份文件受到保護，部分功能可能無法使用。請從文件選單選取「文件保護」，檢視權限或解除限制。"
+        }
+      },
+      "common": {
+        "back": "上一步"
+      },
+      "stamp": {
+        "emptyState": "找不到印章。"
+      },
+      "signature": {
+        "emptyState": "尚無簽章，請先建立簽章。",
+        "create": {
+          "uploadPlaceholder": "按一下選取圖片，或將圖片拖曳到這裡。",
+          "font": "字型"
+        }
+      }
+    }
   },
   "formBuilder": {
     "title": "PDF 表單設計工具",
@@ -117,7 +177,7 @@
     }
   },
   "pdfToEpub": {
-    "description": "將 PDF 文件轉成適合在電子書閱讀器上閱讀的 EPUB 電子書。",
+    "description": "將 PDF 檔轉成適合在電子書閱讀器上閱讀的 EPUB 電子書。",
     "shortDescription": "將 PDF 檔轉成 EPUB 電子書",
     "title": "PDF 轉 EPUB",
     "controls": {
@@ -129,8 +189,8 @@
     }
   },
   "pdfToPng": {
-    "description": "將 PDF 文件逐頁轉成 PNG 圖片。",
-    "longDescription": "在瀏覽器內將 PDF 的每一頁轉成高畫質 PNG，方便擷取圖像或分享個別頁面。整個過程都在裝置上完成，不會上傳檔案。",
+    "description": "將 PDF 檔逐頁轉成 PNG 圖片。",
+    "longDescription": "在瀏覽器內將 PDF 的每一頁轉成高畫質 PNG，方便擷取圖片或分享個別頁面。整個過程都在裝置上完成，不會上傳檔案。",
     "shortDescription": "將 PDF 轉成 PNG 圖片",
     "title": "PDF 轉 PNG",
     "controls": {
@@ -169,7 +229,7 @@
       "upsideDown180": "旋轉 180°（上下顛倒）"
     },
     "applyToAllPages": "套用至所有頁面",
-    "description": "旋轉 PDF 文件中的頁面。",
+    "description": "旋轉 PDF 頁面。",
     "inputTitle": "原始 PDF",
     "longDescription": "將 PDF 頁面旋轉 90、180 或 270 度，可修正掃描方向或調整列印方向。",
     "pageRangesDescription": "輸入頁碼或範圍，以逗號分隔（例如 1,3,5-7）",
@@ -180,7 +240,7 @@
     "rotatingPages": "正在旋轉頁面",
     "rotationAngle": "旋轉角度",
     "rotationSettings": "旋轉設定",
-    "shortDescription": "旋轉 PDF 文件中的頁面",
+    "shortDescription": "旋轉 PDF 頁面",
     "title": "旋轉 PDF",
     "toolInfo": {
       "description": "選擇順時針 90°、180° 或順時針 270°（逆時針 90°）。若只要旋轉部分頁面，請取消勾選「套用至所有頁面」，再輸入頁碼或範圍，並用逗號分隔，例如 1,3,5-7。",
@@ -202,7 +262,7 @@
     }
   },
   "splitPdf": {
-    "description": "擷取 PDF 文件中的指定頁面。",
+    "description": "擷取 PDF 中的指定頁面。",
     "extractingPages": "正在擷取頁面",
     "inputTitle": "原始 PDF",
     "pageExtractionPreview": "將擷取 {{count}} 頁",

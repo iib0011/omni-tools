@@ -7,7 +7,7 @@
       "inputOptions": "CSV 輸入設定",
       "inputDelimiter": "輸入用來分隔各欄的字元。",
       "inputQuote": "輸入用來括住欄位內容的引號。",
-      "commentPrefix": "輸入註解行的起始字元。以此字元開頭的行會略過。",
+      "commentPrefix": "輸入註解列的起始字元。以此字元開頭的列會略過。",
       "deleteEmptyLines": "刪除空白列",
       "deleteEmptyLinesDescription": "移除輸入資料中的空白列。",
       "outputOptions": "輸出設定",
@@ -27,7 +27,7 @@
       },
       "2": {
         "title": "將分隔符號改回逗號",
-        "description": "讀取以直線符號分隔的植物資料，改用逗號分隔，並替每個欄位加上引號。",
+        "description": "讀取以垂直線分隔的植物資料，改用逗號分隔，並替每個欄位加上引號。",
         "sampleText": "種類|高度|天數|溫度\n\n向日葵|50cm|30|25°C\n玫瑰|40cm|25|22°C\n鬱金香|35cm|20|18°C\n水仙|30cm|15|20°C\n\n百合|45cm|28|23°C\n#南瓜",
         "sampleResult": "'種類','高度','天數','溫度'\n'向日葵','50cm','30','25°C'\n'玫瑰','40cm','25','22°C'\n'鬱金香','35cm','20','18°C'\n'水仙','30cm','15','20°C'\n'百合','45cm','28','23°C'"
       },
@@ -50,8 +50,8 @@
       "fillCustom": "填入自訂值",
       "fillDescription": "資料缺少欄位時，可留空或填入指定的值。",
       "customValue": "選擇「填入自訂值」後，缺少的欄位會填入這個值。",
-      "commentLines": "註解行",
-      "commentPrefix": "輸入註解行的起始符號。以此符號開頭的行會略過。"
+      "commentLines": "註解列",
+      "commentPrefix": "輸入註解列的起始符號。以此符號開頭的列會略過。"
     },
     "examples": {
       "1": {
@@ -112,7 +112,7 @@
       "3": {
         "title": "略過註解和空白列",
         "description": "忽略以井字號開頭的註解及空白列，只轉換實際資料。",
-        "sampleText": "# 這是註解\n編號,姓名,啟用\n1,小明,true\n\n# 另一行註解\n2,小玲,false\n\n3,小華,true",
+        "sampleText": "# 這是註解\n編號,姓名,啟用\n1,小明,true\n\n# 另一列註解\n2,小玲,false\n\n3,小華,true",
         "sampleResult": "[\n  {\n    \"編號\": 1,\n    \"姓名\": \"小明\",\n    \"啟用\": true\n  },\n  {\n    \"編號\": 2,\n    \"姓名\": \"小玲\",\n    \"啟用\": false\n  },\n  {\n    \"編號\": 3,\n    \"姓名\": \"小華\",\n    \"啟用\": true\n  }\n]"
       }
     }
@@ -126,7 +126,7 @@
       "formatOptions": "CSV 格式設定",
       "delimiter": "輸入用來分隔各欄的字元。",
       "quote": "輸入用來括住欄位內容的引號。",
-      "commentPrefix": "輸入註解行的起始字元。以此字元開頭的行會略過。",
+      "commentPrefix": "輸入註解列的起始字元。以此字元開頭的列會略過。",
       "conversionOptions": "轉換設定",
       "useHeaders": "使用欄名",
       "useHeadersDescription": "保留第一列作為欄名。",
@@ -189,7 +189,7 @@
       "inputOptions": "CSV 輸入設定",
       "delimiter": "輸入用來分隔各欄的字元。",
       "quote": "輸入用來括住欄位內容的引號。",
-      "commentPrefix": "輸入註解行的起始字元。以此字元開頭的行會略過。",
+      "commentPrefix": "輸入註解列的起始字元。以此字元開頭的列會略過。",
       "conversionOptions": "轉換設定",
       "useHeaders": "使用欄名",
       "useHeadersDescription": "保留第一列作為欄名。",
@@ -250,7 +250,7 @@
       },
       "2": {
         "title": "找出缺少欄位的列",
-        "description": "比對城市和時區資料的欄位數，列出欄位不足的行號。",
+        "description": "比對城市和時區資料的欄位數，列出缺少欄位的列號。",
         "sampleText": "城市,時區,標準時間\n倫敦,UTC+00:00,GMT\n芝加哥,UTC-06:00\n東京,UTC+09:00,JST\n雪梨\n柏林,UTC+01:00,CET",
         "sampleResult": "第 3 列缺少 1 欄。\n\n第 5 列缺少 2 欄。"
       },
@@ -350,7 +350,7 @@
       "customFillValue": "輸入要填入缺漏欄位的字元。",
       "commentsAndEmptyLines": "註解和空白列",
       "deleteComments": "刪除註解",
-      "deleteCommentsDescription": "移除以指定字元開頭的註解行。",
+      "deleteCommentsDescription": "移除以指定字元開頭的註解列。",
       "commentPrefix": "輸入註解的起始字元。",
       "deleteEmptyLines": "刪除空白列",
       "deleteEmptyLinesDescription": "輸出時略過空白列。"
@@ -391,7 +391,7 @@
       "inputOptions": "CSV 輸入設定",
       "inputDelimiter": "輸入用來分隔各欄的字元。",
       "inputQuote": "輸入用來括住欄位內容的引號。",
-      "commentPrefix": "輸入註解行的起始字元。以此字元開頭的行會略過。",
+      "commentPrefix": "輸入註解列的起始字元。以此字元開頭的列會略過。",
       "fillOptions": "補齊缺漏資料",
       "fillEmpty": "留空",
       "fillCustom": "填入自訂值",

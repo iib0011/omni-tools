@@ -65,7 +65,7 @@
       "description": "將 PNG 轉成 JPG、製作透明背景、更換顏色、裁切、旋轉或調整尺寸。",
       "title": "PNG 圖片工具"
     },
-    "seeAll": "查看所有 {{title}}",
+    "seeAll": "瀏覽所有 {{title}}",
     "string": {
       "description": "將文字轉成圖片、尋找及取代文字、分割段落、合併多行或重複文字。",
       "title": "文字工具"
@@ -145,7 +145,8 @@
     "buyMeACoffee": "請我喝杯咖啡",
     "helpTranslate": "協助翻譯",
     "home": "首頁",
-    "tools": "工具"
+    "tools": "工具",
+    "simplifiedChinese": "簡體中文"
   },
   "number": {
     "generate": {
@@ -161,7 +162,7 @@
   },
   "numericInputWithUnit": {
     "unit": "單位",
-    "defaultPrefix": "無前綴",
+    "defaultPrefix": "原單位（×1）",
     "units": {
       "ampere": "安培",
       "volt": "伏特",
@@ -241,7 +242,7 @@
       "shortDescription": "將多個 PDF 檔合併成一份文件"
     },
     "pdfToEpub": {
-      "description": "將 PDF 文件轉成適合在電子書閱讀器上閱讀的 EPUB 電子書。",
+      "description": "將 PDF 檔轉成適合在電子書閱讀器上閱讀的 EPUB 電子書。",
       "name": "PDF 轉 EPUB",
       "shortDescription": "將 PDF 檔轉成 EPUB 電子書"
     },
@@ -267,7 +268,7 @@
       "shortDescription": "產生正讀、倒讀都相同的文字"
     },
     "palindrome": {
-      "description": "檢查文字正讀和倒讀是否相同。支援多種分隔符號，也能檢查由多個詞組成的迴文。",
+      "description": "檢查文字正讀和倒讀是否相同。支援多種分隔符號，也能檢查由多個詞構成的迴文。",
       "name": "檢查迴文",
       "shortDescription": "檢查文字正讀和倒讀是否相同"
     },
@@ -304,7 +305,7 @@
     "ready": "檔案已處理完成，請按「下載」儲存結果。"
   },
   "toolHeader": {
-    "seeExamples": "查看範例",
+    "seeExamples": "看範例",
     "allTools": "所有工具",
     "useTool": "使用這項工具"
   },

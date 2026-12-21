@@ -92,7 +92,9 @@ const Navbar: React.FC<NavbarProps> = ({
       >
         {languages.map((lang) => (
           <MenuItem key={lang.code} value={lang.code}>
-            {lang.label}
+            {lang.code === 'zh' && i18n.resolvedLanguage === 'zh-TW'
+              ? t('navbar.simplifiedChinese')
+              : lang.label}
           </MenuItem>
         ))}
       </Select>

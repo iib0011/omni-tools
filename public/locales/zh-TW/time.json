@@ -1,6 +1,6 @@
 {
   "checkLeapYears": {
-    "description": "判斷指定年份是否為閏年，並查看相關資訊。",
+    "description": "判斷指定年份是否為閏年，並檢視相關資訊。",
     "exampleDescription": "有位朋友的生日是 2 月 29 日。為了知道哪幾年能在當天幫她慶生，我們輸入 2025 到 2040 年的年份，找出其中的閏年，做成生日提醒清單。",
     "exampleTitle": "找出有 2 月 29 日的年份",
     "inputTitle": "輸入年份",
@@ -120,7 +120,7 @@
       },
       "2": {
         "title": "以數位時鐘格式顯示",
-        "description": "時、分、秒各占兩位，不足兩位時在前面補零。"
+        "description": "時、分、秒各用兩位數表示，個位數前面補零。"
       },
       "3": {
         "title": "換算超過一天的秒數",
@@ -129,17 +129,17 @@
     }
   },
   "convertTimeToDecimal": {
-    "description": "將時長（HH:MM:SS）換算成以小數表示的小時數。",
-    "longDescription": "輸入 HH:MM:SS 或 HH:MM 格式的時長，換算成小數小時，方便加總、比對工時或計費。小時可超過 24，分和秒可輸入 0 至 59 的一位或兩位數。例如 03:26:00 約為 3.43 小時，12:5 和 12:05 都約為 12.08 小時。",
-    "shortDescription": "將時分秒換算成小數小時",
-    "title": "時分秒轉小數小時",
+    "description": "輸入時、分、秒（HH:MM:SS），換算成以小數表示的時數。",
+    "longDescription": "以 HH:MM:SS 或 HH:MM 格式輸入時間，換算成以小數表示的時數，方便加總、比對工時或計費。小時可超過 24，分和秒可輸入 0 至 59 的一位或兩位數。例如 03:26:00 約為 3.43 小時，12:5 和 12:05 都約為 12.08 小時。",
+    "shortDescription": "將時、分、秒換算成以小數表示的時數",
+    "title": "時分秒換算成小時",
     "controls": {
       "decimalPlaces": "小數位數",
       "decimalPlacesDescription": "結果要保留幾位小數？"
     },
     "examples": {
       "1": {
-        "title": "將時間換算成小數時數",
+        "title": "以小數表示時數",
         "description": "把分和秒換算成小時，再加上原本的時數，保留六位小數。"
       }
     }
@@ -161,7 +161,7 @@
       },
       "2": {
         "title": "換算不完整的時間格式",
-        "description": "只輸入部分時間欄位，查看對應的秒數。"
+        "description": "只輸入部分時間欄位，看看換算後有幾秒。"
       },
       "3": {
         "title": "換算超過 24 小時的時間",
@@ -409,7 +409,7 @@
   "truncateClockTime": {
     "description": "移除秒數，或同時移除分鐘和秒數，將時間保留到整分或整點。",
     "printDroppedComponents": "顯示捨去的部分",
-    "shortDescription": "將時間截短到指定精度",
+    "shortDescription": "將時間保留到整分或整點",
     "timePadding": "時間補零設定",
     "title": "截短時間",
     "toolInfo": {
