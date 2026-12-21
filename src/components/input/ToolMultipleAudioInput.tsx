@@ -106,7 +106,7 @@ export default function ToolMultipleAudioInput({
         title={
           title ||
           t('toolMultipleInput.inputTitle', {
-            type: type.charAt(0).toUpperCase() + type.slice(1)
+            type: t(`baseFileInput.types.${type}`)
           })
         }
       />

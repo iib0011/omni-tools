@@ -12,7 +12,7 @@ import {
 } from '../../config/uiConfig';
 
 export default function ToolCodeResult({
-  title = 'Result',
+  title,
   value,
   language,
   extension = language,

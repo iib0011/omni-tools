@@ -96,6 +96,9 @@
     "useUTC": "Use UTC"
   },
   "crontabGuru": {
+    "invalidExpression": "Invalid crontab expression: \"{{expression}}\"",
+    "placeholder": "e.g. 35 16 * * 0-5",
+    "infoTitle": "What is a {{title}}?",
     "description": "Parse and explain cron expressions in plain English. Instantly understand what any cron schedule does, validate syntax, and process multiple expressions at once.",
     "longDescription": "Crontab Guru is a cron expression parser and validator that translates complex cron syntax into plain, human-readable descriptions. Whether you're scheduling automated backups, system maintenance tasks, or CI/CD pipelines, this tool helps you understand exactly when your jobs will run. Supports standard 5-field cron expressions, validates syntax in real time, and processes multiple expressions at once — one per line. Available in English, French, Spanish, German, Japanese, Chinese, Portuguese, Dutch, and Russian.",
     "shortDescription": "Parse and explain cron expressions in plain English",

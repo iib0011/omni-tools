@@ -27,7 +27,11 @@ export function validateCrontab(expr: string): boolean {
   return isValidCron(expr, { seconds: false, allowBlankDay: true });
 }
 
-export function main(input: string): string {
+export function main(
+  input: string,
+  invalidExpression = (expression: string) =>
+    `Invalid crontab expression: "${expression}"`
+): string {
   if (!input?.trim()) return '';
 
   return input
@@ -35,8 +39,7 @@ export function main(input: string): string {
     .map((line) => {
       const trimmed = line.trim();
       if (!trimmed) return '';
-      if (!validateCrontab(trimmed))
-        return `Invalid crontab expression: "${trimmed}"`;
+      if (!validateCrontab(trimmed)) return invalidExpression(trimmed);
       return explainCrontab(trimmed);
     })
     .join('\n');

@@ -96,6 +96,9 @@
     "useUTC": "使用世界協調時間（UTC）"
   },
   "crontabGuru": {
+    "invalidExpression": "排程表示式格式有誤，請檢查「{{expression}}」。",
+    "placeholder": "例如 35 16 * * 0-5",
+    "infoTitle": "如何使用「{{title}}」？",
     "description": "將 cron 排程表示式轉成易讀的執行時間說明，同時檢查語法，支援一次處理多筆排程。",
     "longDescription": "Crontab Guru 會將 cron 排程轉成文字說明，方便確認自動備份、系統維護或自動建置等工作何時執行。支援標準的五欄式語法，每行輸入一筆即可同時檢查多筆排程。說明可依介面語言顯示為中文、英文、日文等語言。",
     "shortDescription": "將 cron 排程轉成易讀的文字說明",

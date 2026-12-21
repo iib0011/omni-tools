@@ -22,3 +22,15 @@ test('detects Traditional Chinese and remembers the selected Chinese variant', a
   await page.reload();
   await expect(page.getByPlaceholder('搜尋所有工具')).toBeVisible();
 });
+
+test('updates a cron explanation when switching languages without retyping', async ({
+  page
+}) => {
+  await page.goto('/time/crontab-guru');
+  await page.getByTestId('text-input').fill('*/5 * * * *');
+  await expect(page.getByTestId('text-result')).toHaveValue('每 5 分鐘');
+
+  await page.locator('header [role="combobox"]').click();
+  await page.getByRole('option', { name: 'English' }).click();
+  await expect(page.getByTestId('text-result')).toHaveValue('Every 5 minutes');
+});

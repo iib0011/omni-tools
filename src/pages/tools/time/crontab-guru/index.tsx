@@ -4,6 +4,7 @@ import { ToolComponentProps } from '@tools/defineTool';
 import ToolTextInput from '@components/input/ToolTextInput';
 import ToolTextResult from '@components/result/ToolTextResult';
 import { CardExampleType } from '@components/examples/ToolExamples';
+import { useTranslation } from 'react-i18next';
 import { main } from './service';
 
 const initialValues = {};
@@ -45,22 +46,28 @@ export default function CrontabGuru({
   title,
   longDescription
 }: ToolComponentProps) {
+  const { t, i18n } = useTranslation('time');
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
 
   const compute = (values: InitialValuesType, input: string) => {
-    setResult(main(input));
+    setResult(
+      main(input, (expression) =>
+        t('crontabGuru.invalidExpression', { expression })
+      )
+    );
   };
 
   return (
     <ToolContent
+      key={i18n.language}
       title={title}
       input={input}
       inputComponent={
         <ToolTextInput
           value={input}
           onChange={setInput}
-          placeholder="e.g. 35 16 * * 0-5"
+          placeholder={t('crontabGuru.placeholder')}
         />
       }
       resultComponent={<ToolTextResult value={result} />}
@@ -69,7 +76,10 @@ export default function CrontabGuru({
       getGroups={null}
       setInput={setInput}
       compute={compute}
-      toolInfo={{ title: `What is a ${title}?`, description: longDescription }}
+      toolInfo={{
+        title: t('crontabGuru.infoTitle', { title }),
+        description: longDescription
+      }}
     />
   );
 }

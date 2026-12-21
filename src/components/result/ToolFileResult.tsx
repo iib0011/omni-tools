@@ -8,7 +8,7 @@ import { CustomSnackBarContext } from '../../contexts/CustomSnackBarContext';
 import { useTranslation } from 'react-i18next';
 
 export default function ToolFileResult({
-  title = 'Result',
+  title,
   value,
   extension,
   loading,
@@ -163,8 +163,7 @@ export default function ToolFileResult({
               )}
               {fileType === 'unknown' && (
                 <Box sx={{ padding: 2, textAlign: 'center' }}>
-                  File processed successfully. Click download to save the
-                  result.
+                  {t('toolFileResult.ready')}
                 </Box>
               )}
             </Box>

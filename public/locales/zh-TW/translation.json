@@ -13,9 +13,16 @@
   },
   "baseFileInput": {
     "copyFailed": "複製失敗，{{error}}",
-    "dropFileHere": "將{{type}}拖曳到這裡",
+    "dropFileHere": "將 {{type}} 拖曳到這裡",
     "fileCopied": "已複製檔案",
-    "selectFileDescription": "按一下選取裝置上的{{type}}，按 Ctrl+V 貼上剪貼簿中的{{type}}，或直接將檔案拖曳到這裡。"
+    "selectFileDescription": "按一下選取裝置上的 {{type}}、按 Ctrl+V 貼上剪貼簿中的 {{type}}，或直接把檔案拖曳到這裡。",
+    "types": {
+      "audio": "音檔",
+      "image": "圖片",
+      "pdf": "PDF 檔",
+      "video": "影片"
+    },
+    "invalidFileType": "不支援這種檔案格式，請改用 {{formats}}。"
   },
   "categories": {
     "audio": {
@@ -226,10 +233,13 @@
     "copied": "已複製檔案",
     "copyFailed": "複製失敗，{{error}}",
     "loading": "載入中，請稍候…",
-    "result": "結果"
+    "result": "結果",
+    "ready": "檔案已處理完成，請按「下載」儲存結果。"
   },
   "toolHeader": {
-    "seeExamples": "查看範例"
+    "seeExamples": "查看範例",
+    "allTools": "所有工具",
+    "useTool": "使用這項工具"
   },
   "toolLayout": {
     "allToolsTitle": "所有 {{type}}"
@@ -238,12 +248,14 @@
     "copied": "已複製檔案",
     "copyFailed": "複製失敗，{{error}}",
     "loading": "載入中，請稍候…",
-    "result": "結果"
+    "result": "結果",
+    "ready": "檔案已備妥，點選下方按鈕即可下載。",
+    "downloadAll": "打包下載全部檔案（ZIP）"
   },
   "toolMultipleInput": {
     "deleteFile": "刪除檔案",
     "dropFilesHere": "將檔案拖曳到這裡",
-    "inputTitle": "輸入{{type}}",
+    "inputTitle": "輸入 {{type}}",
     "invalidFileType": "不支援這種檔案格式，請選取其他檔案。",
     "noFilesSelected": "尚未選取檔案",
     "selectFilesDescription": "按一下選取裝置上的檔案，或將檔案拖曳到這裡。"

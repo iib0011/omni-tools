@@ -70,11 +70,8 @@ Minus Seven`,
 export default function NumberToWords({ title }: ToolComponentProps) {
   const { t } = useTranslation('number');
   const [input, setInput] = useState<string>('');
-  const [result, setResult] = useState<string>('');
-
-  const compute = (optionsValues: InitialValuesType, input: string) => {
-    setResult(numberToWords(input, optionsValues));
-  };
+  const [options, setOptions] = useState(initialValues);
+  const result = numberToWords(input, options);
 
   return (
     <ToolContent
@@ -114,7 +111,7 @@ export default function NumberToWords({ title }: ToolComponentProps) {
           )
         }
       ]}
-      compute={compute}
+      compute={setOptions}
       toolInfo={{
         title: t('numberToWords.toolInfo.title'),
         description: t('numberToWords.toolInfo.description')

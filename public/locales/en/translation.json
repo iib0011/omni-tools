@@ -15,7 +15,14 @@
     "copyFailed": "Failed to copy: {{error}}",
     "dropFileHere": "Drop your {{type}} here",
     "fileCopied": "File copied",
-    "selectFileDescription": "Click here to select a {{type}} from your device, press Ctrl+V to use a {{type}} from your clipboard, or drag and drop a file from desktop"
+    "selectFileDescription": "Click here to select a {{type}} from your device, press Ctrl+V to use a {{type}} from your clipboard, or drag and drop a file from desktop",
+    "types": {
+      "audio": "Audio",
+      "image": "Image",
+      "pdf": "PDF",
+      "video": "Video"
+    },
+    "invalidFileType": "Invalid file type. Please use {{formats}}"
   },
   "categories": {
     "audio": {
@@ -226,10 +233,13 @@
     "copied": "File copied",
     "copyFailed": "Failed to copy: {{error}}",
     "loading": "Loading... This may take a moment.",
-    "result": "Result"
+    "result": "Result",
+    "ready": "File processed successfully. Click download to save the result."
   },
   "toolHeader": {
-    "seeExamples": "See Examples"
+    "seeExamples": "See Examples",
+    "allTools": "All tools",
+    "useTool": "Use This Tool"
   },
   "toolLayout": {
     "allToolsTitle": "All {{type}}"
@@ -238,7 +248,9 @@
     "copied": "File copied",
     "copyFailed": "Failed to copy: {{error}}",
     "loading": "Loading... This may take a moment.",
-    "result": "Result"
+    "result": "Result",
+    "ready": "File ready. Click below to download.",
+    "downloadAll": "Download All as ZIP"
   },
   "toolMultipleInput": {
     "deleteFile": "Delete file",

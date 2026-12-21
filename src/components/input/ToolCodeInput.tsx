@@ -13,7 +13,7 @@ import {
 export default function ToolCodeInput({
   value,
   onChange,
-  title = 'Input text',
+  title,
   language
 }: {
   title?: string;

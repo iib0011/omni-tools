@@ -9,7 +9,7 @@ import { globalInputHeight } from '../../config/uiConfig';
 import { useTranslation } from 'react-i18next';
 
 export default function ToolTextResult({
-  title = 'Result',
+  title,
   value,
   extension = 'txt',
   keepSpecialCharacters,
