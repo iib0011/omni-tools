@@ -115,4 +115,17 @@ describe('numberToWords', () => {
   it('rejects a lone dot', () => {
     expect(numberToWords('.', { uppercase: false, useAnd: true })).toBe('');
   });
+
+  it('uses Traditional Chinese for zh-TW', () => {
+    const previous = localStorage.getItem('lang');
+    try {
+      localStorage.setItem('lang', 'zh-TW');
+      expect(numberToWords('-7', { uppercase: false, useAnd: true })).toContain(
+        '負'
+      );
+    } finally {
+      if (previous === null) localStorage.removeItem('lang');
+      else localStorage.setItem('lang', previous);
+    }
+  });
 });

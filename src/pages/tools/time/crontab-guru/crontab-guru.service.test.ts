@@ -23,4 +23,15 @@ describe('crontab-guru service', () => {
       'Invalid crontab expression: "invalid expression"'
     );
   });
+
+  it('uses Traditional Chinese for zh-TW', () => {
+    const previous = localStorage.getItem('lang');
+    try {
+      localStorage.setItem('lang', 'zh-TW');
+      expect(explainCrontab('*/5 * * * *')).toContain('每 5 分鐘');
+    } finally {
+      if (previous === null) localStorage.removeItem('lang');
+      else localStorage.setItem('lang', previous);
+    }
+  });
 });

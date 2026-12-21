@@ -1,0 +1,57 @@
+{
+  "audioConverter": {
+    "description": "將音檔轉成其他格式。",
+    "inputTitle": "原始音檔",
+    "longDescription": "選取音檔後，指定要輸出的格式，即可在多種常見音訊格式之間轉換。",
+    "outputFormat": "輸出格式",
+    "outputFormatDescription": "選擇輸出的音訊格式",
+    "outputTitle": "轉換後的音檔",
+    "shortDescription": "將音檔轉成所需的格式。",
+    "title": "音訊格式轉換"
+  },
+  "convertToJPG": {
+    "description": "將多種格式的圖片轉成 JPG，可調整畫質和背景顏色。",
+    "failedToConvert": "無法將圖片轉成 JPG，請再試一次。",
+    "inputTitle": "原始圖片",
+    "options": {
+      "colorDescription": "背景顏色（用於透明圖片）",
+      "quality": "轉換畫質",
+      "qualityDescription": "數值越高，畫質越好，檔案也越大。",
+      "title": "轉換設定"
+    },
+    "resultTitle": "JPG 圖片",
+    "shortDescription": "將圖片轉成 JPG 並調整畫質",
+    "title": "圖片轉 JPG"
+  },
+  "convertToWebp": {
+    "description": "將多種格式的圖片轉成 WebP，可調整畫質和背景顏色。",
+    "failedToConvert": "無法將圖片轉成 WebP，請再試一次。",
+    "inputTitle": "原始圖片",
+    "options": {
+      "colorDescription": "背景顏色（用於透明圖片）",
+      "quality": "轉換畫質",
+      "qualityDescription": "數值越高，畫質越好，檔案也越大。",
+      "title": "轉換設定"
+    },
+    "resultTitle": "WebP 圖片",
+    "shortDescription": "將圖片轉成 WebP 並調整畫質。",
+    "title": "圖片轉 WebP"
+  },
+  "videoToGif": {
+    "description": "將影片中的指定片段轉成方便分享的 GIF 動畫。",
+    "inputTitle": "原始影片",
+    "options": {
+      "endTime": "結束時間",
+      "high": "高",
+      "low": "低",
+      "mid": "中",
+      "quality": "畫質",
+      "startTime": "開始時間",
+      "timestamps": "時間戳記",
+      "ultra": "極高"
+    },
+    "resultTitle": "輸出的 GIF",
+    "shortDescription": "將影片轉成 GIF 動畫",
+    "title": "影片轉 GIF"
+  }
+}

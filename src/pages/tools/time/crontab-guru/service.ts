@@ -7,6 +7,7 @@ const LANG: Record<string, string> = {
   es: 'es',
   de: 'de',
   ja: 'ja',
+  'zh-TW': 'zh_TW',
   zh: 'zh_CN',
   pt: 'pt_PT',
   nl: 'nl',

@@ -1,0 +1,221 @@
+{
+  "checkLeapYears": {
+    "description": "判斷指定年份是否為閏年，並查看相關資訊。",
+    "exampleDescription": "有位朋友的生日是 2 月 29 日。為了知道哪幾年能在當天幫她慶生，我們輸入 2025 到 2040 年的年份，找出其中的閏年，做成生日提醒清單。",
+    "exampleTitle": "找出有 2 月 29 日的年份",
+    "inputTitle": "輸入年份",
+    "resultTitle": "閏年判斷結果",
+    "shortDescription": "判斷指定年份是否為閏年",
+    "title": "檢查閏年",
+    "toolInfo": {
+      "description": "閏年會多出 2 月 29 日，讓曆年與地球繞日週期保持一致。西元年份能被 4 整除的通常是閏年，但遇到整百年時，必須能被 400 整除才算閏年。",
+      "title": "什麼是閏年？"
+    }
+  },
+  "convertDateToUnix": {
+    "description": "將一般日期轉成 Unix 時間戳記。",
+    "options": "選項",
+    "outputOptions": "輸出設定",
+    "shortDescription": "將日期轉成 Unix 時間戳記。",
+    "title": "日期轉 Unix 時間戳記",
+    "toolInfo": {
+      "description": "將日期時間（例如 YYYY-MM-DD HH:MM:SS）轉成 Unix 時間戳記。可在時間後指定世界協調時間（UTC）偏移量（例如 +08:00），或選用本地時區。兩者都未指定時，預設使用 +00:00。",
+      "title": "日期轉 Unix 時間戳記"
+    },
+    "useLocalTime": "使用本地時間",
+    "useLocalTimeDescription": "依瀏覽器所在的時區解讀輸入的日期和時間，略過其他時區設定。"
+  },
+  "convertDaysToHours": {
+    "addHoursName": "加上小時單位",
+    "addHoursNameDescription": "在輸出的數值後加上「hours」",
+    "description": "將天數換算成小時，可選擇是否顯示單位。",
+    "hoursName": "小時單位",
+    "shortDescription": "將天數換算成小時",
+    "title": "天數轉小時",
+    "toolInfo": {
+      "description": "輸入天數即可換算成小時。可以只輸入數字，或在數字後空一格再加上單位。輸出時可選擇在數值後加上「hours」。",
+      "title": "天數轉小時"
+    }
+  },
+  "convertHoursToDays": {
+    "addDaysName": "加上天數單位",
+    "addDaysNameDescription": "在輸出的數值後加上「days」",
+    "daysName": "天數單位",
+    "description": "將小時換算成天數，可選擇是否顯示單位。",
+    "shortDescription": "將小時換算成天數",
+    "title": "小時轉天數",
+    "toolInfo": {
+      "description": "輸入小時數即可換算成天數。可以只輸入數字，或在數字後空一格再加上單位。輸出時可選擇在數值後加上「days」。",
+      "title": "小時轉天數"
+    }
+  },
+  "convertSecondsToTime": {
+    "addPadding": "前面補零",
+    "addPaddingDescription": "時、分、秒不足兩位數時，在前面補零。",
+    "description": "輸入秒數，換算成時、分、秒的格式。",
+    "shortDescription": "將秒數轉成時間格式",
+    "timePadding": "時間補零設定",
+    "title": "秒數轉時分秒",
+    "toolInfo": {
+      "title": "「{{title}}」有什麼用途？"
+    }
+  },
+  "convertTimeToDecimal": {
+    "description": "將時長（HH:MM:SS）換算成以小數表示的小時數。",
+    "longDescription": "輸入 HH:MM:SS 或 HH:MM 格式的時長，換算成小數小時，方便加總、比對工時或計費。小時可超過 24，分和秒可輸入 0 至 59 的一位或兩位數。例如 03:26:00 約為 3.43 小時，12:5 和 12:05 都約為 12.08 小時。",
+    "shortDescription": "將時分秒換算成小數小時",
+    "title": "時分秒轉小數小時"
+  },
+  "convertTimeToSeconds": {
+    "description": "將時間（HH:MM:SS）換算成秒數。",
+    "inputTitle": "輸入時間",
+    "resultTitle": "秒數",
+    "shortDescription": "將時分秒換算成秒數",
+    "title": "時分秒轉秒數",
+    "toolInfo": {
+      "description": "將 HH:MM:SS 格式的時間換算成總秒數，方便計算持續時間或時間間隔。",
+      "title": "時分秒轉秒數"
+    }
+  },
+  "convertUnixToDate": {
+    "addUtcLabel": "加上「UTC」",
+    "addUtcLabelDescription": "在轉換後的日期後加上「UTC」（僅適用於 UTC 模式）",
+    "date-to-unix": "日期 → Unix",
+    "description": "在 Unix 時間戳記和一般日期時間之間雙向轉換。",
+    "optionsTitle": "轉換模式",
+    "shortDescription": "Unix 時間戳記與日期互轉。",
+    "title": "Unix 時間戳記與日期互轉",
+    "toolInfo": {
+      "description": "將以秒為單位的 Unix 時間戳記轉成 YYYY-MM-DD HH:MM:SS 等日期格式，也可以將日期轉回時間戳記。可選擇世界協調時間（UTC）、本地時區，或自行指定時區偏移量（例如 +08:00）。未指定時預設使用 UTC（+00:00）。",
+      "title": "Unix 時間戳記與日期互轉"
+    },
+    "tzOptions": "時區設定",
+    "unix-to-date": "Unix → 日期",
+    "useLocalTime": "使用本地時間",
+    "useLocalTimeDescription": "以本地時區顯示轉換後的日期",
+    "useUTC": "使用世界協調時間（UTC）"
+  },
+  "crontabGuru": {
+    "description": "將 cron 排程表示式轉成易讀的執行時間說明，同時檢查語法，支援一次處理多筆排程。",
+    "longDescription": "Crontab Guru 會將 cron 排程轉成文字說明，方便確認自動備份、系統維護或自動建置等工作何時執行。支援標準的五欄式語法，每行輸入一筆即可同時檢查多筆排程。說明可依介面語言顯示為中文、英文、日文等語言。",
+    "shortDescription": "將 cron 排程轉成易讀的文字說明",
+    "title": "Cron 排程解讀器"
+  },
+  "dateWeekdayCalculator": {
+    "dateSelection": "日期",
+    "dayDescription": "日",
+    "description": "在指定的年份範圍內，找出某月某日剛好是指定星期幾的年份。",
+    "endYearDescription": "結束年份",
+    "errors": {
+      "emptyInput": "所有欄位都要填寫",
+      "fallback": "輸入內容有誤",
+      "invalidDate": "所選月份沒有這一天",
+      "invalidDay": "日期必須介於 1 至 31 日",
+      "invalidMonth": "月份必須介於 1 至 12 月",
+      "invalidWeekday": "請選擇有效的星期",
+      "invalidYear": "年份必須是 1 至 9999 之間的整數",
+      "invalidYearRange": "起始年份不能晚於結束年份"
+    },
+    "foundMatches_one": "找到 {{count}} 個符合的年份",
+    "foundMatches_other": "找到 {{count}} 個符合的年份",
+    "longDescription": "選擇月、日和星期幾，設定起訖年份，工具會逐年比對並列出符合的完整日期。若選擇 2 月 29 日，會自動略過平年。日期不存在（例如 4 月 31 日）或年份範圍有誤時，畫面會顯示提示。",
+    "monthDescription": "月",
+    "months": {
+      "1": "1 月",
+      "2": "2 月",
+      "3": "3 月",
+      "4": "4 月",
+      "5": "5 月",
+      "6": "6 月",
+      "7": "7 月",
+      "8": "8 月",
+      "9": "9 月",
+      "10": "10 月",
+      "11": "11 月",
+      "12": "12 月"
+    },
+    "noMatches": "指定範圍內沒有符合的年份。",
+    "resultTitle": "符合的年份",
+    "shortDescription": "找出某日期落在指定星期幾的年份",
+    "startYearDescription": "起始年份",
+    "title": "日期與星期查詢",
+    "toolInfo": {
+      "title": "「{{title}}」有什麼用途？"
+    },
+    "weekdayDescription": "指定星期幾",
+    "weekdaySelection": "星期",
+    "weekdays": {
+      "friday": "星期五",
+      "monday": "星期一",
+      "saturday": "星期六",
+      "sunday": "星期日",
+      "thursday": "星期四",
+      "tuesday": "星期二",
+      "wednesday": "星期三"
+    },
+    "yearRange": "年份範圍"
+  },
+  "discordTimestamp": {
+    "description": "將日期和時間轉成 Discord 時間戳記，依每位讀者的時區和語言自動調整顯示方式。",
+    "formats": {
+      "description": "選擇時間戳記在 Discord 中的顯示方式。將游標移到選項上即可預覽。",
+      "long_date": "完整日期（例如 2025 年 1 月 1 日）",
+      "long_datetime": "完整日期和時間（例如 2025 年 1 月 1 日星期三 14:30）",
+      "long_time": "完整時間（例如 14:30:00）",
+      "relative": "相對時間（例如 2 小時前）",
+      "short_date": "簡短日期（例如 2025/01/01）",
+      "short_datetime": "簡短日期和時間（例如 2025 年 1 月 1 日 14:30）",
+      "short_time": "簡短時間（例如 14:30）",
+      "title": "時間戳記格式"
+    },
+    "inputTitle": "輸入日期和時間",
+    "name": "Discord 時間戳記產生器",
+    "outputTitle": "Discord 時間戳記",
+    "shortDescription": "依日期產生 Discord 時間戳記",
+    "toolInfo": {
+      "description": "Discord 時間戳記會依讀者的時區和語言顯示日期與時間。每行輸入一組日期時間，選好格式後，將結果貼到 Discord 即可。空白行會保留，格式錯誤的行會以 ❌ 標示。開啟世界協調時間（UTC）模式後，就不會受裝置時區影響。",
+      "title": "什麼是 Discord 時間戳記？"
+    },
+    "utc": {
+      "description": "將輸入時間視為世界協調時間（UTC）。關閉後使用本地時區。",
+      "label": "固定使用 UTC",
+      "title": "輸入設定"
+    }
+  },
+  "timeBetweenDates": {
+    "description": "計算兩個日期相差幾天、幾小時、幾分和幾秒。",
+    "endDate": "結束日期",
+    "endDateTime": "結束日期與時間",
+    "endTime": "結束時間",
+    "endTimezone": "結束時區",
+    "shortDescription": "計算兩個日期的時間差",
+    "startDate": "開始日期",
+    "startDateTime": "開始日期與時間",
+    "startTime": "開始時間",
+    "startTimezone": "開始時區",
+    "title": "日期時間差",
+    "toolInfo": {
+      "description": "計算兩個時間點的差距，可分別指定時區。結果會列出相差的年、月、日、時、分和秒。",
+      "title": "日期時間差計算機"
+    }
+  },
+  "truncateClockTime": {
+    "description": "移除秒數，或同時移除分鐘和秒數，將時間保留到整分或整點。",
+    "printDroppedComponents": "顯示捨去的部分",
+    "shortDescription": "將時間截短到指定精度",
+    "timePadding": "時間補零設定",
+    "title": "截短時間",
+    "toolInfo": {
+      "title": "「{{title}}」有什麼用途？"
+    },
+    "truncateMinutesAndSeconds": "捨去分和秒",
+    "truncateMinutesAndSecondsDescription": "移除每筆時間的分鐘和秒數。",
+    "truncateOnlySeconds": "只捨去秒",
+    "truncateOnlySecondsDescription": "移除每筆時間的秒數。",
+    "truncationSide": "截短方向",
+    "useZeroPadding": "不足兩位數時補零",
+    "zeroPaddingDescription": "時、分、秒一律顯示為兩位數。",
+    "zeroPrintDescription": "將捨去的部分顯示為「00」。",
+    "zeroPrintTruncatedParts": "捨去的部分以零顯示"
+  }
+}

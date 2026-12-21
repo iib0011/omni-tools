@@ -1,0 +1,145 @@
+{
+  "comparison": {
+    "description": "比較兩個 JSON 物件，找出結構和數值的差異。",
+    "shortDescription": "找出兩個 JSON 物件的差異",
+    "title": "比較 JSON"
+  },
+  "escapeJson": {
+    "description": "將 JSON 字串中的特殊字元轉成跳脫序列，方便傳輸或儲存。",
+    "inputTitle": "輸入 JSON",
+    "longDescription": "將 JSON 中的雙引號、反斜線和換行等特殊字元改寫成跳脫序列，保留原本的資料結構。轉換後的內容可嵌入另一份 JSON 文件或程式中的字串，適用於設定檔、資料庫和程式碼。",
+    "resultTitle": "跳脫後的 JSON 字串",
+    "shortDescription": "跳脫 JSON 中的特殊字元",
+    "title": "JSON 跳脫",
+    "wrapOutputDescription": "在跳脫後的內容前後加上雙引號，組成 JSON 字串。",
+    "wrapOutputTitle": "用雙引號包住輸出內容"
+  },
+  "jsonToCsv": {
+    "delimiterOption": "分隔符號",
+    "description": "將 JSON 轉成 CSV，可用 Excel、Google 試算表等軟體開啟。支援巢狀物件與陣列、自動偵測欄名，也可自訂分隔符號及引號的使用方式。",
+    "headerOption": "欄位名稱",
+    "inputTitle": "輸入 JSON",
+    "options": {
+      "alwaysQuote": {
+        "description": "每個儲存格的內容一律加上雙引號。",
+        "label": "一律加上引號"
+      },
+      "autoQuote": {
+        "description": "只有儲存格包含分隔符號、雙引號或換行時，才會加上雙引號。",
+        "label": "自動（建議）"
+      },
+      "delimiter": "用來分隔每列資料的字元，例如逗號、分號或定位字元。",
+      "header": {
+        "description": "使用 JSON 的鍵作為第一列的欄名，方便閱讀和匯入。",
+        "label": "包含標題列"
+      }
+    },
+    "outputTitle": "輸出 CSV",
+    "quotingOption": "字串引號設定",
+    "shortDescription": "將 JSON 轉成 CSV 格式",
+    "title": "JSON 轉 CSV"
+  },
+  "jsonToXml": {
+    "description": "將結構化的 JSON 物件轉成符合 XML 語法的文件。",
+    "inputTitle": "輸入 JSON",
+    "options": {
+      "addMetaTagDesc": "在輸出的 XML 開頭加上宣告",
+      "addMetaTagTitle": "加入 XML 宣告",
+      "indentationTitle": "縮排設定",
+      "metaInfoTitle": "XML 宣告資訊",
+      "noIdentDesc": "輸出的 XML 不加縮排。",
+      "noIdentTitle": "不縮排",
+      "useSpaceDesc": "用空格縮排，呈現 XML 的階層結構。",
+      "useSpaceTitle": "使用空格縮排",
+      "useTabDesc": "用定位字元縮排，呈現 XML 的階層結構。",
+      "useTabTitle": "使用定位字元縮排"
+    },
+    "outputTitle": "輸出 XML",
+    "shortDescription": "將 JSON 轉成 XML 格式",
+    "title": "JSON 轉 XML"
+  },
+  "minify": {
+    "description": "移除 JSON 中不必要的空白字元。",
+    "inputTitle": "輸入 JSON",
+    "resultTitle": "精簡後的 JSON",
+    "shortDescription": "刪除多餘空白以縮小 JSON",
+    "title": "精簡 JSON",
+    "toolInfo": {
+      "description": "移除 JSON 中不必要的空格、換行和縮排，保留資料結構和所有值。精簡後的 JSON 仍可正常解析，儲存和傳輸時占用的空間更少。",
+      "title": "什麼是 JSON 精簡？"
+    }
+  },
+  "prettify": {
+    "description": "調整 JSON 的縮排和間距，讓結構更清楚。",
+    "indentation": "縮排",
+    "inputTitle": "輸入 JSON",
+    "resultTitle": "排版後的 JSON",
+    "shortDescription": "調整 JSON 格式和縮排",
+    "title": "美化 JSON",
+    "toolInfo": {
+      "description": "將 JSON 資料依層次縮排並調整間距，方便閱讀和編輯。",
+      "title": "美化 JSON"
+    },
+    "useSpaces": "使用空格",
+    "useSpacesDescription": "用空格縮排",
+    "useTabs": "使用定位字元",
+    "useTabsDescription": "用定位字元縮排。"
+  },
+  "sortJson": {
+    "description": "依指定欄位的值將物件陣列遞增或遞減排序，也可以依字母順序排列 JSON 物件的鍵。",
+    "inputTitle": "輸入 JSON",
+    "longDescription": "若資料是使用者、商品或其他紀錄組成的陣列，可指定一個鍵，依對應的值遞增或遞減排列。若資料是單一 JSON 物件，則可按字母順序排列各個鍵，方便閱讀和比對。",
+    "options": {
+      "ascending": "遞增（A → Z）",
+      "descending": "遞減（Z → A）",
+      "keyDescription": "選擇排序依據的鍵",
+      "modeDescription": "選擇依指定鍵的值排列陣列項目，或依字母順序排列物件的鍵。",
+      "orderDescription": "選擇排序順序",
+      "sortByKey": "依字母順序排列物件的鍵",
+      "sortByValue": "依指定鍵的值排列陣列",
+      "title": "排序設定"
+    },
+    "resultTitle": "排序後的 JSON",
+    "shortDescription": "依值排列 JSON 陣列，或依字母順序排列物件的鍵",
+    "title": "JSON 排序"
+  },
+  "stringify": {
+    "description": "將 JavaScript 物件序列化成 JSON 字串，方便儲存或傳輸。",
+    "inputTitle": "JavaScript 物件或陣列",
+    "options": {
+      "escapeHtmlDesc": "將 HTML 特殊字元轉成對應的字元實體",
+      "escapeHtmlTitle": "跳脫 HTML 特殊字元",
+      "indentationTitle": "縮排設定",
+      "optionsTitle": "選項",
+      "useSpaceDesc": "用空格縮排",
+      "useSpaceTitle": "使用空格",
+      "useTabDesc": "用定位字元縮排",
+      "useTabTitle": "使用定位字元縮排"
+    },
+    "resultTitle": "JSON 字串",
+    "shortDescription": "將物件轉成 JSON 字串",
+    "title": "轉成 JSON 字串",
+    "toolInfo": {
+      "description": "將 JavaScript 物件或陣列轉成 JSON 字串，可自訂縮排，也能將 HTML 特殊字元轉成字元實體，方便儲存、傳輸或嵌入網頁。",
+      "title": "什麼是 JSON 字串化？"
+    }
+  },
+  "tsvToJson": {
+    "description": "將以定位字元分隔的 TSV 表格轉成結構化的 JSON 物件。",
+    "shortDescription": "將 TSV 轉成 JSON 格式",
+    "title": "TSV 轉 JSON"
+  },
+  "validateJson": {
+    "description": "檢查 JSON 的格式與結構是否正確。",
+    "inputTitle": "輸入 JSON",
+    "invalidJson": "❌ {{error}}",
+    "resultTitle": "驗證結果",
+    "shortDescription": "檢查 JSON 語法是否有誤",
+    "title": "驗證 JSON",
+    "toolInfo": {
+      "description": "JSON 是一種輕量的資料交換格式。驗證時會檢查屬性名稱是否使用雙引號、大括號 {} 是否成對、最後一組鍵值後是否多了逗號，以及物件和陣列的巢狀結構是否正確。你可以依照錯誤訊息修正資料。",
+      "title": "JSON 驗證會檢查什麼？"
+    },
+    "validJson": "✅ JSON 格式正確"
+  }
+}

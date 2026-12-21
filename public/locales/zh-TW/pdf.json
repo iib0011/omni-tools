@@ -1,0 +1,159 @@
+{
+  "compressPdf": {
+    "compressedFileSize": "壓縮後的檔案大小",
+    "compressingPdf": "正在壓縮 PDF…",
+    "compressionLevel": "壓縮程度",
+    "compressionSettings": "壓縮設定",
+    "description": "使用 Ghostscript 縮小 PDF 檔案，盡量保留原有畫質。",
+    "errorCompressingPdf": "PDF 壓縮失敗，{{error}}",
+    "errorReadingPdf": "無法讀取 PDF，請確認檔案格式是否正確。",
+    "fileSize": "原始檔案大小",
+    "highCompression": "高度壓縮",
+    "highCompressionDescription": "盡量縮小檔案，畫質會略有損失。",
+    "inputTitle": "原始 PDF",
+    "longDescription": "透過 WebAssembly 在瀏覽器中執行 Ghostscript，直接在裝置上壓縮 PDF，檔案不會傳到伺服器。縮小後的檔案方便寄送、上傳，也能節省儲存空間。",
+    "lowCompression": "輕度壓縮",
+    "lowCompressionDescription": "略微縮小檔案，盡量保留原有畫質。",
+    "mediumCompression": "中度壓縮",
+    "mediumCompressionDescription": "兼顧檔案大小和畫質",
+    "pages": "頁數",
+    "resultTitle": "壓縮後的 PDF",
+    "shortDescription": "直接在瀏覽器中壓縮 PDF 檔",
+    "title": "壓縮 PDF"
+  },
+  "convertToPdf": {
+    "description": "將 PNG、GIF、JPG、WebP、HEIC 或 HEIF 等圖片轉成 PDF，可調整圖片比例和頁面方向。",
+    "inputTitle": "原始圖片",
+    "options": {
+      "a4": "A4 紙張",
+      "fullsize": "原始尺寸（依圖片大小）",
+      "image": "圖片",
+      "landscape": "橫向",
+      "orientation": "頁面方向",
+      "portrait": "直向",
+      "scale": "縮放比例",
+      "type": "PDF 類型"
+    },
+    "resultTitle": "輸出 PDF",
+    "shortDescription": "將圖片轉成 PDF，並設定縮放比例與頁面方向",
+    "title": "圖片轉 PDF"
+  },
+  "editor": {
+    "description": "直接在瀏覽器中編輯 PDF。可加入註解、插入文字、繪圖、標示重點、簽名、填寫表單及匯出文件。",
+    "shortDescription": "編輯 PDF、加入註解或簽名",
+    "title": "PDF 編輯器",
+    "upload": "上傳 PDF",
+    "clear": "清除輸入內容"
+  },
+  "formBuilder": {
+    "title": "PDF 表單設計工具",
+    "description": "直接在瀏覽器裡製作互動式 PDF 表單。拖曳加入文字欄位、核取方塊、選項按鈕和標籤，調整樣式後即可匯出。",
+    "shortDescription": "拖曳元件製作互動式 PDF 表單",
+    "toolbox": {
+      "title": "工具箱",
+      "checkbox": "核取方塊",
+      "radio": "選項按鈕",
+      "label": "標籤／文字",
+      "text": "文字",
+      "textarea": "多行文字欄位"
+    },
+    "file": {
+      "upload": "上傳 PDF",
+      "export": "匯出並下載",
+      "clear": "清除輸入內容"
+    }
+  },
+  "extractImagesFromPdf": {
+    "description": "擷取 PDF 中所有內嵌圖片，保留原有畫質。",
+    "inputTitle": "原始 PDF",
+    "longDescription": "選取 PDF 後，工具會自動擷取所有內嵌圖片，保留原有畫質。支援 JPG、PNG 等常見格式，方便取出插圖、相片、掃描頁面或其他素材。",
+    "resultTitle": "擷取的圖片",
+    "shortDescription": "從 PDF 檔擷取圖片。",
+    "title": "擷取 PDF 圖片"
+  },
+  "merge": {
+    "inputTitle": "原始 PDF",
+    "loadingText": "正在擷取頁面",
+    "resultTitle": "合併後的 PDF",
+    "toolInfo": {
+      "description": "選取要合併的 PDF 檔，工具會將各檔案的所有頁面依序合併成一份 PDF。",
+      "title": "如何合併 PDF？"
+    }
+  },
+  "mergePdf": {
+    "description": "將多個 PDF 檔合併成一份文件。",
+    "inputTitle": "原始 PDF 檔案",
+    "mergingPdfs": "正在合併 PDF",
+    "pdfOptions": "PDF 設定",
+    "resultTitle": "合併後的 PDF",
+    "shortDescription": "將多個 PDF 檔合併成一份文件",
+    "sortByFileName": "依檔名排序",
+    "sortByFileNameDescription": "依檔名的字母順序排列 PDF",
+    "sortByUploadOrder": "依加入順序排列",
+    "sortByUploadOrderDescription": "維持加入 PDF 時的順序",
+    "title": "合併 PDF",
+    "toolInfo": {
+      "description": "選擇 PDF 檔案的排列方式，工具會依照指定的順序將檔案合併成一份文件。",
+      "title": "合併 PDF 檔案"
+    }
+  },
+  "pdfToEpub": {
+    "description": "將 PDF 文件轉成適合在電子書閱讀器上閱讀的 EPUB 電子書。",
+    "shortDescription": "將 PDF 檔轉成 EPUB 電子書",
+    "title": "PDF 轉 EPUB"
+  },
+  "pdfToPng": {
+    "description": "將 PDF 文件逐頁轉成 PNG 圖片。",
+    "longDescription": "在瀏覽器內將 PDF 的每一頁轉成高畫質 PNG，方便擷取圖像或分享個別頁面。整個過程都在裝置上完成，不會上傳檔案。",
+    "shortDescription": "將 PDF 轉成 PNG 圖片",
+    "title": "PDF 轉 PNG"
+  },
+  "protectPdf": {
+    "description": "在瀏覽器中為 PDF 檔設定開啟密碼。",
+    "shortDescription": "為 PDF 設定密碼",
+    "title": "保護 PDF"
+  },
+  "rotatePdf": {
+    "allPagesWillBeRotated": "將旋轉全部 {{count}} 頁",
+    "angleOptions": {
+      "clockwise90": "順時針 90°",
+      "counterClockwise270": "順時針 270°（逆時針 90°）",
+      "upsideDown180": "旋轉 180°（上下顛倒）"
+    },
+    "applyToAllPages": "套用至所有頁面",
+    "description": "旋轉 PDF 文件中的頁面。",
+    "inputTitle": "原始 PDF",
+    "longDescription": "將 PDF 頁面旋轉 90、180 或 270 度，可修正掃描方向或調整列印方向。",
+    "pageRangesDescription": "輸入頁碼或範圍，以逗號分隔（例如 1,3,5-7）",
+    "pageRangesPlaceholder": "例如 1,5-8",
+    "pagesWillBeRotated": "將旋轉 {{count}} 頁",
+    "pdfPageCount": "PDF 共 {{count}} 頁",
+    "resultTitle": "旋轉後的 PDF",
+    "rotatingPages": "正在旋轉頁面",
+    "rotationAngle": "旋轉角度",
+    "rotationSettings": "旋轉設定",
+    "shortDescription": "旋轉 PDF 文件中的頁面",
+    "title": "旋轉 PDF",
+    "toolInfo": {
+      "description": "選擇順時針 90°、180° 或順時針 270°（逆時針 90°）。若只要旋轉部分頁面，請取消勾選「套用至所有頁面」，再輸入頁碼或範圍，並用逗號分隔，例如 1,3,5-7。",
+      "title": "如何旋轉 PDF 頁面？"
+    }
+  },
+  "splitPdf": {
+    "description": "擷取 PDF 文件中的指定頁面。",
+    "extractingPages": "正在擷取頁面",
+    "inputTitle": "原始 PDF",
+    "pageExtractionPreview": "將擷取 {{count}} 頁",
+    "pageRangesDescription": "輸入頁碼或範圍，以逗號分隔（例如 1,3,5-7）",
+    "pageRangesPlaceholder": "例如 1,5-8",
+    "pageSelection": "選擇頁面",
+    "pdfPageCount": "PDF 共 {{count}} 頁",
+    "resultTitle": "擷取出的 PDF",
+    "shortDescription": "擷取 PDF 中的指定頁面",
+    "title": "分割 PDF",
+    "toolInfo": {
+      "description": "輸入個別頁碼或連續的頁碼範圍，即可將選取的頁面另存成 PDF。",
+      "title": "分割 PDF"
+    }
+  }
+}

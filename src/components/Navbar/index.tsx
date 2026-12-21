@@ -40,7 +40,8 @@ const languages = [
   { code: 'nl', label: 'Nederlands' },
   { code: 'ru', label: 'Русский' },
   { code: 'uk', label: 'Українська' },
-  { code: 'zh', label: '中文' }
+  { code: 'zh', label: '简体中文' },
+  { code: 'zh-TW', label: '正體中文（台灣）' }
 ];
 
 const Navbar: React.FC<NavbarProps> = ({

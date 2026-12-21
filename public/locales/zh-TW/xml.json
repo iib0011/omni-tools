@@ -1,0 +1,43 @@
+{
+  "xmlBeautifier": {
+    "description": "調整 XML 的縮排和間距。",
+    "indentation": "縮排",
+    "inputTitle": "輸入 XML",
+    "resultTitle": "排版後的 XML",
+    "shortDescription": "調整 XML 格式和縮排",
+    "title": "美化 XML",
+    "options": {
+      "title": "選項",
+      "preserveAttributesTitle": "保留屬性",
+      "preserveAttributesDesc": "保留 XML 屬性原本的格式和順序。"
+    },
+    "toolInfo": {
+      "description": "調整 XML 資料的縮排和間距，讓階層結構更容易閱讀與編輯。",
+      "title": "美化 XML"
+    },
+    "useSpaces": "使用空格",
+    "useSpacesDescription": "用空格縮排",
+    "useTabs": "使用定位字元",
+    "useTabsDescription": "用定位字元縮排。"
+  },
+  "xmlValidator": {
+    "description": "檢查 XML 語法和結構。",
+    "placeholder": "在這裡貼上或匯入 XML…",
+    "shortDescription": "檢查 XML 語法是否有誤",
+    "title": "驗證 XML",
+    "toolInfo": {
+      "description": "檢查 XML 文件的語法與結構是否正確，若有問題會列出詳細的錯誤訊息。",
+      "title": "驗證 XML"
+    }
+  },
+  "xmlViewer": {
+    "description": "以樹狀圖檢視 XML 的階層結構。",
+    "inputTitle": "輸入 XML",
+    "resultTitle": "XML 樹狀檢視",
+    "title": "XML 檢視器",
+    "toolInfo": {
+      "description": "將 XML 資料顯示成可展開的樹狀結構，方便逐層查看文件內容。",
+      "title": "XML 檢視器"
+    }
+  }
+}

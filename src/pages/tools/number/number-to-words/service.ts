@@ -16,6 +16,7 @@ const LANG_MAP: Record<string, string> = {
   hi: 'hi-IN',
   nl: 'nl-NL',
   ru: 'ru-RU',
+  'zh-TW': 'zh-TW',
   zh: 'zh-CN'
 };
 

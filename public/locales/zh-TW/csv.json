@@ -1,0 +1,125 @@
+{
+  "changeCsvSeparator": {
+    "description": "變更 CSV 的欄位分隔符號，可選擇逗號、分號、定位字元或自訂符號。",
+    "shortDescription": "變更 CSV 檔案的分隔符號",
+    "title": "更換 CSV 分隔符號"
+  },
+  "csvRowsToColumns": {
+    "description": "將 CSV 的每一列轉成一欄，依序由上往下排列。缺少的欄位可留空或補上指定內容，例如「?」。工具會略過空白列和註解，你可以指定用 # 或 // 等符號標示註解。",
+    "longDescription": "將 CSV 的列轉成欄。例如原本有 6 列，轉換後就會有 6 欄，每列的資料依序由上往下排列。若各列的欄位數不同，可將缺少的欄位留空或填入自訂值。",
+    "shortDescription": "將 CSV 的列轉成欄。",
+    "title": "CSV 列轉欄"
+  },
+  "csvToJson": {
+    "columnSeparator": "欄位分隔符號（例如 , ; \\t）",
+    "commentSymbol": "註解符號（例如 #）",
+    "conversionOptions": "轉換選項",
+    "description": "將 CSV 檔轉成 JSON，可設定分隔符號、引號和輸出格式，指定標題列與註解，並自動判斷資料型別。",
+    "dynamicTypes": "自動判斷型別",
+    "dynamicTypesDescription": "自動將數字和布林值轉成對應的型別",
+    "error": "錯誤",
+    "errorParsing": "無法解析 CSV，{{error}}",
+    "fieldQuote": "欄位引號（例如 \"）",
+    "inputCsvFormat": "輸入的 CSV 格式",
+    "inputTitle": "輸入 CSV",
+    "invalidCsvFormat": "CSV 格式有誤",
+    "resultTitle": "輸出 JSON",
+    "shortDescription": "將 CSV 資料轉成 JSON。",
+    "skipEmptyLines": "略過空白列",
+    "skipEmptyLinesDescription": "忽略輸入 CSV 中的空白列",
+    "title": "CSV 轉 JSON",
+    "toolInfo": {
+      "description": "將 CSV 表格轉成 JSON 資料，方便移轉、備份或交給其他應用程式使用。可自訂分隔符號、引號和註解符號，將第一列當作欄名、略過空白列，或自動辨識數字與布林值。",
+      "title": "CSV 轉 JSON 有什麼用途？"
+    },
+    "useHeaders": "使用標題列",
+    "useHeadersDescription": "將第一列當作欄位名稱"
+  },
+  "csvToTsv": {
+    "description": "選取 CSV 檔後即可轉成 TSV。可指定分隔符號、引號及註解符號，選擇是否略過空白列或保留欄名。",
+    "longDescription": "將以逗號分隔欄位的 CSV 資料，轉成以定位字元分隔欄位的 TSV 表格。",
+    "shortDescription": "將 CSV 資料轉成 TSV。",
+    "title": "CSV 轉 TSV"
+  },
+  "csvToXml": {
+    "description": "將 CSV 檔轉成 XML，可自訂轉換選項。",
+    "shortDescription": "將 CSV 資料轉成 XML。",
+    "title": "CSV 轉 XML"
+  },
+  "csvToYaml": {
+    "description": "選取 CSV 檔後即可轉成 YAML。可設定欄位分隔符號、引號與註解符號，並選擇是否使用標題列。",
+    "longDescription": "將 CSV 表格轉成支援清單、字典與巢狀物件的 YAML 資料。預設用逗號分隔欄位、用雙引號包住欄位內容，也可改用分號或其他符號。設定註解符號後，工具會略過對應的註解列。輸出時，可將每列轉成清單，或用第一列的欄名當作物件的鍵。縮排的空格數也能自行指定。反向轉換請使用「YAML 轉 CSV」。",
+    "shortDescription": "將 CSV 檔轉成 YAML 檔。",
+    "title": "CSV 轉 YAML"
+  },
+  "findIncompleteCsvRecords": {
+    "checkingOptions": "檢查選項",
+    "commentCharacterDescription": "輸入註解的起始符號，工具會略過以此符號開頭的列。",
+    "csvInputOptions": "CSV 輸入設定",
+    "csvSeparatorDescription": "輸入 CSV 檔中用來分隔欄位的字元。",
+    "deleteLinesWithNoData": "移除空白列",
+    "deleteLinesWithNoDataDescription": "刪除 CSV 中沒有資料的列。",
+    "description": "選取 CSV 檔後，工具會逐列檢查缺漏的欄位。你可以指定分隔符號、引號和註解符號，選擇是否檢查空值、略過空白列，並限制顯示的錯誤訊息數量。",
+    "findEmptyValues": "檢查空值",
+    "findEmptyValuesDescription": "標出欄位存在但內容為空的情況，與缺少整個欄位分開檢查。",
+    "inputTitle": "輸入 CSV",
+    "limitNumberOfMessages": "限制訊息數量",
+    "messageLimitDescription": "設定最多顯示幾則訊息。",
+    "quoteCharacterDescription": "輸入 CSV 中用來包住欄位內容的引號。",
+    "resultTitle": "CSV 檢查結果",
+    "shortDescription": "找出 CSV 中缺少資料的列與欄位。",
+    "title": "檢查 CSV 資料缺漏",
+    "toolInfo": {
+      "title": "「{{title}}」有什麼用途？"
+    }
+  },
+  "insertCsvColumns": {
+    "appendColumns": "加在最後一欄之後",
+    "commentCharacterDescription": "輸入註解的起始符號，工具會略過以此符號開頭的列。",
+    "csvOptions": "CSV 設定",
+    "csvSeparator": "CSV 分隔符號",
+    "csvToInsert": "要插入的 CSV 資料",
+    "csvToInsertDescription": "輸入要插入的一欄或多欄資料，分隔符號須與原始 CSV 相同。空白列會自動略過。",
+    "customFillDescription": "若某些列缺少欄位，要留空還是填入自訂值？",
+    "customFillValueDescription": "用這個值補上缺少的欄位，僅適用於「填入自訂值」模式。",
+    "customPosition": "自訂位置",
+    "customPositionOptionsDescription": "選擇在 CSV 中插入欄位的方式。",
+    "description": "在 CSV 的指定位置加入新欄位。",
+    "fillWithCustomValues": "填入自訂值",
+    "fillWithEmptyValues": "留空",
+    "headerName": "欄位名稱",
+    "headerNameDescription": "輸入欄名，新欄位會插在該欄之後。",
+    "inputTitle": "輸入 CSV",
+    "insertingPositionDescription": "指定新欄位在 CSV 中的插入位置。",
+    "position": "位置",
+    "positionOptions": "位置設定",
+    "prependColumns": "加在第一欄之前",
+    "quoteCharDescription": "輸入 CSV 中用來包住欄位內容的引號。",
+    "resultTitle": "輸出 CSV",
+    "rowNumberDescription": "輸入欄號，新欄位會插在該欄之後。",
+    "separatorDescription": "輸入 CSV 檔中用來分隔欄位的字元。",
+    "shortDescription": "在 CSV 的任意位置插入一欄或多欄。",
+    "title": "插入 CSV 欄位",
+    "toolInfo": {
+      "description": "可在 CSV 最前面或最後面加入欄位，也可依欄名或欄號指定插入位置。",
+      "title": "插入 CSV 欄位"
+    }
+  },
+  "swapCsvColumns": {
+    "description": "選取 CSV 檔後，依欄號或欄名指定要互換的兩欄。還能補齊缺漏的欄位、移除空白列或略過註解列。",
+    "longDescription": "交換兩欄的位置，將常用欄位移到前面或放在一起，方便比對和編輯。例如將第一欄與最後一欄互換，或對調第二欄與第三欄。",
+    "shortDescription": "調整 CSV 的欄位順序。",
+    "title": "交換 CSV 欄位"
+  },
+  "transposeCsv": {
+    "description": "選取 CSV 檔即可將列和欄互換。可指定註解的起始符號來移除註解列，缺少的欄位則可留空或填入自訂值。",
+    "longDescription": "將 CSV 表格沿主對角線翻轉，原本的列變成欄，欄變成列。例如 3 列 4 欄會變成 4 列 3 欄。轉換時會移除空白列及以指定符號開頭的註解列，缺少的欄位可留空或填入自訂值。",
+    "shortDescription": "互換 CSV 的列與欄。",
+    "title": "轉置 CSV"
+  },
+  "tsvToJson": {
+    "description": "將以定位字元分隔的 TSV 表格轉成結構化的 JSON 物件。",
+    "shortDescription": "將 TSV 轉成 JSON 格式",
+    "title": "TSV 轉 JSON"
+  }
+}
