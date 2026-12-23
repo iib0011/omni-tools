@@ -10,6 +10,7 @@ import { tool as truncateClockTime } from './truncate-clock-time/meta';
 import { tool as checkLeapYear } from './check-leap-years/meta';
 import { tool as discordTimestamp } from './discord-timestamp/meta';
 import { tool as dateWeekdayCalculator } from './date-weekday-calculator/meta';
+import { tool as dataTransferTime } from './data-transfer-time/meta';
 
 export const timeTools = [
   daysDoHours,
@@ -23,5 +24,6 @@ export const timeTools = [
   timeConvertUnixToDate,
   timeConvertTimeToDecimal,
   discordTimestamp,
-  dateWeekdayCalculator
+  dateWeekdayCalculator,
+  dataTransferTime
 ];
