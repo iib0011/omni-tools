@@ -37,12 +37,10 @@ function computeDateToUnix(input: string, useLocalTime: boolean): string {
       : `${dateTime}T00:00:00`;
 
     if (useLocalTime) {
-      const localOffsetMinutes = new Date().getTimezoneOffset();
-      const sign = localOffsetMinutes <= 0 ? '+' : '-';
-      const absMinutes = Math.abs(localOffsetMinutes);
-      const hh = String(Math.floor(absMinutes / 60)).padStart(2, '0');
-      const mm = String(absMinutes % 60).padStart(2, '0');
-      const unix = Date.parse(`${normalized}${sign}${hh}:${mm}`) / 1000;
+      // Without an offset, the date is read in local time. This applies the
+      // offset of that date, which differs from today's in half of the year
+      // where daylight saving time is used.
+      const unix = Date.parse(normalized) / 1000;
       return isNaN(unix) ? '' : `${unix}`;
     }
 
