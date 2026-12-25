@@ -1,9 +1,6 @@
-const fixTrailingCommas = (json: string): string => {
-  // Replace trailing commas in objects and arrays with proper JSON syntax
-  return json
-    .replace(/,\s*([}\]])/g, '$1') // Remove trailing commas in objects and arrays
-    .replace(/,\s*\n\s*([}\]])/g, '\n$1'); // Also handle when the closing bracket is on a new line
-};
+const fixTrailingCommas = (json: string): string =>
+  // Match strings first, so that a comma inside a string is never removed
+  json.replace(/("(?:\\.|[^"\\])*")|,(?=\s*[}\]])/g, '$1');
 
 const tryParseJSON = (
   json: string
@@ -73,46 +70,48 @@ export const compareJson = (
   }
 };
 
+const isObjectOrArray = (value: any): boolean =>
+  typeof value === 'object' && value !== null;
+
+const formatMismatch = (value1: any, value2: any): string =>
+  typeof value1 === typeof value2 && typeof value1 !== 'object'
+    ? `Mismatch: ${value1} != ${value2}`
+    : `Mismatch: ${JSON.stringify(value1)} != ${JSON.stringify(value2)}`;
+
 const findDifferencesText = (
-  obj1: any,
-  obj2: any,
+  value1: any,
+  value2: any,
   path: string[] = []
 ): string[] => {
-  const differences: string[] = [];
-  const processPath = (p: string[]): string =>
-    p.length ? p.join('.') : 'root';
+  if (
+    !isObjectOrArray(value1) ||
+    !isObjectOrArray(value2) ||
+    Array.isArray(value1) !== Array.isArray(value2)
+  ) {
+    return value1 === value2
+      ? []
+      : [`${path.join('.') || 'root'}: ${formatMismatch(value1, value2)}`];
+  }
 
-  // Compare all keys in obj1
-  for (const key in obj1) {
+  const differences: string[] = [];
+
+  // Compare all keys of the first value
+  for (const key of Object.keys(value1)) {
     const currentPath = [...path, key];
 
-    if (!(key in obj2)) {
-      differences.push(`${processPath(currentPath)}: Missing in second JSON`);
-      continue;
-    }
-
-    const value1 = obj1[key];
-    const value2 = obj2[key];
-
-    if (
-      typeof value1 === 'object' &&
-      value1 !== null &&
-      typeof value2 === 'object' &&
-      value2 !== null
-    ) {
-      differences.push(...findDifferencesText(value1, value2, currentPath));
-    } else if (value1 !== value2) {
+    if (Object.hasOwn(value2, key)) {
       differences.push(
-        `${processPath(currentPath)}: Mismatch: ${value1} != ${value2}`
+        ...findDifferencesText(value1[key], value2[key], currentPath)
       );
+    } else {
+      differences.push(`${currentPath.join('.')}: Missing in second JSON`);
     }
   }
 
-  // Check for keys in obj2 that don't exist in obj1
-  for (const key in obj2) {
-    if (!(key in obj1)) {
-      const currentPath = [...path, key];
-      differences.push(`${processPath(currentPath)}: Missing in first JSON`);
+  // Check for keys of the second value that don't exist in the first one
+  for (const key of Object.keys(value2)) {
+    if (!Object.hasOwn(value1, key)) {
+      differences.push(`${[...path, key].join('.')}: Missing in first JSON`);
     }
   }
 
