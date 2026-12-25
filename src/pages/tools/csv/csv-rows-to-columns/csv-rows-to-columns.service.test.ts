@@ -70,4 +70,15 @@ describe('csvRowsToColumns', () => {
     const result = csvRowsToColumns(input, false, '', '#');
     expect(result).toBe('a,1\nb,2');
   });
+
+  it('should not split a quoted cell at its comma', () => {
+    const input = 'id,name\n1,"Doe, Jane"';
+    const result = csvRowsToColumns(input, false, '', '#');
+    expect(result).toBe('id,1\nname,"Doe, Jane"');
+  });
+
+  it('should keep every row when there is no comment character', () => {
+    const result = csvRowsToColumns('a,b\n1,2', false, '', '');
+    expect(result).toBe('a,1\nb,2');
+  });
 });

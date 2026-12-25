@@ -68,6 +68,34 @@ export function splitCsv(
 }
 
 /**
+ * Joins rows into a CSV string, quoting every cell that could not be read back
+ * otherwise. The inverse of splitCsv.
+ * @param {string[][]} rows - The CSV rows as a 2D array.
+ * @param {string} delimiter - The character used to separate values.
+ * @param {string} quoteChar - The character used to quote values.
+ * @param {boolean} quoteAll - Quote every cell, even when it is not needed.
+ * @returns {string} - The CSV string.
+ */
+export function joinCsv(
+  rows: string[][],
+  delimiter: string = ',',
+  quoteChar: string = '"',
+  quoteAll: boolean = false
+): string {
+  const formatCell = (cell: string) => {
+    const needsQuotes =
+      quoteAll ||
+      [delimiter, quoteChar, '\n', '\r'].some((s) => s && cell.includes(s));
+
+    return needsQuotes && quoteChar
+      ? quoteChar + cell.split(quoteChar).join(quoteChar.repeat(2)) + quoteChar
+      : cell;
+  };
+
+  return rows.map((row) => row.map(formatCell).join(delimiter)).join('\n');
+}
+
+/**
  * get the headers from  a CSV string .
  * @param {string} input - The CSV input string.
  * @param {string} csvSeparator - The character used to separate values in the CSV.

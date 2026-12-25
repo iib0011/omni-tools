@@ -84,4 +84,12 @@ describe('main function', () => {
     });
     expect(result).toBe('name,email\nAlice,alice@mail.com\nBob,');
   });
+
+  it('should keep cells with separators or quotes quoted', () => {
+    const result = main('id,name\n1,"Doe, Jane"', {
+      ...baseOptions,
+      csvToInsert: 'note\n"say ""hi"""'
+    });
+    expect(result).toBe('id,name,note\n1,"Doe, Jane","say ""hi"""');
+  });
 });
