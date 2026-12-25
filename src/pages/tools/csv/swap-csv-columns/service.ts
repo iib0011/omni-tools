@@ -1,4 +1,4 @@
-import { splitCsv } from '@utils/csv';
+import { joinCsv, splitCsv } from '@utils/csv';
 import { InitialValuesType } from './types';
 
 function retrieveFromAndTo(
@@ -56,6 +56,5 @@ export function csvColumnsSwap(input: string, options: InitialValuesType) {
 
   const positions = retrieveFromAndTo(rows[0], options);
 
-  const result = swap(rows, positions[0], positions[1]);
-  return result.join('\n');
+  return joinCsv(swap(rows, positions[0], positions[1]));
 }

@@ -86,4 +86,18 @@ describe('transposeCsv', () => {
     const result = transposeCSV(input, options);
     expect(result).toEqual(expectedOutput);
   });
+
+  it('should keep cells with separators or quotes quoted', () => {
+    const options: InitialValuesType = {
+      separator: ';',
+      commentCharacter: '#',
+      customFill: false,
+      customFillValue: 'x',
+      quoteChar: "'"
+    };
+    const input = "id;name\n1;'Doe; Jane'\n2;'it''s'";
+    expect(transposeCSV(input, options)).toBe(
+      "id;1;2\nname;'Doe; Jane';'it''s'"
+    );
+  });
 });
