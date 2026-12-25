@@ -79,6 +79,17 @@ describe('replaceText function (text mode)', () => {
     );
     expect(result).toBe('apple orange banana');
   });
+
+  it('should insert dollar signs as they are', () => {
+    const text = 'Total: 5 EUR now';
+    const searchValue = 'EUR';
+    const replaceValue = "$$ ($&, $')";
+    const result = replaceText(
+      { ...initialValues, searchValue, replaceValue, mode },
+      text
+    );
+    expect(result).toBe("Total: 5 $$ ($&, $') now");
+  });
 });
 
 describe('replaceText function (regexp mode)', () => {
