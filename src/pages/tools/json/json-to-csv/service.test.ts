@@ -8,6 +8,22 @@ const defaultOptions: Parameters<typeof convertJsonToCsv>[1] = {
 };
 
 describe('convertJsonToCsv', () => {
+  describe('keys shared with Object.prototype', () => {
+    it('preserves a literal __proto__ column', () => {
+      expect(
+        convertJsonToCsv('{"__proto__":"contact"}', defaultOptions).result
+      ).toBe('__proto__\r\ncontact');
+    });
+
+    it('leaves missing prototype-named columns empty in sparse rows', () => {
+      const input =
+        '[{"toString":"first","constructor":"second"},{"name":"Alice"}]';
+      expect(convertJsonToCsv(input, defaultOptions).result).toBe(
+        'toString,constructor,name\r\nfirst,second,\r\n,,Alice'
+      );
+    });
+  });
+
   describe('basic conversion', () => {
     it('converts a flat array of objects', () => {
       const input = JSON.stringify([
