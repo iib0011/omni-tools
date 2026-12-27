@@ -1,0 +1,24 @@
+# Rendered at container start by the nginx image's envsubst step.
+server {
+    listen 80;
+    server_name localhost;
+
+    # Relative redirects stay correct behind a proxy or on a non-standard port.
+    absolute_redirect off;
+
+    if ($uri = "${BASE_URL_NO_SLASH}") {
+        return 301 ${BASE_URL}$is_args$args;
+    }
+
+    location ^~ ${BASE_URL} {
+        alias /usr/share/nginx/html/;
+        try_files $uri $uri/ ${BASE_URL}index.html;
+        # Must match the <base> tag in index.html.
+        sub_filter '<base href="/" />' '<base href="${BASE_URL}" />';
+    }
+
+    # Anything outside the base path.
+    location ~ . {
+        return 404;
+    }
+}

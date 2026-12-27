@@ -1,0 +1,2 @@
+# Shell scripts run inside Linux containers.
+*.envsh text eol=lf
