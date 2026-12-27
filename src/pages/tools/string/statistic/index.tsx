@@ -46,7 +46,7 @@ Paragraphs: 1`,
 Characters: 556
 Words: 87
 Lines: 1
-Sentences: 1
+Sentences: 6
 Paragraphs: 1
 
 Characters Frequency
@@ -99,7 +99,7 @@ q: 1 (0.18%)`,
 Characters: 556
 Words: 87
 Lines: 1
-Sentences: 1
+Sentences: 6
 Paragraphs: 1
 
 Words Frequency
