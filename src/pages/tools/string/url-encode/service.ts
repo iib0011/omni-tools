@@ -9,10 +9,7 @@ export function encodeString(
     return encodeURIComponent(input);
   }
 
-  const bytes = new TextEncoder().encode(input);
-  let result = '';
-  for (const byte of bytes) {
-    result += '%' + byte.toString(16).toUpperCase().padStart(2, '0');
-  }
-  return result;
+  return Array.from(new TextEncoder().encode(input))
+    .map((byte) => `%${byte.toString(16).toUpperCase().padStart(2, '0')}`)
+    .join('');
 }
