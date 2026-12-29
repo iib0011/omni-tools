@@ -21,7 +21,7 @@ const computeAudioFilter = (speed: number): string => {
     remainingSpeed /= 0.5;
   }
 
-  filters.push(`atempo=${remainingSpeed.toFixed(2)}`);
+  filters.push(`atempo=${remainingSpeed}`);
 
   return filters.join(',');
 };
