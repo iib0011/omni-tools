@@ -102,6 +102,72 @@ describe('removeDuplicateLines function', () => {
     });
   });
 
+  // Regression tests: "preserve" must not undo dedupe / trim / sort
+  describe('newlines: preserve combined with other options', () => {
+    const base: DuplicateRemoverOptions = {
+      mode: 'all',
+      newlines: 'preserve',
+      sortLines: false,
+      trimTextLines: false
+    };
+
+    it('removes duplicates in mode all', () => {
+      expect(removeDuplicateLines('apple\nbanana\napple', base)).toBe(
+        'apple\nbanana'
+      );
+    });
+
+    it('removes duplicates separated by blank lines but keeps blanks', () => {
+      expect(removeDuplicateLines('line1\n\nline2\n\nline2\nline3', base)).toBe(
+        'line1\n\nline2\n\nline3'
+      );
+    });
+
+    it('removes consecutive duplicates only', () => {
+      expect(
+        removeDuplicateLines('a\na\nb\na', { ...base, mode: 'consecutive' })
+      ).toBe('a\nb\na');
+    });
+
+    it('keeps only unique lines in mode unique', () => {
+      expect(
+        removeDuplicateLines('a\n\nb\na', { ...base, mode: 'unique' })
+      ).toBe('\nb');
+    });
+
+    it('does not blank out lines when trimming', () => {
+      expect(
+        removeDuplicateLines('  apple  \napple', {
+          ...base,
+          trimTextLines: true
+        })
+      ).toBe('apple');
+    });
+
+    it('sorts text lines and keeps blank line positions', () => {
+      expect(removeDuplicateLines('b\na', { ...base, sortLines: true })).toBe(
+        'a\nb'
+      );
+      expect(
+        removeDuplicateLines('c\n\nb\na', { ...base, sortLines: true })
+      ).toBe('a\n\nb\nc');
+    });
+
+    it('never dedupes blank lines against each other', () => {
+      expect(removeDuplicateLines('a\n\n\nb', base)).toBe('a\n\n\nb');
+    });
+
+    it('preserves multiple blank lines in unique mode', () => {
+      const options = {
+        ...base,
+        mode: 'unique' as const,
+        newlines: 'preserve' as const
+      };
+
+      expect(removeDuplicateLines('a\n\n\nb', options)).toBe('a\n\n\nb');
+    });
+  });
+
   // Test for sorting
   describe('sortLines option', () => {
     it('should sort lines when sortLines is true', () => {

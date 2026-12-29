@@ -32,6 +32,11 @@ export default function removeDuplicateLines(
     lines = lines.map((line) => line.trim());
   }
 
+  // In "preserve" mode blank lines are structural: they are never treated as
+  // duplicates of each other and always stay where they are.
+  const preserve = options.newlines === 'preserve';
+  const isPreservedBlank = (line: string) => preserve && line.trim() === '';
+
   // Remove duplicates based on mode
   let processedLines: string[] = [];
 
@@ -39,6 +44,7 @@ export default function removeDuplicateLines(
     // Remove all duplicates, keeping only first occurrence
     const seen = new Set<string>();
     processedLines = lines.filter((line) => {
+      if (isPreservedBlank(line)) return true;
       if (seen.has(line)) {
         return false;
       }
@@ -48,41 +54,35 @@ export default function removeDuplicateLines(
   } else if (options.mode === 'consecutive') {
     // Remove only consecutive duplicates
     processedLines = lines.filter((line, index, arr) => {
+      if (isPreservedBlank(line)) return true;
       return index === 0 || line !== arr[index - 1];
     });
   } else if (options.mode === 'unique') {
     // Leave only absolutely unique lines
     const lineCount = new Map<string, number>();
     lines.forEach((line) => {
+      if (isPreservedBlank(line)) return;
       lineCount.set(line, (lineCount.get(line) || 0) + 1);
     });
 
-    processedLines = lines.filter((line) => lineCount.get(line) === 1);
+    processedLines = lines.filter(
+      (line) => isPreservedBlank(line) || lineCount.get(line) === 1
+    );
   }
 
   // Sort lines if option is selected
   if (options.sortLines) {
-    processedLines.sort();
-  }
-
-  // Process newlines for output
-  if (options.newlines === 'filter') {
-    // Process newlines as regular lines (already done by default)
-  } else if (options.newlines === 'preserve') {
-    // Make sure empty lines are preserved in the output
-    processedLines = text.split('\n').map((line) => {
-      if (line.trim() === '') return line;
-      return processedLines.includes(line) ? line : '';
-    });
+    if (preserve) {
+      // Sort only the text lines; blank lines keep their positions
+      const sorted = processedLines.filter((l) => !isPreservedBlank(l)).sort();
+      let next = 0;
+      processedLines = processedLines.map((line) =>
+        isPreservedBlank(line) ? line : sorted[next++]
+      );
+    } else {
+      processedLines.sort();
+    }
   }
 
   return processedLines.join('\n');
 }
-
-// Example usage:
-// const result = removeDuplicateLines(inputText, {
-//   mode: 'all',
-//   newlines: 'filter',
-//   sortLines: false,
-//   trimTextLines: true
-// });
