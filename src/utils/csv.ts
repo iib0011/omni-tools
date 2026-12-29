@@ -1,85 +1,110 @@
 /**
- * Parses a CSV string into rows while respecting quoted delimiters and newlines.
+ * Parses a CSV string into rows, respecting quoted delimiters and newlines.
+ * Lines starting with commentCharacter are never parsed for quotes.
+ * @param {string} input - The CSV input string.
+ * @param {string} delimiter - The character used to separate cells.
+ * @param {string} quoteChar - The character used to quote values.
+ * @param {string} commentCharacter - The prefix that marks a comment line.
+ * An empty string disables comment handling.
+ * @param {boolean} keepComments - Whether to keep comment lines as rows.
+ * @returns {string[][]} - The CSV rows as a 2D array, with cells trimmed.
+ * @throws {Error} If a quoted value is never closed.
  */
 function parseCsv(
   input: string,
   delimiter: string = ',',
-  quoteChar: string = '"'
+  quoteChar: string = '"',
+  commentCharacter: string = '',
+  keepComments: boolean = false
 ): string[][] {
   const rows: string[][] = [];
   let row: string[] = [];
   let cell = '';
   let inQuotes = false;
+  let sawQuote = false;
+
+  const endCell = () => {
+    row.push(cell.trim());
+    cell = '';
+  };
+
+  const endRow = () => {
+    endCell();
+    rows.push(row);
+    row = [];
+    sawQuote = false;
+  };
 
   for (let i = 0; i < input.length; i++) {
     const char = input[i];
-    const nextChar = input[i + 1];
 
-    if (char === quoteChar) {
-      if (inQuotes && nextChar === quoteChar) {
-        cell += quoteChar;
-        i++;
-      } else if (inQuotes) {
-        inQuotes = false;
-      } else if (cell.trim() === '') {
-        inQuotes = true;
-      } else {
-        // A quote in an unquoted value is literal data.
+    if (inQuotes) {
+      if (char !== quoteChar) {
         cell += char;
+      } else if (input[i + 1] === quoteChar) {
+        cell += quoteChar;
+        i++; // Skip the escaped quote
+      } else {
+        inQuotes = false;
       }
       continue;
     }
 
-    if (char === delimiter && !inQuotes) {
-      row.push(cell.trim());
+    const atRowStart = row.length === 0 && cell.trim() === '' && !sawQuote;
+
+    if (
+      atRowStart &&
+      commentCharacter &&
+      input.startsWith(commentCharacter, i)
+    ) {
+      const newline = input.indexOf('\n', i);
+      const end = newline === -1 ? input.length : newline;
+      if (keepComments) {
+        rows.push(
+          input
+            .slice(i, end)
+            .split(delimiter)
+            .map((c) => c.trim())
+        );
+      }
       cell = '';
+      i = end;
       continue;
     }
 
-    if (char === '\n' && !inQuotes) {
-      row.push(cell.trim());
-      rows.push(row);
-      row = [];
-      cell = '';
-      continue;
+    if (char === quoteChar && cell.trim() === '') {
+      inQuotes = true;
+      sawQuote = true;
+    } else if (char === delimiter) {
+      endCell();
+    } else if (char === '\n') {
+      endRow(); // trim() removes the \r of CRLF
+    } else {
+      cell += char;
     }
-
-    if (char === '\r' && nextChar === '\n' && !inQuotes) {
-      // CRLF is handled by the following newline branch.
-      continue;
-    }
-
-    cell += char;
   }
 
-  if (cell !== '' || row.length > 0 || input.length === 0) {
-    row.push(cell.trim());
-    rows.push(row);
+  if (inQuotes) {
+    throw new Error('CSV has an unclosed quote');
+  }
+
+  if (cell !== '' || row.length > 0 || sawQuote || input.length === 0) {
+    endRow();
   }
 
   return rows;
 }
 
 /**
- * Parses one CSV line into cells using the shared quote-aware parser.
- * @param {string} line - The CSV line.
+ * Splits a CSV string into rows, optionally removing comments and empty lines.
+ * @param {string} input - The CSV input string.
+ * @param {boolean} deleteComment - Whether to remove comment lines.
+ * @param {string} commentCharacter - The prefix that marks a comment line.
+ * @param {boolean} deleteEmptyLines - Whether to remove empty rows.
  * @param {string} delimiter - The character used to separate cells.
  * @param {string} quoteChar - The character used to quote values.
- * @returns {string[]} - The cells in the CSV line.
- */
-function splitCsvLine(
-  line: string,
-  delimiter: string = ',',
-  quoteChar: string = '"'
-): string[] {
-  return parseCsv(line, delimiter, quoteChar)[0] ?? [];
-}
-
-/**
- * Splits a CSV string into rows, skipping any blank lines.
- * @param {string} input - The CSV input string.
- * @param {string} commentCharacter - The character used to denote comments.
  * @returns {string[][]} - The CSV rows as a 2D array.
+ * @throws {Error} If a quoted value is never closed.
  */
 export function splitCsv(
   input: string,
@@ -89,28 +114,27 @@ export function splitCsv(
   delimiter: string = ',',
   quoteChar: string = '"'
 ): string[][] {
-  let rows = parseCsv(input, delimiter, quoteChar);
+  const rows = parseCsv(
+    input,
+    delimiter,
+    quoteChar,
+    commentCharacter,
+    !deleteComment
+  );
 
-  // Remove comments if deleteComment is true
-  if (deleteComment && commentCharacter) {
-    rows = rows.filter((row) => !row[0].trim().startsWith(commentCharacter));
-  }
-
-  // Remove empty lines if deleteEmptyLines is true
-  if (deleteEmptyLines) {
-    rows = rows.filter((row) => row.some((cell) => cell.trim() !== ''));
-  }
-
-  return rows;
+  return deleteEmptyLines
+    ? rows.filter((row) => row.some((cell) => cell !== ''))
+    : rows;
 }
 
 /**
- * Gets the headers from a CSV string.
- * @param {string} input - The CSV input string.
- * @param {string} csvSeparator - The character used to separate values in the CSV.
- * @param {string} quoteChar - The character used to quotes csv values.
- * @param {string} commentCharacter - The character used to denote comments.
- * @returns {string[]} - The CSV header as a 1D array.
+ * Gets the headers: the first row that is neither blank nor a comment.
+ * @param {string} csvString - The CSV input string.
+ * @param {string} csvSeparator - The character used to separate cells.
+ * @param {string} quoteChar - The character used to quote values.
+ * @param {string} [commentCharacter] - The prefix that marks a comment line.
+ * @returns {string[]} - The header cells, or an empty array if none is found.
+ * @throws {Error} If a quoted value is never closed, anywhere in the input.
  */
 export function getCsvHeaders(
   csvString: string,
@@ -118,21 +142,7 @@ export function getCsvHeaders(
   quoteChar: string = '"',
   commentCharacter?: string
 ): string[] {
-  const lines = csvString.split('\n');
+  const rows = parseCsv(csvString, csvSeparator, quoteChar, commentCharacter);
 
-  for (const line of lines) {
-    const trimmed = line.trim();
-
-    if (
-      trimmed === '' ||
-      (commentCharacter && trimmed.startsWith(commentCharacter))
-    ) {
-      continue; // skip empty or commented lines
-    }
-
-    const headerLine = splitCsvLine(trimmed, csvSeparator, quoteChar);
-    return headerLine.map((h) => h.replace(/^\uFEFF/, '').trim());
-  }
-
-  return [];
+  return rows.find((row) => row.length > 1 || row[0] !== '') ?? [];
 }
