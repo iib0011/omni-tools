@@ -1,8 +1,4 @@
-import {
-  parseCsvValue,
-  containsOnlyCustomCharAndSpaces,
-  splitCsvLine
-} from '@utils/csv';
+import { parseCsvValue, splitCsv } from '@utils/csv';
 import { InitialValuesType } from './types';
 
 const defaultOptions: InitialValuesType = {
@@ -19,43 +15,34 @@ export const convertCsvToJson = (
   options: Partial<InitialValuesType> = {}
 ): string => {
   const opts = { ...defaultOptions, ...options };
-  const lines = csv.split('\n');
+
+  const rows = splitCsv(
+    csv,
+    true,
+    opts.comment,
+    opts.skipEmptyLines,
+    opts.delimiter,
+    opts.quoteChar
+  );
+
+  if (rows.length === 0) return '[]';
+
+  const headers = opts.useHeaders ? rows.shift() ?? [] : [];
   const result: any[] = [];
-  let headers: string[] = [];
 
-  // Filter out comments and empty lines
-  const validLines = lines.filter((line) => {
-    const trimmedLine = line.trim();
-    return (
-      trimmedLine &&
-      (!opts.skipEmptyLines ||
-        !containsOnlyCustomCharAndSpaces(trimmedLine, opts.delimiter)) &&
-      !trimmedLine.startsWith(opts.comment)
-    );
-  });
-
-  if (validLines.length === 0) {
-    return '[]';
-  }
-
-  // Parse headers if enabled
-  if (opts.useHeaders) {
-    headers = splitCsvLine(validLines[0], opts.delimiter, opts.quoteChar);
-    validLines.shift();
-  }
-
-  // Parse data lines
-  for (const line of validLines) {
-    const values = splitCsvLine(line, opts.delimiter, opts.quoteChar);
-
+  for (const values of rows) {
     if (opts.useHeaders) {
       const obj: Record<string, any> = {};
+
       headers.forEach((header, i) => {
         obj[header] = parseCsvValue(values[i], opts.dynamicTypes);
       });
+
       result.push(obj);
     } else {
-      result.push(values.map((v) => parseCsvValue(v, opts.dynamicTypes)));
+      result.push(
+        values.map((value) => parseCsvValue(value, opts.dynamicTypes))
+      );
     }
   }
 
