@@ -4,7 +4,7 @@ import { CustomSnackBarContext } from '../../contexts/CustomSnackBarContext';
 import InputHeader from '../InputHeader';
 import ResultFooter from './ResultFooter';
 import { useTranslation } from 'react-i18next';
-import Editor from '@monaco-editor/react';
+import { Editor } from 'lib/monaco';
 import mime from 'mime';
 import {
   globalInputHeight,

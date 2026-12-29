@@ -100,6 +100,9 @@ export default function ImageEditor({ title }: ToolComponentProps) {
                 Rotate={{ angle: 90, componentType: 'slider' }}
                 savingPixelRatio={1}
                 previewPixelRatio={1}
+                // Use the bundled English strings instead of fetching them
+                // from (and reporting missing keys to) a third-party service.
+                useBackendTranslations={false}
               />
             </Box>
           )

@@ -2,6 +2,11 @@ import { useState, useEffect, useRef } from 'react';
 import { Box, Button } from '@mui/material';
 import { PDFViewer } from '@embedpdf/react-pdf-viewer';
 import { useTranslation } from 'react-i18next';
+import pdfiumWasm from 'runtime-asset/pdfium-wasm?url';
+
+// The PDF engine is served from our own origin instead of jsDelivr. An absolute
+// URL, since the viewer loads it from inside a worker.
+const wasmUrl = new URL(pdfiumWasm, window.location.href).href;
 
 const DEFAULT_FONT_COLOR = '#000000';
 
@@ -70,6 +75,7 @@ export default function PdfEditor() {
             key={src}
             config={{
               src,
+              wasmUrl,
               theme: { preference: 'system' },
               annotations: annotationsConfig
             }}

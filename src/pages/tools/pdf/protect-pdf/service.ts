@@ -1,10 +1,5 @@
-import { PDFDocument } from 'pdf-lib';
 import { InitialValuesType } from './types';
-import {
-  compressWithGhostScript,
-  protectWithGhostScript
-} from '../../../../lib/ghostscript/worker-init';
-import { loadPDFData } from '../utils';
+import { protectWithGhostScript } from 'lib/ghostscript/worker-init';
 
 /**
  * Protects a PDF file with a password
@@ -32,13 +27,13 @@ export async function protectPdf(
     throw new Error('Password cannot be empty');
   }
 
-  const dataObject = {
-    psDataURL: URL.createObjectURL(pdfFile),
+  const protectedPdf = await protectWithGhostScript({
+    file: pdfFile,
     password: options.password
-  };
-  const protectedFileUrl: string = await protectWithGhostScript(dataObject);
-  return await loadPDFData(
-    protectedFileUrl,
-    pdfFile.name.replace('.pdf', '-protected.pdf')
+  });
+  return new File(
+    [protectedPdf],
+    pdfFile.name.replace('.pdf', '-protected.pdf'),
+    { type: 'application/pdf' }
   );
 }

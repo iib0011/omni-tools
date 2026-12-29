@@ -1,5 +1,29 @@
-import { createWorker } from 'tesseract.js';
+import { createWorker, OEM } from 'tesseract.js';
+import { simd } from 'wasm-feature-detect';
+import workerPath from 'tesseract.js/dist/worker.min.js?url';
+import lstmCorePath from 'runtime-asset/tesseract-core-lstm?url';
+import simdLstmCorePath from 'runtime-asset/tesseract-core-simd-lstm?url';
+import { ocrLanguageDataUrl } from 'config/externalAssets';
 import { InitialValuesType } from './types';
+
+type OcrWorker = Awaited<ReturnType<typeof createWorker>>;
+
+// The engine is served from our own origin. Only the LSTM builds are bundled,
+// matching OEM.LSTM_ONLY; the SIMD one is used where the browser supports it.
+const createOcrWorker = async (language: string) => {
+  const corePath = (await simd()) ? simdLstmCorePath : lstmCorePath;
+  return new Promise<OcrWorker>((resolve, reject) => {
+    createWorker(language, OEM.LSTM_ONLY, {
+      workerPath,
+      workerBlobURL: false,
+      corePath,
+      ...(ocrLanguageDataUrl && { langPath: ocrLanguageDataUrl }),
+      // createWorker() never settles if the language data cannot be
+      // downloaded (for example offline); this handler is the only signal.
+      errorHandler: (error) => reject(new Error(`OCR failed to load: ${error}`))
+    }).then(resolve, reject);
+  });
+};
 
 export const extractTextFromImage = async (
   file: File,
@@ -8,18 +32,13 @@ export const extractTextFromImage = async (
   try {
     const { language, detectParagraphs } = options;
 
-    // Create a Tesseract worker
-    const worker = await createWorker(language);
-
-    // Convert file to URL
+    const worker = await createOcrWorker(language);
     const imageUrl = URL.createObjectURL(file);
 
-    // Recognize text
-    const { data } = await worker.recognize(imageUrl);
-
-    // Clean up
-    URL.revokeObjectURL(imageUrl);
-    await worker.terminate();
+    const { data } = await worker.recognize(imageUrl).finally(() => {
+      URL.revokeObjectURL(imageUrl);
+      return worker.terminate();
+    });
 
     // Process the result based on options
     if (detectParagraphs) {

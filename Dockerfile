@@ -6,6 +6,10 @@ COPY package.json package-lock.json ./
 RUN npm install
 
 COPY . .
+
+# Optional: serve large model data from your own server (see README, "Offline use")
+ARG VITE_OCR_LANG_PATH
+ARG VITE_BACKGROUND_REMOVAL_DATA_PATH
 RUN npm run build
 
 FROM nginx:alpine
