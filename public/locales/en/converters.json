@@ -9,6 +9,22 @@
     "shortDescription": "Convert audio files to various formats.",
     "title": "Audio Converter"
   },
+  "convertRawToJPG": {
+    "description": "Convert camera RAW photos (NEF, CR2, CR3, ARW, DNG, ORF, RW2, RAF and more) to JPG directly in your browser. The full-resolution JPEG preview the camera embedded in the RAW file is extracted as-is, so conversion is instant, needs no upload, and keeps the manufacturer's own colour rendering.",
+    "failedToConvert": "No embedded JPEG preview could be read from these files. Some RAW files, in particular Nikon High Efficiency NEF, do not contain one.",
+    "inputTitle": "Input RAW Files",
+    "options": {
+      "applyOrientation": "Apply camera rotation",
+      "applyOrientationDescription": "Rotate portrait shots upright using the orientation recorded by the camera. Turn this off to copy the embedded JPEG out untouched, with no re-encoding at all.",
+      "quality": "Re-encode quality:",
+      "qualityDescription": "Only used when a photo has to be rotated; unrotated photos are always copied losslessly.",
+      "title": "Conversion Settings"
+    },
+    "resultTitle": "JPG Images",
+    "shortDescription": "Extract full-resolution JPGs from camera RAW files",
+    "someFailed": "{{count}} file(s) had no embedded JPEG preview and were skipped.",
+    "title": "Convert Camera RAW to JPG"
+  },
   "convertToJPG": {
     "description": "Convert various image formats to JPG with customizable quality and background color settings.",
     "failedToConvert": "Conversion of image(s) to JPG failed. Please try again.",
