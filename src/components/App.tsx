@@ -13,6 +13,7 @@ import ScrollToTopButton from './ScrollToTopButton';
 import { I18nextProvider } from 'react-i18next';
 import i18n from '../i18n';
 import { UserTypeFilterProvider } from 'providers/UserTypeFilterProvider';
+import { getRouterBasename } from '@utils/appBasePath';
 
 export type Mode = 'dark' | 'light' | 'system';
 
@@ -59,7 +60,7 @@ function App() {
         >
           <CustomSnackBarProvider>
             <UserTypeFilterProvider>
-              <BrowserRouter>
+              <BrowserRouter basename={getRouterBasename()}>
                 <Navbar
                   mode={mode}
                   onChangeMode={() => {

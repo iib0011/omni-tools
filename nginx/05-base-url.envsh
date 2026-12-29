@@ -1,0 +1,10 @@
+#!/bin/sh
+# Sourced by the nginx image's entrypoint before the config template is rendered.
+
+BASE_URL="${BASE_URL:-/}"
+if [ "$(printf '%s' "$BASE_URL" | grep -Ex '/([A-Za-z0-9_~-]+/)*')" != "$BASE_URL" ]; then
+    echo "05-base-url.envsh: BASE_URL must be \"/\" or like \"/tools/\" (letters, digits, _ ~ -), got \"$BASE_URL\"" >&2
+    exit 1
+fi
+export BASE_URL
+export BASE_URL_NO_SLASH="${BASE_URL%/}"

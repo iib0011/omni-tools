@@ -16,7 +16,7 @@ export default function Home() {
         lg: 5
       }}
       sx={{
-        background: `url(/assets/${
+        background: `url(assets/${
           theme.palette.mode === 'dark'
             ? 'background-dark.png'
             : 'background.svg'

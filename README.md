@@ -109,6 +109,20 @@ services:
 
 ```
 
+### Hosting under a subdirectory
+
+To serve the app from a subdirectory such as `https://example.com/tools/`, set `BASE_URL` when starting the container:
+
+```bash
+docker run -d --name omni-tools --restart unless-stopped -p 8080:80 -e BASE_URL=/tools/ iib0011/omni-tools:latest
+```
+
+The app is then available at `http://localhost:8080/tools/`. `BASE_URL` must start and end with `/` and contain only letters, digits, `_`, `~` and `-`; the container refuses to start otherwise. Without it, the app is served from `/` as before.
+
+A reverse proxy in front of the container must keep the prefix, i.e. forward `/tools/...` unchanged (for nginx: `proxy_pass http://container;`, without a trailing slash or path). Proxies that strip the prefix are not supported.
+
+Without Docker, copy the contents of `dist/` into the subdirectory, change `<base href="/" />` in its `index.html` to `<base href="/tools/" />`, and have the web server answer unknown paths under `/tools/` with `/tools/index.html`.
+
 ## Contribute
 
 This is a React Project with Typescript Material UI. We use icons from [Iconify](https://icon-sets.iconify.design)
