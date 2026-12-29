@@ -4,7 +4,7 @@ import { InitialValuesType } from './types';
 
 const defaults: InitialValuesType = {
   delimiter: '\t',
-  quote: '"',
+  quoteChar: '"',
   comment: '#',
   useHeaders: true,
   skipEmptyLines: true,
