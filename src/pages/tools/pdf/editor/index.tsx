@@ -3,6 +3,24 @@ import { Box, Button } from '@mui/material';
 import { PDFViewer } from '@embedpdf/react-pdf-viewer';
 import { useTranslation } from 'react-i18next';
 
+const DEFAULT_FONT_COLOR = '#000000';
+
+const annotationsConfig = {
+  tools: [
+    { id: 'freeText', defaults: { fontColor: DEFAULT_FONT_COLOR } },
+    { id: 'freeTextCallout', defaults: { fontColor: DEFAULT_FONT_COLOR } },
+    {
+      id: 'ink',
+      defaults: {
+        strokeColor: DEFAULT_FONT_COLOR,
+        color: DEFAULT_FONT_COLOR,
+        strokeWidth: 2,
+        opacity: 1
+      }
+    }
+  ]
+};
+
 export default function PdfEditor() {
   const { t } = useTranslation('pdf');
   const [src, setSrc] = useState<string | null>(null);
@@ -50,7 +68,11 @@ export default function PdfEditor() {
         <Box sx={{ flex: 1, minHeight: 0, overflow: 'hidden' }}>
           <PDFViewer
             key={src}
-            config={{ src, theme: { preference: 'system' } }}
+            config={{
+              src,
+              theme: { preference: 'system' },
+              annotations: annotationsConfig
+            }}
             style={{ height: '100%' }}
           />
         </Box>
