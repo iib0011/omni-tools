@@ -79,4 +79,15 @@ describe('csvToTsv', () => {
     const result = csvToTsv(input, ',', '"', '', true, false);
     expect(result).toBe('a\tb\tc\n1\t2\t3');
   });
+
+  it('should not split a quoted value at the delimiter', () => {
+    const input = 'id,name\n1,"Doe, Jane"';
+    const result = csvToTsv(input, ',', '"', '', true, false);
+    expect(result).toBe('id\tname\n1\tDoe, Jane');
+  });
+
+  it('should unescape doubled quotes inside a quoted value', () => {
+    const result = csvToTsv('1,"say ""hi"""', ',', '"', '', true, false);
+    expect(result).toBe('1\tsay "hi"');
+  });
 });

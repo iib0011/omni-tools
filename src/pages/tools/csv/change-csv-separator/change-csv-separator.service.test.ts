@@ -122,4 +122,34 @@ describe('changeCsvSeparator', () => {
     const result = changeCsvSeparator(inputCsv, options);
     expect(result).toBe('name;age;city\nJohn;30;New York');
   });
+
+  it('should quote values that contain the output separator', () => {
+    const options: InitialValuesType = {
+      inputSeparator: ',',
+      inputQuoteCharacter: '"',
+      commentCharacter: '#',
+      emptyLines: false,
+      outputSeparator: ';',
+      outputQuoteAll: false,
+      OutputQuoteCharacter: '"'
+    };
+    expect(changeCsvSeparator('id,name\n1,Doe; Jane', options)).toBe(
+      'id;name\n1;"Doe; Jane"'
+    );
+  });
+
+  it('should escape quotes when all values are quoted', () => {
+    const options: InitialValuesType = {
+      inputSeparator: ',',
+      inputQuoteCharacter: '"',
+      commentCharacter: '#',
+      emptyLines: false,
+      outputSeparator: ';',
+      outputQuoteAll: true,
+      OutputQuoteCharacter: '"'
+    };
+    expect(changeCsvSeparator('1,"say ""hi"""', options)).toBe(
+      '"1";"say ""hi"""'
+    );
+  });
 });

@@ -138,4 +138,24 @@ describe('csvColumnsSwap', () => {
     const result = csvColumnsSwap(input, options);
     expect(result).toBe('C,B,A\n3,2,1\n6,5,4');
   });
+
+  it('should keep cells with commas or quotes quoted', () => {
+    const input = 'id,name,note\n1,"Doe, Jane","say ""hi"""';
+    const options: InitialValuesType = {
+      fromPositionStatus: true,
+      fromPosition: '1',
+      toPositionStatus: true,
+      toPosition: '3',
+      fromHeader: '',
+      toHeader: '',
+      emptyValuesFilling: true,
+      customFiller: '',
+      deleteComment: false,
+      commentCharacter: '#',
+      emptyLines: true
+    };
+    expect(csvColumnsSwap(input, options)).toBe(
+      'note,name,id\n"say ""hi""","Doe, Jane",1'
+    );
+  });
 });

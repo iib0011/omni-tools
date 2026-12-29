@@ -1,4 +1,5 @@
-import { unquoteIfQuoted } from '@utils/string';
+import { splitCsv } from '@utils/csv';
+
 export function csvToTsv(
   input: string,
   delimiter: string,
@@ -16,10 +17,11 @@ export function csvToTsv(
   const tsvLines = lines.map((line) => {
     //  if comment character is set, remove the lines that start with it
     if (commentCharacter && line.startsWith(commentCharacter)) return '';
-    const cells = line.split(delimiter);
-    cells.forEach((cell, index) => {
-      cells[index] = unquoteIfQuoted(cell, quoteCharacter);
-    });
+    // a quote that is never closed is plain text, not the start of a quoted value
+    const isBalanced = line.split(quoteCharacter).length % 2 === 1;
+    const [cells] = isBalanced
+      ? splitCsv(line, false, '', false, delimiter, quoteCharacter)
+      : [line.split(delimiter)];
     return cells.join('\t');
   });
   // if empty lines is set to true, remove the empty lines
