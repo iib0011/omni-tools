@@ -1,7 +1,34 @@
 import { describe, expect, it } from 'vitest';
-import { TopItemsList } from './service';
+import {
+  TopItemsList,
+  type DisplayFormat,
+  type SortingMethod
+} from './service';
 
 describe('TopItemsList function', () => {
+  it.each<[SortingMethod, DisplayFormat, string]>([
+    ['count', 'count', '10: 2\n2: 1'],
+    ['alphabetic', 'count', '10: 2\n2: 1'],
+    ['count', 'percentage', '10: 2 (66.67%)\n2: 1 (33.33%)'],
+    ['alphabetic', 'total', '10: 2 (2 / 3)\n2: 1 (1 / 3)']
+  ])(
+    'preserves %s sorting of numeric items in %s format',
+    (sorting, format, expected) => {
+      expect(
+        TopItemsList(
+          'symbol',
+          sorting,
+          format,
+          ',',
+          '10,10,2',
+          false,
+          false,
+          false
+        )
+      ).toEqual(expected);
+    }
+  );
+
   it('should handle sorting alphabetically ignoring case', () => {
     const input = 'Apple,banana,apple,Orange,Banana,apple';
     const result = TopItemsList(
