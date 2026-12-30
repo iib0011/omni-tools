@@ -168,6 +168,29 @@
     "shortDescription": "Rotate video by specified degrees",
     "title": "Rotate Video"
   },
+  "syncSubtitles": {
+    "amountDescription": "• 1 second = 1000 milliseconds\n• If the subtitle appears too early, enter a positive number\n• If the subtitle appears too late, enter a negative number",
+    "description": "Fix out-of-sync SRT, WebVTT or ASS subtitles. Shift all timings by a fixed offset, or use two-point sync to stretch the timings and fix subtitles that slowly drift out of sync. Paste your subtitles or import a file, and download the result.",
+    "firstCorrect": "Time that early subtitle should have.",
+    "firstOriginal": "Current time of an early subtitle (e.g. 00:00:10,000).",
+    "firstPoint": "First Reference Point",
+    "inputTitle": "Subtitles (SRT, VTT or ASS)",
+    "lastCorrect": "Time that late subtitle should have.",
+    "lastOriginal": "Current time of a late subtitle (e.g. 01:25:30,000).",
+    "lastPoint": "Last Reference Point",
+    "mode": "Sync Mode",
+    "modeDescription": "Constant shift moves every cue by the same amount. Two-point sync also stretches the timings, which fixes subtitles that start in sync but drift later.",
+    "modeShift": "Constant shift",
+    "modeTwoPoint": "Two-point sync (fix drift)",
+    "placeholder": "Paste your .srt, .vtt or .ass subtitles here or import a file",
+    "resultTitle": "Shifted subtitles",
+    "shiftAmount": "Shift Amount (milliseconds)",
+    "shortDescription": "Shift or two-point sync subtitle timings for SRT, VTT and ASS files",
+    "title": "Sync Subtitles",
+    "toolInfo": {
+      "title": "What is a {{title}}?"
+    }
+  },
   "trim": {
     "description": "Trim video files by specifying start and end times. Remove unwanted sections from the beginning or end of videos.",
     "endTime": "End Time",
