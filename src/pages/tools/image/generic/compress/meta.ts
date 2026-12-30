@@ -12,6 +12,6 @@ export const tool = defineTool('image-generic', {
   path: 'compress',
   icon: 'material-symbols-light:compress-rounded',
 
-  keywords: ['image', 'compress', 'reduce', 'quality'],
+  keywords: ['image', 'compress', 'downsample', 'reduce', 'quality', 'resize'],
   component: lazy(() => import('./index'))
 });
