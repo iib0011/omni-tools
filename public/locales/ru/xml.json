@@ -2,18 +2,23 @@
   "xmlBeautifier": {
     "description": "Отформатируйте XML с правильными отступами и интервалами.",
     "indentation": "Отступ",
-    "inputTitle": "Входной XML",
-    "resultTitle": "Украшенный XML",
-    "shortDescription": "Форматируйте и украшайте XML-код",
-    "title": "XML Beautifier",
+    "inputTitle": "Исходный XML",
+    "resultTitle": "Отформатированный XML",
+    "shortDescription": "Отформатировать XML-код",
+    "title": "Отформатировать XML",
     "toolInfo": {
       "description": "Этот инструмент позволяет форматировать XML-данные с правильными отступами и интервалами, делая их более читабельными и удобными для работы.",
-      "title": "XML Beautifier"
+      "title": "Отформатировать XML"
     },
-    "useSpaces": "Используйте пробелы",
-    "useSpacesDescription": "Отступ вывода с пробелами",
-    "useTabs": "Использовать вкладки",
-    "useTabsDescription": "Отступ вывода с помощью табуляции."
+    "useSpaces": "Использовать пробелы",
+    "useSpacesDescription": "Делать отступы пробелами",
+    "useTabs": "Использовать табуляцию",
+    "useTabsDescription": "Делать отступы табуляцией.",
+    "options": {
+      "title": "Параметры",
+      "preserveAttributesTitle": "Сохранять атрибуты",
+      "preserveAttributesDesc": "Сохранить исходное форматирование и порядок XML-атрибутов."
+    }
   },
   "xmlValidator": {
     "description": "Проверьте синтаксис и структуру XML.",
@@ -26,8 +31,8 @@
     }
   },
   "xmlViewer": {
-    "description": "Просмотр и исследование структуры XML в древовидной форме.",
-    "inputTitle": "Входной XML",
+    "description": "Просматривайте структуру XML в виде дерева.",
+    "inputTitle": "Исходный XML",
     "resultTitle": "XML-дерево",
     "title": "XML-просмотрщик",
     "toolInfo": {
