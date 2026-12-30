@@ -50,7 +50,21 @@
     "timeSettings": "时间设置",
     "title": "修剪音频",
     "toolInfo": {
-      "title": "什么是 {{title}}？"
+      "title": "什么是 {{title}}？",
+      "longDescription": "该工具可通过指定精确到亚秒级的开始与结束时间来裁剪音频文件。可从较长的音频中截取特定片段、去除不需要的部分，或生成更短的片段。支持 MP3、AAC、WAV 等多种音频格式。适用于播客剪辑、音乐制作或任何音频编辑需求。"
+    }
+  },
+  "loop": {
+    "description": "通过多次重复原始音频来创建循环音频文件。",
+    "inputTitle": "输入音频",
+    "loops": "循环次数",
+    "numberOfLoops": "循环次数",
+    "resultTitle": "循环后的音频",
+    "shortDescription": "创建循环音频文件",
+    "title": "音频循环",
+    "toolInfo": {
+      "description": "该工具可通过多次重复原始音频来创建循环音频文件。你可以指定音频循环的次数。",
+      "title": "什么是{{title}}？"
     }
   }
 }
