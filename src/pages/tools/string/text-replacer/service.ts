@@ -10,7 +10,8 @@ export function replaceText(options: InitialValuesType, text: string) {
   switch (mode) {
     case 'text':
       if (isFieldsEmpty(text, searchValue)) return text;
-      return text.replaceAll(searchValue, replaceValue);
+      // a function, because a string would treat "$" as a special character
+      return text.replaceAll(searchValue, () => replaceValue);
     case 'regexp':
       if (isFieldsEmpty(text, searchRegexp)) return text;
       return replaceTextWithRegexp(text, searchRegexp, replaceValue);

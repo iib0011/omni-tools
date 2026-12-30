@@ -1,5 +1,7 @@
 import { InitialValuesType } from './types';
 
+const WORD_CHARACTER = '[\\p{L}\\p{M}\\p{N}_]';
+
 export function censorText(input: string, options: InitialValuesType): string {
   if (!input) return '';
   if (!options.wordsToCensor) return input;
@@ -17,7 +19,11 @@ export function censorText(input: string, options: InitialValuesType): string {
 
   for (const word of wordsToCensor) {
     const escapedWord = escapeRegex(word);
-    const pattern = new RegExp(`\\b${escapedWord}\\b`, 'giu');
+    // \b only knows ASCII letters, so words like "été" or "секрет" need this
+    const pattern = new RegExp(
+      `(?<!${WORD_CHARACTER})${escapedWord}(?!${WORD_CHARACTER})`,
+      'giu'
+    );
 
     const replacement = options.censoredBySymbol
       ? options.eachLetter
@@ -25,7 +31,8 @@ export function censorText(input: string, options: InitialValuesType): string {
         : options.censorSymbol
       : options.censorWord;
 
-    censoredText = censoredText.replace(pattern, replacement);
+    // a function, because a string would treat "$" as a special character
+    censoredText = censoredText.replace(pattern, () => replacement);
   }
 
   return censoredText;
