@@ -61,4 +61,50 @@ describe('compareJson', () => {
 
     expect(() => compareJson(json1, json2, 'text')).toThrow();
   });
+
+  it('should compare values that are not objects', () => {
+    expect(compareJson('1', '2', 'text')).toBe('root: Mismatch: 1 != 2');
+    expect(compareJson('null', '{"a": 1}', 'text')).toBe(
+      'root: Mismatch: null != {"a":1}'
+    );
+  });
+
+  it('should tell an array from an object', () => {
+    expect(compareJson('{"a": []}', '{"a": {}}', 'text')).toBe(
+      'a: Mismatch: [] != {}'
+    );
+    expect(compareJson('["x"]', '{"0": "x"}', 'text')).toBe(
+      'root: Mismatch: ["x"] != {"0":"x"}'
+    );
+  });
+
+  it('should show the type when only the type differs', () => {
+    expect(compareJson('{"a": "1"}', '{"a": 1}', 'text')).toBe(
+      'a: Mismatch: "1" != 1'
+    );
+  });
+
+  it('should show the value of an object that is not one in the other JSON', () => {
+    expect(compareJson('{"a": {"b": 1}}', '{"a": null}', 'text')).toBe(
+      'a: Mismatch: {"b":1} != null'
+    );
+  });
+
+  it('should find keys that every object inherits', () => {
+    expect(compareJson('{"a": 1}', '{"a": 1, "constructor": 2}', 'text')).toBe(
+      'constructor: Missing in first JSON'
+    );
+  });
+
+  it('should ignore trailing commas but not commas inside strings', () => {
+    expect(compareJson('{"a": [1, 2,],\n}', '{"a": [1, 2]}', 'text')).toBe(
+      'No differences found'
+    );
+    expect(compareJson('{"a": "x,}"}', '{"a": "x}"}', 'text')).toBe(
+      'a: Mismatch: x,} != x}'
+    );
+    expect(
+      compareJson('{"a": "\\",]", "b": 1,}', '{"a": "\\"]", "b": 1}', 'text')
+    ).toBe('a: Mismatch: ",] != "]');
+  });
 });
