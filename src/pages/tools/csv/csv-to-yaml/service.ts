@@ -2,6 +2,20 @@ import { InitialValuesType } from './types';
 import { getCsvHeaders, splitCsv } from '@utils/csv';
 import { unquoteIfQuoted } from '@utils/string';
 
+// Text that YAML cannot hold without quotes: a leading indicator character,
+// a ": " or " #" inside the value, or whitespace around it.
+const INVALID_PLAIN_TEXT =
+  /^[\s,[\]{}#&*!|>'"%@`]|^[-?:](\s|$)|:(\s|$)|\s(#|$)/;
+// Text that YAML would change: 02134 is read as a number, and NO as false.
+const CHANGED_PLAIN_TEXT = /^([-+]?0\d+|y|yes|n|no|on|off|~)$/i;
+
+function toYamlText(text: string): string {
+  // a JSON string is also a valid double-quoted YAML string
+  return INVALID_PLAIN_TEXT.test(text) || CHANGED_PLAIN_TEXT.test(text)
+    ? JSON.stringify(text)
+    : text;
+}
+
 function toYaml(
   input: Record<string, string>[] | string[][],
   indentSpaces: number = 2
@@ -20,7 +34,10 @@ function toYaml(
     return (input as Record<string, string>[])
       .map((obj) => {
         const lines = Object.entries(obj)
-          .map(([key, value]) => `${indent}${key}: ${value}`)
+          .map(
+            ([key, value]) =>
+              `${indent}${toYamlText(key)}: ${toYamlText(value)}`
+          )
           .join('\n');
         return `-\n${lines}`;
       })
@@ -31,7 +48,9 @@ function toYaml(
   if (Array.isArray(input) && Array.isArray(input[0])) {
     return (input as string[][])
       .map((row) => {
-        const inner = row.map((cell) => `${indent}- ${cell}`).join('\n');
+        const inner = row
+          .map((cell) => `${indent}- ${toYamlText(cell)}`)
+          .join('\n');
         return `-\n${inner}`;
       })
       .join('\n');
