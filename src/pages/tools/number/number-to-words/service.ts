@@ -11,6 +11,7 @@ const LANG_MAP: Record<string, string> = {
   de: 'de-DE',
   es: 'es-ES',
   fr: 'fr-FR',
+  it: 'it-IT',
   pt: 'pt-BR',
   ja: 'ja-JP',
   hi: 'hi-IN',

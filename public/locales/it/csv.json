@@ -1,0 +1,125 @@
+{
+  "changeCsvSeparator": {
+    "description": "Cambia il delimitatore dei file CSV, convertendo tra virgola, punto e virgola, tabulazione o separatori personalizzati.",
+    "shortDescription": "Cambia il delimitatore di un file CSV",
+    "title": "Cambia separatore CSV"
+  },
+  "csvRowsToColumns": {
+    "description": "Questo strumento converte le righe di un file CSV (valori separati da virgole) in colonne.",
+    "longDescription": "Questo strumento converte le righe di un file CSV (valori separati da virgole) in colonne. Per esempio, se il CSV di input ha 6 righe, l'output avrà 6 colonne e gli elementi delle righe saranno disposti dall'alto verso il basso. In un CSV ben formato ogni riga ha lo stesso numero di valori. Se però ad alcune righe mancano dei campi, il programma può correggerle: puoi riempire i dati mancanti con elementi vuoti o con valori personalizzati, come",
+    "shortDescription": "Converti le righe di un CSV in colonne.",
+    "title": "Converti righe CSV in colonne"
+  },
+  "csvToJson": {
+    "columnSeparator": "Separatore di colonna (es. , ; \\t)",
+    "commentSymbol": "Simbolo di commento (es. #)",
+    "conversionOptions": "Opzioni di conversione",
+    "description": "Converti file CSV in JSON con opzioni personalizzabili per delimitatori, virgolette e formato di output. Supporta intestazioni, commenti e conversione dinamica dei tipi.",
+    "dynamicTypes": "Tipi dinamici",
+    "dynamicTypesDescription": "Converte automaticamente numeri e valori booleani",
+    "error": "Errore",
+    "errorParsing": "Errore di analisi del CSV: {{error}}",
+    "fieldQuote": "Virgolette dei campi (es. \")",
+    "inputCsvFormat": "Formato CSV di input",
+    "inputTitle": "CSV di input",
+    "invalidCsvFormat": "Formato CSV non valido",
+    "resultTitle": "JSON di output",
+    "shortDescription": "Converti dati CSV in JSON.",
+    "skipEmptyLines": "Salta righe vuote",
+    "skipEmptyLinesDescription": "Ignora le righe vuote del CSV di input",
+    "title": "Converti CSV in JSON",
+    "toolInfo": {
+      "description": "Questo strumento trasforma file CSV (valori separati da virgole) in strutture dati JSON (JavaScript Object Notation). Supporta vari formati CSV con delimitatori, virgolette e simboli di commento personalizzabili. Può trattare la prima riga come intestazione, saltare le righe vuote e riconoscere automaticamente tipi come numeri e booleani. Il JSON risultante è utilizzabile per migrazioni di dati, backup o come input per altre applicazioni.",
+      "title": "Cos'è un convertitore da CSV a JSON?"
+    },
+    "useHeaders": "Usa intestazioni",
+    "useHeadersDescription": "Tratta la prima riga come intestazione delle colonne"
+  },
+  "csvToTsv": {
+    "description": "Carica il tuo file CSV nel modulo qui sotto e verrà convertito automaticamente in TSV. Nelle opzioni puoi personalizzare il formato CSV di input (delimitatore, virgolette e simbolo di commento), saltare le righe vuote e scegliere se mantenere le intestazioni di colonna.",
+    "longDescription": "Questo strumento trasforma dati CSV (separati da virgole) in dati TSV (separati da tabulazioni). Entrambi sono formati diffusi per dati tabellari, ma usano delimitatori diversi: il CSV usa le virgole (",
+    "shortDescription": "Converti dati CSV in TSV.",
+    "title": "Converti CSV in TSV"
+  },
+  "csvToXml": {
+    "description": "Converti file CSV in XML con opzioni personalizzabili.",
+    "shortDescription": "Converti dati CSV in XML.",
+    "title": "Converti CSV in XML"
+  },
+  "csvToYaml": {
+    "description": "Carica il tuo file CSV nel modulo qui sotto e verrà convertito automaticamente in YAML. Nelle opzioni puoi specificare delimitatore dei campi, virgolette e carattere di commento per adattarti a formati CSV particolari. Puoi anche scegliere un output YAML che mantiene o esclude le intestazioni CSV.",
+    "longDescription": "Questo strumento trasforma dati CSV (valori separati da virgole) in dati YAML (Yet Another Markup Language). Il CSV è un formato tabellare semplice per dati a matrice, fatti di righe e colonne. YAML è un formato più avanzato (di fatto un soprainsieme di JSON), più leggibile per la serializzazione, che supporta elenchi, dizionari e oggetti annidati. Il programma accetta vari formati CSV in input: dati separati da virgola (predefinito), punto e virgola, barra verticale o qualsiasi altro delimitatore, che puoi specificare nelle opzioni. Allo stesso modo puoi indicare il carattere di virgolette che racchiude i campi (per impostazione predefinita le virgolette doppie) e i simboli di commento, per saltare le righe non necessarie e mantenere puliti i dati. Esistono due modi per convertire CSV in YAML: il primo trasforma ogni riga in un elenco YAML; il secondo ricava le intestazioni dalla prima riga e crea oggetti YAML con quelle chiavi. Puoi anche definire il numero di spazi per il rientro delle strutture YAML. Se ti serve la conversione inversa, da YAML a CSV, usa il nostro strumento Convert YAML to CSV. CSV-taloso!",
+    "shortDescription": "Converti rapidamente un file CSV in YAML.",
+    "title": "Converti CSV in YAML"
+  },
+  "findIncompleteCsvRecords": {
+    "checkingOptions": "Opzioni di controllo",
+    "commentCharacterDescription": "Inserisci il carattere che indica l'inizio di una riga di commento. Le righe che iniziano con questo simbolo verranno saltate.",
+    "csvInputOptions": "Opzioni CSV di input",
+    "csvSeparatorDescription": "Inserisci il carattere che delimita le colonne nel file CSV di input.",
+    "deleteLinesWithNoData": "Elimina righe senza dati",
+    "deleteLinesWithNoDataDescription": "Rimuove le righe vuote dal file CSV di input.",
+    "description": "Carica il tuo file CSV nel modulo qui sotto: lo strumento controllerà automaticamente che nessuna riga o colonna abbia valori mancanti. Nelle opzioni puoi adattare il formato del file di input (delimitatore, carattere di virgolette e carattere di commento). Puoi inoltre attivare il controllo dei valori vuoti, saltare le righe vuote e limitare il numero di messaggi di errore nell'output.",
+    "findEmptyValues": "Trova valori vuoti",
+    "findEmptyValuesDescription": "Segnala i campi CSV vuoti (non campi mancanti, ma campi senza contenuto).",
+    "inputTitle": "CSV di input",
+    "limitNumberOfMessages": "Limita il numero di messaggi",
+    "messageLimitDescription": "Imposta il numero massimo di messaggi nell'output.",
+    "quoteCharacterDescription": "Inserisci il carattere di virgolette usato per i campi del CSV di input.",
+    "resultTitle": "Stato del CSV",
+    "shortDescription": "Trova rapidamente righe e colonne di un CSV con valori mancanti.",
+    "title": "Trova record CSV incompleti",
+    "toolInfo": {
+      "title": "Informazioni su «{{title}}»"
+    }
+  },
+  "insertCsvColumns": {
+    "appendColumns": "Aggiungi colonne in coda",
+    "commentCharacterDescription": "Inserisci il carattere che indica l'inizio di una riga di commento. Le righe che iniziano con questo simbolo verranno saltate.",
+    "csvOptions": "Opzioni CSV",
+    "csvSeparator": "Separatore CSV",
+    "csvToInsert": "CSV da inserire",
+    "csvToInsertDescription": "Inserisci una o più colonne da aggiungere al CSV. Il delimitatore di colonna deve essere lo stesso del file CSV di input. Nota: le righe vuote verranno ignorate",
+    "customFillDescription": "Se il CSV di input è incompleto (valori mancanti), puoi aggiungere campi vuoti o simboli personalizzati ai record per ottenere un CSV ben formato.",
+    "customFillValueDescription": "Usa questo valore per riempire i campi mancanti. (Funziona solo con la modalità \"valori personalizzati\" qui sopra.)",
+    "customPosition": "Posizione personalizzata",
+    "customPositionOptionsDescription": "Seleziona il metodo di inserimento delle colonne nel file CSV.",
+    "description": "Aggiungi nuove colonne ai dati CSV in posizioni specifiche.",
+    "fillWithCustomValues": "Riempi con valori personalizzati",
+    "fillWithEmptyValues": "Riempi con valori vuoti",
+    "headerName": "Nome intestazione",
+    "headerNameDescription": "Intestazione della colonna dopo la quale inserire le nuove colonne.",
+    "inputTitle": "CSV di input",
+    "insertingPositionDescription": "Specifica dove inserire le colonne nel file CSV.",
+    "position": "Posizione",
+    "positionOptions": "Opzioni di posizione",
+    "prependColumns": "Aggiungi colonne in testa",
+    "quoteCharDescription": "Inserisci il carattere di virgolette usato per i campi del CSV di input.",
+    "resultTitle": "CSV di output",
+    "rowNumberDescription": "Numero della colonna dopo la quale inserire le nuove colonne.",
+    "separatorDescription": "Inserisci il carattere che delimita le colonne nel file CSV di input.",
+    "shortDescription": "Inserisci rapidamente una o più colonne in qualsiasi punto di un file CSV.",
+    "title": "Inserisci colonne CSV",
+    "toolInfo": {
+      "description": "Questo strumento inserisce nuove colonne nei dati CSV in posizioni specifiche. Puoi aggiungerle in testa, in coda o in una posizione scelta in base al nome dell'intestazione o al numero di colonna.",
+      "title": "Inserisci colonne CSV"
+    }
+  },
+  "swapCsvColumns": {
+    "description": "Carica il tuo file CSV nel modulo qui sotto, indica le colonne da scambiare e lo strumento ne cambierà automaticamente la posizione nel file di output. Nelle opzioni puoi specificare posizioni o nomi delle colonne, correggere dati incompleti e rimuovere, se vuoi, record vuoti o commentati.",
+    "longDescription": "Questo strumento riorganizza i dati CSV scambiando la posizione delle colonne. Può migliorare la leggibilità mettendo insieme, o in testa, i dati usati più spesso, per confrontarli e modificarli più facilmente. Per esempio, puoi scambiare la prima colonna con l'ultima o la seconda con la terza. Per scambiare le colonne in base alla posizione, seleziona",
+    "shortDescription": "Riordina le colonne di un CSV.",
+    "title": "Scambia colonne CSV"
+  },
+  "transposeCsv": {
+    "description": "Carica il tuo file CSV nel modulo qui sotto e lo strumento lo trasporrà automaticamente. Nelle opzioni puoi indicare il carattere che inizia le righe di commento, per rimuoverle. Se il CSV è incompleto, puoi sostituire i valori mancanti con un carattere vuoto o personalizzato.",
+    "longDescription": "Questo strumento traspone file CSV: tratta il CSV come una matrice di dati e ribalta gli elementi rispetto alla diagonale principale. L'output contiene gli stessi dati, ma le righe diventano colonne e le colonne righe, quindi le dimensioni si invertono: un file con 4 colonne e 3 righe diventa un file con 3 colonne e 4 righe. Durante la conversione il programma elimina le righe superflue e corregge i dati incompleti: rimuove automaticamente i record vuoti e i commenti che iniziano con il carattere impostato nelle opzioni. Se i dati CSV sono danneggiati o mancanti, completa il file con campi vuoti o personalizzati. CSV-taloso!",
+    "shortDescription": "Traspone rapidamente un file CSV.",
+    "title": "Trasponi CSV"
+  },
+  "tsvToJson": {
+    "description": "Converti dati TSV (valori separati da tabulazioni) in JSON, trasformando dati tabellari in oggetti JSON strutturati.",
+    "shortDescription": "Converti TSV in JSON",
+    "title": "Da TSV a JSON"
+  }
+}

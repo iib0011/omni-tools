@@ -1,0 +1,270 @@
+{
+  "audio": {
+    "changeSpeed": {
+      "description": "Cambia la velocità di riproduzione dei file audio. Accelera o rallenta l'audio mantenendo l'intonazione.",
+      "name": "Cambia velocità audio",
+      "shortDescription": "Cambia la velocità dei file audio"
+    },
+    "extractAudio": {
+      "description": "Estrai la traccia audio da un file video e salvala come file audio separato nel formato che preferisci (AAC, MP3, WAV).",
+      "name": "Estrai audio",
+      "shortDescription": "Estrai l'audio dai file video (MP4, MOV, ecc.) in AAC, MP3 o WAV."
+    }
+  },
+  "baseFileInput": {
+    "copyFailed": "Copia non riuscita: {{error}}",
+    "dropFileHere": "Trascina qui il file",
+    "fileCopied": "File copiato",
+    "selectFileDescription": "Fai clic qui per selezionare un file dal dispositivo, premi Ctrl+V per incollarlo dagli appunti oppure trascinalo qui dal desktop"
+  },
+  "categories": {
+    "audio": {
+      "description": "Strumenti per lavorare con l'audio: estrai l'audio dai video, regola la velocità, unisci più file audio e molto altro.",
+      "title": "Strumenti audio"
+    },
+    "converters": {
+      "description": "Strumenti per convertire dati tra formati diversi: immagini, audio, video, testo e altro.",
+      "title": "Strumenti di conversione"
+    },
+    "csv": {
+      "description": "Strumenti per lavorare con i file CSV: convertili in altri formati, manipolane i dati, convalidane la struttura ed elaborali in modo efficiente.",
+      "title": "Strumenti CSV"
+    },
+    "gif": {
+      "description": "Strumenti per lavorare con le GIF animate: crea GIF trasparenti, estrai fotogrammi, aggiungi testo, ritaglia, ruota, inverti le GIF e molto altro.",
+      "title": "Strumenti GIF"
+    },
+    "image-generic": {
+      "description": "Strumenti per lavorare con le immagini: comprimi, ridimensiona, ritaglia, converti in JPG, ruota, rimuovi lo sfondo e molto altro.",
+      "title": "Strumenti per immagini"
+    },
+    "json": {
+      "description": "Strumenti per lavorare con strutture dati JSON: formatta e minimizza oggetti JSON, appiattisci array, converti valori in stringhe, analizza i dati e molto altro",
+      "title": "Strumenti JSON"
+    },
+    "list": {
+      "description": "Strumenti per lavorare con gli elenchi: ordina, inverti, mescola, trova elementi unici e duplicati, cambia il separatore e molto altro.",
+      "title": "Strumenti per elenchi"
+    },
+    "number": {
+      "description": "Strumenti per lavorare con i numeri: genera sequenze, converti numeri in parole e viceversa, ordina, arrotonda, scomponi in fattori e molto altro.",
+      "title": "Strumenti per numeri"
+    },
+    "pdf": {
+      "description": "Strumenti per lavorare con i file PDF: estrai il testo, converti i PDF in altri formati, modificali e molto altro.",
+      "title": "Strumenti PDF"
+    },
+    "png": {
+      "description": "Strumenti per lavorare con le immagini PNG: converti PNG in JPG, crea PNG trasparenti, cambia i colori, ritaglia, ruota, ridimensiona e molto altro.",
+      "title": "Strumenti PNG"
+    },
+    "seeAll": "Vedi tutti: {{title}}",
+    "string": {
+      "description": "Strumenti per lavorare con il testo: converti testo in immagini, trova e sostituisci, dividi il testo in parti, unisci righe, ripeti il testo e molto altro.",
+      "title": "Strumenti di testo"
+    },
+    "time": {
+      "description": "Strumenti per lavorare con date e orari: calcola differenze di tempo, converti tra fusi orari, formatta date, genera sequenze di date e molto altro.",
+      "title": "Strumenti data e ora"
+    },
+    "try": "Prova: {{title}}",
+    "video": {
+      "description": "Strumenti per lavorare con i video: estrai fotogrammi, crea GIF dai video, convertili in altri formati e molto altro.",
+      "title": "Strumenti video"
+    },
+    "xml": {
+      "description": "Strumenti per lavorare con dati XML: visualizzatore, formattatore, validatore e molto altro",
+      "title": "Strumenti XML"
+    }
+  },
+  "converters": {
+    "audioconverter": {
+      "description": "Converti file audio tra formati diversi.",
+      "longDescription": "Questo strumento converte i file audio da un formato all'altro e supporta un'ampia gamma di formati.",
+      "shortDescription": "Converti file audio in vari formati.",
+      "title": "Convertitore audio"
+    }
+  },
+  "csv": {
+    "findIncompleteCsvRecords": {
+      "description": "Carica il tuo file CSV nel modulo qui sotto: lo strumento controllerà automaticamente che nessuna riga o colonna abbia valori mancanti. Nelle opzioni puoi adattare il formato del file di input (delimitatore, carattere di virgolette e carattere di commento). Puoi inoltre attivare il controllo dei valori vuoti, saltare le righe vuote e limitare il numero di messaggi di errore nell'output.",
+      "name": "Trova record CSV incompleti",
+      "shortDescription": "Trova rapidamente righe e colonne di un CSV con valori mancanti."
+    }
+  },
+  "hero": {
+    "brand": "OmniTools",
+    "description": "Aumenta la tua produttività con OmniTools, il kit completo per sbrigare tutto in fretta! Accedi a migliaia di utilità facili da usare per modificare immagini, testi, elenchi e dati, direttamente dal browser.",
+    "examples": {
+      "calculateNumberSum": "Somma numeri",
+      "changeGifSpeed": "Cambia velocità GIF",
+      "compressPng": "Comprimi PNG",
+      "createTransparentImage": "Crea un'immagine trasparente",
+      "prettifyJson": "Formatta JSON",
+      "sortList": "Ordina un elenco",
+      "splitPdf": "Dividi PDF",
+      "splitText": "Dividi un testo",
+      "trimVideo": "Taglia video"
+    },
+    "search": {
+      "noResult": "Nessun risultato. Prova a modificare la ricerca o i filtri",
+      "placeholder": "Cerca tra gli strumenti"
+    },
+    "title": "Fai tutto più in fretta con"
+  },
+  "inputFooter": {
+    "clear": "Cancella",
+    "copyToClipboard": "Copia negli appunti",
+    "importFromFile": "Seleziona file"
+  },
+  "list": {
+    "group": {
+      "description": "Utilità semplicissima, direttamente nel browser, per raggruppare gli elementi di un elenco. Inserisci l'elenco e scegli i criteri di raggruppamento per organizzare gli elementi in gruppi logici. Ideale per classificare dati, organizzare informazioni o creare elenchi strutturati. Supporta separatori personalizzati e varie opzioni di raggruppamento.",
+      "name": "Raggruppa",
+      "shortDescription": "Raggruppa gli elementi di un elenco per proprietà comuni"
+    },
+    "reverse": {
+      "description": "Semplicissima applicazione nel browser che stampa tutti gli elementi di un elenco in ordine inverso. Gli elementi di input possono essere separati da qualsiasi simbolo e puoi anche cambiare il separatore dell'elenco invertito.",
+      "name": "Inverti",
+      "shortDescription": "Inverti rapidamente un elenco"
+    },
+    "sort": {
+      "description": "Semplicissima applicazione nel browser che ordina gli elementi di un elenco in ordine crescente o decrescente. Puoi ordinarli alfabeticamente, numericamente o per lunghezza. Puoi anche rimuovere gli elementi duplicati e vuoti ed eliminare gli spazi attorno ai singoli elementi. Puoi usare qualsiasi carattere, o un'espressione regolare, per separare gli elementi di input, e scegliere un nuovo delimitatore per l'elenco ordinato.",
+      "name": "Ordina",
+      "shortDescription": "Ordina rapidamente un elenco"
+    }
+  },
+  "navbar": {
+    "buyMeACoffee": "Offrimi un caffè",
+    "helpTranslate": "Aiuta a tradurre",
+    "home": "Home",
+    "tools": "Strumenti"
+  },
+  "number": {
+    "generate": {
+      "description": "Calcola rapidamente un elenco di numeri interi nel browser. Specifica nelle opzioni il primo numero, l'incremento e la quantità totale, e lo strumento genererà i numeri richiesti",
+      "name": "Genera numeri",
+      "shortDescription": "Calcola rapidamente un elenco di numeri interi nel browser"
+    },
+    "sum": {
+      "description": "Semplicissima applicazione nel browser per sommare numeri. I numeri di input possono essere separati da qualsiasi simbolo e puoi anche cambiare il separatore.",
+      "name": "Somma numeri",
+      "shortDescription": "Somma rapidamente un elenco di numeri"
+    }
+  },
+  "numericInputWithUnit": {
+    "unit": "Unità"
+  },
+  "pdf": {
+    "compressPdf": {
+      "description": "Riduci le dimensioni di un PDF mantenendone la qualità grazie a Ghostscript",
+      "name": "Comprimi PDF",
+      "shortDescription": "Comprimi file PDF in sicurezza nel browser"
+    },
+    "mergePdf": {
+      "description": "Combina più file PDF in un unico documento.",
+      "name": "Unisci PDF",
+      "shortDescription": "Unisci più file PDF in un unico documento"
+    },
+    "pdfToEpub": {
+      "description": "Trasforma documenti PDF in file EPUB per una migliore compatibilità con gli e-reader.",
+      "name": "Da PDF a EPUB",
+      "shortDescription": "Converti file PDF nel formato EPUB"
+    },
+    "protectPdf": {
+      "description": "Proteggi i tuoi file PDF con una password, in sicurezza nel browser",
+      "name": "Proteggi PDF",
+      "shortDescription": "Proteggi con password i file PDF in sicurezza"
+    },
+    "splitPdf": {
+      "description": "Estrai pagine specifiche da un PDF usando numeri di pagina o intervalli (es. 1,5-8)",
+      "name": "Dividi PDF",
+      "shortDescription": "Estrai pagine specifiche da un file PDF"
+    }
+  },
+  "resultFooter": {
+    "copy": "Copia negli appunti",
+    "download": "Scarica"
+  },
+  "string": {
+    "createPalindrome": {
+      "description": "Utilità semplicissima, direttamente nel browser, per creare palindromi da qualsiasi testo. Inserisci il testo e trasformalo subito in un palindromo che si legge allo stesso modo nei due sensi. Ideale per giochi di parole, schemi simmetrici o curiosità linguistiche.",
+      "name": "Crea palindromo",
+      "shortDescription": "Crea un testo che si legge allo stesso modo nei due sensi"
+    },
+    "palindrome": {
+      "description": "Utilità semplicissima, direttamente nel browser, per verificare se un testo è un palindromo, cioè se si legge allo stesso modo nei due sensi. Ideale per enigmistica, analisi linguistica o verifica di schemi simmetrici. Supporta vari delimitatori e il rilevamento di palindromi di più parole.",
+      "name": "Palindromo",
+      "shortDescription": "Controlla se un testo si legge allo stesso modo nei due sensi"
+    },
+    "repeat": {
+      "description": "Questo strumento ripete un testo più volte, con un separatore facoltativo.",
+      "name": "Ripeti testo",
+      "shortDescription": "Ripeti un testo più volte"
+    },
+    "reverse": {
+      "description": "Utilità semplicissima, direttamente nel browser, per invertire un testo carattere per carattere. Ideale per creare testo speculare, analizzare palindromi o giocare con le parole. Mantiene spazi e caratteri speciali.",
+      "name": "Inverti",
+      "shortDescription": "Inverti un testo carattere per carattere"
+    },
+    "toMorse": {
+      "description": "Utilità semplicissima, direttamente nel browser, per convertire testo in codice Morse. Carica il testo nel campo a sinistra e otterrai subito il codice Morse nell'area di output. Potente, gratuita e veloce. Carica il testo, ottieni il Morse.",
+      "name": "Da testo a Morse",
+      "shortDescription": "Codifica rapidamente un testo in Morse"
+    },
+    "uppercase": {
+      "description": "Utilità semplicissima, direttamente nel browser, per convertire un testo in maiuscolo. Inserisci il testo e verrà convertito automaticamente in lettere maiuscole. Ideale per titoli, enfasi o uniformare il formato. Supporta vari formati di testo e mantiene i caratteri speciali.",
+      "name": "Maiuscolo",
+      "shortDescription": "Converti il testo in lettere maiuscole"
+    }
+  },
+  "toolExamples": {
+    "subtitle": "Clicca per provare!",
+    "title": "Esempi: {{title}}"
+  },
+  "toolFileResult": {
+    "copied": "File copiato",
+    "copyFailed": "Copia non riuscita: {{error}}",
+    "loading": "Caricamento... Potrebbe volerci un momento.",
+    "result": "Risultato"
+  },
+  "toolHeader": {
+    "seeExamples": "Vedi esempi"
+  },
+  "toolLayout": {
+    "allToolsTitle": "Tutti gli {{type}}"
+  },
+  "toolMultiFileResult": {
+    "copied": "File copiato",
+    "copyFailed": "Copia non riuscita: {{error}}",
+    "loading": "Caricamento... Potrebbe volerci un momento.",
+    "result": "Risultato"
+  },
+  "toolMultipleInput": {
+    "deleteFile": "Elimina file",
+    "dropFilesHere": "Trascina qui i file",
+    "inputTitle": "File di input",
+    "invalidFileType": "Tipo di file non valido. Seleziona file di un tipo supportato.",
+    "noFilesSelected": "Nessun file selezionato",
+    "selectFilesDescription": "Fai clic qui per selezionare i file dal dispositivo oppure trascinali qui"
+  },
+  "toolOptions": {
+    "title": "Opzioni dello strumento"
+  },
+  "toolTextInput": {
+    "copied": "Testo copiato",
+    "copyFailed": "Copia non riuscita: {{error}}",
+    "input": "Testo di input",
+    "placeholder": "Inserisci qui il testo..."
+  },
+  "toolTextResult": {
+    "copied": "Testo copiato",
+    "copyFailed": "Copia non riuscita: {{error}}",
+    "loading": "Caricamento... Potrebbe volerci un momento.",
+    "result": "Risultato"
+  },
+  "userTypes": {
+    "developers": "Sviluppatori",
+    "generalUsers": "Utenti comuni"
+  }
+}

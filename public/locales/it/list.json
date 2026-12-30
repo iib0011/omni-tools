@@ -1,0 +1,258 @@
+{
+  "chunk": {
+    "deleteEmptyItems": "Elimina elementi vuoti",
+    "deleteEmptyItemsDescription": "Ignora gli elementi vuoti e li esclude dal risultato.",
+    "description": "Dividi un elenco in blocchi consecutivi di dimensione fissa. Lo strumento separa gli elementi, li raggruppa in sequenza, completa eventualmente i blocchi incompleti e formatta l'output con separatori e delimitatori personalizzati.",
+    "emptyItemsAndPadding": "Elementi vuoti e riempimento",
+    "groupNumberDescription": "Numero di elementi per gruppo",
+    "groupSeparatorDescription": "Separatore tra i gruppi",
+    "groupSizeAndSeparators": "Dimensione dei gruppi e formato di output",
+    "inputItemSeparator": "Separatore degli elementi di input",
+    "inputTitle": "Elenco di input",
+    "itemSeparatorDescription": "Separatore tra gli elementi di un gruppo",
+    "leftWrapDescription": "Simbolo aggiunto prima di ogni gruppo",
+    "padNonFullGroups": "Completa i gruppi incompleti",
+    "padNonFullGroupsDescription": "Riempie l'ultimo gruppo se ha meno elementi del previsto.",
+    "paddingCharDescription": "Carattere o valore usato per completare i gruppi incompleti.",
+    "resultTitle": "Output raggruppato",
+    "rightWrapDescription": "Simbolo aggiunto dopo ogni gruppo",
+    "shortDescription": "Dividi un elenco in blocchi di dimensione fissa",
+    "splitOperators": {
+      "regex": {
+        "description": "Separa gli elementi di input con un'espressione regolare.",
+        "title": "Dividi con regex"
+      },
+      "symbol": {
+        "description": "Separa gli elementi di input con un singolo carattere.",
+        "title": "Dividi con simbolo"
+      }
+    },
+    "splitSeparatorDescription": "Simbolo o espressione regolare usati per separare gli elementi di input.",
+    "title": "Elenco a blocchi"
+  },
+  "duplicate": {
+    "concatenate": "Concatena",
+    "concatenateDescription": "Concatena le copie (se disattivato, gli elementi vengono intercalati)",
+    "copyDescription": "Numero di copie (anche frazionario)",
+    "description": "Utilità semplicissima, direttamente nel browser, per duplicare gli elementi di un elenco. Inserisci l'elenco e scegli come creare le copie. Ideale per espandere dati, fare test o creare schemi ripetuti.",
+    "duplicationOptions": "Opzioni di duplicazione",
+    "error": "Errore",
+    "example1Description": "Questo esempio mostra come duplicare un elenco di parole.",
+    "example1Title": "Duplicazione semplice",
+    "example2Description": "Questo esempio mostra come duplicare un elenco in ordine inverso.",
+    "example2Title": "Duplicazione inversa",
+    "example3Description": "Questo esempio mostra come intercalare gli elementi anziché concatenarli.",
+    "example3Title": "Elementi intercalati",
+    "example4Description": "Questo esempio mostra come duplicare un elenco con un numero frazionario di copie.",
+    "example4Title": "Duplicazione frazionaria",
+    "examples": {
+      "fractional": {
+        "description": "Questo esempio mostra come duplicare un elenco con un numero frazionario di copie.",
+        "title": "Duplicazione frazionaria"
+      },
+      "interweave": {
+        "description": "Questo esempio mostra come intercalare gli elementi anziché concatenarli.",
+        "title": "Elementi intercalati"
+      },
+      "reverse": {
+        "description": "Questo esempio mostra come duplicare un elenco in ordine inverso.",
+        "title": "Duplicazione inversa"
+      },
+      "simple": {
+        "description": "Questo esempio mostra come duplicare un elenco di parole.",
+        "title": "Duplicazione semplice"
+      }
+    },
+    "inputTitle": "Elenco di input",
+    "joinSeparatorDescription": "Separatore con cui unire l'elenco duplicato",
+    "resultTitle": "Elenco duplicato",
+    "reverse": "Inverti",
+    "reverseDescription": "Inverti gli elementi duplicati",
+    "shortDescription": "Duplica gli elementi di un elenco secondo i criteri scelti",
+    "splitByRegex": "Dividi con espressione regolare",
+    "splitBySymbol": "Dividi con simbolo",
+    "splitOptions": "Opzioni di divisione",
+    "splitSeparatorDescription": "Separatore con cui dividere l'elenco",
+    "title": "Duplica",
+    "toolInfo": {
+      "description": "Questo strumento duplica gli elementi di un elenco. Puoi indicare il numero di copie (anche frazionario), scegliere se concatenare o intercalare gli elementi e persino invertire quelli duplicati. Utile per creare schemi ripetuti, generare dati di test o ampliare elenchi con contenuti prevedibili.",
+      "title": "Duplicazione di elenchi"
+    },
+    "unknownError": "Si è verificato un errore sconosciuto",
+    "validation": {
+      "copyMustBeNumber": "Il numero di copie deve essere un numero",
+      "copyMustBePositive": "Il numero di copie deve essere positivo",
+      "copyRequired": "Il numero di copie è obbligatorio",
+      "joinSeparatorRequired": "Il separatore di unione è obbligatorio",
+      "separatorRequired": "Il separatore è obbligatorio"
+    }
+  },
+  "findMostPopular": {
+    "description": "Utilità semplicissima, direttamente nel browser, per trovare gli elementi più frequenti di un elenco. Ideale per analizzare dati, individuare tendenze o elementi ricorrenti.",
+    "displayFormatDescription": "Come mostrare gli elementi più frequenti?",
+    "displayOptions": {
+      "count": "Mostra il numero di occorrenze",
+      "percentage": "Mostra la percentuale",
+      "total": "Mostra il totale"
+    },
+    "extractListItems": "Come estrarre gli elementi?",
+    "ignoreItemCase": "Ignora maiuscole/minuscole",
+    "ignoreItemCaseDescription": "Confronta tutti gli elementi in minuscolo.",
+    "inputTitle": "Elenco di input",
+    "itemComparison": "Confronto degli elementi",
+    "outputFormat": "Formato di output",
+    "removeEmptyItems": "Rimuovi elementi vuoti",
+    "removeEmptyItemsDescription": "Esclude gli elementi vuoti dal confronto.",
+    "resultTitle": "Elementi più frequenti",
+    "shortDescription": "Trova gli elementi che compaiono più spesso",
+    "sortOptions": {
+      "alphabetic": "Ordina alfabeticamente",
+      "count": "Ordina per occorrenze"
+    },
+    "sortingMethodDescription": "Seleziona un metodo di ordinamento.",
+    "splitOperators": {
+      "regex": {
+        "description": "Delimita gli elementi di input con un'espressione regolare.",
+        "title": "Dividi con una regex"
+      },
+      "symbol": {
+        "description": "Delimita gli elementi di input con un carattere.",
+        "title": "Dividi con un simbolo"
+      }
+    },
+    "splitSeparatorDescription": "Imposta un simbolo o un'espressione regolare come delimitatore.",
+    "title": "Trova i più frequenti",
+    "trimItems": "Rimuovi spazi dagli elementi",
+    "trimItemsDescription": "Elimina gli spazi iniziali e finali prima di confrontare gli elementi"
+  },
+  "findUnique": {
+    "caseSensitiveItems": "Distingui maiuscole/minuscole",
+    "caseSensitiveItemsDescription": "Considera distinti gli elementi che differiscono solo per maiuscole e minuscole.",
+    "delimiterDescription": "Imposta un simbolo o un'espressione regolare come delimitatore.",
+    "description": "Utilità semplicissima, direttamente nel browser, per trovare gli elementi unici di un elenco, rimuovendo i duplicati. Ideale per pulire dati, deduplicare o individuare elementi distinti.",
+    "findAbsolutelyUniqueItems": "Solo elementi senza ripetizioni",
+    "findAbsolutelyUniqueItemsDescription": "Mostra solo gli elementi che compaiono una sola volta.",
+    "inputListDelimiter": "Delimitatore dell'elenco di input",
+    "inputTitle": "Elenco di input",
+    "outputListDelimiter": "Delimitatore dell'elenco di output",
+    "resultTitle": "Elementi unici",
+    "shortDescription": "Trova gli elementi unici di un elenco",
+    "skipEmptyItems": "Salta elementi vuoti",
+    "skipEmptyItemsDescription": "Non include gli elementi vuoti nell'output.",
+    "title": "Trova unici",
+    "trimItems": "Rimuovi spazi dagli elementi",
+    "trimItemsDescription": "Elimina gli spazi iniziali e finali prima di confrontare gli elementi.",
+    "uniqueItemOptions": "Opzioni per elementi unici"
+  },
+  "reverse": {
+    "description": "Semplicissima applicazione nel browser che stampa tutti gli elementi di un elenco in ordine inverso. Gli elementi di input possono essere separati da qualsiasi simbolo e puoi anche cambiare il separatore dell'elenco invertito.",
+    "inputTitle": "Elenco di input",
+    "itemSeparator": "Separatore degli elementi",
+    "itemSeparatorDescription": "Imposta un simbolo o un'espressione regolare come delimitatore.",
+    "outputListOptions": "Opzioni dell'elenco di output",
+    "outputSeparatorDescription": "Separatore degli elementi di output.",
+    "resultTitle": "Elenco invertito",
+    "shortDescription": "Inverti rapidamente un elenco",
+    "splitOperators": {
+      "regex": {
+        "description": "Delimita gli elementi di input con un'espressione regolare.",
+        "title": "Dividi con una regex"
+      },
+      "symbol": {
+        "description": "Delimita gli elementi di input con un carattere.",
+        "title": "Dividi con un simbolo"
+      }
+    },
+    "splitterMode": "Modalità di divisione",
+    "title": "Inverti",
+    "toolInfo": {
+      "description": "Questa utilità inverte l'ordine degli elementi di un elenco: lo divide in singoli elementi e li stampa dall'ultimo al primo. L'elenco può contenere qualsiasi dato testuale: cifre, numeri, stringhe, parole, frasi, ecc. Il separatore di input può anche essere un'espressione regolare: per esempio /[;,]/ accetta elementi separati da virgola o punto e virgola. I delimitatori di input e output si configurano nelle opzioni; per impostazione predefinita sono virgole. Elenchi a meraviglia!",
+      "title": "Cos'è un inversore di elenchi?"
+    }
+  },
+  "rotate": {
+    "description": "Utilità semplicissima, direttamente nel browser, per far scorrere gli elementi di un elenco di un numero di posizioni a scelta. Ideale per manipolare dati, eseguire rotazioni circolari o riordinare elenchi.",
+    "shortDescription": "Fai scorrere gli elementi di un elenco delle posizioni indicate",
+    "title": "Ruota"
+  },
+  "shuffle": {
+    "delimiterDescription": "Imposta un simbolo o un'espressione regolare come delimitatore.",
+    "description": "Utilità semplicissima, direttamente nel browser, per mescolare gli elementi di un elenco in ordine casuale. Ideale per variare, testare la casualità o rimescolare dati ordinati.",
+    "inputListSeparator": "Separatore dell'elenco di input",
+    "inputTitle": "Elenco di input",
+    "joinSeparatorDescription": "Separatore da usare nell'elenco mescolato.",
+    "outputLengthDescription": "Numero di elementi casuali in output",
+    "resultTitle": "Elenco mescolato",
+    "shortDescription": "Mescola casualmente gli elementi di un elenco",
+    "shuffledListLength": "Lunghezza dell'elenco mescolato",
+    "shuffledListSeparator": "Separatore dell'elenco mescolato",
+    "title": "Mescola"
+  },
+  "sort": {
+    "caseSensitive": "Ordinamento con maiuscole distinte",
+    "caseSensitiveDescription": "Ordina separatamente maiuscole e minuscole. In ordine crescente le maiuscole precedono le minuscole. (Solo per l'ordinamento alfabetico.)",
+    "description": "Utilità semplicissima, direttamente nel browser, per ordinare gli elementi di un elenco in ordine crescente o decrescente. Ideale per organizzare dati, elaborare testi o creare elenchi ordinati.",
+    "inputItemSeparator": "Separatore degli elementi di input",
+    "inputTitle": "Elenco di input",
+    "joinSeparatorDescription": "Simbolo che unisce gli elementi dell'elenco ordinato.",
+    "orderDescription": "Seleziona il verso di ordinamento.",
+    "orderOptions": {
+      "decreasing": "Ordine decrescente",
+      "increasing": "Ordine crescente"
+    },
+    "removeDuplicates": "Rimuovi duplicati",
+    "removeDuplicatesDescription": "Elimina gli elementi duplicati.",
+    "resultTitle": "Elenco ordinato",
+    "shortDescription": "Ordina gli elementi di un elenco nell'ordine scelto",
+    "sortMethod": "Metodo di ordinamento",
+    "sortMethodDescription": "Seleziona un metodo di ordinamento.",
+    "sortOptions": {
+      "alphabetic": "Ordina alfabeticamente",
+      "length": "Ordina per lunghezza",
+      "numeric": "Ordina numericamente"
+    },
+    "sortedItemProperties": "Proprietà degli elementi ordinati",
+    "splitOperators": {
+      "regex": {
+        "description": "Delimita gli elementi di input con un'espressione regolare.",
+        "title": "Dividi con una regex"
+      },
+      "symbol": {
+        "description": "Delimita gli elementi di input con un carattere.",
+        "title": "Dividi con un simbolo"
+      }
+    },
+    "splitSeparatorDescription": "Imposta un simbolo o un'espressione regolare come delimitatore.",
+    "title": "Ordina"
+  },
+  "truncate": {
+    "description": "Utilità semplicissima, direttamente nel browser, per troncare elenchi mantenendo un numero massimo di elementi. Ideale per elaborare dati, gestire elenchi o limitare la lunghezza dei contenuti.",
+    "shortDescription": "Tronca un elenco al numero di elementi indicato",
+    "title": "Tronca"
+  },
+  "unwrap": {
+    "description": "Utilità semplicissima, direttamente nel browser, per rimuovere i caratteri che racchiudono gli elementi di un elenco. Ideale per elaborare dati, manipolare testi o estrarre contenuti da elenchi strutturati.",
+    "shortDescription": "Rimuovi i caratteri che racchiudono gli elementi",
+    "title": "Rimuovi delimitatori"
+  },
+  "wrap": {
+    "description": "Aggiungi testo prima e dopo ogni elemento dell'elenco.",
+    "inputTitle": "Elenco di input",
+    "joinSeparatorDescription": "Separatore con cui unire l'elenco",
+    "leftTextDescription": "Testo da aggiungere prima di ogni elemento",
+    "removeEmptyItems": "Rimuovi elementi vuoti",
+    "resultTitle": "Elenco con testo aggiunto",
+    "rightTextDescription": "Testo da aggiungere dopo ogni elemento",
+    "shortDescription": "Racchiudi gli elementi di un elenco secondo i criteri scelti",
+    "splitByRegex": "Dividi con espressione regolare",
+    "splitBySymbol": "Dividi con simbolo",
+    "splitOptions": "Opzioni di divisione",
+    "splitSeparatorDescription": "Separatore con cui dividere l'elenco",
+    "title": "Racchiudi",
+    "toolInfo": {
+      "description": "Questo strumento aggiunge testo prima e dopo ogni elemento di un elenco. Puoi specificare testi diversi a sinistra e a destra e controllare come viene elaborato l'elenco. Utile per aggiungere virgolette o parentesi, preparare dati per altri formati o creare testo strutturato.",
+      "title": "Racchiudere elementi di un elenco"
+    },
+    "wrapOptions": "Opzioni dei delimitatori"
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "arithmeticSequence": {
+    "commonDifferenceDescription": "Differenza comune tra i termini (d)",
+    "description": "Genera progressioni aritmetiche con parametri personalizzabili.",
+    "firstTermDescription": "Primo termine della progressione (a₁)",
+    "numberOfTermsDescription": "Numero di termini da generare (n)",
+    "outputFormat": "Formato di output",
+    "resultTitle": "Sequenza generata",
+    "separatorDescription": "Separatore tra i termini",
+    "sequenceParameters": "Parametri della sequenza",
+    "shortDescription": "Genera progressioni aritmetiche",
+    "title": "Progressione aritmetica",
+    "toolInfo": {
+      "description": "Una progressione aritmetica è una sequenza di numeri in cui la differenza tra termini consecutivi è costante. Tale valore è detto ragione (o differenza comune). Dati il primo termine (a₁) e la ragione (d), ogni termine si ottiene sommando d al precedente.",
+      "title": "Cos'è una progressione aritmetica?"
+    }
+  },
+  "byteConverter": {
+    "description": "Converti valori tra diverse unità di byte, nei sistemi SI (decimale) e IEC (binario). Supporta la conversione di più righe.",
+    "inputTitle": "Valori di input",
+    "outputTitle": "Risultato della conversione",
+    "shortDescription": "Converti rapidamente valori tra unità di byte",
+    "title": "Convertitore di byte",
+    "unit": {
+      "from": "Seleziona l'unità dei valori di input (es. KB, MB, GiB).",
+      "precision": "Numero di cifre decimali nel risultato.",
+      "title": "Opzioni di conversione",
+      "to": "Seleziona l'unità di destinazione."
+    }
+  },
+  "generate": {
+    "arithmeticSequenceOption": "Opzione progressione aritmetica",
+    "description": "Genera una sequenza di numeri con parametri personalizzabili.",
+    "numberOfElementsDescription": "Numero di elementi della sequenza.",
+    "resultTitle": "Numeri generati",
+    "separator": "Separatore",
+    "separatorDescription": "Carattere che separa gli elementi della progressione aritmetica.",
+    "shortDescription": "Genera numeri casuali in intervalli specificati",
+    "startSequenceDescription": "Numero da cui far partire la sequenza.",
+    "stepDescription": "Incremento tra un elemento e il successivo",
+    "title": "Genera numeri",
+    "toolInfo": {
+      "description": "Questo strumento genera una sequenza di numeri con parametri personalizzabili: valore iniziale, passo e numero di elementi.",
+      "title": "Genera numeri"
+    }
+  },
+  "numberToWords": {
+    "description": "Converti numeri in parole. L'output segue automaticamente la lingua dell'applicazione.",
+    "inputTitle": "Numeri",
+    "options": {
+      "title": "Opzioni",
+      "uppercase": "Maiuscolo",
+      "uppercaseDescription": "Mostra le parole in maiuscolo, come si usa in assegni, fatture e documenti legali.",
+      "useAnd": "Includi \"and\"",
+      "useAndDescription": "Inserisce \"and\" dove appropriato (per esempio \"One Hundred and Twenty\" in inglese)."
+    },
+    "outputTitle": "Parole",
+    "shortDescription": "Converti numeri in parole",
+    "title": "Da numero a parole",
+    "toolInfo": {
+      "description": "Questo strumento converte i numeri nella loro forma scritta. L'output segue la lingua dell'applicazione, senza altre configurazioni. Inserisci un numero per riga per convertirne più di uno.",
+      "title": "Cos'è un convertitore da numeri a parole?"
+    }
+  },
+  "ohmsLaw": {
+    "description": "Calcola tensione, corrente e resistenza",
+    "longDescription": "Questo calcolatore applica la legge di Ohm (V = I × R) per ricavare una delle tre grandezze elettriche note le altre due. La legge di Ohm è un principio fondamentale dell'elettrotecnica che lega tensione (V), corrente (I) e resistenza (R). È uno strumento utile a hobbisti, ingegneri elettrici e studenti per risolvere rapidamente le incognite nei circuiti.",
+    "shortDescription": "Calcola tensione, corrente o resistenza in un circuito con la legge di Ohm",
+    "title": "Legge di Ohm"
+  },
+  "randomNumberGenerator": {
+    "description": "Genera numeri casuali in un intervallo specificato, con opzioni personalizzabili.",
+    "error": {
+      "generationFailed": "Impossibile generare i numeri casuali. Controlla i parametri inseriti."
+    },
+    "info": {
+      "description": "Un generatore di numeri casuali produce numeri imprevedibili in un intervallo. Questo strumento usa una generazione crittograficamente sicura per garantire risultati davvero casuali. Utile per simulazioni, giochi, campionamenti statistici e test.",
+      "title": "Cos'è un generatore di numeri casuali?"
+    },
+    "longDescription": "Genera numeri casuali in un intervallo, interi o decimali, con o senza duplicati, e ordina i risultati. Ideale per simulazioni, test, giochi e analisi statistiche.",
+    "options": {
+      "generation": {
+        "allowDecimals": {
+          "description": "Genera numeri decimali anziché interi",
+          "title": "Consenti numeri decimali"
+        },
+        "allowDuplicates": {
+          "description": "Permette allo stesso numero di comparire più volte",
+          "title": "Consenti duplicati"
+        },
+        "countDescription": "Quantità di numeri casuali da generare (1-10.000)",
+        "sortResults": {
+          "description": "Ordina i numeri generati in ordine crescente",
+          "title": "Ordina i risultati"
+        },
+        "title": "Opzioni di generazione"
+      },
+      "output": {
+        "separatorDescription": "Carattere o caratteri che separano i numeri generati",
+        "title": "Impostazioni di output"
+      },
+      "range": {
+        "maxDescription": "Valore massimo (incluso)",
+        "minDescription": "Valore minimo (incluso)",
+        "title": "Impostazioni dell'intervallo"
+      }
+    },
+    "result": {
+      "count": "Quantità",
+      "hasDuplicates": "Contiene duplicati",
+      "isSorted": "Ordinato",
+      "range": "Intervallo",
+      "title": "Numeri casuali generati"
+    },
+    "shortDescription": "Genera numeri casuali in intervalli personalizzati",
+    "title": "Generatore di numeri casuali"
+  },
+  "randomPortGenerator": {
+    "description": "Genera porte di rete casuali in intervalli specificati, con opzioni personalizzabili.",
+    "error": {
+      "generationFailed": "Impossibile generare le porte casuali. Controlla i parametri inseriti."
+    },
+    "info": {
+      "description": "Un generatore di porte casuali produce numeri di porta imprevedibili in un intervallo. Segue gli standard IANA e identifica i servizi comuni. Utile per sviluppo, test, configurazione di rete ed evitare conflitti di porte.",
+      "title": "Cos'è un generatore di porte casuali?"
+    },
+    "longDescription": "Genera porte di rete casuali in intervalli specificati (note, registrate, dinamiche o personalizzati). Ideale per sviluppo, test e configurazione di rete. Include l'identificazione dei servizi sulle porte comuni.",
+    "options": {
+      "generation": {
+        "allowDuplicates": {
+          "description": "Permette alla stessa porta di comparire più volte",
+          "title": "Consenti duplicati"
+        },
+        "countDescription": "Quantità di porte casuali da generare (1-1.000)",
+        "sortResults": {
+          "description": "Ordina le porte generate in ordine crescente",
+          "title": "Ordina i risultati"
+        },
+        "title": "Opzioni di generazione"
+      },
+      "output": {
+        "separatorDescription": "Carattere o caratteri che separano le porte generate",
+        "title": "Impostazioni di output"
+      },
+      "range": {
+        "custom": "Intervallo personalizzato",
+        "dynamic": "Porte dinamiche (49152-65535)",
+        "maxPortDescription": "Numero di porta massimo (1-65535)",
+        "minPortDescription": "Numero di porta minimo (1-65535)",
+        "registered": "Porte registrate (1024-49151)",
+        "title": "Impostazioni intervallo di porte",
+        "wellKnown": "Porte note (1-1023)"
+      }
+    },
+    "result": {
+      "count": "Quantità",
+      "hasDuplicates": "Contiene duplicati",
+      "isSorted": "Ordinato",
+      "portDetails": "Dettagli delle porte",
+      "range": "Intervallo di porte",
+      "title": "Porte casuali generate"
+    },
+    "shortDescription": "Genera porte di rete casuali",
+    "title": "Generatore di porte casuali"
+  },
+  "slackline": {
+    "description": "Calcola la tensione di una slackline",
+    "longDescription": "Il calcolo presuppone un carico al centro della corda",
+    "shortDescription": "Calcola la tensione approssimativa di una slackline o di un filo per il bucato. Non usarlo per valutazioni di sicurezza.",
+    "title": "Tensione di una slackline"
+  },
+  "sphereArea": {
+    "description": "Area di una sfera",
+    "longDescription": "Questo calcolatore determina la superficie di una sfera con la formula A = 4πr². Puoi inserire il raggio per ottenere la superficie, oppure la superficie per ricavare il raggio. Utile a studenti di geometria, ingegneri che lavorano con oggetti sferici e chiunque debba fare calcoli sulle superfici sferiche.",
+    "shortDescription": "Calcola la superficie di una sfera a partire dal raggio",
+    "title": "Area di una sfera"
+  },
+  "sphereVolume": {
+    "description": "Volume di una sfera",
+    "longDescription": "Questo calcolatore determina il volume di una sfera con la formula V = (4/3)πr³. Puoi inserire il raggio o il diametro per ottenere il volume, oppure il volume per ricavare il raggio. Utile a studenti, ingegneri e professionisti di fisica, ingegneria e produzione.",
+    "shortDescription": "Calcola il volume di una sfera da raggio o diametro",
+    "title": "Volume di una sfera"
+  },
+  "sum": {
+    "description": "Calcola la somma di un elenco di numeri. Inserisci i numeri separati da virgole o ritorni a capo per ottenerne il totale.",
+    "example1Description": "In questo esempio sommiamo dieci numeri interi positivi, elencati in colonna: il totale è 19494.",
+    "example1Title": "Somma di dieci numeri positivi",
+    "example2Description": "Questo esempio inverte una colonna di venti sostantivi di tre sillabe e stampa le parole dal basso verso l'alto. Per separare gli elementi usa il carattere \\n, quindi ogni elemento è su una riga.",
+    "example2Title": "Conta gli alberi del parco",
+    "example3Description": "In questo esempio sommiamo novanta valori diversi: numeri positivi, negativi, interi e decimali. Impostiamo la virgola come separatore e la somma totale risulta 0.",
+    "example3Title": "Somma di interi e decimali",
+    "example4Description": "In questo esempio sommiamo tutte le dieci cifre e attiviamo l'opzione \"Mostra somma parziale\", ottenendo i valori intermedi: 0, 1 (0 + 1), 3 (0 + 1 + 2), 6 (0 + 1 + 2 + 3), 10 (0 + 1 + 2 + 3 + 4) e così via.",
+    "example4Title": "Somma progressiva di numeri",
+    "extractionTypes": {
+      "delimiter": {
+        "description": "Personalizza qui il separatore dei numeri. (Per impostazione predefinita il ritorno a capo.)",
+        "title": "Delimitatore dei numeri"
+      },
+      "smart": {
+        "description": "Rileva automaticamente i numeri nell'input.",
+        "title": "Somma intelligente"
+      }
+    },
+    "inputTitle": "Input",
+    "numberExtraction": "Estrazione dei numeri",
+    "printRunningSum": "Mostra somma parziale",
+    "printRunningSumDescription": "Mostra la somma passo dopo passo.",
+    "resultTitle": "Totale",
+    "runningSum": "Somma progressiva",
+    "shortDescription": "Calcola la somma di numeri",
+    "title": "Somma",
+    "toolInfo": {
+      "description": "Utilità nel browser per sommare un insieme di numeri. Puoi separarli con virgola, spazio o qualsiasi altro carattere, compreso il ritorno a capo. Puoi anche incollare un testo che contiene valori numerici: lo strumento li estrae e ne calcola la somma.",
+      "title": "Cos'è un calcolatore di somme?"
+    }
+  },
+  "voltageDropInWire": {
+    "description": "Calcola la caduta di tensione e la perdita di potenza (andata e ritorno) in un cavo a 2 conduttori",
+    "longDescription": "Questo calcolatore determina la caduta di tensione e la perdita di potenza in un cavo elettrico a due conduttori, tenendo conto di lunghezza, sezione, resistività del materiale e corrente. Calcola la caduta di tensione andata e ritorno, la resistenza totale del cavo e la potenza dissipata in calore. È utile a ingegneri, elettricisti e hobbisti nella progettazione di impianti, per garantire che la tensione al carico resti entro limiti accettabili.",
+    "shortDescription": "Calcola caduta di tensione e perdita di potenza nei cavi elettrici in base a lunghezza, materiale e corrente",
+    "title": "Caduta di tensione nel cavo"
+  }
+}

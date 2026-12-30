@@ -10,6 +10,7 @@ const LABELS = {
   de: 'German',
   es: 'Spanish',
   fr: 'French',
+  it: 'Italian',
   pt: 'Portuguese',
   ja: 'Japanese',
   hi: 'Hindi',

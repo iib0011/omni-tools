@@ -1,0 +1,57 @@
+{
+  "audioConverter": {
+    "description": "Converti file audio tra formati diversi.",
+    "inputTitle": "Audio di input",
+    "longDescription": "Questo strumento converte i file audio da un formato all'altro e supporta un'ampia gamma di formati.",
+    "outputFormat": "Formato di output",
+    "outputFormatDescription": "Seleziona il formato audio di output",
+    "outputTitle": "Audio convertito",
+    "shortDescription": "Converti file audio in vari formati.",
+    "title": "Convertitore audio"
+  },
+  "convertToJPG": {
+    "description": "Converti vari formati immagine in JPG, con qualità e colore di sfondo personalizzabili.",
+    "failedToConvert": "Conversione in JPG non riuscita. Riprova.",
+    "inputTitle": "Immagini di input",
+    "options": {
+      "colorDescription": "Colore di sfondo (per immagini trasparenti)",
+      "quality": "Qualità di conversione:",
+      "qualityDescription": "Valori più alti = qualità migliore, file più grande",
+      "title": "Impostazioni di conversione"
+    },
+    "resultTitle": "Immagini JPG",
+    "shortDescription": "Converti immagini in JPG con controllo della qualità",
+    "title": "Converti immagini in JPG"
+  },
+  "convertToWebp": {
+    "description": "Converti vari formati immagine in WebP, con qualità e colore di sfondo personalizzabili.",
+    "failedToConvert": "Conversione in WebP non riuscita. Riprova.",
+    "inputTitle": "Immagini di input",
+    "options": {
+      "colorDescription": "Colore di sfondo (per immagini trasparenti)",
+      "quality": "Qualità di conversione:",
+      "qualityDescription": "Valori più alti = qualità migliore, file più grande",
+      "title": "Impostazioni di conversione"
+    },
+    "resultTitle": "Immagini WEBP",
+    "shortDescription": "Converti immagini in WebP con controllo della qualità.",
+    "title": "Converti immagini in WebP"
+  },
+  "videoToGif": {
+    "description": "Converti file video in GIF animate. Estrai intervalli specifici e crea animazioni da condividere.",
+    "inputTitle": "Video di input",
+    "options": {
+      "endTime": "Fine",
+      "high": "Alta",
+      "low": "Bassa",
+      "mid": "Media",
+      "quality": "Qualità",
+      "startTime": "Inizio",
+      "timestamps": "Intervallo di tempo",
+      "ultra": "Massima"
+    },
+    "resultTitle": "GIF di output",
+    "shortDescription": "Converti un video in GIF animata",
+    "title": "Da video a GIF"
+  }
+}

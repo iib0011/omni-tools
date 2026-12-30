@@ -1,0 +1,43 @@
+{
+  "xmlBeautifier": {
+    "description": "Formatta XML con rientri e spaziatura corretti.",
+    "indentation": "Rientro",
+    "inputTitle": "XML di input",
+    "resultTitle": "XML formattato",
+    "shortDescription": "Formatta e abbellisci il codice XML",
+    "title": "Formattatore XML",
+    "options": {
+      "title": "Opzioni",
+      "preserveAttributesTitle": "Mantieni attributi",
+      "preserveAttributesDesc": "Mantiene la formattazione e l'ordine originali degli attributi XML."
+    },
+    "toolInfo": {
+      "description": "Questo strumento formatta i dati XML con rientri e spaziatura corretti, rendendoli più leggibili e facili da gestire.",
+      "title": "Formattatore XML"
+    },
+    "useSpaces": "Usa spazi",
+    "useSpacesDescription": "Rientra l'output con spazi",
+    "useTabs": "Usa tabulazioni",
+    "useTabsDescription": "Rientra l'output con tabulazioni."
+  },
+  "xmlValidator": {
+    "description": "Convalida la sintassi e la struttura XML.",
+    "placeholder": "Incolla o importa qui l'XML...",
+    "shortDescription": "Controlla se il codice XML contiene errori",
+    "title": "Validatore XML",
+    "toolInfo": {
+      "description": "Questo strumento convalida sintassi e struttura XML. Verifica che il documento sia ben formato e fornisce messaggi di errore dettagliati per ogni problema rilevato.",
+      "title": "Validatore XML"
+    }
+  },
+  "xmlViewer": {
+    "description": "Visualizza ed esplora la struttura XML ad albero.",
+    "inputTitle": "XML di input",
+    "resultTitle": "Vista ad albero XML",
+    "title": "Visualizzatore XML",
+    "toolInfo": {
+      "description": "Questo strumento visualizza i dati XML in una struttura gerarchica ad albero, per esplorare e capire più facilmente i documenti.",
+      "title": "Visualizzatore XML"
+    }
+  }
+}

@@ -3,6 +3,7 @@ import { isValidCron } from 'cron-validator';
 
 const LANG: Record<string, string> = {
   fr: 'fr',
+  it: 'it',
   en: 'en',
   es: 'es',
   de: 'de',

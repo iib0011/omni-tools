@@ -1,0 +1,70 @@
+{
+  "changeSpeed": {
+    "description": "Cambia la velocità di riproduzione dei file audio. Accelera o rallenta l'audio mantenendo l'intonazione.",
+    "inputTitle": "Audio di input",
+    "newAudioSpeed": "Nuova velocità audio",
+    "outputFormat": "Formato di output",
+    "resultTitle": "Audio modificato",
+    "settingSpeed": "Impostazione velocità",
+    "shortDescription": "Cambia la velocità dei file audio",
+    "speedDescription": "Moltiplicatore predefinito: 2 significa 2 volte più veloce",
+    "title": "Cambia velocità audio"
+  },
+  "extractAudio": {
+    "description": "Estrai la traccia audio da file video.",
+    "extractingAudio": "Estrazione audio",
+    "inputTitle": "Video di input",
+    "outputFormat": "Formato di output",
+    "outputFormatDescription": "Seleziona il formato in cui estrarre l'audio.",
+    "resultTitle": "Audio estratto",
+    "shortDescription": "Estrai l'audio dai file video (MP4, MOV, ecc.) in AAC, MP3 o WAV.",
+    "title": "Estrai audio da video",
+    "toolInfo": {
+      "description": "Questo strumento estrae la traccia audio dai file video. Puoi scegliere tra diversi formati, tra cui AAC, MP3 e WAV.",
+      "title": "Informazioni su «{{title}}»"
+    }
+  },
+  "mergeAudio": {
+    "description": "Combina più file audio in uno solo, concatenandoli in sequenza.",
+    "inputTitle": "File audio di input",
+    "longDescription": "Questo strumento unisce più file audio in uno solo, concatenandoli nell'ordine di caricamento. Ideale per montare segmenti di podcast, brani musicali o qualsiasi file audio da unire. Supporta vari formati, tra cui MP3, AAC e WAV.",
+    "outputFormat": "Formato di output",
+    "resultTitle": "Audio unito",
+    "shortDescription": "Unisci più file audio in uno (MP3, AAC, WAV).",
+    "title": "Unisci audio",
+    "toolInfo": {
+      "title": "Informazioni su «{{title}}»"
+    }
+  },
+  "trim": {
+    "description": "Taglia file audio per estrarre segmenti specifici, indicando inizio e fine con precisione inferiore al secondo.",
+    "endTime": "Fine",
+    "endTimeDescription": "Fine nel formato HH:MM:SS.mmm (es. 00:01:30.450)",
+    "inputTitle": "Audio di input",
+    "longDescription": "Questo strumento taglia i file audio indicando inizio e fine con precisione inferiore al secondo. Puoi estrarre segmenti da registrazioni lunghe, eliminare parti indesiderate o creare clip più brevi. Supporta vari formati, tra cui MP3, AAC e WAV. Ideale per montaggio di podcast, produzione musicale e qualsiasi lavoro sull'audio.",
+    "outputFormat": "Formato di output",
+    "resultTitle": "Audio tagliato",
+    "shortDescription": "Taglia file audio per estrarre segmenti specifici con precisione inferiore al secondo (MP3, AAC, WAV).",
+    "startTime": "Inizio",
+    "startTimeDescription": "Inizio nel formato HH:MM:SS.mmm (es. 00:00:30.820)",
+    "timeSettings": "Impostazioni di tempo",
+    "title": "Taglia audio",
+    "toolInfo": {
+      "longDescription": "Questo strumento taglia i file audio indicando inizio e fine con precisione inferiore al secondo. Puoi estrarre segmenti da registrazioni lunghe, eliminare parti indesiderate o creare clip più brevi. Supporta vari formati, tra cui MP3, AAC e WAV. Ideale per montaggio di podcast, produzione musicale e qualsiasi lavoro sull'audio.",
+      "title": "Informazioni su «{{title}}»"
+    }
+  },
+  "loop": {
+    "description": "Crea un file audio in loop ripetendo più volte l'originale.",
+    "inputTitle": "Audio di input",
+    "loops": "Ripetizioni",
+    "numberOfLoops": "Numero di ripetizioni",
+    "resultTitle": "Audio in loop",
+    "shortDescription": "Crea file audio in loop",
+    "title": "Audio in loop",
+    "toolInfo": {
+      "description": "Questo strumento crea un file audio in loop ripetendo più volte l'originale. Puoi specificare quante volte ripeterlo.",
+      "title": "Informazioni su «{{title}}»"
+    }
+  }
+}

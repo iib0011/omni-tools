@@ -1,0 +1,145 @@
+{
+  "comparison": {
+    "description": "Confronta due oggetti JSON per individuare differenze di struttura e valori.",
+    "shortDescription": "Trova le differenze tra due oggetti JSON",
+    "title": "Confronta JSON"
+  },
+  "escapeJson": {
+    "description": "Esegui l'escape dei caratteri speciali nelle stringhe JSON, convertendo i dati in un formato sicuro per la trasmissione o l'archiviazione.",
+    "inputTitle": "JSON di input",
+    "longDescription": "L'escape JSON converte i caratteri speciali in sequenze che possono essere archiviate, trasmesse o incorporate in sicurezza in un altro documento JSON o in una stringa di un linguaggio di programmazione. Lo strumento esegue l'escape di virgolette doppie, barre rovesciate e interruzioni di riga, mantenendo la struttura dei dati. Usalo quando ti serve una rappresentazione JSON sicura come stringa per API, file di configurazione, database o codice sorgente.",
+    "resultTitle": "Stringa JSON con escape",
+    "shortDescription": "Esegui l'escape dei caratteri speciali in JSON",
+    "title": "Escape JSON",
+    "wrapOutputDescription": "Racchiude l'output tra virgolette doppie per creare una stringa JSON.",
+    "wrapOutputTitle": "Racchiudi l'output tra virgolette"
+  },
+  "jsonToCsv": {
+    "delimiterOption": "Delimitatore",
+    "description": "Converti dati JSON in CSV. Supporta oggetti e array annidati, rilevamento automatico delle intestazioni, delimitatori e virgolette configurabili: pronto per Excel, Fogli Google o qualsiasi foglio di calcolo.",
+    "headerOption": "Intestazioni",
+    "inputTitle": "JSON di input",
+    "options": {
+      "alwaysQuote": {
+        "description": "Racchiude ogni cella tra virgolette doppie, qualunque sia il contenuto.",
+        "label": "Sempre tra virgolette"
+      },
+      "autoQuote": {
+        "description": "Mette tra virgolette solo le celle che contengono il delimitatore, una virgoletta doppia o un ritorno a capo. Output pulito ed essenziale.",
+        "label": "Automatico (consigliato)"
+      },
+      "delimiter": "Carattere che separa i valori di ogni riga (es. virgola, punto e virgola, tabulazione)",
+      "header": {
+        "description": "Usa le chiavi JSON come nomi di colonna nella prima riga. Consigliato per leggibilità e compatibilità di importazione.",
+        "label": "Includi riga di intestazione"
+      }
+    },
+    "outputTitle": "CSV di output",
+    "quotingOption": "Virgolette sulle stringhe",
+    "shortDescription": "Converti JSON in CSV",
+    "title": "Da JSON a CSV"
+  },
+  "jsonToXml": {
+    "description": "Converti dati JSON in XML, trasformando oggetti JSON strutturati in documenti XML ben formati.",
+    "inputTitle": "JSON di input",
+    "options": {
+      "addMetaTagDesc": "Aggiunge un meta tag all'inizio dell'output XML",
+      "addMetaTagTitle": "Aggiungi un meta tag XML",
+      "indentationTitle": "Opzioni di rientro",
+      "metaInfoTitle": "Meta informazioni XML",
+      "noIdentDesc": "Genera XML senza rientri.",
+      "noIdentTitle": "Nessun rientro",
+      "useSpaceDesc": "Usa spazi per evidenziare la struttura gerarchica dell'XML.",
+      "useSpaceTitle": "Rientro con spazi",
+      "useTabDesc": "Usa tabulazioni per evidenziare la struttura gerarchica dell'XML.",
+      "useTabTitle": "Rientro con tabulazioni"
+    },
+    "outputTitle": "XML di output",
+    "shortDescription": "Converti JSON in XML",
+    "title": "Da JSON a XML"
+  },
+  "minify": {
+    "description": "Rimuovi tutti gli spazi superflui dal JSON.",
+    "inputTitle": "JSON di input",
+    "resultTitle": "JSON minimizzato",
+    "shortDescription": "Minimizza il JSON rimuovendo gli spazi",
+    "title": "Minimizza JSON",
+    "toolInfo": {
+      "description": "La minimizzazione JSON rimuove tutti gli spazi superflui (spazi, ritorni a capo, rientri) non necessari per l'interpretazione, mantenendo il JSON valido. Riduce le dimensioni dei dati, rendendoli più efficienti da archiviare e trasmettere, senza alterarne struttura e valori.",
+      "title": "Cos'è la minimizzazione JSON?"
+    }
+  },
+  "prettify": {
+    "description": "Formatta JSON con rientri e spaziatura corretti.",
+    "indentation": "Rientro",
+    "inputTitle": "JSON di input",
+    "resultTitle": "JSON formattato",
+    "shortDescription": "Formatta e abbellisci il codice JSON",
+    "title": "Formatta JSON",
+    "toolInfo": {
+      "description": "Questo strumento formatta i dati JSON con rientri e spaziatura corretti, rendendoli più leggibili e facili da gestire.",
+      "title": "Formatta JSON"
+    },
+    "useSpaces": "Usa spazi",
+    "useSpacesDescription": "Rientra l'output con spazi",
+    "useTabs": "Usa tabulazioni",
+    "useTabsDescription": "Rientra l'output con tabulazioni."
+  },
+  "sortJson": {
+    "description": "Ordina dati JSON: array di oggetti in base a una chiave, in ordine crescente o decrescente, oppure le chiavi di un oggetto in ordine alfabetico.",
+    "inputTitle": "JSON di input",
+    "longDescription": "Questo strumento ordina i dati JSON in modo strutturato e prevedibile. Puoi ordinare un array di oggetti in base a qualsiasi chiave, in ordine crescente o decrescente, utile per elenchi di utenti, prodotti o record. In alternativa puoi ordinare alfabeticamente le chiavi di un oggetto per migliorare leggibilità e coerenza. Supporta modalità flessibili e le strutture JSON comuni, ideale per sviluppatori, analisti e chiunque lavori con dati JSON.",
+    "options": {
+      "ascending": "Crescente (A → Z)",
+      "descending": "Decrescente (Z → A)",
+      "keyDescription": "Seleziona la chiave di ordinamento",
+      "modeDescription": "Scegli se ordinare gli elementi dell'array in base al valore di una chiave o le chiavi di un oggetto in ordine alfabetico",
+      "orderDescription": "Scegli il verso di ordinamento",
+      "sortByKey": "Ordina le chiavi dell'oggetto alfabeticamente",
+      "sortByValue": "Ordina l'array per valore di una chiave",
+      "title": "Opzioni di ordinamento"
+    },
+    "resultTitle": "JSON ordinato",
+    "shortDescription": "Ordina array JSON per valore o chiavi di oggetti in ordine alfabetico",
+    "title": "Ordina JSON"
+  },
+  "stringify": {
+    "description": "Converti oggetti JavaScript in stringhe JSON, serializzando le strutture dati per l'archiviazione o la trasmissione.",
+    "inputTitle": "Oggetto/array JavaScript",
+    "options": {
+      "escapeHtmlDesc": "Converte i caratteri speciali HTML nelle rispettive entità",
+      "escapeHtmlTitle": "Escape dei caratteri HTML",
+      "indentationTitle": "Opzioni di rientro",
+      "optionsTitle": "Opzioni",
+      "useSpaceDesc": "Rientra l'output con spazi",
+      "useSpaceTitle": "Usa spazi",
+      "useTabDesc": "Rientra l'output con tabulazioni",
+      "useTabTitle": "Rientro con tabulazioni"
+    },
+    "resultTitle": "Stringa JSON",
+    "shortDescription": "Converti oggetti in stringhe JSON",
+    "title": "Da oggetto a stringa JSON",
+    "toolInfo": {
+      "description": "JSON Stringify converte oggetti e array JavaScript nella loro rappresentazione come stringa JSON. Formatta l'output con rientri personalizzabili e permette di eseguire l'escape dei caratteri speciali HTML, per un uso sicuro sul web. È utile per serializzare strutture dati da archiviare o trasmettere, o per incorporare dati JSON nell'HTML.",
+      "title": "Cos'è JSON Stringify?"
+    }
+  },
+  "tsvToJson": {
+    "description": "Converti dati TSV (valori separati da tabulazioni) in JSON, trasformando dati tabellari in oggetti JSON strutturati.",
+    "shortDescription": "Converti TSV in JSON",
+    "title": "Da TSV a JSON"
+  },
+  "validateJson": {
+    "description": "Verifica che il JSON sia valido e ben formato.",
+    "inputTitle": "JSON di input",
+    "invalidJson": "❌ {{error}}",
+    "resultTitle": "Esito della convalida",
+    "shortDescription": "Controlla se il codice JSON contiene errori",
+    "title": "Convalida JSON",
+    "toolInfo": {
+      "description": "JSON (JavaScript Object Notation) è un formato leggero per lo scambio di dati. La convalida verifica che la struttura rispetti lo standard. Un oggetto JSON valido deve avere: - Nomi delle proprietà tra virgolette doppie. - Parentesi graffe {} bilanciate. - Nessuna virgola dopo l'ultima coppia chiave-valore. - Oggetti e array annidati correttamente. Questo strumento controlla il JSON inserito e fornisce indicazioni per individuare e correggere gli errori più comuni.",
+      "title": "Cos'è la convalida JSON?"
+    },
+    "validJson": "✅ JSON valido"
+  }
+}

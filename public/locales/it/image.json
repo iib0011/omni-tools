@@ -1,0 +1,400 @@
+{
+  "changeColors": {
+    "description": "Cambia colori specifici di un'immagine selezionando un colore di origine e sostituendolo.",
+    "fromColor": {
+      "colorOption": "Sostituisci un colore specifico",
+      "selectorDescription": "Sostituisci questo colore (di origine)",
+      "similarityDescription": "Include anche i colori simili a quello di origine entro questa %. Per esempio, 10% di bianco include il bianco e un po' di grigio.",
+      "title": "Colore di origine",
+      "transparentOption": "Sostituisci i pixel trasparenti"
+    },
+    "inputTitle": "Immagine di input",
+    "resultTitle": "Immagine risultante",
+    "shortDescription": "Scambia rapidamente i colori di un'immagine",
+    "title": "Cambia colori dell'immagine",
+    "toColor": {
+      "colorOption": "Sostituisci con un colore specifico",
+      "selectorDescription": "Con questo colore (di destinazione)",
+      "title": "Colore di destinazione",
+      "transparentOption": "Sostituisci con trasparenza"
+    }
+  },
+  "changeOpacity": {
+    "description": "Regola facilmente la trasparenza delle immagini. Carica l'immagine, imposta con il cursore l'opacità tra 0 (trasparente) e 1 (opaco) e scarica il risultato.",
+    "shortDescription": "Regola la trasparenza delle immagini",
+    "title": "Cambia opacità immagine",
+    "inputTitle": "Immagine di input",
+    "resultTitle": "Immagine elaborata",
+    "options": {
+      "opacitySettings": "Impostazioni di opacità",
+      "opacityDescription": "Imposta l'opacità tra 0 (trasparente) e 1 (opaco)",
+      "solidOpacityTitle": "Opacità uniforme",
+      "solidOpacityDescription": "Imposta la stessa opacità per tutti i pixel",
+      "gradientOpacityTitle": "Opacità sfumata",
+      "gradientOpacityDescription": "Varia l'opacità con una sfumatura",
+      "gradientType": "Tipo di sfumatura",
+      "linearOpacity": "Opacità lineare",
+      "radialOpacity": "Opacità radiale",
+      "opacityArea": "Area di opacità",
+      "leftPosition": "Posizione da sinistra",
+      "topPosition": "Posizione dall'alto",
+      "width": "Larghezza",
+      "height": "Altezza",
+      "backgroundOptions": "Opzioni di sfondo",
+      "transparentAlpha": "Trasparente (alfa)",
+      "transparentAlphaDescription": "Mantiene la trasparenza dell'immagine (predefinito)",
+      "solidColor": "Tinta unita",
+      "solidColorDescription": "Sovrappone l'immagine a uno sfondo a tinta unita",
+      "chooseBackgroundColor": "Scegli il colore di sfondo",
+      "insideOut": "Dall'interno all'esterno",
+      "outsideIn": "Dall'esterno all'interno",
+      "gradientDirection": "Direzione della sfumatura"
+    }
+  },
+  "compress": {
+    "compressedSize": "Dimensione totale compressa",
+    "compressing": "Compressione delle immagini...",
+    "compressionOptions": "Opzioni di compressione",
+    "description": "Riduci le dimensioni di una o più immagini preservando la qualità visiva. Carica un gruppo di immagini e scaricale tutte insieme in un archivio ZIP.",
+    "failedToCompress": "Compressione non riuscita. Riprova.",
+    "fileSizes": "Dimensioni dei file",
+    "inputTitle": "Immagini di input",
+    "maxFileSizeDescription": "Dimensione massima di ogni immagine in output, in megabyte",
+    "originalSize": "Dimensione totale originale",
+    "qualityDescription": "Percentuale di qualità: un valore più basso produce file più piccoli",
+    "resultTitle": "Immagini compresse",
+    "shortDescription": "Comprimi una o più immagini insieme.",
+    "someFailedToCompress": "Alcune immagini non sono state compresse e sono state saltate.",
+    "title": "Comprimi immagini"
+  },
+  "compressPng": {
+    "alreadyOptimized": "Questo PNG è già più piccolo di quanto si possa ottenere, quindi è rimasto invariato.",
+    "alreadyOptimizedFiles": "Già più piccoli di quanto si possa ottenere, rimasti invariati: {{files}}",
+    "colors": "Colori della tavolozza",
+    "compressedSize": "Dimensione compressa",
+    "compressing": "Compressione del PNG...",
+    "compressionOptions": "Opzioni di compressione",
+    "description": "Programma che comprime una o più immagini PNG senza mai ridimensionarle. Appena aggiungi i PNG nell'area di input, ne riduce la tavolozza e li ricodifica, mantenendo esattamente larghezza e altezza. Nelle opzioni puoi regolare il livello di compressione, richiedere una dimensione massima e vedere le dimensioni prima e dopo.",
+    "dimensions": "Dimensioni",
+    "dimensionsUnchanged": "(invariate)",
+    "dithering": "Dithering",
+    "ditheringDescription": "Distribuisce l'errore di colore sui pixel vicini per nascondere le bande nelle sfumature, a costo di un file più grande",
+    "failed": "Impossibile comprimere il PNG. Riprova.",
+    "fileSizes": "Dimensioni dei file",
+    "inputTitle": "PNG di input",
+    "maxOutputSizeDescription": "Dimensione massima in kilobyte. La tavolozza viene ridotta finché il PNG non rientra. Usa 0 per nessun limite",
+    "noStatsYet": "Carica dei PNG per vedere quanto si risparmia",
+    "originalSize": "Dimensione originale",
+    "qualityDescription": "Percentuale di qualità (1-100): valori più bassi mantengono meno colori e producono file più piccoli",
+    "resultTitle": "PNG compressi",
+    "shortDescription": "Comprimi rapidamente un PNG",
+    "someFailed": "Impossibile comprimere questi file: {{files}}",
+    "targetNotReached": "Impossibile raggiungere la dimensione massima, anche con la tavolozza minima. L'immagine è stata compressa il più possibile.",
+    "targetNotReachedFiles": "Impossibile raggiungere la dimensione massima per: {{files}}. Sono stati compressi il più possibile.",
+    "title": "Comprimi PNG"
+  },
+  "convertJgpToPng": {
+    "description": "Converti rapidamente le immagini JPG in PNG. Basta importare l'immagine nell'editor a sinistra",
+    "shortDescription": "Converti rapidamente le immagini JPG in PNG",
+    "title": "Converti JPG in PNG"
+  },
+  "createTransparent": {
+    "description": "Crea una versione trasparente di un'immagine rimuovendo il colore di sfondo scelto.",
+    "shortDescription": "Rendi rapidamente trasparente un'immagine",
+    "title": "Crea PNG trasparente"
+  },
+  "crop": {
+    "description": "Ritaglia le immagini per eliminare le aree indesiderate.",
+    "inputTitle": "Immagine di input",
+    "resultTitle": "Immagine ritagliata",
+    "shortDescription": "Ritaglia immagini rapidamente.",
+    "title": "Ritaglia immagine"
+  },
+  "editor": {
+    "description": "Editor di immagini avanzato per ritagliare, ruotare, annotare, regolare i colori e aggiungere filigrane, con strumenti professionali direttamente nel browser.",
+    "shortDescription": "Modifica immagini con strumenti e funzioni avanzate",
+    "title": "Editor di immagini"
+  },
+  "imageToText": {
+    "description": "Estrai il testo dalle immagini (JPG, PNG) con il riconoscimento ottico dei caratteri (OCR).",
+    "shortDescription": "Estrai testo dalle immagini con l'OCR.",
+    "title": "Da immagine a testo (OCR)",
+    "inputTitle": "Immagine di input",
+    "resultTitle": "Testo estratto",
+    "options": {
+      "title": "Opzioni OCR",
+      "langDesc": "Seleziona la lingua principale dell'immagine per una maggiore precisione",
+      "paragraphTitle": "Rileva paragrafi",
+      "paragraphDesc": "Prova a mantenere la struttura in paragrafi del testo estratto"
+    }
+  },
+  "qrCode": {
+    "description": "Genera codici QR per diversi tipi di dati: URL, testo, email, telefono, SMS, Wi-Fi, vCard e altro.",
+    "groups": {
+      "details": {
+        "email": {
+          "address": {
+            "description": "Indirizzo email",
+            "placeholder": "esempio@esempio.com"
+          },
+          "body": {
+            "description": "Corpo dell'email (facoltativo)",
+            "placeholder": "Testo del messaggio"
+          },
+          "subject": {
+            "description": "Oggetto dell'email (facoltativo)",
+            "placeholder": "Oggetto"
+          }
+        },
+        "phone": {
+          "description": "Numero di telefono",
+          "placeholder": "+391234567890"
+        },
+        "sms": {
+          "message": {
+            "description": "Messaggio (facoltativo)",
+            "placeholder": "Il tuo messaggio"
+          },
+          "number": {
+            "description": "Numero di telefono",
+            "placeholder": "+391234567890"
+          }
+        },
+        "text": {
+          "description": "Inserisci il testo",
+          "placeholder": "Inserisci qui il testo"
+        },
+        "title": "Dettagli {{type}}",
+        "url": {
+          "description": "Inserisci l'URL",
+          "placeholder": "https://example.com"
+        },
+        "vcard": {
+          "address": {
+            "description": "Indirizzo",
+            "placeholder": "Via Roma 1, Città, Paese"
+          },
+          "company": {
+            "description": "Azienda (facoltativo)",
+            "placeholder": "Nome dell'azienda"
+          },
+          "email": {
+            "description": "Email",
+            "placeholder": "mario@esempio.com"
+          },
+          "name": {
+            "description": "Nome completo",
+            "placeholder": "Mario Rossi"
+          },
+          "phone": {
+            "description": "Telefono",
+            "placeholder": "+391234567890"
+          },
+          "title": {
+            "description": "Qualifica (facoltativo)",
+            "placeholder": "Sviluppatore software"
+          },
+          "website": {
+            "description": "Sito web (facoltativo)",
+            "placeholder": "https://example.com"
+          }
+        },
+        "wifi": {
+          "encryption": {
+            "label": "Tipo di cifratura",
+            "options": {
+              "none": "Nessuna",
+              "wep": "WEP",
+              "wpa": "WPA"
+            }
+          },
+          "password": {
+            "description": "Password",
+            "placeholder": "Password"
+          },
+          "ssid": {
+            "description": "Nome della rete (SSID)",
+            "placeholder": "Nome rete"
+          }
+        }
+      },
+      "settings": {
+        "bgColor": "Colore di sfondo",
+        "correctionLevel": {
+          "helperText": "I livelli più alti resistono a più danni ma contengono meno dati",
+          "label": "Livello di correzione errori",
+          "options": {
+            "h": "H (~30%)",
+            "l": "L (~7%)",
+            "m": "M (~15%)",
+            "q": "Q (~25%)"
+          }
+        },
+        "fgColor": "Colore di primo piano",
+        "size": {
+          "description": "Dimensione in pixel (100-1000)"
+        },
+        "title": "Impostazioni del codice QR"
+      },
+      "type": {
+        "label": "Seleziona il tipo di codice QR",
+        "options": {
+          "email": "Email",
+          "phone": "Telefono",
+          "sms": "SMS",
+          "text": "Testo",
+          "url": "URL",
+          "vcard": "vCard (contatto)",
+          "wifi": "Wi-Fi"
+        },
+        "title": "Tipo di codice QR"
+      }
+    },
+    "longDescription": "Genera codici QR per diversi tipi di dati: URL, testo, email, telefono, SMS, Wi-Fi, vCard e altro. Personalizza dimensioni e colori per creare il codice QR adatto alle tue esigenze.",
+    "options": {
+      "address": "Indirizzo",
+      "company": "Azienda (facoltativo)",
+      "email": "Email",
+      "emailBody": "Corpo dell'email (facoltativo)",
+      "emailSubject": "Oggetto dell'email (facoltativo)",
+      "encryptionType": "Tipo di cifratura",
+      "fullName": "Nome completo",
+      "job": "Qualifica (facoltativo)",
+      "message": "Messaggio (facoltativo)",
+      "name": "Nome",
+      "password": "Password",
+      "phone": "Numero di telefono",
+      "qrType": "Seleziona il tipo di codice QR",
+      "size": "Dimensione in pixel (100-1000)",
+      "ssid": "Nome della rete (SSID)",
+      "text": "Inserisci il testo",
+      "url": "Inserisci l'URL",
+      "website": "Sito web (facoltativo)"
+    },
+    "result": {
+      "title": "Codice QR generato"
+    },
+    "resultOutput": "Codice QR generato",
+    "shortDescription": "Crea codici QR personalizzati per vari tipi di dati.",
+    "title": "Generatore di codici QR"
+  },
+  "removeBackground": {
+    "description": "Rimuovi lo sfondo da un'immagine per isolare il soggetto principale su trasparenza.",
+    "shortDescription": "Rimuovi automaticamente lo sfondo dalle immagini",
+    "title": "Rimuovi sfondo dall'immagine"
+  },
+  "resize": {
+    "description": "Ridimensiona le immagini in pixel o in percentuale. Mantieni le proporzioni e imposta larghezza o altezza con adattamento automatico. Scarica i risultati singolarmente o in un archivio ZIP.",
+    "dimensionType": "Tipo di dimensione",
+    "heightDescription": "Altezza (in pixel)",
+    "inputTitle": "Immagini di input",
+    "maintainAspectRatio": "Mantieni proporzioni",
+    "maintainAspectRatioDescription": "Mantiene le proporzioni originali dell'immagine.",
+    "percentage": "Percentuale",
+    "percentageDescription": "Percentuale della dimensione originale (es. 50 per dimezzare, 200 per raddoppiare)",
+    "resizeByPercentage": "Ridimensiona in percentuale",
+    "resizeByPercentageDescription": "Ridimensiona indicando una percentuale della dimensione originale.",
+    "resizeByPixels": "Ridimensiona in pixel",
+    "resizeByPixelsDescription": "Ridimensiona indicando le dimensioni in pixel.",
+    "resizeMethod": "Metodo di ridimensionamento",
+    "resultTitle": "Immagini ridimensionate",
+    "setHeight": "Imposta altezza",
+    "setHeightDescription": "Indica l'altezza in pixel: la larghezza viene calcolata in base alle proporzioni.",
+    "setWidth": "Imposta larghezza",
+    "setWidthDescription": "Indica la larghezza in pixel: l'altezza viene calcolata in base alle proporzioni.",
+    "shortDescription": "Ridimensiona una o più immagini insieme.",
+    "title": "Ridimensiona immagine",
+    "toolInfo": {
+      "description": "Questo strumento ridimensiona una o più immagini JPG, PNG, SVG o GIF insieme. Carica le immagini e indica le dimensioni in pixel o in percentuale, mantenendo se vuoi le proporzioni originali. Con più immagini, i risultati vengono raccolti in un file ZIP.",
+      "title": "Ridimensiona immagini"
+    },
+    "widthDescription": "Larghezza (in pixel)"
+  },
+  "rotate": {
+    "description": "Ruota un'immagine di un angolo specificato.",
+    "inputTitle": "Immagini di input",
+    "options": {
+      "angle": "Angolo",
+      "customDesc": "Ruota di un angolo personalizzato in gradi.",
+      "customTitle": "Angolo personalizzato",
+      "method": "Metodo di rotazione",
+      "presetDesc": "Ruota di un angolo specifico in gradi.",
+      "presetTitle": "Angolo predefinito"
+    },
+    "resultTitle": "Immagini ruotate",
+    "shortDescription": "Ruota facilmente un'immagine.",
+    "title": "Ruota immagine"
+  },
+  "split": {
+    "description": "Dividi una mappa o un'immagine di grandi dimensioni in pagine secondo il formato carta e il margine scelti. Indica i pixel per quadretto e il numero di quadretti per scalare correttamente l'immagine.",
+    "inputTitle": "Immagine di input",
+    "loadingText": "Caricamento... Potrebbe volerci un momento.",
+    "pageParameters": {
+      "padding": {
+        "description": "Margine attorno alla mappa su ogni pagina (nelle unità selezionate)",
+        "label": "Margine"
+      },
+      "selectPageFormat": "Seleziona il formato pagina",
+      "title": "Parametri della pagina"
+    },
+    "resultTitle": "Dividi PDF",
+    "scaleParameters": {
+      "pxPerSquareQuantity": {
+        "description": "Quanti pixel corrispondono al numero di quadretti indicato sull'immagine originale (in orizzontale o verticale)",
+        "label": "Pixel per numero di quadretti"
+      },
+      "squareQuantity": {
+        "description": "Numero di quadretti di gioco (in orizzontale o verticale) usato per la scala",
+        "label": "Numero di quadretti"
+      },
+      "title": "Parametri di scala",
+      "unitsPerOneSquare": {
+        "description": "Dimensione fisica di un quadretto nelle unità selezionate",
+        "label": "Unità per quadretto"
+      }
+    },
+    "shortDescription": "Dividi un'immagine grande in più pagine (PDF).",
+    "title": "Dividi immagine in pagine",
+    "units": {
+      "options": {
+        "in": "Pollici (in)",
+        "mm": "Millimetri (mm)",
+        "pt": "Punti (pt)"
+      },
+      "select": "Seleziona l'unità di misura",
+      "title": "Unità"
+    }
+  },
+  "watermark": {
+    "description": "Aggiungi filigrane di testo a una o più immagini, usando il nome di ogni file o un testo personalizzato.",
+    "failedToProcess": "Impossibile applicare la filigrana a una o più immagini. Riprova.",
+    "inputTitle": "Immagini di input",
+    "options": {
+      "color": "Colore della filigrana.",
+      "customStringWatermarkDesc": "Applica lo stesso testo a tutte le immagini.",
+      "customStringWatermarkTitle": "Usa filigrana personalizzata",
+      "filenameWatermarkDesc": "Usa il nome di ogni immagine come filigrana.",
+      "filenameWatermarkTitle": "Usa nome file",
+      "fontSize": "Dimensione del carattere.",
+      "opacity": "Trasparenza della filigrana.",
+      "position": {
+        "bottomLeft": "In basso a sinistra",
+        "bottomRight": "In basso a destra",
+        "center": "Al centro",
+        "topLeft": "In alto a sinistra",
+        "topRight": "In alto a destra"
+      },
+      "positionTitle": "Posizione",
+      "styleTitle": "Stile",
+      "watermark": "Testo della filigrana.",
+      "watermarkTitle": "Origine"
+    },
+    "outputTitle": "Immagini con filigrana",
+    "shortDescription": "Aggiungi filigrane di testo alle immagini",
+    "title": "Filigrana immagini",
+    "toolInfo": {
+      "longDescription": "Questo strumento aggiunge filigrane di testo personalizzabili a una o più immagini. Puoi usare automaticamente il nome di ogni file oppure applicare lo stesso testo a tutte. Le filigrane aiutano a proteggere il tuo lavoro, indicarne la proprietà, promuovere il tuo marchio e organizzare le raccolte. Personalizza dimensione, opacità, colore e posizione mantenendo la qualità originale.",
+      "title": "A cosa serve la filigrana?"
+    }
+  }
+}
