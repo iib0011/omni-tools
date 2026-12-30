@@ -1,4 +1,4 @@
-import { expect, describe, it } from 'vitest';
+import { afterEach, expect, describe, it, vi } from 'vitest';
 import { UnixDateConverter } from './service';
 import InitialValuesType from './types';
 
@@ -12,6 +12,10 @@ const createOptions = (
 });
 
 describe('UnixDateConverter', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it('should convert a single Unix timestamp with label (UTC)', () => {
     const input = '0';
     const result = UnixDateConverter(input, createOptions());
@@ -77,5 +81,21 @@ describe('UnixDateConverter', () => {
     const input = 'abc\n1600000000';
     const result = UnixDateConverter(input, createOptions());
     expect(result).toBe('\n2020-09-13 12:26:40.000 UTC');
+  });
+
+  it('should read a local date with the UTC offset of that date, not of today', () => {
+    // as if today's offset were different, like in summer for a winter date
+    const todaysOffset = new Date(2026, 0, 15).getTimezoneOffset() + 60;
+    vi.spyOn(Date.prototype, 'getTimezoneOffset').mockReturnValue(todaysOffset);
+
+    const result = UnixDateConverter(
+      '2026-01-15 12:00:00\n2026-01-15',
+      createOptions({ mode: 'date-to-unix', useLocalTime: true })
+    );
+    expect(result).toBe(
+      [new Date(2026, 0, 15, 12), new Date(2026, 0, 15)]
+        .map((date) => date.getTime() / 1000)
+        .join('\n')
+    );
   });
 });
