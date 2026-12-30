@@ -10,6 +10,7 @@ import { main } from './service';
 import { InitialValuesType } from './types';
 import TextFieldWithDesc from '@components/options/TextFieldWithDesc';
 import CheckboxWithDesc from '@components/options/CheckboxWithDesc';
+import { useTranslation } from 'react-i18next';
 
 const initialValues: InitialValuesType = {
   csvSeparator: ',',
@@ -112,6 +113,7 @@ export default function CsvToYaml({
   title,
   longDescription
 }: ToolComponentProps) {
+  const { t } = useTranslation('csv');
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
 
@@ -192,9 +194,15 @@ export default function CsvToYaml({
       title={title}
       input={input}
       inputComponent={
-        <ToolTextInput title={'Input CSV'} value={input} onChange={setInput} />
+        <ToolTextInput
+          title={t('csvToYaml.inputTitle')}
+          value={input}
+          onChange={setInput}
+        />
       }
-      resultComponent={<ToolTextResult title={'Output YAML'} value={result} />}
+      resultComponent={
+        <ToolTextResult title={t('csvToYaml.resultTitle')} value={result} />
+      }
       initialValues={initialValues}
       exampleCards={exampleCards}
       getGroups={getGroups}

@@ -10,6 +10,7 @@ import { transposeCSV } from './service';
 import { InitialValuesType } from './types';
 import TextFieldWithDesc from '@components/options/TextFieldWithDesc';
 import SelectWithDesc from '@components/options/SelectWithDesc';
+import { useTranslation } from 'react-i18next';
 
 const initialValues: InitialValuesType = {
   separator: ',',
@@ -91,6 +92,7 @@ export default function TransposeCsv({
   title,
   longDescription
 }: ToolComponentProps) {
+  const { t } = useTranslation('csv');
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
 
@@ -164,9 +166,15 @@ export default function TransposeCsv({
       title={title}
       input={input}
       inputComponent={
-        <ToolTextInput title="Input CSV" value={input} onChange={setInput} />
+        <ToolTextInput
+          title={t('transposeCsv.inputTitle')}
+          value={input}
+          onChange={setInput}
+        />
       }
-      resultComponent={<ToolTextResult title="Transposed CSV" value={result} />}
+      resultComponent={
+        <ToolTextResult title={t('transposeCsv.resultTitle')} value={result} />
+      }
       initialValues={initialValues}
       exampleCards={exampleCards}
       getGroups={getGroups}

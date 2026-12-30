@@ -12,6 +12,7 @@ import SimpleRadio from '@components/options/SimpleRadio';
 import CheckboxWithDesc from '@components/options/CheckboxWithDesc';
 import TextFieldWithDesc from '@components/options/TextFieldWithDesc';
 import { InitialValuesType } from './types';
+import { useTranslation } from 'react-i18next';
 
 const initialValues: InitialValuesType = {
   delimiter: '\t',
@@ -125,6 +126,7 @@ export default function TsvToJson({
   title,
   longDescription
 }: ToolComponentProps) {
+  const { t } = useTranslation('csv');
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
 
@@ -217,14 +219,18 @@ export default function TsvToJson({
       getGroups={getGroups}
       inputComponent={
         <ToolCodeInput
-          title="Input TSV"
+          title={t('tsvToJson.inputTitle')}
           value={input}
           onChange={setInput}
           language="tsv"
         />
       }
       resultComponent={
-        <ToolTextResult title="Output JSON" value={result} extension={'json'} />
+        <ToolTextResult
+          title={t('tsvToJson.resultTitle')}
+          value={result}
+          extension={'json'}
+        />
       }
       toolInfo={{ title: `What is a ${title}?`, description: longDescription }}
     />
