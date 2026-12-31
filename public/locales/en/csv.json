@@ -120,6 +120,23 @@
   "tsvToJson": {
     "description": "Convert TSV (Tab-Separated Values) data to JSON format. Transform tabular data into structured JSON objects.",
     "shortDescription": "Convert TSV to JSON format",
-    "title": "TSV to JSON"
+    "title": "TSV to JSON",
+    "inputTitle": "Input TSV",
+    "resultTitle": "Output JSON",
+    "options": {
+      "inputTitle": "Input Options",
+      "quote": "Character used to qutoe tsv values",
+      "comment": "Symbol use to mark comments in the TSV",
+      "conversionTitle": "Conversion Options",
+      "useHeaders": "Use Headers",
+      "useHeadersDesc": "First row is treated as column headers",
+      "dynamicTypes": "Dynamic Types",
+      "dynamicTypesDesc": "Convert numbers and booleans to their proper types",
+      "outputTitle": "Output options",
+      "spaces": "Use Spaces for indentation",
+      "spacesCount": "Number of spaces for indentation",
+      "tab": "Use Tabs for indentation",
+      "minify": "Minify JSON"
+    }
   }
 }
