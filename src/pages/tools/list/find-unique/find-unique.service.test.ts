@@ -107,4 +107,18 @@ describe('TopItemsList Function', () => {
     );
     expect(result).toBe('apple\nbanana\norange');
   });
+
+  test('should treat a typed \\n separator as a line break', () => {
+    const result = findUniqueCompute(
+      'symbol',
+      '\\n',
+      '\\n',
+      'apple\nbanana\napple',
+      true,
+      true,
+      false,
+      false
+    );
+    expect(result).toBe('apple\nbanana');
+  });
 });

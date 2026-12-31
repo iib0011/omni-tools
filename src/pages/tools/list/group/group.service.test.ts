@@ -96,4 +96,21 @@ describe('chunkList', () => {
 
     expect(result).toBe(expectedOutput);
   });
+
+  it('should treat a typed \\n separator as a line break', () => {
+    const result = chunkList(
+      'symbol',
+      '\\n',
+      'a\nb\nc\nd',
+      2,
+      ',',
+      '',
+      '',
+      '\\n',
+      false,
+      false,
+      ''
+    );
+    expect(result).toBe('a,b\nc,d');
+  });
 });

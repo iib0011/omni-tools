@@ -55,6 +55,11 @@ export function chunkList(
 ): string {
   if (!splitSeparator) return '';
 
+  // the option fields are single-line, so a line break is typed (and defaulted) as \n
+  splitSeparator = splitSeparator.replace(/\\n/g, '\n');
+  itemSeparator = itemSeparator.replace(/\\n/g, '\n');
+  chunkSeparator = chunkSeparator.replace(/\\n/g, '\n');
+
   let array: string[];
 
   switch (splitOperatorType) {
