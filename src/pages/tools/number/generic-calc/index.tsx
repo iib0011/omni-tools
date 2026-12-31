@@ -72,7 +72,15 @@ export default async function makeTool(
     // For UX purposes we need to track what vars are
     const [valsBoundToPreset, setValsBoundToPreset] = useState<{
       [key: string]: string;
-    }>({});
+    }>(() =>
+      Object.fromEntries(
+        (calcData.presets ?? [])
+          .filter(({ default: preset }) => preset && preset !== '<custom>')
+          .flatMap(({ title, bind }) =>
+            Object.keys(bind).map((name) => [name, title])
+          )
+      )
+    );
 
     const [extraOutputs, setExtraOutputs] = useState<{
       [key: string]: number;
@@ -195,7 +203,6 @@ export default async function makeTool(
 
           unit: selection.source.columns[selection.bind[key]]?.unit || ''
         };
-        // We'll set this in useEffect instead of directly modifying state
       }
     });
 
