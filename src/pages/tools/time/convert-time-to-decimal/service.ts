@@ -8,7 +8,7 @@ export function convertTimeToDecimal(
   if (!input) return '';
 
   const dp = parseInt(options.decimalPlaces, 10);
-  if (isNaN(dp) || dp < 0) {
+  if (isNaN(dp) || dp < 0 || dp > 100) {
     return 'Invalid decimal places value.';
   }
 
