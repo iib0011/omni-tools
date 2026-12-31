@@ -71,20 +71,20 @@ export default function CreatePalindrome({
     updateField
   }) => [
     {
-      title: 'Palindrome options',
+      title: t('createPalindrome.options.title'),
       component: [
         <CheckboxWithDesc
           key="lastChar"
           checked={values.lastChar}
-          title="Include last character"
-          description="Repeat the last character in the reversed part"
+          title={t('createPalindrome.options.lastChar')}
+          description={t('createPalindrome.options.lastCharDesc')}
           onChange={(val) => updateField('lastChar', val)}
         />,
         <CheckboxWithDesc
           key="multiLine"
           checked={values.multiLine}
-          title="Process multi-line text"
-          description="Create palindromes for each line independently"
+          title={t('createPalindrome.options.multiline')}
+          description={t('createPalindrome.options.multilineDesc')}
           onChange={(val) => updateField('multiLine', val)}
         />
       ]
@@ -100,10 +100,17 @@ export default function CreatePalindrome({
       input={input}
       setInput={setInput}
       inputComponent={
-        <ToolTextInput title={'Input text'} value={input} onChange={setInput} />
+        <ToolTextInput
+          title={t('createPalindrome.inputTitle')}
+          value={input}
+          onChange={setInput}
+        />
       }
       resultComponent={
-        <ToolTextResult title={'Palindrome text'} value={result} />
+        <ToolTextResult
+          title={t('createPalindrome.resultTitle')}
+          value={result}
+        />
       }
       toolInfo={{
         title: t('createPalindrome.toolInfo.title'),

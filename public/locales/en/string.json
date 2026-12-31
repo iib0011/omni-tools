@@ -33,6 +33,15 @@
     "description": "World's simplest browser-based utility for creating palindromes from any text. Input text and instantly transform it into a palindrome that reads the same forward and backward. Perfect for word games, creating symmetrical text patterns, or exploring linguistic curiosities.",
     "shortDescription": "Create text that reads the same forward and backward",
     "title": "Create palindrome",
+    "inputTitle": "Input Text",
+    "resultTitle": "Palindrome Text",
+    "options": {
+      "title": "Palindrome options",
+      "lastChar": "Include last character",
+      "lastCharDesc": "Repeat the last character in the reversed part",
+      "multiline": "Process multi-line text",
+      "multilineDesc": "Create palindromes for each line independently"
+    },
     "toolInfo": {
       "title": "What Is a String Palindrome Creator?"
     }
