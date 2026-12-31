@@ -105,56 +105,46 @@ export default function TransposeCsv({
     updateField
   }) => [
     {
-      title: 'Csv input Options',
+      title: t('transposeCsv.options.inputTitle'),
       component: (
         <Box>
           <TextFieldWithDesc
             value={values.separator}
             onOwnChange={(val) => updateField('separator', val)}
-            description={
-              'Enter the character used to delimit columns in the CSV input file.'
-            }
+            description={t('transposeCsv.options.separatorDesc')}
           />
           <TextFieldWithDesc
             value={values.quoteChar}
             onOwnChange={(val) => updateField('quoteChar', val)}
-            description={
-              'Enter the quote character used to quote the CSV input fields.'
-            }
+            description={t('transposeCsv.options.quoteDesc')}
           />
           <TextFieldWithDesc
             value={values.commentCharacter}
             onOwnChange={(val) => updateField('commentCharacter', val)}
-            description={
-              'Enter the character indicating the start of a comment line. Lines starting with this symbol will be skipped.'
-            }
+            description={t('transposeCsv.options.commentDesc')}
           />
         </Box>
       )
     },
     {
-      title: 'Fixing CSV Options',
+      title: t('transposeCsv.options.fixingTitle'),
       component: (
         <Box>
           <SelectWithDesc
             selected={values.customFill}
             options={[
-              { label: 'Fill With Empty Values', value: false },
-              { label: 'Fill with Custom Values', value: true }
+              { label: t('transposeCsv.options.fillEmpty'), value: false },
+              { label: t('transposeCsv.options.fillCustom'), value: true }
             ]}
             onChange={(value) => updateField('customFill', value)}
-            description={
-              'Insert empty fields or custom values where the CSV data is missing (not empty).'
-            }
+            description={t('transposeCsv.options.fillDesc')}
           />
 
           {values.customFill && (
             <TextFieldWithDesc
               value={values.customFillValue}
               onOwnChange={(val) => updateField('customFillValue', val)}
-              description={
-                'Enter the character used to fill missing values in the CSV input file.'
-              }
+              description={t('transposeCsv.options.fillValueDesc')}
             />
           )}
         </Box>

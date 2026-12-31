@@ -4,7 +4,20 @@
     "shortDescription": "Change CSV file delimiter",
     "title": "Change CSV Separator",
     "inputTitle": "Input CSV",
-    "resultTitle": "Output CSV"
+    "resultTitle": "Output CSV",
+    "options": {
+      "inputTitle": "Adjust CSV input options",
+      "separatorDesc": "Enter the character used to delimit columns in the CSV input file.",
+      "quoteDesc": "Enter the quote character used to quote the CSV input fields.",
+      "commentDesc": "Enter the character indicating the start of a comment line. Lines starting with this symbol will be skipped.",
+      "emptyLines": "Delete Lines with No Data",
+      "emptyLinesDesc": "Remove empty lines from CSV input file.",
+      "outputTitle": "Output options",
+      "outputSeparatorDesc": "Enter the character used to delimit columns in the CSV output file.",
+      "quoteAll": "Quote All Output Fields",
+      "quoteAllDesc": "Wrap all fields of the output CSV file in quotes",
+      "outputQuoteDesc": "Enter the quote character used to quote the CSV output fields."
+    }
   },
   "csvRowsToColumns": {
     "description": "This tool converts rows of a CSV (Comma Separated Values) file into columns. It extracts the horizontal lines from the input CSV one by one, rotates them 90 degrees, and outputs them as vertical columns one after another, separated by commas.",
@@ -48,7 +61,18 @@
     "shortDescription": "Convert CSV data to XML format.",
     "title": "Convert CSV to XML",
     "inputTitle": "Input CSV",
-    "resultTitle": "Output XML"
+    "resultTitle": "Output XML",
+    "options": {
+      "inputTitle": "Input CSV Format",
+      "separatorDesc": "Column Separator",
+      "quoteDesc": "Field Quote",
+      "commentDesc": "Comment Symbol",
+      "conversionTitle": "Conversion Options",
+      "useHeaders": "Use Headers",
+      "useHeadersDesc": "First row is treated as column headers",
+      "skipEmptyLines": "Skip Empty Lines",
+      "skipEmptyLinesDesc": "Don't process empty lines in the CSV"
+    }
   },
   "csvToYaml": {
     "description": "Just upload your CSV file in the form below and it will automatically get converted to a YAML file. In the tool options, you can specify the field delimiter character, field quote character, and comment character to adapt the tool to custom CSV formats. Additionally, you can select the output YAML format: one that preserves CSV headers or one that excludes CSV headers.",
@@ -56,7 +80,20 @@
     "shortDescription": "Quickly convert a CSV file to a YAML file.",
     "title": "Convert CSV to YAML",
     "inputTitle": "Input CSV",
-    "resultTitle": "Output YAML"
+    "resultTitle": "Output YAML",
+    "options": {
+      "inputTitle": "Adjust CSV input",
+      "separatorDesc": "Enter the character used to delimit columns in the CSV file.",
+      "quoteDesc": "Enter the quote character used to quote the CSV fields.",
+      "commentDesc": "Enter the character indicating the start of a comment line. Lines starting with this symbol will be skipped.",
+      "conversionTitle": "Conversion Options",
+      "useHeaders": "Use Headers",
+      "useHeadersDesc": "Keep the first row as column names.",
+      "ignoreEmptyLines": "Ignore Lines with No Data",
+      "ignoreEmptyLinesDesc": "Enable to prevent the conversion of empty lines in the input CSV file.",
+      "indentationTitle": "Adjust YAML indentation",
+      "spacesDesc": "Set the number of spaces to use for YAML indentation."
+    }
   },
   "findIncompleteCsvRecords": {
     "checkingOptions": "Checking Options",
@@ -123,7 +160,18 @@
     "shortDescription": "Quickly transpose a CSV file.",
     "title": "Transpose CSV",
     "inputTitle": "Input CSV",
-    "resultTitle": "Transposed CSV"
+    "resultTitle": "Transposed CSV",
+    "options": {
+      "inputTitle": "Csv input Options",
+      "separatorDesc": "Enter the character used to delimit columns in the CSV input file.",
+      "quoteDesc": "Enter the quote character used to quote the CSV input fields.",
+      "commentDesc": "Enter the character indicating the start of a comment line. Lines starting with this symbol will be skipped.",
+      "fixingTitle": "Fixing CSV Options",
+      "fillEmpty": "Fill With Empty Values",
+      "fillCustom": "Fill with Custom Values",
+      "fillDesc": "Insert empty fields or custom values where the CSV data is missing (not empty).",
+      "fillValueDesc": "Enter the character used to fill missing values in the CSV input file."
+    }
   },
   "tsvToJson": {
     "description": "Convert TSV (Tab-Separated Values) data to JSON format. Transform tabular data into structured JSON objects.",
@@ -133,8 +181,8 @@
     "resultTitle": "Output JSON",
     "options": {
       "inputTitle": "Input Options",
-      "quote": "Character used to qutoe tsv values",
-      "comment": "Symbol use to mark comments in the TSV",
+      "quote": "Character used to quote TSV values",
+      "comment": "Symbol used to mark comments in the TSV",
       "conversionTitle": "Conversion Options",
       "useHeaders": "Use Headers",
       "useHeadersDesc": "First row is treated as column headers",

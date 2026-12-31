@@ -126,54 +126,48 @@ export default function CsvToYaml({
     updateField
   }) => [
     {
-      title: 'Adjust CSV input',
+      title: t('csvToYaml.options.inputTitle'),
       component: (
         <Box>
           <TextFieldWithDesc
             value={values.csvSeparator}
             onOwnChange={(val) => updateField('csvSeparator', val)}
-            description={
-              'Enter the character used to delimit columns in the CSV file.'
-            }
+            description={t('csvToYaml.options.separatorDesc')}
           />
           <TextFieldWithDesc
             value={values.quoteCharacter}
             onOwnChange={(val) => updateField('quoteCharacter', val)}
-            description={
-              'Enter the quote character used to quote the CSV fields.'
-            }
+            description={t('csvToYaml.options.quoteDesc')}
           />
           <TextFieldWithDesc
             value={values.commentCharacter}
             onOwnChange={(val) => updateField('commentCharacter', val)}
-            description={
-              'Enter the character indicating the start of a comment line. Lines starting with this symbol will be skipped.'
-            }
+            description={t('csvToYaml.options.commentDesc')}
           />
         </Box>
       )
     },
     {
-      title: 'Conversion Options',
+      title: t('csvToYaml.options.conversionTitle'),
       component: (
         <Box>
           <CheckboxWithDesc
             checked={values.headerRow}
             onChange={(value) => updateField('headerRow', value)}
-            title="Use Headers"
-            description="Keep the first row as column names."
+            title={t('csvToYaml.options.useHeaders')}
+            description={t('csvToYaml.options.useHeadersDesc')}
           />
           <CheckboxWithDesc
             checked={values.emptyLines}
             onChange={(value) => updateField('emptyLines', value)}
-            title="Ignore Lines with No Data"
-            description="Enable to prevent the conversion of empty lines in the input CSV file."
+            title={t('csvToYaml.options.ignoreEmptyLines')}
+            description={t('csvToYaml.options.ignoreEmptyLinesDesc')}
           />
         </Box>
       )
     },
     {
-      title: 'Adjust YAML indentation',
+      title: t('csvToYaml.options.indentationTitle'),
       component: (
         <Box>
           <TextFieldWithDesc
@@ -181,9 +175,7 @@ export default function CsvToYaml({
             type="number"
             onOwnChange={(val) => updateField('spaces', Number(val))}
             inputProps={{ min: 1 }}
-            description={
-              'Set the number of spaces to use for YAML indentation.'
-            }
+            description={t('csvToYaml.options.spacesDesc')}
           />
         </Box>
       )

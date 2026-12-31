@@ -87,21 +87,21 @@ export default function CsvToXml({ title }: ToolComponentProps) {
       }
       getGroups={({ values, updateField }) => [
         {
-          title: 'Input CSV Format',
+          title: t('csvToXml.options.inputTitle'),
           component: (
             <Box>
               <TextFieldWithDesc
-                description="Column Separator"
+                description={t('csvToXml.options.separatorDesc')}
                 value={values.delimiter}
                 onOwnChange={(val) => updateField('delimiter', val)}
               />
               <TextFieldWithDesc
-                description="Field Quote"
+                description={t('csvToXml.options.quoteDesc')}
                 onOwnChange={(val) => updateField('quote', val)}
                 value={values.quote}
               />
               <TextFieldWithDesc
-                description="Comment Symbol"
+                description={t('csvToXml.options.commentDesc')}
                 value={values.comment}
                 onOwnChange={(val) => updateField('comment', val)}
               />
@@ -109,20 +109,20 @@ export default function CsvToXml({ title }: ToolComponentProps) {
           )
         },
         {
-          title: 'Conversion Options',
+          title: t('csvToXml.options.conversionTitle'),
           component: (
             <Box>
               <CheckboxWithDesc
                 checked={values.useHeaders}
                 onChange={(value) => updateField('useHeaders', value)}
-                title="Use Headers"
-                description="First row is treated as column headers"
+                title={t('csvToXml.options.useHeaders')}
+                description={t('csvToXml.options.useHeadersDesc')}
               />
               <CheckboxWithDesc
                 checked={values.skipEmptyLines}
                 onChange={(value) => updateField('skipEmptyLines', value)}
-                title="Skip Empty Lines"
-                description="Don't process empty lines in the CSV"
+                title={t('csvToXml.options.skipEmptyLines')}
+                description={t('csvToXml.options.skipEmptyLinesDesc')}
               />
             </Box>
           )
