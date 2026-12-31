@@ -8,28 +8,16 @@ import { ToolComponentProps } from '@tools/defineTool';
 import { Box } from '@mui/material';
 import CheckboxWithDesc from '@components/options/CheckboxWithDesc';
 import TextFieldWithDesc from '@components/options/TextFieldWithDesc';
+import { InitialValuesType } from './types';
 import { useTranslation } from 'react-i18next';
-
-type InitialValuesType = {
-  delimiter: string;
-  quote: string;
-  comment: string;
-  useHeaders: boolean;
-  skipEmptyLines: boolean;
-  dynamicTypes: boolean;
-  indentationType: 'tab' | 'space';
-  spacesCount: number;
-};
 
 const initialValues: InitialValuesType = {
   delimiter: ',',
-  quote: '"',
+  quoteChar: '"',
   comment: '#',
   useHeaders: true,
   skipEmptyLines: true,
-  dynamicTypes: true,
-  indentationType: 'space',
-  spacesCount: 2
+  dynamicTypes: true
 };
 
 const exampleCards: CardExampleType<InitialValuesType>[] = [
@@ -120,14 +108,7 @@ export default function CsvToJson({ title }: ToolComponentProps) {
   const compute = (values: InitialValuesType, input: string) => {
     if (input) {
       try {
-        const jsonResult = convertCsvToJson(input, {
-          delimiter: values.delimiter,
-          quote: values.quote,
-          comment: values.comment,
-          useHeaders: values.useHeaders,
-          skipEmptyLines: values.skipEmptyLines,
-          dynamicTypes: values.dynamicTypes
-        });
+        const jsonResult = convertCsvToJson(input, values);
         setResult(jsonResult);
       } catch (error) {
         setResult(
@@ -175,8 +156,8 @@ export default function CsvToJson({ title }: ToolComponentProps) {
               />
               <TextFieldWithDesc
                 description={t('csvToJson.fieldQuote')}
-                onOwnChange={(val) => updateField('quote', val)}
-                value={values.quote}
+                onOwnChange={(val) => updateField('quoteChar', val)}
+                value={values.quoteChar}
               />
               <TextFieldWithDesc
                 description={t('csvToJson.commentSymbol')}
