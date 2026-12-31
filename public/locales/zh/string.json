@@ -323,5 +323,101 @@
       "shortDescription": "快速对字符串进行 URL 转义。",
       "title": "字符串 URL 编码器"
     }
+  },
+  "emailExtractor": {
+    "description": "从任意文本中提取所有电子邮件地址。粘贴文本即可立即获得提取到的地址列表。",
+    "options": {
+      "title": "提取选项",
+      "uniqueDesc": "结果中仅保留不重复的电子邮件地址",
+      "uniqueTitle": "去除重复项"
+    },
+    "shortDescription": "从文本中提取电子邮件地址",
+    "title": "电子邮件提取器"
+  },
+  "slugGenerator": {
+    "description": "将任意文本转换为适合 URL 的 slug。",
+    "inputTitle": "输入文本",
+    "longDescription": "将任意文本转换为简洁、利于 SEO 的 slug，以便用于 URL。该工具可处理空格、特殊字符、带重音的字母以及多行文本，便于批量将博客文章标题、产品名称或页面标题处理为一致且可读的 URL 片段。",
+    "options": {
+      "caseDescription": "保留输入的原始大小写，不转换为小写",
+      "caseLabel": "区分大小写",
+      "title": "Slug 选项"
+    },
+    "resultTitle": "URL Slug",
+    "shortDescription": "从文本生成适合 URL 的 slug。",
+    "title": "Slug 生成器"
+  },
+  "tableTextConverter": {
+    "title": "表格文本转换器",
+    "description": "在 Markdown、CSV、TSV、HTML、MySQL 查询输出与 JSON 格式之间转换表格文本。",
+    "shortDescription": "在 Markdown、CSV、HTML、MySQL 与 JSON 之间转换表格",
+    "longDescription": "该工具可在多种格式之间转换表格文本，包括 Markdown 表格、CSV、TSV、HTML 表格、MySQL/CLI 查询结果输出以及 JSON 数组。以任一受支持的格式粘贴表格，选择输出格式（或让工具自动识别输入格式），即可立即获得转换后的表格。适用于将 MySQL 查询结果转为 Markdown 表格用于文档，将 HTML 表格转为 CSV 用于电子表格，或将 JSON 数据转为可读的表格。",
+    "inputTitle": "输入表格",
+    "resultTitle": "转换后的表格",
+    "options": "转换选项",
+    "inputFormat": "输入格式",
+    "outputFormat": "输出格式",
+    "autoDetect": "自动识别输入格式（推荐）",
+    "error": "错误"
+  },
+  "textCompare": {
+    "description": "分析两段文本并高亮差异，包括新增、删除与修改的内容。",
+    "inputTitle": "输入文本",
+    "longDescription": "该工具可帮助你快速找出两个文本版本之间的差异，并高亮插入、删除与修改的内容，适用于审阅修改、追踪变更或比较文档。你可以按需选择按词还是按字符进行对比，以调整差异识别的精细程度。",
+    "options": {
+      "charLevel": "字符级别",
+      "levelDesc": "选择对比的精细程度。词级别按词高亮变更，字符级别可识别更细致的差异。",
+      "title": "对比设置",
+      "wordLevel": "词级别"
+    },
+    "resultTitle": "高亮的差异",
+    "shortDescription": "比较两段文本并即时找出差异",
+    "title": "文本比较"
+  },
+  "urlEditor": {
+    "addParameter": "添加参数",
+    "credentialsNotSupported": "不支持包含用户名或密码的 URL。",
+    "delete": "删除",
+    "deleteParamAriaLabel": "删除第 {{row}} 行参数",
+    "generatedUrl": "生成的 URL",
+    "hash": "片段",
+    "hashPlaceholder": "section",
+    "host": "主机",
+    "hostPlaceholder": "example.com",
+    "inputTitle": "输入 URL",
+    "invalidUrl": "无效的 URL",
+    "key": "键",
+    "noParameters": "没有查询参数",
+    "paramKeyAriaLabel": "第 {{row}} 行参数键",
+    "paramValueAriaLabel": "第 {{row}} 行参数值",
+    "parseButton": "解析 URL",
+    "path": "路径",
+    "pathPlaceholder": "search",
+    "protocol": "协议",
+    "queryParameters": "查询参数",
+    "toolInfo": {
+      "description": "粘贴一个 URL 并点击“解析 URL”，即可查看并编辑它的各个组成部分。",
+      "longDescription": "该工具将 URL 解析为各个组成部分，并可让你以可视化的方式编辑协议、主机、路径、片段与查询参数。修改输入的 URL 后，再次点击“解析 URL”即可刷新解析结果。你可以添加、删除或修改任意部分，并复制生成的 URL。不会发起任何服务器请求。",
+      "shortDescription": "查看并编辑 URL 的组成部分与查询参数。",
+      "title": "URL 编辑器"
+    },
+    "urlDetails": "URL 详情",
+    "value": "值"
+  },
+  "bcrypt": {
+    "title": "Bcrypt",
+    "inputTitle": "输入字符串",
+    "resultTitle": "哈希后的字符串",
+    "shortDescription": "使用 Bcrypt 对字符串进行哈希",
+    "description": "使用 Bcrypt 算法安全地对字符串进行哈希。",
+    "options": {
+      "title": "选项",
+      "saltTitle": "Salt 轮数",
+      "saltDesc": "设置用于哈希的 salt 轮数。"
+    },
+    "toolInfo": {
+      "title": "什么是 Bcrypt？",
+      "longDescription": "Bcrypt 是一种密码哈希算法，用于安全地对密码及其他敏感字符串进行哈希。Salt 轮数决定了哈希过程的计算开销。"
+    }
   }
 }

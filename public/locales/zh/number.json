@@ -188,5 +188,36 @@
     "longDescription": "这款计算器可帮助计算双芯电缆的电压降和功率损耗。它考虑了电缆长度、线规（横截面积）、材料电阻率和电流。该工具可计算往返电压降、电缆总电阻以及以热量形式耗散的功率。这对于电气工程师、电工和业余爱好者在设计电气系统时尤其有用，可确保负载下的电压水平保持在可接受的范围内。",
     "shortDescription": "根据长度、材料和电流计算电缆的电压降和功率损耗",
     "title": "电缆往返电压降"
+  },
+  "byteConverter": {
+    "description": "在不同字节单位之间转换数据值，同时支持 SI（十进制）与 IEC（二进制）两种体系，并支持多行转换。",
+    "inputTitle": "输入值",
+    "outputTitle": "转换结果",
+    "shortDescription": "在字节单位之间快速转换数值",
+    "title": "字节转换器",
+    "unit": {
+      "from": "选择所提供输入值的单位（例如 KB、MB、GiB）。",
+      "precision": "转换结果中显示的小数位数。",
+      "title": "转换选项",
+      "to": "选择希望将输入值转换成的单位。"
+    }
+  },
+  "numberToWords": {
+    "description": "将数字转换为所选语言的文字形式。输出会自动与当前应用语言一致。",
+    "inputTitle": "数字",
+    "options": {
+      "title": "选项",
+      "uppercase": "全部大写",
+      "uppercaseDescription": "以大写显示转换后的文字，常用于支票、发票与法律文件。",
+      "useAnd": "包含“and”",
+      "useAndDescription": "在适当位置插入“and”（例如英文中的“One Hundred and Twenty”）。"
+    },
+    "outputTitle": "文字",
+    "shortDescription": "将数字转换为文字",
+    "title": "数字转文字",
+    "toolInfo": {
+      "description": "该工具可将数值转换为其文字形式。输出会自动跟随当前应用语言，无需额外配置。每行输入一个数字，即可分别转换多个数值。",
+      "title": "什么是数字转文字转换器？"
+    }
   }
 }
