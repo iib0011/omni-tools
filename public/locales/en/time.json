@@ -47,6 +47,13 @@
     "toolInfo": {
       "description": "This tool allows you to convert hours to days. You can input hours as numbers or with units, and the tool will convert them to days. You can also choose to append the 'days' suffix to the output values.",
       "title": "Convert Hours to Days"
+    },
+    "options": {
+      "accuracy": "Day Value Accuracy",
+      "accuracyDesc": "If the calculated days is a decimal number, then how many digits should be left after the decimal point?.",
+      "postfix": "Days Postfix",
+      "postfixTitle": "Append Days Postfix",
+      "postfixDesc": "Display numeric day values with the postfix 'days'."
     }
   },
   "convertSecondsToTime": {
