@@ -44,11 +44,11 @@ export default function ConvertTimeToDecimal({
     updateField
   }) => [
     {
-      title: 'Decimal places',
+      title: t('convertTimeToDecimal.options.decimalPlaces'),
       component: (
         <Box>
           <TextFieldWithDesc
-            description={'How many decimal places should the result contain?'}
+            description={t('convertTimeToDecimal.options.decimalPlacesDesc')}
             value={values.decimalPlaces}
             onOwnChange={(val) => updateField('decimalPlaces', val)}
             type={'text'}
