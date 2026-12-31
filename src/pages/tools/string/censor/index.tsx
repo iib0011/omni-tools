@@ -11,6 +11,7 @@ import { ToolComponentProps } from '@tools/defineTool';
 import TextFieldWithDesc from '@components/options/TextFieldWithDesc';
 import SelectWithDesc from '@components/options/SelectWithDesc';
 import CheckboxWithDesc from '@components/options/CheckboxWithDesc';
+import { useTranslation } from 'react-i18next';
 
 const initialValues: InitialValuesType = {
   wordsToCensor: '',
@@ -68,6 +69,7 @@ export default function CensorText({
   title,
   longDescription
 }: ToolComponentProps) {
+  const { t } = useTranslation(['string', 'translation']);
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
 
@@ -80,7 +82,7 @@ export default function CensorText({
     updateField
   }) => [
     {
-      title: 'Words to Censor',
+      title: t('censor.options.words'),
       component: (
         <Box>
           <TextFieldWithDesc
@@ -88,14 +90,13 @@ export default function CensorText({
             rows={3}
             value={values.wordsToCensor}
             onOwnChange={(val) => updateField('wordsToCensor', val)}
-            description={`Specify all unwanted words that
-                 you want to hide in text (separated by a new line)`}
+            description={t('censor.options.wordsDesc')}
           />
         </Box>
       )
     },
     {
-      title: 'Censor Mode',
+      title: t('censor.options.mode'),
       component: (
         <Box>
           <SelectWithDesc
@@ -105,7 +106,7 @@ export default function CensorText({
               { label: 'Censor by Word', value: false }
             ]}
             onChange={(value) => updateField('censoredBySymbol', value)}
-            description={'Select the censoring mode.'}
+            description={t('censor.options.modeDesc')}
           />
 
           {values.censoredBySymbol && (
@@ -120,8 +121,8 @@ export default function CensorText({
             <CheckboxWithDesc
               checked={values.eachLetter}
               onChange={(value) => updateField('eachLetter', value)}
-              title="Mask each letter"
-              description="Put a masking symbol in place of each letter of the censored word."
+              title={t('censor.options.eachLetter')}
+              description={t('censor.options.eachLetterDesc')}
             />
           )}
 
@@ -129,7 +130,7 @@ export default function CensorText({
             <TextFieldWithDesc
               value={values.censorWord}
               onOwnChange={(val) => updateField('censorWord', val)}
-              description={`Replace all censored words with this word.`}
+              description={t('censor.options.wordReplace')}
             />
           )}
         </Box>
@@ -146,12 +147,19 @@ export default function CensorText({
       input={input}
       setInput={setInput}
       inputComponent={
-        <ToolTextInput title={'Input text'} value={input} onChange={setInput} />
+        <ToolTextInput
+          title={t('censor.inputTitle')}
+          value={input}
+          onChange={setInput}
+        />
       }
       resultComponent={
-        <ToolTextResult title={'Censored text'} value={result} />
+        <ToolTextResult title={t('censor.resultTitle')} value={result} />
       }
-      toolInfo={{ title: `What is a ${title}?`, description: longDescription }}
+      toolInfo={{
+        title: t('translation:toolInfo.whatIs', { title }),
+        description: longDescription
+      }}
       exampleCards={exampleCards}
     />
   );

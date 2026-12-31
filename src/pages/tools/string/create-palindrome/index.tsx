@@ -7,6 +7,7 @@ import CheckboxWithDesc from '@components/options/CheckboxWithDesc';
 import { CardExampleType } from '@components/examples/ToolExamples';
 import { ToolComponentProps } from '@tools/defineTool';
 import ToolContent from '@components/ToolContent';
+import { useTranslation } from 'react-i18next';
 
 const initialValues = {
   lastChar: true,
@@ -53,6 +54,7 @@ export default function CreatePalindrome({
   title,
   longDescription
 }: ToolComponentProps) {
+  const { t } = useTranslation('string');
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
 
@@ -69,20 +71,20 @@ export default function CreatePalindrome({
     updateField
   }) => [
     {
-      title: 'Palindrome options',
+      title: t('createPalindrome.options.title'),
       component: [
         <CheckboxWithDesc
           key="lastChar"
           checked={values.lastChar}
-          title="Include last character"
-          description="Repeat the last character in the reversed part"
+          title={t('createPalindrome.options.lastChar')}
+          description={t('createPalindrome.options.lastCharDesc')}
           onChange={(val) => updateField('lastChar', val)}
         />,
         <CheckboxWithDesc
           key="multiLine"
           checked={values.multiLine}
-          title="Process multi-line text"
-          description="Create palindromes for each line independently"
+          title={t('createPalindrome.options.multiline')}
+          description={t('createPalindrome.options.multilineDesc')}
           onChange={(val) => updateField('multiLine', val)}
         />
       ]
@@ -98,13 +100,20 @@ export default function CreatePalindrome({
       input={input}
       setInput={setInput}
       inputComponent={
-        <ToolTextInput title={'Input text'} value={input} onChange={setInput} />
+        <ToolTextInput
+          title={t('createPalindrome.inputTitle')}
+          value={input}
+          onChange={setInput}
+        />
       }
       resultComponent={
-        <ToolTextResult title={'Palindrome text'} value={result} />
+        <ToolTextResult
+          title={t('createPalindrome.resultTitle')}
+          value={result}
+        />
       }
       toolInfo={{
-        title: 'What Is a String Palindrome Creator?',
+        title: t('createPalindrome.toolInfo.title'),
         description: longDescription
       }}
       exampleCards={exampleCards}

@@ -35,7 +35,8 @@
     },
     "resultTitle": "WEBP Images",
     "shortDescription": "Convert Images to WebP Format with quality control.",
-    "title": "Convert Images to WebP"
+    "title": "Convert Images to WebP",
+    "errorConverting": "Error converting files: {{error}}"
   },
   "videoToGif": {
     "description": "Convert video files to animated GIF format. Extract specific time ranges and create shareable animated images.",

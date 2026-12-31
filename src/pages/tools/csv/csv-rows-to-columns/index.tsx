@@ -9,6 +9,7 @@ import { CardExampleType } from '@components/examples/ToolExamples';
 import SelectWithDesc from '@components/options/SelectWithDesc';
 import TextFieldWithDesc from '@components/options/TextFieldWithDesc';
 import { csvRowsToColumns } from './service';
+import { useTranslation } from 'react-i18next';
 
 const initialValues = {
   emptyValuesFilling: false,
@@ -78,6 +79,7 @@ export default function CsvRowsToColumns({
   title,
   longDescription
 }: ToolComponentProps) {
+  const { t } = useTranslation(['csv', 'translation']);
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
 
@@ -97,42 +99,36 @@ export default function CsvRowsToColumns({
     updateField
   }) => [
     {
-      title: 'Fix incomplete data',
+      title: t('csvRowsToColumns.options.fixTitle'),
       component: (
         <Box>
           <SelectWithDesc
             selected={values.emptyValuesFilling}
             options={[
-              { label: 'Fill With Empty Values', value: true },
-              { label: 'Fill With Customs Values', value: false }
+              { label: t('csvRowsToColumns.options.fillEmpty'), value: true },
+              { label: t('csvRowsToColumns.options.fillCustom'), value: false }
             ]}
             onChange={(value) => updateField('emptyValuesFilling', value)}
-            description={
-              'If the input CSV file is incomplete (missing values), then add empty fields or custom symbols to records to make a well-formed CSV?'
-            }
+            description={t('csvRowsToColumns.options.fillDesc')}
           />
           {!values.emptyValuesFilling && (
             <TextFieldWithDesc
               value={values.customFiller}
               onOwnChange={(val) => updateField('customFiller', val)}
-              description={
-                'Use this custom value to fill in missing fields. (Works only with "Custom Values" mode above.)'
-              }
+              description={t('csvRowsToColumns.options.fillerDesc')}
             />
           )}
         </Box>
       )
     },
     {
-      title: 'Lines with comments',
+      title: t('csvRowsToColumns.options.commentsTitle'),
       component: (
         <Box>
           <TextFieldWithDesc
             value={values.commentCharacter}
             onOwnChange={(val) => updateField('commentCharacter', val)}
-            description={
-              'Enter the symbol indicating the start of a comment line. (These lines are removed during conversion.)'
-            }
+            description={t('csvRowsToColumns.options.commentDesc')}
           />
         </Box>
       )
@@ -149,7 +145,10 @@ export default function CsvRowsToColumns({
       getGroups={getGroups}
       setInput={setInput}
       compute={compute}
-      toolInfo={{ title: `What is a ${title}?`, description: longDescription }}
+      toolInfo={{
+        title: t('translation:toolInfo.whatIs', { title }),
+        description: longDescription
+      }}
       exampleCards={exampleCards}
     />
   );

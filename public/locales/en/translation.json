@@ -229,7 +229,8 @@
     "result": "Result"
   },
   "toolHeader": {
-    "seeExamples": "See Examples"
+    "seeExamples": "See Examples",
+    "allTools": "All tools"
   },
   "toolLayout": {
     "allToolsTitle": "All {{type}}"
@@ -266,5 +267,11 @@
   "userTypes": {
     "developers": "Developers",
     "generalUsers": "General users"
+  },
+  "toolAudioInput": {
+    "dropOrImport": "Drag & drop or import an audio file"
+  },
+  "toolInfo": {
+    "whatIs": "What is a {{title}}?"
   }
 }

@@ -5,6 +5,7 @@ import ToolTextInput from '@components/input/ToolTextInput';
 import ToolTextResult from '@components/result/ToolTextResult';
 import { CardExampleType } from '@components/examples/ToolExamples';
 import { main } from './service';
+import { useTranslation } from 'react-i18next';
 
 const initialValues = {};
 
@@ -45,6 +46,7 @@ export default function CrontabGuru({
   title,
   longDescription
 }: ToolComponentProps) {
+  const { t } = useTranslation(['time', 'translation']);
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
 
@@ -69,7 +71,10 @@ export default function CrontabGuru({
       getGroups={null}
       setInput={setInput}
       compute={compute}
-      toolInfo={{ title: `What is a ${title}?`, description: longDescription }}
+      toolInfo={{
+        title: t('translation:toolInfo.whatIs', { title }),
+        description: longDescription
+      }}
     />
   );
 }

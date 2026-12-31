@@ -14,14 +14,37 @@
     }
   },
   "censor": {
-    "description": "utility for censoring words in text. Load your text in the input form on the left, specify all the bad words in the options, and you'll instantly get censored text in the output area.\", longDescription: 'With this online tool, you can censor certain words in any text. You can specify a list of unwanted words (such as swear words or secret words) and the program will replace them with alternative words and create a safe-to-read text. The words can be specified in a multi-line text field in the options by entering one word per line.', keywords: ['text', 'censor', 'words', 'characters'], component: lazy(() => import('./index')), i18n: { name: 'string:censor.title', description: 'string:censor.description",
+    "description": "utility for censoring words in text. Load your text in the input form on the left, specify all the bad words in the options, and you'll instantly get censored text in the output area.",
     "shortDescription": "Quickly mask bad words or replace them with alternative words.",
-    "title": "Text Censor"
+    "title": "Text Censor",
+    "inputTitle": "Input Text",
+    "resultTitle": "Censored Text",
+    "options": {
+      "words": "'Words to Censor",
+      "wordsDesc": "Specify all unwanted words that you want to hide in text (separated by a new line)",
+      "mode": "Censor Mode",
+      "modeDesc": "Select the censoring mode",
+      "eachLetter": "Mask each letter",
+      "eachLetterDesc": "Put a masking symbol in place of each letter of the censored word.",
+      "wordReplace": "Replace all censored words with this word."
+    }
   },
   "createPalindrome": {
     "description": "World's simplest browser-based utility for creating palindromes from any text. Input text and instantly transform it into a palindrome that reads the same forward and backward. Perfect for word games, creating symmetrical text patterns, or exploring linguistic curiosities.",
     "shortDescription": "Create text that reads the same forward and backward",
-    "title": "Create palindrome"
+    "title": "Create palindrome",
+    "inputTitle": "Input Text",
+    "resultTitle": "Palindrome Text",
+    "options": {
+      "title": "Palindrome options",
+      "lastChar": "Include last character",
+      "lastCharDesc": "Repeat the last character in the reversed part",
+      "multiline": "Process multi-line text",
+      "multilineDesc": "Create palindromes for each line independently"
+    },
+    "toolInfo": {
+      "title": "What Is a String Palindrome Creator?"
+    }
   },
   "emailExtractor": {
     "description": "Extract all email addresses from any text. Simply paste your text and instantly get a clean list of the email addresses found.",

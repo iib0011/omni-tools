@@ -61,7 +61,7 @@ export default function ConvertToWebp({ title }: ToolComponentProps) {
         setZipFile(output.zipFile);
       }
     } catch (error) {
-      showSnackBar(`Error converting files: ${error}`, 'error');
+      showSnackBar(t('convertToWebp.errorConverting', { error }), 'error');
       setZipFile(null);
     } finally {
       setIsProcessing(false);

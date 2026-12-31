@@ -13,6 +13,7 @@ import TextFieldWithDesc from '@components/options/TextFieldWithDesc';
 import { csvColumnsSwap } from './service';
 import { getCsvHeaders } from '@utils/csv';
 import { InitialValuesType } from './types';
+import { useTranslation } from 'react-i18next';
 
 const initialValues: InitialValuesType = {
   fromPositionStatus: true,
@@ -136,6 +137,7 @@ export default function CsvToTsv({
   title,
   longDescription
 }: ToolComponentProps) {
+  const { t } = useTranslation(['csv', 'translation']);
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
 
@@ -154,17 +156,17 @@ export default function CsvToTsv({
     updateField
   }) => [
     {
-      title: 'Swap-From Column',
+      title: t('swapCsvColumns.options.fromTitle'),
       component: (
         <Box>
           <SimpleRadio
             onClick={() => updateField('fromPositionStatus', true)}
-            title="Set Column-From position"
+            title={t('swapCsvColumns.options.fromPosition')}
             checked={values.fromPositionStatus}
           />
           {values.fromPositionStatus && (
             <TextFieldWithDesc
-              description={'Position of the first column you want to swap'}
+              description={t('swapCsvColumns.options.fromPositionDesc')}
               value={values.fromPosition}
               onOwnChange={(val) => updateField('fromPosition', val)}
               type="number"
@@ -174,7 +176,7 @@ export default function CsvToTsv({
 
           <SimpleRadio
             onClick={() => updateField('fromPositionStatus', false)}
-            title="Set Column-From Header"
+            title={t('swapCsvColumns.options.fromHeader')}
             checked={!values.fromPositionStatus}
           />
           {!values.fromPositionStatus && (
@@ -182,24 +184,24 @@ export default function CsvToTsv({
               selected={values.fromHeader}
               options={headerOptions}
               onChange={(value) => updateField('fromHeader', value)}
-              description={'Header of the first column you want to swap.'}
+              description={t('swapCsvColumns.options.fromHeaderDesc')}
             />
           )}
         </Box>
       )
     },
     {
-      title: 'Swap-to Column',
+      title: t('swapCsvColumns.options.toTitle'),
       component: (
         <Box>
           <SimpleRadio
             onClick={() => updateField('toPositionStatus', true)}
-            title="Set Column-To position"
+            title={t('swapCsvColumns.options.toPosition')}
             checked={values.toPositionStatus}
           />
           {values.toPositionStatus && (
             <TextFieldWithDesc
-              description={'Position of the second column you want to swap'}
+              description={t('swapCsvColumns.options.toPositionDesc')}
               value={values.toPosition}
               onOwnChange={(val) => updateField('toPosition', val)}
               type="number"
@@ -208,7 +210,7 @@ export default function CsvToTsv({
           )}
           <SimpleRadio
             onClick={() => updateField('toPositionStatus', false)}
-            title="Set Column-To Header"
+            title={t('swapCsvColumns.options.toHeader')}
             checked={!values.toPositionStatus}
           />
           {!values.toPositionStatus && (
@@ -216,32 +218,28 @@ export default function CsvToTsv({
               selected={values.toHeader}
               options={headerOptions}
               onChange={(value) => updateField('toHeader', value)}
-              description={'Header of the second column you want to swap..'}
+              description={t('swapCsvColumns.options.toHeaderDesc')}
             />
           )}
         </Box>
       )
     },
     {
-      title: 'Incomplete Data',
+      title: t('swapCsvColumns.options.incompleteTitle'),
       component: (
         <Box>
           <SelectWithDesc
             selected={values.emptyValuesFilling}
             options={[
-              { label: 'Fill With Empty Values', value: true },
-              { label: 'Fill with Custom Values', value: false }
+              { label: t('swapCsvColumns.options.fillEmpty'), value: true },
+              { label: t('swapCsvColumns.options.fillCustom'), value: false }
             ]}
             onChange={(value) => updateField('emptyValuesFilling', value)}
-            description={
-              'Fill incomplete CSV data with empty symbols or a custom symbol.'
-            }
+            description={t('swapCsvColumns.options.fillDesc')}
           />
           {!values.emptyValuesFilling && (
             <TextFieldWithDesc
-              description={
-                'Specify a custom symbol to fill incomplete CSV data with'
-              }
+              description={t('swapCsvColumns.options.fillerDesc')}
               value={values.customFiller}
               onOwnChange={(val) => updateField('customFiller', val)}
             />
@@ -250,20 +248,18 @@ export default function CsvToTsv({
       )
     },
     {
-      title: 'Comments and Empty Lines',
+      title: t('swapCsvColumns.options.commentsTitle'),
       component: (
         <Box>
           <CheckboxWithDesc
             checked={values.deleteComment}
             onChange={(value) => updateField('deleteComment', value)}
-            title="Delete Comments"
-            description="if checked, comments given by the following character will be deleted"
+            title={t('swapCsvColumns.options.deleteComments')}
+            description={t('swapCsvColumns.options.deleteCommentsDesc')}
           />
           {values.deleteComment && (
             <TextFieldWithDesc
-              description={
-                'Specify the character used to start comments in the input CSV (and if needed remove them via checkbox above)'
-              }
+              description={t('swapCsvColumns.options.commentDesc')}
               value={values.commentCharacter}
               onOwnChange={(val) => updateField('commentCharacter', val)}
             />
@@ -272,8 +268,8 @@ export default function CsvToTsv({
           <CheckboxWithDesc
             checked={values.emptyLines}
             onChange={(value) => updateField('emptyLines', value)}
-            title="Delete Empty Lines"
-            description="Do not include empty lines in the output data."
+            title={t('swapCsvColumns.options.deleteEmptyLines')}
+            description={t('swapCsvColumns.options.deleteEmptyLinesDesc')}
           />
         </Box>
       )
@@ -290,7 +286,10 @@ export default function CsvToTsv({
       getGroups={getGroups}
       setInput={setInput}
       compute={compute}
-      toolInfo={{ title: `What is a ${title}?`, description: longDescription }}
+      toolInfo={{
+        title: t('translation:toolInfo.whatIs', { title }),
+        description: longDescription
+      }}
       exampleCards={exampleCards}
     />
   );

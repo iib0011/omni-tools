@@ -5,7 +5,6 @@ import { ToolComponentProps } from '@tools/defineTool';
 import { GetGroupsType } from '@components/options/ToolOptions';
 import { InitialValuesType } from './types';
 import ToolImageInput from '@components/input/ToolImageInput';
-import { t } from 'i18next';
 import TextFieldWithDesc from '@components/options/TextFieldWithDesc';
 import { updateNumberField } from '@utils/string';
 import { splitImagesToPDF, fromPts, toPts } from './service';
@@ -13,6 +12,7 @@ import { debounce } from 'lodash';
 import { PageSizes } from 'pdf-lib';
 import ToolFileResult from '@components/result/ToolFileResult';
 import SelectWithDesc from '@components/options/SelectWithDesc';
+import { useTranslation } from 'react-i18next';
 
 const initialValues: InitialValuesType = {
   pageFormat: 'A4',
@@ -26,6 +26,7 @@ const initialValues: InitialValuesType = {
 };
 
 export default function Split({ title, longDescription }: ToolComponentProps) {
+  const { t } = useTranslation(['image', 'translation']);
   const [input, setInput] = useState<File | null>(null);
   const [result, setResult] = useState<File | null>(null);
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
@@ -170,7 +171,10 @@ export default function Split({ title, longDescription }: ToolComponentProps) {
       getGroups={getGroups}
       setInput={setInput}
       compute={debouncedCompute}
-      toolInfo={{ title: `What is a ${title}?`, description: longDescription }}
+      toolInfo={{
+        title: t('translation:toolInfo.whatIs', { title }),
+        description: longDescription
+      }}
     />
   );
 }

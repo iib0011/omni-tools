@@ -9,6 +9,7 @@ import { CardExampleType } from '@components/examples/ToolExamples';
 import CheckboxWithDesc from '@components/options/CheckboxWithDesc';
 import TextFieldWithDesc from '@components/options/TextFieldWithDesc';
 import { convertHoursToDays } from './service';
+import { useTranslation } from 'react-i18next';
 
 const initialValues = {
   daysFlag: false,
@@ -72,10 +73,11 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
   }
 ];
 
-export default function ConvertDaysToHours({
+export default function ConvertHoursToDays({
   title,
   longDescription
 }: ToolComponentProps) {
+  const { t } = useTranslation(['time', 'translation']);
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
 
@@ -90,13 +92,11 @@ export default function ConvertDaysToHours({
     updateField
   }) => [
     {
-      title: 'Day Value Accuracy',
+      title: t('convertHoursToDays.options.accuracy'),
       component: (
         <Box>
           <TextFieldWithDesc
-            description={
-              'If the calculated days is a decimal number, then how many digits should be left after the decimal point?.'
-            }
+            description={t('convertHoursToDays.options.accuracyDesc')}
             value={values.accuracy}
             onOwnChange={(val) => updateField('accuracy', val)}
             type={'text'}
@@ -105,14 +105,14 @@ export default function ConvertDaysToHours({
       )
     },
     {
-      title: 'Days Postfix',
+      title: t('convertHoursToDays.options.postfix'),
       component: (
         <Box>
           <CheckboxWithDesc
             onChange={(val) => updateField('daysFlag', val)}
             checked={values.daysFlag}
-            title={'Append Days Postfix'}
-            description={'Display numeric day values with the postfix "days".'}
+            title={t('convertHoursToDays.options.postfixTitle')}
+            description={t('convertHoursToDays.options.postfixDesc')}
           />
         </Box>
       )
@@ -129,7 +129,10 @@ export default function ConvertDaysToHours({
       getGroups={getGroups}
       setInput={setInput}
       compute={compute}
-      toolInfo={{ title: `What is a ${title}?`, description: longDescription }}
+      toolInfo={{
+        title: t('translation:toolInfo.whatIs', { title }),
+        description: longDescription
+      }}
       exampleCards={exampleCards}
     />
   );

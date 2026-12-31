@@ -74,7 +74,13 @@ export default function Loop({ title }: ToolComponentProps) {
     <ToolContent
       title={title}
       input={input}
-      inputComponent={<ToolAudioInput value={input} onChange={setInput} />}
+      inputComponent={
+        <ToolAudioInput
+          value={input}
+          onChange={setInput}
+          title={t('loop.inputTitle')}
+        />
+      }
       resultComponent={
         <ToolFileResult
           value={result}

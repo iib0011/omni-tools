@@ -10,6 +10,7 @@ import { changeCsvSeparator } from './service';
 import { InitialValuesType } from './types';
 import TextFieldWithDesc from '@components/options/TextFieldWithDesc';
 import CheckboxWithDesc from '@components/options/CheckboxWithDesc';
+import { useTranslation } from 'react-i18next';
 
 const initialValues: InitialValuesType = {
   inputSeparator: ',',
@@ -119,6 +120,7 @@ export default function ChangeCsvDelimiter({
   title,
   longDescription
 }: ToolComponentProps) {
+  const { t } = useTranslation(['csv', 'translation']);
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
 
@@ -131,63 +133,53 @@ export default function ChangeCsvDelimiter({
     updateField
   }) => [
     {
-      title: 'Adjust CSV input options',
+      title: t('changeCsvSeparator.options.inputTitle'),
       component: (
         <Box>
           <TextFieldWithDesc
             value={values.inputSeparator}
             onOwnChange={(val) => updateField('inputSeparator', val)}
-            description={
-              'Enter the character used to delimit columns in the CSV input file.'
-            }
+            description={t('changeCsvSeparator.options.separatorDesc')}
           />
           <TextFieldWithDesc
             value={values.inputQuoteCharacter}
             onOwnChange={(val) => updateField('inputQuoteCharacter', val)}
-            description={
-              'Enter the quote character used to quote the CSV input fields.'
-            }
+            description={t('changeCsvSeparator.options.quoteDesc')}
           />
           <TextFieldWithDesc
             value={values.commentCharacter}
             onOwnChange={(val) => updateField('commentCharacter', val)}
-            description={
-              'Enter the character indicating the start of a comment line. Lines starting with this symbol will be skipped.'
-            }
+            description={t('changeCsvSeparator.options.commentDesc')}
           />
           <CheckboxWithDesc
             checked={values.emptyLines}
             onChange={(value) => updateField('emptyLines', value)}
-            title="Delete Lines with No Data"
-            description="Remove empty lines from CSV input file."
+            title={t('changeCsvSeparator.options.emptyLines')}
+            description={t('changeCsvSeparator.options.emptyLinesDesc')}
           />
         </Box>
       )
     },
     {
-      title: 'Output options',
+      title: t('changeCsvSeparator.options.outputTitle'),
       component: (
         <Box>
           <TextFieldWithDesc
             value={values.outputSeparator}
             onOwnChange={(val) => updateField('outputSeparator', val)}
-            description={
-              'Enter the character used to delimit columns in the CSV output file.'
-            }
+            description={t('changeCsvSeparator.options.outputSeparatorDesc')}
           />
           <CheckboxWithDesc
             checked={values.outputQuoteAll}
             onChange={(value) => updateField('outputQuoteAll', value)}
-            title="Quote All Output Fields"
-            description="Wrap all fields of the output CSV file in quotes"
+            title={t('changeCsvSeparator.options.quoteAll')}
+            description={t('changeCsvSeparator.options.quoteAllDesc')}
           />
           {values.outputQuoteAll && (
             <TextFieldWithDesc
               value={values.OutputQuoteCharacter}
               onOwnChange={(val) => updateField('OutputQuoteCharacter', val)}
-              description={
-                'Enter the quote character used to quote the CSV output fields.'
-              }
+              description={t('changeCsvSeparator.options.outputQuoteDesc')}
             />
           )}
         </Box>
@@ -199,15 +191,27 @@ export default function ChangeCsvDelimiter({
       title={title}
       input={input}
       inputComponent={
-        <ToolTextInput title={'Input CSV'} value={input} onChange={setInput} />
+        <ToolTextInput
+          title={t('changeCsvSeparator.inputTitle')}
+          value={input}
+          onChange={setInput}
+        />
       }
-      resultComponent={<ToolTextResult title={'Output CSV'} value={result} />}
+      resultComponent={
+        <ToolTextResult
+          title={t('changeCsvSeparator.resultTitle')}
+          value={result}
+        />
+      }
       initialValues={initialValues}
       exampleCards={exampleCards}
       getGroups={getGroups}
       setInput={setInput}
       compute={compute}
-      toolInfo={{ title: `What is a ${title}?`, description: longDescription }}
+      toolInfo={{
+        title: t('translation:toolInfo.whatIs', { title }),
+        description: longDescription
+      }}
     />
   );
 }
