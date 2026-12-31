@@ -6,8 +6,11 @@
     "shortDescription": "更改视频播放速度",
     "title": "更改视频速度",
     "toolInfo": {
-      "title": "什么是 {{title}}？"
-    }
+      "title": "什么是 {{title}}？",
+      "longDescription": "{{title}} 可让你直接在浏览器中调整视频的播放速度。可加速视频以获得快动作效果，或放慢以获得慢动作播放，同时保持音频同步。可在 0.25x 到 4x 之间选择速度倍率来调整视频，无需安装额外软件即可轻松处理。该工具支持常见的视频格式，并在处理过程中尽可能保留原始视频质量。"
+    },
+    "options": "选项",
+    "speedLabel": "速度：x"
   },
   "compress": {
     "default": "默认",
@@ -63,7 +66,27 @@
     "changeSpeed": {
       "description": "更改 GIF 动画的播放速度。在保持动画流畅的情况下，加快或减慢 GIF 的速度。",
       "shortDescription": "更改 GIF 动画速度",
-      "title": "更改 GIF 速度"
+      "title": "更改 GIF 速度",
+      "inputTitle": "输入 GIF",
+      "resultTitle": "输出 GIF",
+      "options": {
+        "speedLabel": "速度：x",
+        "title": "选项"
+      }
+    },
+    "imagesToGif": {
+      "title": "图片转 GIF",
+      "description": "用多张图片创建动态 GIF。排列好每一帧、调整时间，几次点击即可生成流畅的动画。",
+      "shortDescription": "将多张图片转换为动态 GIF",
+      "inputTitle": "输入图像",
+      "resultTitle": "动态 GIF",
+      "loadingText": "正在创建 GIF...",
+      "frameOptions": "帧选项",
+      "frameDelayDescription": "每一帧的显示时长，单位为毫秒（例如 500 = 每帧 0.5 秒）",
+      "frameRateDescription": "以每秒帧数（FPS）设置动画速度",
+      "frameRateValueDescription": "设置所需数值",
+      "frameDelay": "帧间隔",
+      "frameRate": "每秒帧数（FPS）"
     }
   },
   "loop": {
@@ -83,7 +106,9 @@
     "description": "将多个视频文件合并为一个连续的视频。",
     "longDescription": "此工具允许您将多个视频文件合并或附加为一个连续的视频。只需上传您的视频文件，按所需顺序排列，然后将它们合并为一个文件，即可轻松共享或编辑。",
     "shortDescription": "轻松附加和合并视频。",
-    "title": "合并视频"
+    "title": "合并视频",
+    "inputTitle": "输入视频",
+    "resultTitle": "合并后的视频"
   },
   "rotate": {
     "180Degrees": "180°（上下颠倒）",
@@ -105,5 +130,52 @@
     "startTime": "开始时间",
     "timestamps": "时间戳",
     "title": "修剪视频"
+  },
+  "addAudio": {
+    "audioFile": "音频文件",
+    "audioInputTitle": "输入音频",
+    "description": "轻松为任意视频文件添加音轨。你可以选择完全替换原有音频，或将新音轨与原有音频混合。可调整音量、设置循环选项，并用精确的开始与结束时间裁剪音频。支持所有常见的视频与音频格式，编辑灵活、出结果快速。",
+    "durationMode": "时间区间",
+    "endTime": "结束时间",
+    "endTimeDesc": "新音频停止播放的时间（HH:MM:SS.mm）。",
+    "loadingText": "正在为视频添加音频...",
+    "loop": "循环（重复播放音频直到视频结束或指定的结束时间）",
+    "loopOption": "循环选项",
+    "mode": "音频模式",
+    "modeMix": "混合（保留原音频 + 添加新音频）",
+    "modeReplace": "替换原音频",
+    "noLoop": "不循环（音频仅播放一次）",
+    "resultTitle": "处理后的视频",
+    "shortDescription": "为视频添加或替换音轨",
+    "startTime": "开始时间",
+    "startTimeDesc": "新音频开始播放的时间（HH:MM:SS.mm）。",
+    "timing": "音频时间设置",
+    "timingDefault": "默认（完整视频）",
+    "timingEnd": "设置结束时间",
+    "timingModeDesc": "选择新音频在视频时间轴中的播放时机。",
+    "timingStart": "设置开始时间",
+    "timingStartEnd": "设置开始与结束时间",
+    "title": "为视频添加音频",
+    "videoInputTitle": "输入视频",
+    "volume": "新音频音量",
+    "volumeDesc": "新音轨的音量大小。"
+  },
+  "resize": {
+    "customDimensions": "自定义尺寸",
+    "customMode": "自定义尺寸",
+    "customModeDesc": "设置你自己的宽度与高度",
+    "description": "将视频调整为 240p、360p、480p、720p、1080p 等不同分辨率，或设置自定义的宽度与高度。默认保持宽高比，以避免画面拉伸。支持 MP4、WebM、OGG 等常见视频格式。",
+    "height": "高度（像素）",
+    "inputTitle": "输入视频",
+    "loadingText": "正在调整视频尺寸...",
+    "maintainAspectRatio": "保持宽高比",
+    "mode": "调整模式",
+    "presetMode": "预设分辨率",
+    "presetModeDesc": "从标准视频分辨率中选择",
+    "resolution": "分辨率",
+    "resultTitle": "调整后的视频",
+    "shortDescription": "将视频调整为不同分辨率",
+    "title": "调整视频尺寸",
+    "width": "宽度（像素）"
   }
 }

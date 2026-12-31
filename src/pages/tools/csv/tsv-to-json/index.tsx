@@ -16,7 +16,7 @@ import { useTranslation } from 'react-i18next';
 
 const initialValues: InitialValuesType = {
   delimiter: '\t',
-  quote: '"',
+  quoteChar: '"',
   comment: '#',
   useHeaders: true,
   skipEmptyLines: true,
@@ -139,16 +139,16 @@ export default function TsvToJson({
     updateField
   }) => [
     {
-      title: 'Input CSV Format',
+      title: t('tsvToJson.options.inputTitle'),
       component: (
         <Box>
           <TextFieldWithDesc
-            description="Character used to qutoe tsv values"
-            onOwnChange={(val) => updateField('quote', val)}
-            value={values.quote}
+            description={t('tsvToJson.options.quote')}
+            onOwnChange={(val) => updateField('quoteChar', val)}
+            value={values.quoteChar}
           />
           <TextFieldWithDesc
-            description="Symbol use to mark comments in the TSV"
+            description={t('tsvToJson.options.comment')}
             value={values.comment}
             onOwnChange={(val) => updateField('comment', val)}
           />
@@ -156,36 +156,36 @@ export default function TsvToJson({
       )
     },
     {
-      title: 'Conversion Options',
+      title: t('tsvToJson.options.conversionTitle'),
       component: (
         <Box>
           <CheckboxWithDesc
             checked={values.useHeaders}
             onChange={(value) => updateField('useHeaders', value)}
-            title="Use Headers"
-            description="First row is treated as column headers"
+            title={t('tsvToJson.options.useHeaders')}
+            description={t('tsvToJson.options.useHeadersDesc')}
           />
           <CheckboxWithDesc
             checked={values.dynamicTypes}
             onChange={(value) => updateField('dynamicTypes', value)}
-            title="Dynamic Types"
-            description="Convert numbers and booleans to their proper types"
+            title={t('tsvToJson.options.dynamicTypes')}
+            description={t('tsvToJson.options.dynamicTypesDesc')}
           />
         </Box>
       )
     },
     {
-      title: 'Output Formatting',
+      title: t('tsvToJson.options.outputTitle'),
       component: (
         <Box>
           <SimpleRadio
             onClick={() => updateField('indentationType', 'space')}
             checked={values.indentationType === 'space'}
-            title={'Use Spaces for indentation'}
+            title={t('tsvToJson.options.spaces')}
           />
           {values.indentationType === 'space' && (
             <TextFieldWithDesc
-              description="Number of spaces for indentation"
+              description={t('tsvToJson.options.spacesCount')}
               value={values.spacesCount}
               onOwnChange={(val) =>
                 updateNumberField(val, 'spacesCount', updateField)
@@ -196,12 +196,12 @@ export default function TsvToJson({
           <SimpleRadio
             onClick={() => updateField('indentationType', 'tab')}
             checked={values.indentationType === 'tab'}
-            title={'Use Tabs for indentation'}
+            title={t('tsvToJson.options.tab')}
           />
           <SimpleRadio
             onClick={() => updateField('indentationType', 'none')}
             checked={values.indentationType === 'none'}
-            title={'Minify JSON'}
+            title={t('tsvToJson.options.minify')}
           />
         </Box>
       )

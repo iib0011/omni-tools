@@ -223,5 +223,36 @@
       "title": "列表包装"
     },
     "wrapOptions": "包装选项"
+  },
+  "chunk": {
+    "deleteEmptyItems": "删除空白项",
+    "deleteEmptyItemsDescription": "忽略空白项，并将其排除在结果之外。",
+    "description": "将列表切分为固定大小的连续分组。该工具会分离输入项，按顺序分组，可选择补齐不完整的分组，并使用自定义分隔符与包裹符号格式化输出。",
+    "emptyItemsAndPadding": "空白项与补齐",
+    "groupNumberDescription": "每组包含的项数",
+    "groupSeparatorDescription": "放置在组与组之间的分隔符",
+    "groupSizeAndSeparators": "分组大小与输出格式",
+    "inputItemSeparator": "输入项分隔符",
+    "inputTitle": "输入列表",
+    "itemSeparatorDescription": "放置在组内各项之间的分隔符",
+    "leftWrapDescription": "添加到每个分组前的符号",
+    "padNonFullGroups": "补齐不完整的分组",
+    "padNonFullGroupsDescription": "当最后一组的项数不足时，将其补齐。",
+    "paddingCharDescription": "用于补齐不完整分组的字符或值。",
+    "resultTitle": "分组输出",
+    "rightWrapDescription": "添加到每个分组后的符号",
+    "shortDescription": "将列表切分为固定大小的分组",
+    "splitOperators": {
+      "regex": {
+        "description": "使用正则表达式切分输入项。",
+        "title": "使用正则表达式切分"
+      },
+      "symbol": {
+        "description": "使用单个字符切分输入项。",
+        "title": "使用单字符切分"
+      }
+    },
+    "splitSeparatorDescription": "用于切分输入项的分隔符号或正则表达式。",
+    "title": "列表分组"
   }
 }
