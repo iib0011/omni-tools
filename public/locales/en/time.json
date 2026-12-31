@@ -199,6 +199,21 @@
       "title": "Time Between Dates Calculator"
     }
   },
+  "dataTransferTime": {
+    "title": "Data Transfer Time Calculator",
+    "description": "Estimate how long a file transfer takes at a given rate.",
+    "shortDescription": "Estimate data transfer time",
+    "fileSize": "File size",
+    "sizeAmount": "Size amount",
+    "sizeUnit": "Size unit (GB is decimal; GiB is binary)",
+    "transferRate": "Transfer rate",
+    "rateAmount": "Rate amount",
+    "rateUnit": "Rate unit (Mbps means megabits per second)",
+    "result": "Estimated time",
+    "invalidInput": "Enter a non-negative size and a rate greater than zero.",
+    "infoTitle": "About this estimate",
+    "infoDescription": "Estimated time is file size divided by transfer rate. Actual transfers may take longer because of network overhead, congestion, or storage limits."
+  },
   "truncateClockTime": {
     "description": "Truncate clock time to remove seconds or minutes. Round time to the nearest hour, minute, or custom interval.",
     "printDroppedComponents": "Print Dropped Components",
