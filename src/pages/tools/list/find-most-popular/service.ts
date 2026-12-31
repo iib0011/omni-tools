@@ -8,7 +8,7 @@ export type SortingMethod = 'count' | 'alphabetic';
 function dictSorter(
   dict: { [key: string]: number },
   sortingMethod: SortingMethod
-): { [key: string]: number } {
+): [string, number][] {
   let sortedArray: [string, number][];
   switch (sortingMethod) {
     case 'count':
@@ -25,32 +25,32 @@ function dictSorter(
       sortedArray = Object.entries(dict);
       break;
   }
-  return Object.fromEntries(sortedArray);
+  return sortedArray;
 }
 
 // Function that prepares the output of dictSorter based on the chosen display format
 function displayFormater(
-  dict: { [key: string]: number },
+  entries: [string, number][],
   displayFormat: DisplayFormat
 ): string[] {
   const formattedOutput: string[] = [];
-  const total = Object.values(dict).reduce((acc, val) => acc + val, 0);
+  const total = entries.reduce((acc, [, val]) => acc + val, 0);
 
   switch (displayFormat) {
     case 'percentage':
-      Object.entries(dict).forEach(([key, value]) => {
+      entries.forEach(([key, value]) => {
         formattedOutput.push(
           `${key}: ${value} (${((value / total) * 100).toFixed(2)}%)`
         );
       });
       break;
     case 'total':
-      Object.entries(dict).forEach(([key, value]) => {
+      entries.forEach(([key, value]) => {
         formattedOutput.push(`${key}: ${value} (${value} / ${total})`);
       });
       break;
     case 'count':
-      Object.entries(dict).forEach(([key, value]) => {
+      entries.forEach(([key, value]) => {
         formattedOutput.push(`${key}: ${value}`);
       });
       break;
@@ -100,10 +100,10 @@ export function TopItemsList(
   const unsortedDict = itemCounter(array, ignoreItemCase);
 
   // Sort the list if required
-  const sortedDict = dictSorter(unsortedDict, sortingMethod);
+  const sortedEntries = dictSorter(unsortedDict, sortingMethod);
 
   // Format the output with desired format
-  const formattedOutput = displayFormater(sortedDict, displayFormat);
+  const formattedOutput = displayFormater(sortedEntries, displayFormat);
 
   return formattedOutput.join('\n');
 }
