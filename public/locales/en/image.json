@@ -128,6 +128,39 @@
       "paragraphDesc": "Attempt to preserve paragraph structure in the extracted text"
     }
   },
+  "mergeImages": {
+    "title": "Merge Images",
+    "shortDescription": "Join images side by side or stacked",
+    "description": "Merge two or more images into one picture, side by side or stacked, with a border size you choose.",
+    "inputTitle": "Input images",
+    "resultTitle": "Merged image",
+    "loadingText": "Merging images...",
+    "orderHint": "Images are joined in the order shown above. To change the order, remove an image with ✖ and add it again. It then goes to the end.",
+    "layout": {
+      "title": "Layout",
+      "sideBySide": "Side by side",
+      "sideBySideDescription": "Images next to each other, left to right",
+      "stacked": "Stacked",
+      "stackedDescription": "Images one below the other, top to bottom"
+    },
+    "border": {
+      "title": "Border",
+      "borderSizeDescription": "Border size in pixels (0 to 500)",
+      "borderColorDescription": "Border color"
+    },
+    "messages": {
+      "needTwo": "Add at least two images to merge.",
+      "invalidBorderSize": "Border size must be a whole number from 0 to 500",
+      "invalidBorderColor": "Border color must be a color code such as #ffffff",
+      "unreadable": "Could not read {{fileName}}. Remove it and try again.",
+      "tooLarge": "The merged image would be too large ({{width}} × {{height}} px). Use fewer or smaller images.",
+      "failed": "The images could not be merged. Please try again."
+    },
+    "toolInfo": {
+      "title": "What is Merge Images?",
+      "description": "Merge two or more images into one picture, side by side or stacked, with a border size you choose. Choose the layout, border size and border color, then download the merged PNG image."
+    }
+  },
   "qrCode": {
     "description": "Generate QR codes for different data types: URL, Text, Email, Phone, SMS, WiFi, vCard, and more.",
     "groups": {
