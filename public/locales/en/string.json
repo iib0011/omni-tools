@@ -16,7 +16,18 @@
   "censor": {
     "description": "utility for censoring words in text. Load your text in the input form on the left, specify all the bad words in the options, and you'll instantly get censored text in the output area.",
     "shortDescription": "Quickly mask bad words or replace them with alternative words.",
-    "title": "Text Censor"
+    "title": "Text Censor",
+    "inputTitle": "Input Text",
+    "resultTitle": "Censored Text",
+    "options": {
+      "words": "'Words to Censor",
+      "wordsDesc": "Specify all unwanted words that you want to hide in text (separated by a new line)",
+      "mode": "Censor Mode",
+      "modeDesc": "Select the censoring mode",
+      "eachLetter": "Mask each letter",
+      "eachLetterDesc": "Put a masking symbol in place of each letter of the censored word.",
+      "wordReplace": "Replace all censored words with this word."
+    }
   },
   "createPalindrome": {
     "description": "World's simplest browser-based utility for creating palindromes from any text. Input text and instantly transform it into a palindrome that reads the same forward and backward. Perfect for word games, creating symmetrical text patterns, or exploring linguistic curiosities.",
