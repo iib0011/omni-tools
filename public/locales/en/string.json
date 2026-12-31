@@ -21,7 +21,10 @@
   "createPalindrome": {
     "description": "World's simplest browser-based utility for creating palindromes from any text. Input text and instantly transform it into a palindrome that reads the same forward and backward. Perfect for word games, creating symmetrical text patterns, or exploring linguistic curiosities.",
     "shortDescription": "Create text that reads the same forward and backward",
-    "title": "Create palindrome"
+    "title": "Create palindrome",
+    "toolInfo": {
+      "title": "What Is a String Palindrome Creator?"
+    }
   },
   "emailExtractor": {
     "description": "Extract all email addresses from any text. Simply paste your text and instantly get a clean list of the email addresses found.",

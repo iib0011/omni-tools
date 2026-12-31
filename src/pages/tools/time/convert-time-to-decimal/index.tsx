@@ -9,6 +9,7 @@ import { CardExampleType } from '@components/examples/ToolExamples';
 import { convertTimeToDecimal } from './service';
 import { InitialValuesType } from './types';
 import TextFieldWithDesc from '@components/options/TextFieldWithDesc';
+import { useTranslation } from 'react-i18next';
 
 const initialValues: InitialValuesType = {
   decimalPlaces: '6'
@@ -30,6 +31,7 @@ export default function ConvertTimeToDecimal({
   title,
   longDescription
 }: ToolComponentProps) {
+  const { t } = useTranslation(['time', 'translation']);
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
 
@@ -66,7 +68,10 @@ export default function ConvertTimeToDecimal({
       getGroups={getGroups}
       setInput={setInput}
       compute={compute}
-      toolInfo={{ title: `What is a ${title}?`, description: longDescription }}
+      toolInfo={{
+        title: t('translation:toolInfo.whatIs', { title }),
+        description: longDescription
+      }}
     />
   );
 }

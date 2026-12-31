@@ -11,6 +11,7 @@ import { ToolComponentProps } from '@tools/defineTool';
 import TextFieldWithDesc from '@components/options/TextFieldWithDesc';
 import SelectWithDesc from '@components/options/SelectWithDesc';
 import CheckboxWithDesc from '@components/options/CheckboxWithDesc';
+import { useTranslation } from 'react-i18next';
 
 const initialValues: InitialValuesType = {
   wordsToCensor: '',
@@ -68,6 +69,7 @@ export default function CensorText({
   title,
   longDescription
 }: ToolComponentProps) {
+  const { t } = useTranslation(['string', 'translation']);
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
 
@@ -151,7 +153,10 @@ export default function CensorText({
       resultComponent={
         <ToolTextResult title={'Censored text'} value={result} />
       }
-      toolInfo={{ title: `What is a ${title}?`, description: longDescription }}
+      toolInfo={{
+        title: t('translation:toolInfo.whatIs', { title }),
+        description: longDescription
+      }}
       exampleCards={exampleCards}
     />
   );

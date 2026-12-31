@@ -7,6 +7,7 @@ import CheckboxWithDesc from '@components/options/CheckboxWithDesc';
 import { CardExampleType } from '@components/examples/ToolExamples';
 import { ToolComponentProps } from '@tools/defineTool';
 import ToolContent from '@components/ToolContent';
+import { useTranslation } from 'react-i18next';
 
 const initialValues = {
   lastChar: true,
@@ -53,6 +54,7 @@ export default function CreatePalindrome({
   title,
   longDescription
 }: ToolComponentProps) {
+  const { t } = useTranslation('string');
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
 
@@ -104,7 +106,7 @@ export default function CreatePalindrome({
         <ToolTextResult title={'Palindrome text'} value={result} />
       }
       toolInfo={{
-        title: 'What Is a String Palindrome Creator?',
+        title: t('createPalindrome.toolInfo.title'),
         description: longDescription
       }}
       exampleCards={exampleCards}

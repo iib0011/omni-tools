@@ -270,5 +270,8 @@
   },
   "toolAudioInput": {
     "dropOrImport": "Drag & drop or import an audio file"
+  },
+  "toolInfo": {
+    "whatIs": "What is a {{title}}?"
   }
 }

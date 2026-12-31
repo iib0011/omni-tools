@@ -271,5 +271,8 @@
   },
   "toolAudioInput": {
     "dropOrImport": "Перетащите или импортируйте аудиофайл"
+  },
+  "toolInfo": {
+    "whatIs": "Что такое «{{title}}»?"
   }
 }

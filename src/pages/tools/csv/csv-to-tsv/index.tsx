@@ -9,6 +9,7 @@ import { CardExampleType } from '@components/examples/ToolExamples';
 import CheckboxWithDesc from '@components/options/CheckboxWithDesc';
 import TextFieldWithDesc from '@components/options/TextFieldWithDesc';
 import { csvToTsv } from './service';
+import { useTranslation } from 'react-i18next';
 
 const initialValues = {
   delimiter: ',',
@@ -99,6 +100,7 @@ export default function CsvToTsv({
   title,
   longDescription
 }: ToolComponentProps) {
+  const { t } = useTranslation(['csv', 'translation']);
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
 
@@ -120,48 +122,42 @@ export default function CsvToTsv({
     updateField
   }) => [
     {
-      title: 'CSV Format Options',
+      title: t('csvToTsv.options.formatTitle'),
       component: (
         <Box>
           <TextFieldWithDesc
             value={values.delimiter}
             onOwnChange={(val) => updateField('delimiter', val)}
-            description={
-              'Enter the character used to delimit columns in the CSV file.'
-            }
+            description={t('csvToTsv.options.separatorDesc')}
           />
           <TextFieldWithDesc
             value={values.quoteCharacter}
             onOwnChange={(val) => updateField('quoteCharacter', val)}
-            description={
-              'Enter the quote character used to quote the CSV fields.'
-            }
+            description={t('csvToTsv.options.quoteDesc')}
           />
           <TextFieldWithDesc
             value={values.commentCharacter}
             onOwnChange={(val) => updateField('commentCharacter', val)}
-            description={
-              'Enter the character indicating the start of a comment line. Lines starting with this symbol will be skipped.'
-            }
+            description={t('csvToTsv.options.commentDesc')}
           />
         </Box>
       )
     },
     {
-      title: 'Conversion Options',
+      title: t('csvToTsv.options.conversionTitle'),
       component: (
         <Box>
           <CheckboxWithDesc
             checked={values.header}
             onChange={(value) => updateField('header', value)}
-            title="Use Headers"
-            description="Keep the first row as column names."
+            title={t('csvToTsv.options.useHeaders')}
+            description={t('csvToTsv.options.useHeadersDesc')}
           />
           <CheckboxWithDesc
             checked={values.emptyLines}
             onChange={(value) => updateField('emptyLines', value)}
-            title="Ignore Lines with No Data"
-            description="Enable to prevent the conversion of empty lines in the input CSV file."
+            title={t('csvToTsv.options.ignoreEmptyLines')}
+            description={t('csvToTsv.options.ignoreEmptyLinesDesc')}
           />
         </Box>
       )
@@ -178,7 +174,10 @@ export default function CsvToTsv({
       getGroups={getGroups}
       setInput={setInput}
       compute={compute}
-      toolInfo={{ title: `What is a ${title}?`, description: longDescription }}
+      toolInfo={{
+        title: t('translation:toolInfo.whatIs', { title }),
+        description: longDescription
+      }}
       exampleCards={exampleCards}
     />
   );
