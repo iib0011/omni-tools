@@ -1,5 +1,4 @@
 import type { TFunction } from 'i18next';
-import { useTranslation } from 'react-i18next';
 import React, { useState } from 'react';
 import ToolContent from '@components/ToolContent';
 import ToolCodeInput from '@components/input/ToolCodeInput';
@@ -14,10 +13,12 @@ import SimpleRadio from '@components/options/SimpleRadio';
 import CheckboxWithDesc from '@components/options/CheckboxWithDesc';
 import TextFieldWithDesc from '@components/options/TextFieldWithDesc';
 import { InitialValuesType } from './types';
+import { UnclosedQuoteError } from '@utils/csv';
+import { useTranslation } from 'react-i18next';
 
 const initialValues: InitialValuesType = {
   delimiter: '\t',
-  quote: '"',
+  quoteChar: '"',
   comment: '#',
   useHeaders: true,
   skipEmptyLines: true,
@@ -67,12 +68,16 @@ export default function TsvToJson({
   longDescription
 }: ToolComponentProps) {
   const { t } = useTranslation('csv');
-
   const [input, setInput] = useState<string>('');
-  const [result, setResult] = useState<string>('');
+  const [result, setResult] = useState<string | null>('');
 
   const compute = (values: InitialValuesType, input: string) => {
-    setResult(convertTsvToJson(input, values));
+    try {
+      setResult(convertTsvToJson(input, values));
+    } catch (error) {
+      if (!(error instanceof UnclosedQuoteError)) throw error;
+      setResult(null);
+    }
   };
 
   const getGroups: GetGroupsType<InitialValuesType> | null = ({
@@ -80,16 +85,16 @@ export default function TsvToJson({
     updateField
   }) => [
     {
-      title: t('tsvToJson.controls.inputFormat'),
+      title: t('tsvToJson.options.inputTitle'),
       component: (
         <Box>
           <TextFieldWithDesc
-            description={t('tsvToJson.controls.fieldQuote')}
-            onOwnChange={(val) => updateField('quote', val)}
-            value={values.quote}
+            description={t('tsvToJson.options.quote')}
+            onOwnChange={(val) => updateField('quoteChar', val)}
+            value={values.quoteChar}
           />
           <TextFieldWithDesc
-            description={t('tsvToJson.controls.commentSymbol')}
+            description={t('tsvToJson.options.comment')}
             value={values.comment}
             onOwnChange={(val) => updateField('comment', val)}
           />
@@ -97,36 +102,36 @@ export default function TsvToJson({
       )
     },
     {
-      title: t('tsvToJson.controls.conversionOptions'),
+      title: t('tsvToJson.options.conversionTitle'),
       component: (
         <Box>
           <CheckboxWithDesc
             checked={values.useHeaders}
             onChange={(value) => updateField('useHeaders', value)}
-            title={t('tsvToJson.controls.useHeaders')}
-            description={t('tsvToJson.controls.firstRowAsHeaders')}
+            title={t('tsvToJson.options.useHeaders')}
+            description={t('tsvToJson.options.useHeadersDesc')}
           />
           <CheckboxWithDesc
             checked={values.dynamicTypes}
             onChange={(value) => updateField('dynamicTypes', value)}
-            title={t('tsvToJson.controls.dynamicTypes')}
-            description={t('tsvToJson.controls.dynamicTypesDescription')}
+            title={t('tsvToJson.options.dynamicTypes')}
+            description={t('tsvToJson.options.dynamicTypesDesc')}
           />
         </Box>
       )
     },
     {
-      title: t('tsvToJson.controls.outputFormatting'),
+      title: t('tsvToJson.options.outputTitle'),
       component: (
         <Box>
           <SimpleRadio
             onClick={() => updateField('indentationType', 'space')}
             checked={values.indentationType === 'space'}
-            title={t('tsvToJson.controls.indentSpaces')}
+            title={t('tsvToJson.options.spaces')}
           />
           {values.indentationType === 'space' && (
             <TextFieldWithDesc
-              description={t('tsvToJson.controls.spaceCount')}
+              description={t('tsvToJson.options.spacesCount')}
               value={values.spacesCount}
               onOwnChange={(val) =>
                 updateNumberField(val, 'spacesCount', updateField)
@@ -137,12 +142,12 @@ export default function TsvToJson({
           <SimpleRadio
             onClick={() => updateField('indentationType', 'tab')}
             checked={values.indentationType === 'tab'}
-            title={t('tsvToJson.controls.indentTabs')}
+            title={t('tsvToJson.options.tab')}
           />
           <SimpleRadio
             onClick={() => updateField('indentationType', 'none')}
             checked={values.indentationType === 'none'}
-            title={t('tsvToJson.controls.minify')}
+            title={t('tsvToJson.options.minify')}
           />
         </Box>
       )
@@ -160,7 +165,7 @@ export default function TsvToJson({
       getGroups={getGroups}
       inputComponent={
         <ToolCodeInput
-          title={t('tsvToJson.controls.inputTitle')}
+          title={t('tsvToJson.inputTitle')}
           value={input}
           onChange={setInput}
           language="tsv"
@@ -168,9 +173,10 @@ export default function TsvToJson({
       }
       resultComponent={
         <ToolTextResult
-          title={t('tsvToJson.controls.resultTitle')}
-          value={result}
+          title={t('tsvToJson.resultTitle')}
+          value={result ?? t('common.unclosedQuote')}
           extension={'json'}
+          keepSpecialCharacters
         />
       }
       toolInfo={{

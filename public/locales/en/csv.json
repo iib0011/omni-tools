@@ -423,22 +423,22 @@
     "description": "Convert TSV (Tab-Separated Values) data to JSON format. Transform tabular data into structured JSON objects.",
     "shortDescription": "Convert TSV to JSON format",
     "title": "TSV to JSON",
-    "controls": {
-      "inputFormat": "Input TSV Format",
-      "fieldQuote": "Character used to quote TSV values",
-      "commentSymbol": "Symbol used to mark comments in the TSV",
-      "conversionOptions": "Conversion Options",
+    "inputTitle": "Input TSV",
+    "resultTitle": "Output JSON",
+    "options": {
+      "inputTitle": "Input Options",
+      "quote": "Character used to quote TSV values",
+      "comment": "Symbol used to mark comments in the TSV",
+      "conversionTitle": "Conversion Options",
       "useHeaders": "Use Headers",
-      "firstRowAsHeaders": "First row is treated as column headers",
+      "useHeadersDesc": "First row is treated as column headers",
       "dynamicTypes": "Dynamic Types",
-      "dynamicTypesDescription": "Convert numbers and booleans to their proper types",
-      "outputFormatting": "Output Formatting",
-      "indentSpaces": "Use Spaces for indentation",
-      "spaceCount": "Number of spaces for indentation",
-      "indentTabs": "Use Tabs for indentation",
-      "minify": "Minify JSON",
-      "inputTitle": "Input TSV",
-      "resultTitle": "Output JSON"
+      "dynamicTypesDesc": "Convert numbers and booleans to their proper types",
+      "outputTitle": "Output options",
+      "spaces": "Use Spaces for indentation",
+      "spacesCount": "Number of spaces for indentation",
+      "tab": "Use Tabs for indentation",
+      "minify": "Minify JSON"
     },
     "examples": {
       "1": {
@@ -462,6 +462,7 @@
     }
   },
   "common": {
-    "infoTitle": "What is {{title}}?"
+    "infoTitle": "What is {{title}}?",
+    "unclosedQuote": "A quoted field is missing its closing quote."
   }
 }

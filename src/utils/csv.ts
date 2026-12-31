@@ -1,3 +1,5 @@
+export class UnclosedQuoteError extends Error {}
+
 /**
  * Parses a CSV string into rows, respecting quoted delimiters and newlines.
  * Lines starting with commentCharacter are never parsed for quotes.
@@ -85,7 +87,7 @@ function parseCsv(
   }
 
   if (inQuotes) {
-    throw new Error('CSV has an unclosed quote');
+    throw new UnclosedQuoteError('CSV has an unclosed quote');
   }
 
   if (cell !== '' || row.length > 0 || sawQuote || input.length === 0) {
@@ -145,4 +147,41 @@ export function getCsvHeaders(
   const rows = parseCsv(csvString, csvSeparator, quoteChar, commentCharacter);
 
   return rows.find((row) => row.length > 1 || row[0] !== '') ?? [];
+}
+
+/**
+ * Converts a cell to a boolean, null or number when it looks like one.
+ * @param {string | undefined} value - The cell, undefined if the row is short.
+ * @param {boolean} dynamicTypes - Whether to convert the type.
+ * @returns {string | number | boolean | null} - The converted value.
+ */
+export function parseCsvValue(
+  value: string | undefined,
+  dynamicTypes: boolean
+): string | number | boolean | null {
+  if (value === undefined) return '';
+  if (!dynamicTypes) return value;
+
+  const trimmed = value.trim();
+  if (trimmed === '') return '';
+  if (trimmed.toLowerCase() === 'true') return true;
+  if (trimmed.toLowerCase() === 'false') return false;
+  if (trimmed === 'null') return null;
+  if (!isNaN(Number(trimmed))) return Number(trimmed);
+
+  return value;
+}
+
+/**
+ * Checks whether a line holds only delimiters and whitespace.
+ * @param {string} str - The line to check.
+ * @param {string} delimiter - The cell delimiter.
+ * @returns {boolean} - True if the line has no content.
+ */
+export function containsOnlyCustomCharAndSpaces(
+  str: string,
+  delimiter: string
+): boolean {
+  const escaped = delimiter.replace(/[.*+?^${}()|[\]\\-]/g, '\\$&');
+  return new RegExp(`^[${escaped}\\s]*$`).test(str);
 }

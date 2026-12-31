@@ -85,3 +85,55 @@ test('uses the Taiwanese affixes from the selected example in the result', async
     '字首-蘋果-字尾,字首-香蕉-字尾,字首-柳橙-字尾'
   );
 });
+
+test('uses the localized TSV options and applies the headerless example', async ({
+  page
+}) => {
+  await page.goto('/csv/tsv-to-json');
+  await expect(
+    page.getByText('括住欄位內容的引號', { exact: true }).first()
+  ).toBeVisible();
+  await page.locator('input[type="file"]').setInputFiles({
+    name: 'cities.tsv',
+    mimeType: 'text/tab-separated-values',
+    buffer: Buffer.from('城市\t地址\n台北\t"中山路\t一樓\n辦公室"')
+  });
+  await expect(page.getByTestId('text-result')).toHaveValue(
+    JSON.stringify([{ 城市: '台北', 地址: '中山路\t一樓\n辦公室' }], null, 2)
+  );
+  await page
+    .locator('#examples h2')
+    .filter({ hasText: '轉換沒有欄名的表格' })
+    .click();
+  await expect(page.getByTestId('text-result')).toHaveValue(
+    '[["正方形","三角形","圓形"],["立方體","圓錐體","球體"]]'
+  );
+});
+
+test('explains an unclosed quote in the selected language and recovers after editing', async ({
+  page
+}) => {
+  await page.goto('/csv/csv-to-json');
+  const input = page.getByTestId('text-input');
+  const output = page.getByTestId('text-result');
+  await input.fill('城市,人數\n"台北,0');
+  await expect(output).toHaveValue('欄位結尾缺少引號。');
+  await page.locator('header [role="combobox"]').click();
+  await page.getByRole('option', { name: 'English' }).click();
+  await expect(output).toHaveValue(
+    'A quoted field is missing its closing quote.'
+  );
+  await input.fill('城市,人數\n"台北\n信義區",0\n台南');
+  await expect(output).toHaveValue(
+    JSON.stringify(
+      [
+        { 城市: '台北\n信義區', 人數: 0 },
+        { 城市: '台南', 人數: '' }
+      ],
+      null,
+      2
+    )
+  );
+  await input.clear();
+  await expect(output).toHaveValue('');
+});

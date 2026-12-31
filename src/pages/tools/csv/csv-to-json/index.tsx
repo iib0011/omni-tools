@@ -9,28 +9,17 @@ import { ToolComponentProps } from '@tools/defineTool';
 import { Box } from '@mui/material';
 import CheckboxWithDesc from '@components/options/CheckboxWithDesc';
 import TextFieldWithDesc from '@components/options/TextFieldWithDesc';
+import { InitialValuesType } from './types';
+import { UnclosedQuoteError } from '@utils/csv';
 import { useTranslation } from 'react-i18next';
-
-type InitialValuesType = {
-  delimiter: string;
-  quote: string;
-  comment: string;
-  useHeaders: boolean;
-  skipEmptyLines: boolean;
-  dynamicTypes: boolean;
-  indentationType: 'tab' | 'space';
-  spacesCount: number;
-};
 
 const initialValues: InitialValuesType = {
   delimiter: ',',
-  quote: '"',
+  quoteChar: '"',
   comment: '#',
   useHeaders: true,
   skipEmptyLines: true,
-  dynamicTypes: true,
-  indentationType: 'space',
-  spacesCount: 2
+  dynamicTypes: true
 };
 
 const getExampleCards = (
@@ -73,29 +62,28 @@ const getExampleCards = (
 export default function CsvToJson({ title }: ToolComponentProps) {
   const { t } = useTranslation('csv');
   const [input, setInput] = useState<string>('');
-  const [result, setResult] = useState<string>('');
+  const [result, setResult] = useState<string | null>('');
 
   const compute = (values: InitialValuesType, input: string) => {
-    if (input) {
-      try {
-        const jsonResult = convertCsvToJson(input, {
-          delimiter: values.delimiter,
-          quote: values.quote,
-          comment: values.comment,
-          useHeaders: values.useHeaders,
-          skipEmptyLines: values.skipEmptyLines,
-          dynamicTypes: values.dynamicTypes
-        });
-        setResult(jsonResult);
-      } catch (error) {
-        setResult(
-          `${t('csvToJson.error')}: ${
-            error instanceof Error
-              ? error.message
-              : t('csvToJson.invalidCsvFormat')
-          }`
-        );
+    if (!input) {
+      setResult('');
+      return;
+    }
+    try {
+      const jsonResult = convertCsvToJson(input, values);
+      setResult(jsonResult);
+    } catch (error) {
+      if (error instanceof UnclosedQuoteError) {
+        setResult(null);
+        return;
       }
+      setResult(
+        `${t('csvToJson.error')}: ${
+          error instanceof Error
+            ? error.message
+            : t('csvToJson.invalidCsvFormat')
+        }`
+      );
     }
   };
 
@@ -117,8 +105,9 @@ export default function CsvToJson({ title }: ToolComponentProps) {
       resultComponent={
         <ToolTextResult
           title={t('csvToJson.resultTitle')}
-          value={result}
+          value={result ?? t('common.unclosedQuote')}
           extension={'json'}
+          keepSpecialCharacters
         />
       }
       getGroups={({ values, updateField }) => [
@@ -133,8 +122,8 @@ export default function CsvToJson({ title }: ToolComponentProps) {
               />
               <TextFieldWithDesc
                 description={t('csvToJson.fieldQuote')}
-                onOwnChange={(val) => updateField('quote', val)}
-                value={values.quote}
+                onOwnChange={(val) => updateField('quoteChar', val)}
+                value={values.quoteChar}
               />
               <TextFieldWithDesc
                 description={t('csvToJson.commentSymbol')}

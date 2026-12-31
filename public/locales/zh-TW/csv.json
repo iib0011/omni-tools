@@ -423,22 +423,22 @@
     "description": "將以定位字元分隔的 TSV 表格轉成結構化的 JSON 物件。",
     "shortDescription": "將 TSV 轉成 JSON 格式",
     "title": "TSV 轉 JSON",
-    "controls": {
-      "inputFormat": "TSV 輸入格式",
-      "fieldQuote": "括住欄位內容的引號",
-      "commentSymbol": "標示註解的符號",
-      "conversionOptions": "轉換設定",
+    "inputTitle": "輸入 TSV",
+    "resultTitle": "輸出 JSON",
+    "options": {
+      "inputTitle": "TSV 輸入格式",
+      "quote": "括住欄位內容的引號",
+      "comment": "標示註解的符號",
+      "conversionTitle": "轉換設定",
       "useHeaders": "使用欄名",
-      "firstRowAsHeaders": "將第一列視為欄名。",
+      "useHeadersDesc": "將第一列視為欄名。",
       "dynamicTypes": "自動判斷資料型別",
-      "dynamicTypesDescription": "將數字和布林值轉成對應的資料型別。",
-      "outputFormatting": "輸出格式",
-      "indentSpaces": "使用空格縮排",
-      "spaceCount": "每層縮排的空格數",
-      "indentTabs": "使用定位字元縮排",
-      "minify": "精簡 JSON",
-      "inputTitle": "輸入 TSV",
-      "resultTitle": "輸出 JSON"
+      "dynamicTypesDesc": "將數字和布林值轉成對應的資料型別。",
+      "outputTitle": "輸出格式",
+      "spaces": "使用空格縮排",
+      "spacesCount": "每層縮排的空格數",
+      "tab": "使用定位字元縮排",
+      "minify": "精簡 JSON"
     },
     "examples": {
       "1": {
@@ -462,6 +462,7 @@
     }
   },
   "common": {
-    "infoTitle": "{{title}}的用途"
+    "infoTitle": "{{title}}的用途",
+    "unclosedQuote": "欄位結尾缺少引號。"
   }
 }
