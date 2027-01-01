@@ -35,6 +35,7 @@ Plus, the Docker image is super lightweight at just 28MB, making it fast to depl
 ## Table of Contents
 
 - [Features](#features)
+- [OCR and PDF libraries](#ocr-and-pdf-libraries)
 - [Self-host](#self-hostrun)
 - [Contribute](#contribute)
 - [Contact](#contact)
@@ -87,6 +88,18 @@ We strive to offer a variety of tools, including:
 - And more...
 
 Stay tuned as we continue to expand and improve our collection!
+
+## OCR and PDF libraries
+
+If a tool isn't working or you're unsure where to report a problem, [open an OmniTools issue](https://github.com/iib0011/omni-tools/issues).
+Include the tool name and steps to reproduce the problem.
+If it also happens when you use the library on its own, check its issue tracker below.
+
+| Tool (OmniTools source) | Library | Issue tracker |
+| --- | --- | --- |
+| [Image to Text (OCR)](src/pages/tools/image/generic/image-to-text/service.ts) | [Tesseract.js](https://github.com/naptha/tesseract.js) | [Tesseract.js issues](https://github.com/naptha/tesseract.js/issues) |
+| [Merge PDF](src/pages/tools/pdf/merge-pdf/service.ts) | [pdf-lib](https://github.com/Hopding/pdf-lib) | [pdf-lib issues](https://github.com/Hopding/pdf-lib/issues) |
+| [PDF Editor](src/pages/tools/pdf/editor/index.tsx) | [EmbedPDF](https://github.com/embedpdf/embed-pdf-viewer) | [EmbedPDF issues](https://github.com/embedpdf/embed-pdf-viewer/issues) |
 
 ## Self-host/Run
 
