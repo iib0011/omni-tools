@@ -7,10 +7,10 @@ export const tool = defineTool('list', {
 
   keywords: ['truncate'],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers'],
   i18n: {
     name: 'list:truncate.title',
     description: 'list:truncate.description',
-    shortDescription: 'list:truncate.shortDescription',
-    userTypes: ['generalUsers']
+    shortDescription: 'list:truncate.shortDescription'
   }
 });

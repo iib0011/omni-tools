@@ -2,11 +2,11 @@ import { defineTool } from '@tools/defineTool';
 import { lazy } from 'react';
 
 export const tool = defineTool('pdf', {
+  userTypes: ['generalUsers'],
   i18n: {
     name: 'pdf:formBuilder.title',
     description: 'pdf:formBuilder.description',
-    shortDescription: 'pdf:formBuilder.shortDescription',
-    userTypes: ['generalUsers']
+    shortDescription: 'pdf:formBuilder.shortDescription'
   },
 
   path: 'form-pdf',

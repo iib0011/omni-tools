@@ -8,10 +8,10 @@ export const tool = defineTool('string', {
 
   keywords: ['extract', 'substring'],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers', 'developers'],
   i18n: {
     name: 'string:extractSubstring.title',
     description: 'string:extractSubstring.description',
-    shortDescription: 'string:extractSubstring.shortDescription',
-    userTypes: ['generalUsers', 'developers']
+    shortDescription: 'string:extractSubstring.shortDescription'
   }
 });

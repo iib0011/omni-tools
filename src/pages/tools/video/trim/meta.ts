@@ -6,10 +6,10 @@ export const tool = defineTool('video', {
   icon: 'material-symbols:content-cut',
   keywords: ['video', 'trim', 'cut', 'edit', 'time'],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers'],
   i18n: {
     name: 'video:trim.title',
     description: 'video:trim.description',
-    shortDescription: 'video:trim.shortDescription',
-    userTypes: ['generalUsers']
+    shortDescription: 'video:trim.shortDescription'
   }
 });

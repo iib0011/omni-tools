@@ -8,10 +8,10 @@ export const tool = defineTool('string', {
 
   keywords: ['create', 'palindrome'],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers'],
   i18n: {
     name: 'string:createPalindrome.title',
     description: 'string:createPalindrome.description',
-    shortDescription: 'string:createPalindrome.shortDescription',
-    userTypes: ['generalUsers']
+    shortDescription: 'string:createPalindrome.shortDescription'
   }
 });

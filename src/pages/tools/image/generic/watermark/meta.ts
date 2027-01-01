@@ -2,11 +2,11 @@ import { defineTool } from '@tools/defineTool';
 import { lazy } from 'react';
 
 export const tool = defineTool('image-generic', {
+  userTypes: ['generalUsers'],
   i18n: {
     name: 'image:watermark.title',
     description: 'image:watermark.description',
-    shortDescription: 'image:watermark.shortDescription',
-    userTypes: ['generalUsers']
+    shortDescription: 'image:watermark.shortDescription'
   },
 
   path: 'watermark',

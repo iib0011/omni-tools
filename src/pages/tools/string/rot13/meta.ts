@@ -3,11 +3,11 @@ import { lazy } from 'react';
 // import image from '@assets/text.png';
 
 export const tool = defineTool('string', {
+  userTypes: ['generalUsers', 'developers'],
   i18n: {
     name: 'string:rot13.title',
     description: 'string:rot13.description',
-    shortDescription: 'string:rot13.shortDescription',
-    userTypes: ['generalUsers', 'developers']
+    shortDescription: 'string:rot13.shortDescription'
   },
 
   path: 'rot13',

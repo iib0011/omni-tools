@@ -1,7 +1,13 @@
+import { lazy } from 'react';
 import { describe, it, expect } from 'vitest';
 import type { TFunction } from 'i18next';
-import { filterTools, getToolCategories, getToolsByCategory } from './index';
-import type { DefinedTool } from './defineTool';
+import {
+  filterTools,
+  filterToolsByUserTypes,
+  getToolCategories,
+  getToolsByCategory
+} from './index';
+import { defineTool, type DefinedTool } from './defineTool';
 import type { FullI18nKey, I18nNamespaces } from '../i18n';
 
 const mergePdfTool = {
@@ -138,6 +144,26 @@ describe('filterTools token-based search', () => {
   it('ranks tools with title matches above description-only matches', () => {
     const result = filterTools(tools, 'pdf', [], tEn);
     expect(result[0]).toBe(mergePdfTool);
+  });
+});
+
+describe('user type filtering', () => {
+  it('uses the user types declared on the tool alongside i18n', () => {
+    const tool = defineTool('string', {
+      path: 'base64',
+      icon: 'icon',
+      keywords: ['base64'],
+      component: lazy(async () => ({ default: () => null })),
+      userTypes: ['developers'],
+      i18n: {
+        name: 'string:base64.title',
+        description: 'string:base64.description',
+        shortDescription: 'string:base64.shortDescription'
+      }
+    });
+
+    expect(filterToolsByUserTypes([tool], ['developers'])).toEqual([tool]);
+    expect(filterToolsByUserTypes([tool], ['generalUsers'])).toEqual([]);
   });
 });
 

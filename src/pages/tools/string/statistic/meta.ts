@@ -8,10 +8,10 @@ export const tool = defineTool('string', {
 
   keywords: ['text', 'statistics', 'count', 'lines', 'words', 'characters'],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers', 'developers'],
   i18n: {
     name: 'string:statistic.title',
     description: 'string:statistic.description',
-    shortDescription: 'string:statistic.shortDescription',
-    userTypes: ['generalUsers', 'developers']
+    shortDescription: 'string:statistic.shortDescription'
   }
 });

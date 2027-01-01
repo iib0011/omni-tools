@@ -8,10 +8,10 @@ export const tool = defineTool('number', {
 
   keywords: ['sum', 'add', 'calculate', 'total'],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers'],
   i18n: {
     name: 'number:sum.title',
     description: 'number:sum.description',
-    shortDescription: 'number:sum.shortDescription',
-    userTypes: ['generalUsers']
+    shortDescription: 'number:sum.shortDescription'
   }
 });

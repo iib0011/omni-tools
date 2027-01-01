@@ -7,10 +7,10 @@ export const tool = defineTool('number', {
 
   keywords: ['byte', 'converter'],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers', 'developers'],
   i18n: {
     name: 'number:byteConverter.title',
     description: 'number:byteConverter.description',
-    shortDescription: 'number:byteConverter.shortDescription',
-    userTypes: ['generalUsers', 'developers']
+    shortDescription: 'number:byteConverter.shortDescription'
   }
 });

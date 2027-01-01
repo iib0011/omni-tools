@@ -8,10 +8,10 @@ export const tool = defineTool('string', {
 
   keywords: ['randomize', 'case'],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers'],
   i18n: {
     name: 'string:randomizeCase.title',
     description: 'string:randomizeCase.description',
-    shortDescription: 'string:randomizeCase.shortDescription',
-    userTypes: ['generalUsers']
+    shortDescription: 'string:randomizeCase.shortDescription'
   }
 });

@@ -2,12 +2,12 @@ import { defineTool } from '@tools/defineTool';
 import { lazy } from 'react';
 
 export const tool = defineTool('audio', {
+  userTypes: ['generalUsers', 'developers'],
   i18n: {
     name: 'audio:trim.title',
     description: 'audio:trim.description',
     shortDescription: 'audio:trim.shortDescription',
-    longDescription: 'audio:trim.longDescription',
-    userTypes: ['generalUsers', 'developers']
+    longDescription: 'audio:trim.longDescription'
   },
 
   path: 'trim',

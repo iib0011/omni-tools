@@ -7,10 +7,10 @@ export const tool = defineTool('string', {
 
   keywords: ['reverse'],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers', 'developers'],
   i18n: {
     name: 'string:reverse.title',
     description: 'string:reverse.description',
-    shortDescription: 'string:reverse.shortDescription',
-    userTypes: ['generalUsers', 'developers']
+    shortDescription: 'string:reverse.shortDescription'
   }
 });

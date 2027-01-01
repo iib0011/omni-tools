@@ -8,10 +8,10 @@ export const tool = defineTool('string', {
 
   keywords: ['text', 'join'],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers'],
   i18n: {
     name: 'string:join.title',
     description: 'string:join.description',
-    shortDescription: 'string:join.shortDescription',
-    userTypes: ['generalUsers']
+    shortDescription: 'string:join.shortDescription'
   }
 });

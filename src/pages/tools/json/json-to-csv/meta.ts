@@ -6,10 +6,10 @@ export const tool = defineTool('json', {
   icon: 'material-symbols:code',
   keywords: [],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers', 'developers'],
   i18n: {
     name: 'json:jsonToCsv.title',
     description: 'json:jsonToCsv.description',
-    shortDescription: 'json:jsonToCsv.shortDescription',
-    userTypes: ['generalUsers', 'developers']
+    shortDescription: 'json:jsonToCsv.shortDescription'
   }
 });

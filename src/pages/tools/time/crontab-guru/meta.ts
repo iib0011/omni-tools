@@ -15,11 +15,11 @@ export const tool = defineTool('time', {
     'explain'
   ],
   component: lazy(() => import('./index')),
+  userTypes: ['developers'],
   i18n: {
     name: 'time:crontabGuru.title',
     description: 'time:crontabGuru.description',
     shortDescription: 'time:crontabGuru.shortDescription',
-    longDescription: 'time:crontabGuru.longDescription',
-    userTypes: ['developers']
+    longDescription: 'time:crontabGuru.longDescription'
   }
 });

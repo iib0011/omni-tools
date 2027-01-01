@@ -7,10 +7,10 @@ export const tool = defineTool('string', {
 
   keywords: ['remove', 'duplicate', 'lines'],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers', 'developers'],
   i18n: {
     name: 'string:removeDuplicateLines.title',
     description: 'string:removeDuplicateLines.description',
-    shortDescription: 'string:removeDuplicateLines.shortDescription',
-    userTypes: ['generalUsers', 'developers']
+    shortDescription: 'string:removeDuplicateLines.shortDescription'
   }
 });

@@ -7,11 +7,11 @@ export const tool = defineTool('time', {
   component: DiscordTimestamp,
   icon: 'ic:baseline-discord',
   keywords: ['discord', 'timestamp', 'time', 'datetime'],
+  userTypes: ['generalUsers', 'developers'],
   i18n: {
     name: 'time:discordTimestamp.name',
     description: 'time:discordTimestamp.description',
     shortDescription: 'time:discordTimestamp.shortDescription',
-    longDescription: 'time:discordTimestamp.toolInfo.description',
-    userTypes: ['generalUsers', 'developers']
+    longDescription: 'time:discordTimestamp.toolInfo.description'
   }
 });

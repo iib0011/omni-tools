@@ -7,10 +7,10 @@ export const tool = defineTool('video', {
 
   keywords: ['video', 'loop', 'repeat', 'continuous'],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers'],
   i18n: {
     name: 'video:loop.title',
     description: 'video:loop.description',
-    shortDescription: 'video:loop.shortDescription',
-    userTypes: ['generalUsers']
+    shortDescription: 'video:loop.shortDescription'
   }
 });

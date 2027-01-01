@@ -18,10 +18,10 @@ export const tool = defineTool('pdf', {
     'webassembly'
   ],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers'],
   i18n: {
     name: 'pdf:compressPdf.title',
     description: 'pdf:compressPdf.description',
-    shortDescription: 'pdf:compressPdf.shortDescription',
-    userTypes: ['generalUsers']
+    shortDescription: 'pdf:compressPdf.shortDescription'
   }
 });

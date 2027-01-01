@@ -8,10 +8,10 @@ export const tool = defineTool('list', {
 
   keywords: ['shuffle'],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers'],
   i18n: {
     name: 'list:shuffle.title',
     description: 'list:shuffle.description',
-    shortDescription: 'list:shuffle.shortDescription',
-    userTypes: ['generalUsers']
+    shortDescription: 'list:shuffle.shortDescription'
   }
 });

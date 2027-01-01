@@ -6,10 +6,10 @@ export const meta = defineTool('pdf', {
   component: lazy(() => import('./index')),
   keywords: ['extract', 'pages', 'range', 'document', 'remove'],
   path: 'split-pdf',
+  userTypes: ['generalUsers'],
   i18n: {
     name: 'pdf:splitPdf.title',
     description: 'pdf:splitPdf.description',
-    shortDescription: 'pdf:splitPdf.shortDescription',
-    userTypes: ['generalUsers']
+    shortDescription: 'pdf:splitPdf.shortDescription'
   }
 });

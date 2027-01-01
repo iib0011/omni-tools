@@ -7,10 +7,10 @@ export const tool = defineTool('audio', {
 
   keywords: ['audio', 'loop', 'repeat', 'continuous'],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers'],
   i18n: {
     name: 'audio:loop.title',
     description: 'audio:loop.description',
-    shortDescription: 'audio:loop.shortDescription',
-    userTypes: ['generalUsers']
+    shortDescription: 'audio:loop.shortDescription'
   }
 });

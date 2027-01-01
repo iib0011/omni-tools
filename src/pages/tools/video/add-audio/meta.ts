@@ -19,10 +19,10 @@ export const tool = defineTool('video', {
     'background music'
   ],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers'],
   i18n: {
     name: 'video:addAudio.title',
     description: 'video:addAudio.description',
-    shortDescription: 'video:addAudio.shortDescription',
-    userTypes: ['generalUsers']
+    shortDescription: 'video:addAudio.shortDescription'
   }
 });

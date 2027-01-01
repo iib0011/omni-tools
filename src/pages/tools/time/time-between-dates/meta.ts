@@ -7,10 +7,10 @@ export const tool = defineTool('time', {
 
   keywords: ['dates', 'time', 'difference', 'duration', 'calculate'],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers', 'developers'],
   i18n: {
     name: 'time:timeBetweenDates.title',
     description: 'time:timeBetweenDates.description',
-    shortDescription: 'time:timeBetweenDates.shortDescription',
-    userTypes: ['generalUsers', 'developers']
+    shortDescription: 'time:timeBetweenDates.shortDescription'
   }
 });

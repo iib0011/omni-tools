@@ -7,10 +7,10 @@ export const tool = defineTool('time', {
 
   keywords: ['time', 'truncate', 'clock', 'round', 'precision'],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers', 'developers'],
   i18n: {
     name: 'time:truncateClockTime.title',
     description: 'time:truncateClockTime.description',
-    shortDescription: 'time:truncateClockTime.shortDescription',
-    userTypes: ['generalUsers', 'developers']
+    shortDescription: 'time:truncateClockTime.shortDescription'
   }
 });

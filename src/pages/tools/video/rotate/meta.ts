@@ -7,10 +7,10 @@ export const tool = defineTool('video', {
 
   keywords: ['video', 'rotate', 'orientation', 'degrees'],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers'],
   i18n: {
     name: 'video:rotate.title',
     description: 'video:rotate.description',
-    shortDescription: 'video:rotate.shortDescription',
-    userTypes: ['generalUsers']
+    shortDescription: 'video:rotate.shortDescription'
   }
 });
