@@ -67,6 +67,7 @@ export default function XmlBeautifier({ title }: ToolComponentProps) {
           title={t('xmlBeautifier.resultTitle')}
           value={result}
           extension="xml"
+          keepSpecialCharacters
         />
       }
       initialValues={initialValues}
