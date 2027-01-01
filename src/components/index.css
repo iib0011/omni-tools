@@ -9,3 +9,8 @@ a:hover {
 * {
   font-family: Quicksand,sans-serif!important;
 }
+
+/* Quicksand has no Cyrillic. :where() keeps the same specificity as the `*` rule above. */
+:where(:lang(ru), :lang(uk)) {
+  font-family: "Google Sans",sans-serif!important;
+}

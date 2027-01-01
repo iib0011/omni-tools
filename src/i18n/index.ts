@@ -24,6 +24,11 @@ export type FullI18nKey = {
   [K in I18nNamespaces]: `${K}:${ParseKeys<K>}`;
 }[I18nNamespaces];
 
+// Keeps <html lang> in step with the UI language; index.css picks the font by it.
+i18n.on('languageChanged', () => {
+  document.documentElement.lang = i18n.resolvedLanguage ?? 'en';
+});
+
 i18n
   .use(Backend)
   .use(LanguageDetector)

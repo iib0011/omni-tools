@@ -1,0 +1,8 @@
+/* Subset of the Google Fonts variable file: Latin, Cyrillic and Devanagari; wght and opsz axes. */
+@font-face {
+  font-family: "Google Sans";
+  font-weight: 400 700;
+  font-display: swap;
+  font-style: normal;
+  src: url("GoogleSans-subset.woff2") format("woff2");
+}
