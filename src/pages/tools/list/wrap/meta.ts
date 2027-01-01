@@ -8,10 +8,10 @@ export const tool = defineTool('list', {
 
   keywords: ['wrap'],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers', 'developers'],
   i18n: {
     name: 'list:wrap.title',
     description: 'list:wrap.description',
-    shortDescription: 'list:wrap.shortDescription',
-    userTypes: ['generalUsers', 'developers']
+    shortDescription: 'list:wrap.shortDescription'
   }
 });

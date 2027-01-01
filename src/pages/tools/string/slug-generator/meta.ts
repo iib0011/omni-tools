@@ -2,12 +2,12 @@ import { defineTool } from '@tools/defineTool';
 import { lazy } from 'react';
 
 export const tool = defineTool('string', {
+  userTypes: ['developers', 'generalUsers'],
   i18n: {
     name: 'string:slugGenerator.title',
     description: 'string:slugGenerator.description',
     shortDescription: 'string:slugGenerator.shortDescription',
-    longDescription: 'string:slugGenerator.longDescription',
-    userTypes: ['developers', 'generalUsers']
+    longDescription: 'string:slugGenerator.longDescription'
   },
   path: 'slug-generator',
   icon: 'solar:link-bold-duotone',

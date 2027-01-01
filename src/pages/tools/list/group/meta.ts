@@ -7,10 +7,10 @@ export const tool = defineTool('list', {
 
   keywords: ['chuck', 'list', 'partition', 'split'],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers', 'developers'],
   i18n: {
     name: 'list:chunk.title',
     description: 'list:chunk.description',
-    shortDescription: 'list:chunk.shortDescription',
-    userTypes: ['generalUsers', 'developers']
+    shortDescription: 'list:chunk.shortDescription'
   }
 });

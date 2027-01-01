@@ -6,11 +6,11 @@ export const tool = defineTool('list', {
   path: 'reverse',
   icon: 'proicons:reverse',
   keywords: ['reverse'],
+  userTypes: ['generalUsers'],
   i18n: {
     name: 'list:reverse.title',
     description: 'list:reverse.description',
-    shortDescription: 'list:reverse.shortDescription',
-    userTypes: ['generalUsers']
+    shortDescription: 'list:reverse.shortDescription'
   },
   component: lazy(() => import('./index'))
 });

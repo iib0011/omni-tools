@@ -8,10 +8,10 @@ export const tool = defineTool('list', {
 
   keywords: ['find', 'most', 'popular'],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers', 'developers'],
   i18n: {
     name: 'list:findMostPopular.title',
     description: 'list:findMostPopular.description',
-    shortDescription: 'list:findMostPopular.shortDescription',
-    userTypes: ['generalUsers', 'developers']
+    shortDescription: 'list:findMostPopular.shortDescription'
   }
 });

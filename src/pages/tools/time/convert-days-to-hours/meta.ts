@@ -7,10 +7,10 @@ export const tool = defineTool('time', {
 
   keywords: ['days', 'hours', 'convert', 'time'],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers'],
   i18n: {
     name: 'time:convertDaysToHours.title',
     description: 'time:convertDaysToHours.description',
-    shortDescription: 'time:convertDaysToHours.shortDescription',
-    userTypes: ['generalUsers']
+    shortDescription: 'time:convertDaysToHours.shortDescription'
   }
 });

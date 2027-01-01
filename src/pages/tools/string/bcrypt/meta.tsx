@@ -7,10 +7,10 @@ export const tool = defineTool('string', {
 
   keywords: ['bcrypt', 'hash', 'cryptography', 'password', 'security'],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers', 'developers'],
   i18n: {
     name: 'string:bcrypt.title',
     description: 'string:bcrypt.description',
-    shortDescription: 'string:bcrypt.shortDescription',
-    userTypes: ['generalUsers', 'developers']
+    shortDescription: 'string:bcrypt.shortDescription'
   }
 });

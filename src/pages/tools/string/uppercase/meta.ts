@@ -7,10 +7,10 @@ export const tool = defineTool('string', {
 
   keywords: ['uppercase'],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers', 'developers'],
   i18n: {
     name: 'string:uppercase.title',
     description: 'string:uppercase.description',
-    shortDescription: 'string:uppercase.shortDescription',
-    userTypes: ['generalUsers', 'developers']
+    shortDescription: 'string:uppercase.shortDescription'
   }
 });

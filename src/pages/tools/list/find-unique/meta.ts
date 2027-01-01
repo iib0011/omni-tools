@@ -7,10 +7,10 @@ export const tool = defineTool('list', {
 
   keywords: ['find', 'unique'],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers', 'developers'],
   i18n: {
     name: 'list:findUnique.title',
     description: 'list:findUnique.description',
-    shortDescription: 'list:findUnique.shortDescription',
-    userTypes: ['generalUsers', 'developers']
+    shortDescription: 'list:findUnique.shortDescription'
   }
 });

@@ -17,10 +17,10 @@ export const tool = defineTool('pdf', {
     'encryption'
   ],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers'],
   i18n: {
     name: 'pdf:protectPdf.title',
     description: 'pdf:protectPdf.description',
-    shortDescription: 'pdf:protectPdf.shortDescription',
-    userTypes: ['generalUsers']
+    shortDescription: 'pdf:protectPdf.shortDescription'
   }
 });

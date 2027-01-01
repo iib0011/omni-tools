@@ -12,12 +12,12 @@ export interface ToolMeta {
   keywords: string[];
   icon: IconifyIcon | string;
   alternativeCategories?: ToolCategory[];
+  userTypes?: UserType[];
   i18n: {
     name: FullI18nKey;
     description: FullI18nKey;
     shortDescription: FullI18nKey;
     longDescription?: FullI18nKey;
-    userTypes?: UserType[];
   };
 }
 
@@ -71,7 +71,7 @@ export const defineTool = (
     description: i18n.description,
     shortDescription: i18n.shortDescription,
     keywords,
-    userTypes: i18n.userTypes,
+    userTypes: options.userTypes,
     component: function ToolComponent() {
       const { t } = useTranslation(validNamespaces);
       return (

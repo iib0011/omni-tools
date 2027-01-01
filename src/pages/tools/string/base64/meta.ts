@@ -7,10 +7,10 @@ export const tool = defineTool('string', {
 
   keywords: ['b64'],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers', 'developers'],
   i18n: {
     name: 'string:base64.title',
     description: 'string:base64.description',
-    shortDescription: 'string:base64.shortDescription',
-    userTypes: ['generalUsers', 'developers']
+    shortDescription: 'string:base64.shortDescription'
   }
 });

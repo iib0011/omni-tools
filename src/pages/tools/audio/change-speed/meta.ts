@@ -17,10 +17,10 @@ export const tool = defineTool('audio', {
   ],
 
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers', 'developers'],
   i18n: {
     name: 'audio:changeSpeed.title',
     description: 'audio:changeSpeed.description',
-    shortDescription: 'audio:changeSpeed.shortDescription',
-    userTypes: ['generalUsers', 'developers']
+    shortDescription: 'audio:changeSpeed.shortDescription'
   }
 });

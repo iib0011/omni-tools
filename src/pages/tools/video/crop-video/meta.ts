@@ -15,11 +15,11 @@ export const tool = defineTool('video', {
     'video editing',
     'resize'
   ],
+  userTypes: ['generalUsers'],
   i18n: {
     name: 'video:cropVideo.title',
     description: 'video:cropVideo.description',
-    shortDescription: 'video:cropVideo.shortDescription',
-    userTypes: ['generalUsers']
+    shortDescription: 'video:cropVideo.shortDescription'
   },
   component: lazy(() => import('./index'))
 });

@@ -18,10 +18,10 @@ export const tool = defineTool('audio', {
   ],
 
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers', 'developers'],
   i18n: {
     name: 'audio:extractAudio.title',
     description: 'audio:extractAudio.description',
-    shortDescription: 'audio:extractAudio.shortDescription',
-    userTypes: ['generalUsers', 'developers']
+    shortDescription: 'audio:extractAudio.shortDescription'
   }
 });

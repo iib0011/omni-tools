@@ -2,11 +2,11 @@ import { defineTool } from '@tools/defineTool';
 import { lazy } from 'react';
 
 export const tool = defineTool('string', {
+  userTypes: ['generalUsers', 'developers'],
   i18n: {
     name: 'string:textReplacer.title',
     description: 'string:textReplacer.description',
-    shortDescription: 'string:textReplacer.shortDescription',
-    userTypes: ['generalUsers', 'developers']
+    shortDescription: 'string:textReplacer.shortDescription'
   },
 
   path: 'replacer',

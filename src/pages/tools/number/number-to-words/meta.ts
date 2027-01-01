@@ -7,10 +7,10 @@ export const tool = defineTool('number', {
 
   keywords: ['number', 'words', 'spell', 'text', 'convert', 'cheque'],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers'],
   i18n: {
     name: 'number:numberToWords.title',
     description: 'number:numberToWords.description',
-    shortDescription: 'number:numberToWords.shortDescription',
-    userTypes: ['generalUsers']
+    shortDescription: 'number:numberToWords.shortDescription'
   }
 });

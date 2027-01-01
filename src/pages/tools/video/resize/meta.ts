@@ -14,10 +14,10 @@ export const tool = defineTool('video', {
     'height'
   ],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers'],
   i18n: {
     name: 'video:resize.title',
     description: 'video:resize.description',
-    shortDescription: 'video:resize.shortDescription',
-    userTypes: ['generalUsers']
+    shortDescription: 'video:resize.shortDescription'
   }
 });

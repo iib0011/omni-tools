@@ -2,12 +2,12 @@ import { defineTool } from '@tools/defineTool';
 import { lazy } from 'react';
 
 export const tool = defineTool('pdf', {
+  userTypes: ['generalUsers'],
   i18n: {
     name: 'pdf:pdfToPng.title',
     description: 'pdf:pdfToPng.description',
     shortDescription: 'pdf:pdfToPng.shortDescription',
-    longDescription: 'pdf:pdfToPng.longDescription',
-    userTypes: ['generalUsers']
+    longDescription: 'pdf:pdfToPng.longDescription'
   },
 
   path: 'pdf-to-png',

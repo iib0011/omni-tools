@@ -15,11 +15,11 @@ export const tool = defineTool('string', {
     'json'
   ],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers', 'developers'],
   i18n: {
     name: 'string:tableTextConverter.title',
     description: 'string:tableTextConverter.description',
     shortDescription: 'string:tableTextConverter.shortDescription',
-    longDescription: 'string:tableTextConverter.longDescription',
-    userTypes: ['generalUsers', 'developers']
+    longDescription: 'string:tableTextConverter.longDescription'
   }
 });

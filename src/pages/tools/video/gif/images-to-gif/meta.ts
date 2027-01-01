@@ -6,10 +6,10 @@ export const tool = defineTool('gif', {
   icon: 'material-symbols-light:gif-rounded',
   keywords: ['gif', 'images', 'animate', 'frames', 'convert', 'animation'],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers'],
   i18n: {
     name: 'video:gif.imagesToGif.title',
     description: 'video:gif.imagesToGif.description',
-    shortDescription: 'video:gif.imagesToGif.shortDescription',
-    userTypes: ['generalUsers']
+    shortDescription: 'video:gif.imagesToGif.shortDescription'
   }
 });

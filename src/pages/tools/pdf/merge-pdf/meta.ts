@@ -6,10 +6,10 @@ export const meta = defineTool('pdf', {
   component: lazy(() => import('./index')),
   keywords: ['pages', 'combine', 'document', 'join', 'append'],
   path: 'merge-pdf',
+  userTypes: ['generalUsers'],
   i18n: {
     name: 'pdf:mergePdf.title',
     description: 'pdf:mergePdf.description',
-    shortDescription: 'pdf:mergePdf.shortDescription',
-    userTypes: ['generalUsers']
+    shortDescription: 'pdf:mergePdf.shortDescription'
   }
 });

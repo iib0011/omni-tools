@@ -7,10 +7,10 @@ export const tool = defineTool('video', {
 
   keywords: ['video', 'flip', 'mirror', 'horizontal', 'vertical'],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers'],
   i18n: {
     name: 'video:flip.title',
     description: 'video:flip.description',
-    shortDescription: 'video:flip.shortDescription',
-    userTypes: ['generalUsers']
+    shortDescription: 'video:flip.shortDescription'
   }
 });

@@ -7,10 +7,10 @@ export const tool = defineTool('video', {
 
   keywords: ['video', 'speed', 'playback', 'fast', 'slow'],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers'],
   i18n: {
     name: 'video:changeSpeed.title',
     description: 'video:changeSpeed.description',
-    shortDescription: 'video:changeSpeed.shortDescription',
-    userTypes: ['generalUsers']
+    shortDescription: 'video:changeSpeed.shortDescription'
   }
 });

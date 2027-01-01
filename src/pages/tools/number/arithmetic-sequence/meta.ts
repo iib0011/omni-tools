@@ -7,10 +7,10 @@ export const tool = defineTool('number', {
 
   keywords: ['arithmetic', 'sequence', 'math', 'progression'],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers'],
   i18n: {
     name: 'number:arithmeticSequence.title',
     description: 'number:arithmeticSequence.description',
-    shortDescription: 'number:arithmeticSequence.shortDescription',
-    userTypes: ['generalUsers']
+    shortDescription: 'number:arithmeticSequence.shortDescription'
   }
 });

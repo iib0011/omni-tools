@@ -8,10 +8,10 @@ export const tool = defineTool('string', {
 
   keywords: ['split'],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers', 'developers'],
   i18n: {
     name: 'string:split.title',
     description: 'string:split.description',
-    shortDescription: 'string:split.shortDescription',
-    userTypes: ['generalUsers', 'developers']
+    shortDescription: 'string:split.shortDescription'
   }
 });

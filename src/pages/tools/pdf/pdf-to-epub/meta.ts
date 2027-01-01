@@ -6,10 +6,10 @@ export const meta = defineTool('pdf', {
   component: lazy(() => import('./index')),
   keywords: ['pdf', 'epub', 'convert', 'ebook'],
   path: 'pdf-to-epub',
+  userTypes: ['generalUsers'],
   i18n: {
     name: 'pdf:pdfToEpub.title',
     description: 'pdf:pdfToEpub.description',
-    shortDescription: 'pdf:pdfToEpub.shortDescription',
-    userTypes: ['generalUsers']
+    shortDescription: 'pdf:pdfToEpub.shortDescription'
   }
 });

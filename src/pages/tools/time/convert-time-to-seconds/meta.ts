@@ -7,10 +7,10 @@ export const tool = defineTool('time', {
 
   keywords: ['time', 'seconds', 'convert', 'format', 'HH:MM:SS'],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers', 'developers'],
   i18n: {
     name: 'time:convertTimeToSeconds.title',
     description: 'time:convertTimeToSeconds.description',
-    shortDescription: 'time:convertTimeToSeconds.shortDescription',
-    userTypes: ['generalUsers', 'developers']
+    shortDescription: 'time:convertTimeToSeconds.shortDescription'
   }
 });

@@ -16,11 +16,11 @@ export const tool = defineTool('time', {
     'leap day'
   ],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers'],
   i18n: {
     name: 'time:dateWeekdayCalculator.title',
     description: 'time:dateWeekdayCalculator.description',
     shortDescription: 'time:dateWeekdayCalculator.shortDescription',
-    longDescription: 'time:dateWeekdayCalculator.longDescription',
-    userTypes: ['generalUsers']
+    longDescription: 'time:dateWeekdayCalculator.longDescription'
   }
 });

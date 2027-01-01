@@ -18,10 +18,10 @@ export const tool = defineTool('video', {
     'shrink'
   ],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers'],
   i18n: {
     name: 'video:compress.title',
     description: 'video:compress.description',
-    shortDescription: 'video:compress.shortDescription',
-    userTypes: ['generalUsers']
+    shortDescription: 'video:compress.shortDescription'
   }
 });

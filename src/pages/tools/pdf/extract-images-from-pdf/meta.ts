@@ -7,10 +7,10 @@ export const meta = defineTool('pdf', {
   keywords: ['pdf', 'image', 'extract'],
   path: 'extract-image-from-pdf',
   alternativeCategories: ['image-generic'],
+  userTypes: ['generalUsers'],
   i18n: {
     name: 'pdf:extractImagesFromPdf.title',
     description: 'pdf:extractImagesFromPdf.description',
-    shortDescription: 'pdf:extractImagesFromPdf.shortDescription',
-    userTypes: ['generalUsers']
+    shortDescription: 'pdf:extractImagesFromPdf.shortDescription'
   }
 });

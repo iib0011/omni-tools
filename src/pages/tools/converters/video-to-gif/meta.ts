@@ -7,10 +7,10 @@ export const tool = defineTool('converters', {
   alternativeCategories: ['gif', 'video'],
   keywords: ['video', 'gif', 'convert', 'animated', 'image'],
   component: lazy(() => import('./index')),
+  userTypes: ['generalUsers'],
   i18n: {
     name: 'converters:videoToGif.title',
     description: 'converters:videoToGif.description',
-    shortDescription: 'converters:videoToGif.shortDescription',
-    userTypes: ['generalUsers']
+    shortDescription: 'converters:videoToGif.shortDescription'
   }
 });
