@@ -71,7 +71,7 @@ export default function TransposeCsv({
   title,
   longDescription
 }: ToolComponentProps) {
-  const { t } = useTranslation('csv');
+  const { t } = useTranslation(['csv', 'translation']);
 
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
@@ -85,46 +85,46 @@ export default function TransposeCsv({
     updateField
   }) => [
     {
-      title: t('transposeCsv.controls.inputOptions'),
+      title: t('transposeCsv.options.inputTitle'),
       component: (
         <Box>
           <TextFieldWithDesc
             value={values.separator}
             onOwnChange={(val) => updateField('separator', val)}
-            description={t('transposeCsv.controls.inputDelimiter')}
+            description={t('transposeCsv.options.separatorDesc')}
           />
           <TextFieldWithDesc
             value={values.quoteChar}
             onOwnChange={(val) => updateField('quoteChar', val)}
-            description={t('transposeCsv.controls.inputQuote')}
+            description={t('transposeCsv.options.quoteDesc')}
           />
           <TextFieldWithDesc
             value={values.commentCharacter}
             onOwnChange={(val) => updateField('commentCharacter', val)}
-            description={t('transposeCsv.controls.commentPrefix')}
+            description={t('transposeCsv.options.commentDesc')}
           />
         </Box>
       )
     },
     {
-      title: t('transposeCsv.controls.fillOptions'),
+      title: t('transposeCsv.options.fixingTitle'),
       component: (
         <Box>
           <SelectWithDesc
             selected={values.customFill}
             options={[
-              { label: t('transposeCsv.controls.fillEmpty'), value: false },
-              { label: t('transposeCsv.controls.fillCustom'), value: true }
+              { label: t('transposeCsv.options.fillEmpty'), value: false },
+              { label: t('transposeCsv.options.fillCustom'), value: true }
             ]}
             onChange={(value) => updateField('customFill', value)}
-            description={t('transposeCsv.controls.fillDescription')}
+            description={t('transposeCsv.options.fillDesc')}
           />
 
           {values.customFill && (
             <TextFieldWithDesc
               value={values.customFillValue}
               onOwnChange={(val) => updateField('customFillValue', val)}
-              description={t('transposeCsv.controls.customFillValue')}
+              description={t('transposeCsv.options.fillValueDesc')}
             />
           )}
         </Box>
@@ -137,16 +137,13 @@ export default function TransposeCsv({
       input={input}
       inputComponent={
         <ToolTextInput
-          title={t('transposeCsv.controls.inputTitle')}
+          title={t('transposeCsv.inputTitle')}
           value={input}
           onChange={setInput}
         />
       }
       resultComponent={
-        <ToolTextResult
-          title={t('transposeCsv.controls.resultTitle')}
-          value={result}
-        />
+        <ToolTextResult title={t('transposeCsv.resultTitle')} value={result} />
       }
       initialValues={initialValues}
       exampleCards={getExampleCards(t)}
@@ -154,7 +151,7 @@ export default function TransposeCsv({
       setInput={setInput}
       compute={compute}
       toolInfo={{
-        title: t('common.infoTitle', { title }),
+        title: t('translation:toolInfo.whatIs', { title }),
         description: longDescription
       }}
     />

@@ -350,12 +350,17 @@
   "controls": {
     "loading": "Loading",
     "scrollToTop": "Scroll to top",
-    "dropAudio": "Drag & drop or import an audio file",
     "preview": "Preview",
     "start": "Start:",
     "end": "End:",
     "result": "Result",
     "previewNumber": "Preview {{idx}}",
     "differences": "Differences"
+  },
+  "toolAudioInput": {
+    "dropOrImport": "Drag & drop or import an audio file"
+  },
+  "toolInfo": {
+    "whatIs": "What is a {{title}}?"
   }
 }

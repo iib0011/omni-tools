@@ -77,7 +77,7 @@ export default function TableTextConverter({
   title,
   longDescription
 }: ToolComponentProps) {
-  const { t } = useTranslation('string');
+  const { t } = useTranslation(['string', 'translation']);
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
   const [extension, setExtension] = useState<string>('txt');
@@ -164,7 +164,7 @@ export default function TableTextConverter({
       }
       getGroups={getGroups}
       toolInfo={{
-        title: t('common.infoTitle', { title }),
+        title: t('translation:toolInfo.whatIs', { title }),
         description: longDescription
       }}
     />

@@ -44,7 +44,8 @@
       "qualityRequired": "請設定畫質",
       "backgroundRequired": "請選擇背景色",
       "sizeRequired": "請指定檔案大小上限"
-    }
+    },
+    "errorConverting": "無法轉換檔案（{{error}}）"
   },
   "videoToGif": {
     "description": "將影片中的指定片段轉成方便分享的 GIF 動畫。",

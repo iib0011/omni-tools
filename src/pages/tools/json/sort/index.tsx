@@ -60,7 +60,7 @@ export default function SortJson({
   title,
   longDescription
 }: ToolComponentProps) {
-  const { t } = useTranslation('json');
+  const { t } = useTranslation(['json', 'translation']);
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
   const [format, setFormat] = useState<JsonFormat>('json');
@@ -170,7 +170,7 @@ export default function SortJson({
       setInput={setInput}
       exampleCards={getExampleCards(t)}
       toolInfo={{
-        title: t('common.infoTitle', { title }),
+        title: t('translation:toolInfo.whatIs', { title }),
         description: longDescription
       }}
     />

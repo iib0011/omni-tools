@@ -49,7 +49,7 @@ export default function CrontabGuru({
   title,
   longDescription
 }: ToolComponentProps) {
-  const { t, i18n } = useTranslation('time');
+  const { t, i18n } = useTranslation(['time', 'translation']);
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
 
@@ -80,7 +80,7 @@ export default function CrontabGuru({
       setInput={setInput}
       compute={compute}
       toolInfo={{
-        title: t('crontabGuru.infoTitle', { title }),
+        title: t('translation:toolInfo.whatIs', { title }),
         description: longDescription
       }}
     />

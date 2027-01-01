@@ -293,8 +293,5 @@
     },
     "missingQuotes": "屬性名稱必須加上雙引號。",
     "trailingComma": "最後一個屬性後面不能有逗號。"
-  },
-  "common": {
-    "infoTitle": "{{title}}的用途"
   }
 }

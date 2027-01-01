@@ -3,21 +3,6 @@
     "description": "變更 CSV 的欄位分隔符號，可選擇逗號、分號、定位字元或自訂符號。",
     "shortDescription": "變更 CSV 檔案的分隔符號",
     "title": "更換 CSV 分隔符號",
-    "controls": {
-      "inputOptions": "CSV 輸入設定",
-      "inputDelimiter": "輸入用來分隔各欄的字元。",
-      "inputQuote": "輸入用來括住欄位內容的引號。",
-      "commentPrefix": "輸入註解列的起始字元。以此字元開頭的列會略過。",
-      "deleteEmptyLines": "刪除空白列",
-      "deleteEmptyLinesDescription": "移除輸入資料中的空白列。",
-      "outputOptions": "輸出設定",
-      "outputDelimiter": "輸入要用來分隔輸出資料各欄的字元。",
-      "quoteAllFields": "所有欄位都加上引號",
-      "quoteAllFieldsDescription": "輸出時，將每個欄位的內容都用引號括起來。",
-      "outputQuote": "指定輸出時使用的引號。",
-      "inputTitle": "輸入 CSV",
-      "resultTitle": "輸出 CSV"
-    },
     "examples": {
       "1": {
         "title": "用分號分隔欄位",
@@ -37,22 +22,28 @@
         "sampleText": "殭屍名稱,首次出現,生命值,傷害,速度\n一般殭屍,關卡 1-1,181,100,4.7\n路障殭屍,關卡 1-3,551,100,4.7\n鐵桶殭屍,關卡 1-8,1281,100,4.7\n報紙殭屍,關卡 2-1,331,100,4.7\n美式足球殭屍,關卡 2-6,1581,100,2.5\n舞王殭屍,關卡 2-8,335,100,1.5\n冰車殭屍,關卡 3-6,1151,一擊擊倒,不定\n投石車殭屍,關卡 5-6,651,75,2.5\n巨型殭屍,關卡 5-8,3000,一擊擊倒,4.7",
         "sampleResult": "殭屍名稱/首次出現/生命值/傷害/速度\n一般殭屍/關卡 1-1/181/100/4.7\n路障殭屍/關卡 1-3/551/100/4.7\n鐵桶殭屍/關卡 1-8/1281/100/4.7\n報紙殭屍/關卡 2-1/331/100/4.7\n美式足球殭屍/關卡 2-6/1581/100/2.5\n舞王殭屍/關卡 2-8/335/100/1.5\n冰車殭屍/關卡 3-6/1151/一擊擊倒/不定\n投石車殭屍/關卡 5-6/651/75/2.5\n巨型殭屍/關卡 5-8/3000/一擊擊倒/4.7"
       }
-    }
+    },
+    "options": {
+      "inputTitle": "CSV 輸入設定",
+      "separatorDesc": "輸入用來分隔各欄的字元。",
+      "quoteDesc": "輸入用來括住欄位內容的引號。",
+      "commentDesc": "輸入註解列的起始字元。以此字元開頭的列會略過。",
+      "emptyLines": "刪除空白列",
+      "emptyLinesDesc": "移除輸入資料中的空白列。",
+      "outputTitle": "輸出設定",
+      "outputSeparatorDesc": "輸入要用來分隔輸出資料各欄的字元。",
+      "quoteAll": "所有欄位都加上引號",
+      "quoteAllDesc": "輸出時，將每個欄位的內容都用引號括起來。",
+      "outputQuoteDesc": "指定輸出時使用的引號。"
+    },
+    "inputTitle": "輸入 CSV",
+    "resultTitle": "輸出 CSV"
   },
   "csvRowsToColumns": {
     "description": "將 CSV 的每一列轉成一欄，依序由上往下排列。缺少的欄位可留空或補上指定內容，例如「?」。工具會略過空白列和註解，你可以指定用 # 或 // 等符號標示註解。",
     "longDescription": "將 CSV 的列轉成欄。例如原本有 6 列，轉換後就會有 6 欄，每列的資料依序由上往下排列。若各列的欄位數不同，可將缺少的欄位留空或填入自訂值。",
     "shortDescription": "將 CSV 的列轉成欄。",
     "title": "CSV 列轉欄",
-    "controls": {
-      "fillOptions": "補齊缺漏資料",
-      "fillEmpty": "留空",
-      "fillCustom": "填入自訂值",
-      "fillDescription": "資料缺少欄位時，可留空或填入指定的值。",
-      "customValue": "選擇「填入自訂值」後，缺少的欄位會填入這個值。",
-      "commentLines": "註解列",
-      "commentPrefix": "輸入註解列的起始符號。以此符號開頭的列會略過。"
-    },
     "examples": {
       "1": {
         "title": "把一列轉成一欄",
@@ -70,6 +61,15 @@
         "sampleText": "運動,器材,人數\n籃球,球,5\n美式足球,球,11\n足球,球,11\n棒球,球棒與球",
         "sampleResult": "運動,籃球,美式足球,足球,棒球\n器材,球,球,球,球棒與球\n人數,5,11,11,NA"
       }
+    },
+    "options": {
+      "fixTitle": "補齊缺漏資料",
+      "fillEmpty": "留空",
+      "fillCustom": "填入自訂值",
+      "fillDesc": "資料缺少欄位時，可留空或填入指定的值。",
+      "fillerDesc": "選擇「填入自訂值」後，缺少的欄位會填入這個值。",
+      "commentsTitle": "註解列",
+      "commentDesc": "輸入註解列的起始符號。以此符號開頭的列會略過。"
     }
   },
   "csvToJson": {
@@ -122,17 +122,6 @@
     "longDescription": "將以逗號分隔欄位的 CSV 資料，轉成以定位字元分隔欄位的 TSV 表格。",
     "shortDescription": "將 CSV 資料轉成 TSV。",
     "title": "CSV 轉 TSV",
-    "controls": {
-      "formatOptions": "CSV 格式設定",
-      "delimiter": "輸入用來分隔各欄的字元。",
-      "quote": "輸入用來括住欄位內容的引號。",
-      "commentPrefix": "輸入註解列的起始字元。以此字元開頭的列會略過。",
-      "conversionOptions": "轉換設定",
-      "useHeaders": "使用欄名",
-      "useHeadersDescription": "保留第一列作為欄名。",
-      "ignoreEmptyLines": "略過空白列",
-      "ignoreEmptyLinesDescription": "不轉換輸入資料中的空白列。"
-    },
     "examples": {
       "1": {
         "title": "將比賽紀錄改用定位字元分隔",
@@ -152,25 +141,23 @@
         "sampleText": "日期,步數,距離,熱量\n\n週一,7500,3.75,270\n週二,12000,6.00,420\n\n週三,8000,4.00,300\n週四,9500,4.75,330\n週五,10000,5.00,350",
         "sampleResult": "日期\t步數\t距離\t熱量\n週一\t7500\t3.75\t270\n週二\t12000\t6.00\t420\n週三\t8000\t4.00\t300\n週四\t9500\t4.75\t330\n週五\t10000\t5.00\t350"
       }
+    },
+    "options": {
+      "formatTitle": "CSV 格式設定",
+      "separatorDesc": "輸入用來分隔各欄的字元。",
+      "quoteDesc": "輸入用來括住欄位內容的引號。",
+      "commentDesc": "輸入註解列的起始字元。以此字元開頭的列會略過。",
+      "conversionTitle": "轉換設定",
+      "useHeaders": "使用欄名",
+      "useHeadersDesc": "保留第一列作為欄名。",
+      "ignoreEmptyLines": "略過空白列",
+      "ignoreEmptyLinesDesc": "不轉換輸入資料中的空白列。"
     }
   },
   "csvToXml": {
     "description": "將 CSV 檔轉成 XML，可自訂轉換選項。",
     "shortDescription": "將 CSV 資料轉成 XML。",
     "title": "CSV 轉 XML",
-    "controls": {
-      "inputTitle": "輸入 CSV",
-      "resultTitle": "輸出 XML",
-      "inputFormat": "CSV 輸入格式",
-      "columnSeparator": "欄位分隔符號",
-      "fieldQuote": "欄位引號",
-      "commentSymbol": "註解符號",
-      "conversionOptions": "轉換設定",
-      "useHeaders": "使用欄名",
-      "firstRowAsHeaders": "將第一列視為欄名。",
-      "skipEmptyLines": "略過空白列",
-      "skipEmptyLinesDescription": "不處理 CSV 中的空白列。"
-    },
     "examples": {
       "1": {
         "title": "將表格轉成 XML",
@@ -178,6 +165,19 @@
         "sampleText": "姓名,年齡,城市\n小明,30,紐約\n小美,25,倫敦",
         "sampleResult": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<root>\n  <row id=\"0\">\n    <__>小明</__>\n    <__>30</__>\n    <__>紐約</__>\n  </row>\n  <row id=\"1\">\n    <__>小美</__>\n    <__>25</__>\n    <__>倫敦</__>\n  </row>\n</root>"
       }
+    },
+    "inputTitle": "輸入 CSV",
+    "resultTitle": "輸出 XML",
+    "options": {
+      "inputTitle": "CSV 輸入格式",
+      "separatorDesc": "欄位分隔符號",
+      "quoteDesc": "欄位引號",
+      "commentDesc": "註解符號",
+      "conversionTitle": "轉換設定",
+      "useHeaders": "使用欄名",
+      "useHeadersDesc": "將第一列視為欄名。",
+      "skipEmptyLines": "略過空白列",
+      "skipEmptyLinesDesc": "不處理 CSV 中的空白列。"
     }
   },
   "csvToYaml": {
@@ -185,21 +185,6 @@
     "longDescription": "將 CSV 表格轉成支援清單、字典與巢狀物件的 YAML 資料。預設用逗號分隔欄位、用雙引號包住欄位內容，也可改用分號或其他符號。設定註解符號後，工具會略過對應的註解列。輸出時，可將每列轉成清單，或用第一列的欄名當作物件的鍵。縮排的空格數也能自行指定。反向轉換請使用「YAML 轉 CSV」。",
     "shortDescription": "將 CSV 檔轉成 YAML 檔。",
     "title": "CSV 轉 YAML",
-    "controls": {
-      "inputOptions": "CSV 輸入設定",
-      "delimiter": "輸入用來分隔各欄的字元。",
-      "quote": "輸入用來括住欄位內容的引號。",
-      "commentPrefix": "輸入註解列的起始字元。以此字元開頭的列會略過。",
-      "conversionOptions": "轉換設定",
-      "useHeaders": "使用欄名",
-      "useHeadersDescription": "保留第一列作為欄名。",
-      "ignoreEmptyLines": "略過空白列",
-      "ignoreEmptyLinesDescription": "不轉換輸入資料中的空白列。",
-      "indentOptions": "YAML 縮排設定",
-      "indentSpaces": "每一層縮排使用的空格數。",
-      "inputTitle": "輸入 CSV",
-      "resultTitle": "輸出 YAML"
-    },
     "examples": {
       "1": {
         "title": "轉換播放清單",
@@ -219,7 +204,22 @@
         "sampleText": "品項;數量;單價\n牛奶;2;3.50\n\n#雞蛋;12;2.99\n麵包;1;4.25\n#蘋果;4;1.99\n起司;1;8.99",
         "sampleResult": "-\n  品項: 牛奶\n  數量: 2\n  單價: 3.50\n-\n  品項: 麵包\n  數量: 1\n  單價: 4.25\n-\n  品項: 起司\n  數量: 1\n  單價: 8.99"
       }
-    }
+    },
+    "options": {
+      "inputTitle": "CSV 輸入設定",
+      "separatorDesc": "輸入用來分隔各欄的字元。",
+      "quoteDesc": "輸入用來括住欄位內容的引號。",
+      "commentDesc": "輸入註解列的起始字元。以此字元開頭的列會略過。",
+      "conversionTitle": "轉換設定",
+      "useHeaders": "使用欄名",
+      "useHeadersDesc": "保留第一列作為欄名。",
+      "ignoreEmptyLines": "略過空白列",
+      "ignoreEmptyLinesDesc": "不轉換輸入資料中的空白列。",
+      "indentationTitle": "YAML 縮排設定",
+      "spacesDesc": "每一層縮排使用的空格數。"
+    },
+    "inputTitle": "輸入 CSV",
+    "resultTitle": "輸出 YAML"
   },
   "findIncompleteCsvRecords": {
     "checkingOptions": "檢查選項",
@@ -332,29 +332,6 @@
     "longDescription": "交換兩欄的位置，將常用欄位移到前面或放在一起，方便比對和編輯。例如將第一欄與最後一欄互換，或對調第二欄與第三欄。",
     "shortDescription": "調整 CSV 的欄位順序。",
     "title": "交換 CSV 欄位",
-    "controls": {
-      "fromColumn": "第一個要交換的欄位",
-      "fromPosition": "依位置指定第一欄",
-      "fromPositionDescription": "輸入第一個要交換的欄位位置。",
-      "fromHeader": "依欄名指定第一欄",
-      "fromHeaderDescription": "選擇第一個要交換的欄名。",
-      "toColumn": "第二個要交換的欄位",
-      "toPosition": "依位置指定第二欄",
-      "toPositionDescription": "輸入第二個要交換的欄位位置。",
-      "toHeader": "依欄名指定第二欄",
-      "toHeaderDescription": "選擇第二個要交換的欄名。",
-      "incompleteData": "缺漏資料",
-      "fillEmpty": "留空",
-      "fillCustom": "填入自訂值",
-      "fillDescription": "缺少的欄位可留空，或填入指定的字元。",
-      "customFillValue": "輸入要填入缺漏欄位的字元。",
-      "commentsAndEmptyLines": "註解和空白列",
-      "deleteComments": "刪除註解",
-      "deleteCommentsDescription": "移除以指定字元開頭的註解列。",
-      "commentPrefix": "輸入註解的起始字元。",
-      "deleteEmptyLines": "刪除空白列",
-      "deleteEmptyLinesDescription": "輸出時略過空白列。"
-    },
     "examples": {
       "1": {
         "title": "將要比對的欄位移到第一欄",
@@ -380,6 +357,29 @@
         "fromHeader": "螢幕尺寸",
         "toHeader": "作業系統"
       }
+    },
+    "options": {
+      "fromTitle": "第一個要交換的欄位",
+      "fromPosition": "依位置指定第一欄",
+      "fromPositionDesc": "輸入第一個要交換的欄位位置。",
+      "fromHeader": "依欄名指定第一欄",
+      "fromHeaderDesc": "選擇第一個要交換的欄名。",
+      "toTitle": "第二個要交換的欄位",
+      "toPosition": "依位置指定第二欄",
+      "toPositionDesc": "輸入第二個要交換的欄位位置。",
+      "toHeader": "依欄名指定第二欄",
+      "toHeaderDesc": "選擇第二個要交換的欄名。",
+      "incompleteTitle": "缺漏資料",
+      "fillEmpty": "留空",
+      "fillCustom": "填入自訂值",
+      "fillDesc": "缺少的欄位可留空，或填入指定的字元。",
+      "fillerDesc": "輸入要填入缺漏欄位的字元。",
+      "commentsTitle": "註解和空白列",
+      "deleteComments": "刪除註解",
+      "deleteCommentsDesc": "移除以指定字元開頭的註解列。",
+      "commentDesc": "輸入註解的起始字元。",
+      "deleteEmptyLines": "刪除空白列",
+      "deleteEmptyLinesDesc": "輸出時略過空白列。"
     }
   },
   "transposeCsv": {
@@ -387,19 +387,6 @@
     "longDescription": "將 CSV 表格沿主對角線翻轉，原本的列變成欄，欄變成列。例如 3 列 4 欄會變成 4 列 3 欄。轉換時會移除空白列及以指定符號開頭的註解列，缺少的欄位可留空或填入自訂值。",
     "shortDescription": "互換 CSV 的列與欄。",
     "title": "轉置 CSV",
-    "controls": {
-      "inputOptions": "CSV 輸入設定",
-      "inputDelimiter": "輸入用來分隔各欄的字元。",
-      "inputQuote": "輸入用來括住欄位內容的引號。",
-      "commentPrefix": "輸入註解列的起始字元。以此字元開頭的列會略過。",
-      "fillOptions": "補齊缺漏資料",
-      "fillEmpty": "留空",
-      "fillCustom": "填入自訂值",
-      "fillDescription": "缺少的欄位可留空，或填入自訂值。",
-      "customFillValue": "輸入要填入缺漏欄位的字元。",
-      "inputTitle": "輸入 CSV",
-      "resultTitle": "轉置後的 CSV"
-    },
     "examples": {
       "1": {
         "title": "將兩列三欄轉成三列兩欄",
@@ -417,7 +404,20 @@
         "sampleText": "魚種,顏色,棲地\n金魚,金色,淡水\n\n#小丑魚,橘色,珊瑚礁\n鮪魚,銀色,海水\n\n鯊魚,灰色,海水\n鮭魚,銀色",
         "sampleResult": "魚種,金魚,鮪魚,鯊魚,鮭魚\n顏色,金色,銀色,灰色,銀色\n棲地,淡水,海水,海水,•"
       }
-    }
+    },
+    "options": {
+      "inputTitle": "CSV 輸入設定",
+      "separatorDesc": "輸入用來分隔各欄的字元。",
+      "quoteDesc": "輸入用來括住欄位內容的引號。",
+      "commentDesc": "輸入註解列的起始字元。以此字元開頭的列會略過。",
+      "fixingTitle": "補齊缺漏資料",
+      "fillEmpty": "留空",
+      "fillCustom": "填入自訂值",
+      "fillDesc": "缺少的欄位可留空，或填入自訂值。",
+      "fillValueDesc": "輸入要填入缺漏欄位的字元。"
+    },
+    "inputTitle": "輸入 CSV",
+    "resultTitle": "轉置後的 CSV"
   },
   "tsvToJson": {
     "description": "將以定位字元分隔的 TSV 表格轉成結構化的 JSON 物件。",
@@ -462,7 +462,6 @@
     }
   },
   "common": {
-    "infoTitle": "{{title}}的用途",
     "unclosedQuote": "欄位結尾缺少引號。"
   }
 }

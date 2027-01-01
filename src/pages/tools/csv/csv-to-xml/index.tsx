@@ -66,35 +66,35 @@ export default function CsvToXml({ title }: ToolComponentProps) {
       exampleCards={getExampleCards(t)}
       inputComponent={
         <ToolTextInput
-          title={t('csvToXml.controls.inputTitle')}
+          title={t('csvToXml.inputTitle')}
           value={input}
           onChange={setInput}
         />
       }
       resultComponent={
         <ToolTextResult
-          title={t('csvToXml.controls.resultTitle')}
+          title={t('csvToXml.resultTitle')}
           value={result}
           extension={'xml'}
         />
       }
       getGroups={({ values, updateField }) => [
         {
-          title: t('csvToXml.controls.inputFormat'),
+          title: t('csvToXml.options.inputTitle'),
           component: (
             <Box>
               <TextFieldWithDesc
-                description={t('csvToXml.controls.columnSeparator')}
+                description={t('csvToXml.options.separatorDesc')}
                 value={values.delimiter}
                 onOwnChange={(val) => updateField('delimiter', val)}
               />
               <TextFieldWithDesc
-                description={t('csvToXml.controls.fieldQuote')}
+                description={t('csvToXml.options.quoteDesc')}
                 onOwnChange={(val) => updateField('quote', val)}
                 value={values.quote}
               />
               <TextFieldWithDesc
-                description={t('csvToXml.controls.commentSymbol')}
+                description={t('csvToXml.options.commentDesc')}
                 value={values.comment}
                 onOwnChange={(val) => updateField('comment', val)}
               />
@@ -102,20 +102,20 @@ export default function CsvToXml({ title }: ToolComponentProps) {
           )
         },
         {
-          title: t('csvToXml.controls.conversionOptions'),
+          title: t('csvToXml.options.conversionTitle'),
           component: (
             <Box>
               <CheckboxWithDesc
                 checked={values.useHeaders}
                 onChange={(value) => updateField('useHeaders', value)}
-                title={t('csvToXml.controls.useHeaders')}
-                description={t('csvToXml.controls.firstRowAsHeaders')}
+                title={t('csvToXml.options.useHeaders')}
+                description={t('csvToXml.options.useHeadersDesc')}
               />
               <CheckboxWithDesc
                 checked={values.skipEmptyLines}
                 onChange={(value) => updateField('skipEmptyLines', value)}
-                title={t('csvToXml.controls.skipEmptyLines')}
-                description={t('csvToXml.controls.skipEmptyLinesDescription')}
+                title={t('csvToXml.options.skipEmptyLines')}
+                description={t('csvToXml.options.skipEmptyLinesDesc')}
               />
             </Box>
           )

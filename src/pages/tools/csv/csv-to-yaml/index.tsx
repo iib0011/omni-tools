@@ -59,7 +59,7 @@ export default function CsvToYaml({
   title,
   longDescription
 }: ToolComponentProps) {
-  const { t } = useTranslation('csv');
+  const { t } = useTranslation(['csv', 'translation']);
 
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
@@ -73,48 +73,48 @@ export default function CsvToYaml({
     updateField
   }) => [
     {
-      title: t('csvToYaml.controls.inputOptions'),
+      title: t('csvToYaml.options.inputTitle'),
       component: (
         <Box>
           <TextFieldWithDesc
             value={values.csvSeparator}
             onOwnChange={(val) => updateField('csvSeparator', val)}
-            description={t('csvToYaml.controls.delimiter')}
+            description={t('csvToYaml.options.separatorDesc')}
           />
           <TextFieldWithDesc
             value={values.quoteCharacter}
             onOwnChange={(val) => updateField('quoteCharacter', val)}
-            description={t('csvToYaml.controls.quote')}
+            description={t('csvToYaml.options.quoteDesc')}
           />
           <TextFieldWithDesc
             value={values.commentCharacter}
             onOwnChange={(val) => updateField('commentCharacter', val)}
-            description={t('csvToYaml.controls.commentPrefix')}
+            description={t('csvToYaml.options.commentDesc')}
           />
         </Box>
       )
     },
     {
-      title: t('csvToYaml.controls.conversionOptions'),
+      title: t('csvToYaml.options.conversionTitle'),
       component: (
         <Box>
           <CheckboxWithDesc
             checked={values.headerRow}
             onChange={(value) => updateField('headerRow', value)}
-            title={t('csvToYaml.controls.useHeaders')}
-            description={t('csvToYaml.controls.useHeadersDescription')}
+            title={t('csvToYaml.options.useHeaders')}
+            description={t('csvToYaml.options.useHeadersDesc')}
           />
           <CheckboxWithDesc
             checked={values.emptyLines}
             onChange={(value) => updateField('emptyLines', value)}
-            title={t('csvToYaml.controls.ignoreEmptyLines')}
-            description={t('csvToYaml.controls.ignoreEmptyLinesDescription')}
+            title={t('csvToYaml.options.ignoreEmptyLines')}
+            description={t('csvToYaml.options.ignoreEmptyLinesDesc')}
           />
         </Box>
       )
     },
     {
-      title: t('csvToYaml.controls.indentOptions'),
+      title: t('csvToYaml.options.indentationTitle'),
       component: (
         <Box>
           <TextFieldWithDesc
@@ -122,7 +122,7 @@ export default function CsvToYaml({
             type="number"
             onOwnChange={(val) => updateField('spaces', Number(val))}
             inputProps={{ min: 1 }}
-            description={t('csvToYaml.controls.indentSpaces')}
+            description={t('csvToYaml.options.spacesDesc')}
           />
         </Box>
       )
@@ -134,16 +134,13 @@ export default function CsvToYaml({
       input={input}
       inputComponent={
         <ToolTextInput
-          title={t('csvToYaml.controls.inputTitle')}
+          title={t('csvToYaml.inputTitle')}
           value={input}
           onChange={setInput}
         />
       }
       resultComponent={
-        <ToolTextResult
-          title={t('csvToYaml.controls.resultTitle')}
-          value={result}
-        />
+        <ToolTextResult title={t('csvToYaml.resultTitle')} value={result} />
       }
       initialValues={initialValues}
       exampleCards={getExampleCards(t)}
@@ -151,7 +148,7 @@ export default function CsvToYaml({
       setInput={setInput}
       compute={compute}
       toolInfo={{
-        title: t('common.infoTitle', { title }),
+        title: t('translation:toolInfo.whatIs', { title }),
         description: longDescription
       }}
     />

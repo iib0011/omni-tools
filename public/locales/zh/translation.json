@@ -130,7 +130,8 @@
     "buyMeACoffee": "请我喝杯咖啡",
     "hireMe": "雇用我",
     "home": "家",
-    "tools": "工具"
+    "tools": "工具",
+    "helpTranslate": "帮助翻译"
   },
   "number": {
     "generate": {
@@ -235,7 +236,10 @@
   "toolMultipleInput": {
     "deleteFile": "删除文件",
     "inputTitle": "输入 {{type}}",
-    "noFilesSelected": "未选择任何文件"
+    "noFilesSelected": "未选择任何文件",
+    "dropFilesHere": "将文件拖放到此处",
+    "invalidFileType": "无效的文件类型。请选择受支持类型的文件。",
+    "selectFilesDescription": "点击此处从设备选择文件，或将文件拖放到此处"
   },
   "toolOptions": {
     "title": "工具选项"
@@ -259,5 +263,13 @@
   "userTypes": {
     "developers": "开发人员",
     "generalUsers": "普通用户"
+  },
+  "converters": {
+    "audioconverter": {
+      "description": "在不同格式之间转换音频文件。",
+      "longDescription": "该工具可将音频文件从一种格式转换为另一种格式，支持多种音频格式，转换流畅。",
+      "shortDescription": "将音频文件转换为多种格式。",
+      "title": "音频转换器"
+    }
   }
 }

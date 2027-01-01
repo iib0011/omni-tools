@@ -32,18 +32,9 @@
     "shortDescription": "遮蔽指定詞語或換成其他文字。",
     "title": "遮蔽敏感詞",
     "controls": {
-      "wordsToCensor": "要遮住的詞語",
-      "wordsDescription": "輸入要隱藏的詞語，每行一個。",
-      "censorMode": "遮蔽方式",
       "bySymbol": "以符號遮蔽",
       "byWord": "以文字取代",
-      "modeDescription": "選擇要如何隱藏指定詞語。",
       "symbolDescription": "輸入要用來遮蔽的符號或圖案。",
-      "maskEachLetter": "逐字遮蔽",
-      "maskEachDescription": "每個字元都換成一個遮蔽符號。",
-      "wordDescription": "用這段文字取代所有指定詞語。",
-      "inputTitle": "輸入文字",
-      "resultTitle": "遮蔽後的文字",
       "defaultMask": "已遮蔽"
     },
     "examples": {
@@ -69,22 +60,23 @@
         "censorWord": "特派員七號",
         "terms": "林小明"
       }
-    }
+    },
+    "options": {
+      "words": "要遮住的詞語",
+      "wordsDesc": "輸入要隱藏的詞語，每行一個。",
+      "mode": "遮蔽方式",
+      "modeDesc": "選擇要如何隱藏指定詞語。",
+      "eachLetter": "逐字遮蔽",
+      "eachLetterDesc": "每個字元都換成一個遮蔽符號。",
+      "wordReplace": "用這段文字取代所有指定詞語。"
+    },
+    "inputTitle": "輸入文字",
+    "resultTitle": "遮蔽後的文字"
   },
   "createPalindrome": {
     "description": "輸入一段文字，工具會將它組成正著讀、倒著讀都一樣的迴文，可用來玩文字遊戲或設計對稱的文字圖案。",
     "shortDescription": "產生正讀、倒讀都相同的文字",
     "title": "產生迴文",
-    "controls": {
-      "palindromeOptions": "迴文設定",
-      "includeLast": "重複最後一個字元",
-      "includeLastDescription": "把原文倒過來接在後面，讓最後一個字元在中間出現兩次。",
-      "multiLine": "逐行處理",
-      "multiLineDescription": "分別為每一行建立迴文。",
-      "inputTitle": "輸入文字",
-      "resultTitle": "產生的迴文",
-      "infoTitle": "什麼是迴文產生器？"
-    },
     "examples": {
       "1": {
         "title": "建立簡單的迴文",
@@ -104,6 +96,18 @@
         "sampleText": "春風\n夏雨\n秋月",
         "sampleResult": "春風風春\n夏雨雨夏\n秋月月秋"
       }
+    },
+    "options": {
+      "title": "迴文設定",
+      "lastChar": "重複最後一個字元",
+      "lastCharDesc": "把原文倒過來接在後面，讓最後一個字元在中間出現兩次。",
+      "multiline": "逐行處理",
+      "multilineDesc": "分別為每一行建立迴文。"
+    },
+    "inputTitle": "輸入文字",
+    "resultTitle": "產生的迴文",
+    "toolInfo": {
+      "title": "什麼是迴文產生器？"
     }
   },
   "emailExtractor": {
@@ -997,7 +1001,6 @@
     }
   },
   "common": {
-    "infoTitle": "{{title}}的用途",
     "error": "發生錯誤（{{message}}）",
     "unknown": "發生不明錯誤"
   }

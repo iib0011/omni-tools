@@ -68,7 +68,7 @@ export default function CensorText({
   title,
   longDescription
 }: ToolComponentProps) {
-  const { t } = useTranslation('string');
+  const { t } = useTranslation(['string', 'translation']);
 
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
@@ -82,7 +82,7 @@ export default function CensorText({
     updateField
   }) => [
     {
-      title: t('censor.controls.wordsToCensor'),
+      title: t('censor.options.words'),
       component: (
         <Box>
           <TextFieldWithDesc
@@ -90,13 +90,13 @@ export default function CensorText({
             rows={3}
             value={values.wordsToCensor}
             onOwnChange={(val) => updateField('wordsToCensor', val)}
-            description={t('censor.controls.wordsDescription')}
+            description={t('censor.options.wordsDesc')}
           />
         </Box>
       )
     },
     {
-      title: t('censor.controls.censorMode'),
+      title: t('censor.options.mode'),
       component: (
         <Box>
           <SelectWithDesc
@@ -106,7 +106,7 @@ export default function CensorText({
               { label: t('censor.controls.byWord'), value: false }
             ]}
             onChange={(value) => updateField('censoredBySymbol', value)}
-            description={t('censor.controls.modeDescription')}
+            description={t('censor.options.modeDesc')}
           />
 
           {values.censoredBySymbol && (
@@ -121,8 +121,8 @@ export default function CensorText({
             <CheckboxWithDesc
               checked={values.eachLetter}
               onChange={(value) => updateField('eachLetter', value)}
-              title={t('censor.controls.maskEachLetter')}
-              description={t('censor.controls.maskEachDescription')}
+              title={t('censor.options.eachLetter')}
+              description={t('censor.options.eachLetterDesc')}
             />
           )}
 
@@ -130,7 +130,7 @@ export default function CensorText({
             <TextFieldWithDesc
               value={values.censorWord}
               onOwnChange={(val) => updateField('censorWord', val)}
-              description={t('censor.controls.wordDescription')}
+              description={t('censor.options.wordReplace')}
             />
           )}
         </Box>
@@ -151,19 +151,16 @@ export default function CensorText({
       setInput={setInput}
       inputComponent={
         <ToolTextInput
-          title={t('censor.controls.inputTitle')}
+          title={t('censor.inputTitle')}
           value={input}
           onChange={setInput}
         />
       }
       resultComponent={
-        <ToolTextResult
-          title={t('censor.controls.resultTitle')}
-          value={result}
-        />
+        <ToolTextResult title={t('censor.resultTitle')} value={result} />
       }
       toolInfo={{
-        title: t('common.infoTitle', { title }),
+        title: t('translation:toolInfo.whatIs', { title }),
         description: longDescription
       }}
       exampleCards={getExampleCards(t)}

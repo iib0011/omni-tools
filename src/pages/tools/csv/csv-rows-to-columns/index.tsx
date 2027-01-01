@@ -65,7 +65,7 @@ export default function CsvRowsToColumns({
   title,
   longDescription
 }: ToolComponentProps) {
-  const { t } = useTranslation('csv');
+  const { t } = useTranslation(['csv', 'translation']);
 
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
@@ -86,36 +86,36 @@ export default function CsvRowsToColumns({
     updateField
   }) => [
     {
-      title: t('csvRowsToColumns.controls.fillOptions'),
+      title: t('csvRowsToColumns.options.fixTitle'),
       component: (
         <Box>
           <SelectWithDesc
             selected={values.emptyValuesFilling}
             options={[
-              { label: t('csvRowsToColumns.controls.fillEmpty'), value: true },
-              { label: t('csvRowsToColumns.controls.fillCustom'), value: false }
+              { label: t('csvRowsToColumns.options.fillEmpty'), value: true },
+              { label: t('csvRowsToColumns.options.fillCustom'), value: false }
             ]}
             onChange={(value) => updateField('emptyValuesFilling', value)}
-            description={t('csvRowsToColumns.controls.fillDescription')}
+            description={t('csvRowsToColumns.options.fillDesc')}
           />
           {!values.emptyValuesFilling && (
             <TextFieldWithDesc
               value={values.customFiller}
               onOwnChange={(val) => updateField('customFiller', val)}
-              description={t('csvRowsToColumns.controls.customValue')}
+              description={t('csvRowsToColumns.options.fillerDesc')}
             />
           )}
         </Box>
       )
     },
     {
-      title: t('csvRowsToColumns.controls.commentLines'),
+      title: t('csvRowsToColumns.options.commentsTitle'),
       component: (
         <Box>
           <TextFieldWithDesc
             value={values.commentCharacter}
             onOwnChange={(val) => updateField('commentCharacter', val)}
-            description={t('csvRowsToColumns.controls.commentPrefix')}
+            description={t('csvRowsToColumns.options.commentDesc')}
           />
         </Box>
       )
@@ -133,7 +133,7 @@ export default function CsvRowsToColumns({
       setInput={setInput}
       compute={compute}
       toolInfo={{
-        title: t('common.infoTitle', { title }),
+        title: t('translation:toolInfo.whatIs', { title }),
         description: longDescription
       }}
       exampleCards={getExampleCards(t)}

@@ -1,5 +1,5 @@
-import { useTranslation } from 'react-i18next';
 import React, { useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Box, Typography } from '@mui/material';
 import BaseFileInput from './BaseFileInput';
 import { BaseFileInputProps } from './file-input-utils';
@@ -18,8 +18,7 @@ export default function ToolAudioInput({
   accept = AUDIO_ACCEPT_TYPES,
   ...props
 }: AudioFileInputProps) {
-  const { t } = useTranslation('translation');
-
+  const { t } = useTranslation();
   const audioRef = useRef<HTMLAudioElement>(null);
 
   return (
@@ -45,7 +44,7 @@ export default function ToolAudioInput({
             />
           ) : (
             <Typography variant="body2" color="textSecondary">
-              {t('controls.dropAudio')}
+              {t('toolAudioInput.dropOrImport')}
             </Typography>
           )}
         </Box>

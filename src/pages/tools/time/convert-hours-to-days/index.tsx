@@ -47,11 +47,11 @@ const getExampleCards = (
   }
 ];
 
-export default function ConvertDaysToHours({
+export default function ConvertHoursToDays({
   title,
   longDescription
 }: ToolComponentProps) {
-  const { t } = useTranslation('time');
+  const { t } = useTranslation(['time', 'translation']);
 
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
@@ -72,11 +72,11 @@ export default function ConvertDaysToHours({
     updateField
   }) => [
     {
-      title: t('convertHoursToDays.controls.precision'),
+      title: t('convertHoursToDays.options.accuracy'),
       component: (
         <Box>
           <TextFieldWithDesc
-            description={t('convertHoursToDays.controls.precisionDescription')}
+            description={t('convertHoursToDays.options.accuracyDesc')}
             value={values.accuracy}
             onOwnChange={(val) => updateField('accuracy', val)}
             type={'text'}
@@ -85,14 +85,14 @@ export default function ConvertDaysToHours({
       )
     },
     {
-      title: t('convertHoursToDays.controls.suffix'),
+      title: t('convertHoursToDays.options.postfix'),
       component: (
         <Box>
           <CheckboxWithDesc
             onChange={(val) => updateField('daysFlag', val)}
             checked={values.daysFlag}
-            title={t('convertHoursToDays.controls.appendSuffix')}
-            description={t('convertHoursToDays.controls.suffixDescription')}
+            title={t('convertHoursToDays.options.postfixTitle')}
+            description={t('convertHoursToDays.options.postfixDesc')}
           />
         </Box>
       )
@@ -110,7 +110,7 @@ export default function ConvertDaysToHours({
       setInput={setInput}
       compute={compute}
       toolInfo={{
-        title: t('common.infoTitle', { title }),
+        title: t('translation:toolInfo.whatIs', { title }),
         description: longDescription
       }}
       exampleCards={getExampleCards(t)}

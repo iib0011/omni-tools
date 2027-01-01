@@ -618,8 +618,5 @@
       "fontSizeRequired": "Font size is required",
       "colorRequired": "Color is required"
     }
-  },
-  "common": {
-    "infoTitle": "What is {{title}}?"
   }
 }

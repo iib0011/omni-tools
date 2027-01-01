@@ -68,7 +68,7 @@ export default function CsvToTsv({
   title,
   longDescription
 }: ToolComponentProps) {
-  const { t } = useTranslation('csv');
+  const { t } = useTranslation(['csv', 'translation']);
 
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
@@ -91,42 +91,42 @@ export default function CsvToTsv({
     updateField
   }) => [
     {
-      title: t('csvToTsv.controls.formatOptions'),
+      title: t('csvToTsv.options.formatTitle'),
       component: (
         <Box>
           <TextFieldWithDesc
             value={values.delimiter}
             onOwnChange={(val) => updateField('delimiter', val)}
-            description={t('csvToTsv.controls.delimiter')}
+            description={t('csvToTsv.options.separatorDesc')}
           />
           <TextFieldWithDesc
             value={values.quoteCharacter}
             onOwnChange={(val) => updateField('quoteCharacter', val)}
-            description={t('csvToTsv.controls.quote')}
+            description={t('csvToTsv.options.quoteDesc')}
           />
           <TextFieldWithDesc
             value={values.commentCharacter}
             onOwnChange={(val) => updateField('commentCharacter', val)}
-            description={t('csvToTsv.controls.commentPrefix')}
+            description={t('csvToTsv.options.commentDesc')}
           />
         </Box>
       )
     },
     {
-      title: t('csvToTsv.controls.conversionOptions'),
+      title: t('csvToTsv.options.conversionTitle'),
       component: (
         <Box>
           <CheckboxWithDesc
             checked={values.header}
             onChange={(value) => updateField('header', value)}
-            title={t('csvToTsv.controls.useHeaders')}
-            description={t('csvToTsv.controls.useHeadersDescription')}
+            title={t('csvToTsv.options.useHeaders')}
+            description={t('csvToTsv.options.useHeadersDesc')}
           />
           <CheckboxWithDesc
             checked={values.emptyLines}
             onChange={(value) => updateField('emptyLines', value)}
-            title={t('csvToTsv.controls.ignoreEmptyLines')}
-            description={t('csvToTsv.controls.ignoreEmptyLinesDescription')}
+            title={t('csvToTsv.options.ignoreEmptyLines')}
+            description={t('csvToTsv.options.ignoreEmptyLinesDesc')}
           />
         </Box>
       )
@@ -144,7 +144,7 @@ export default function CsvToTsv({
       setInput={setInput}
       compute={compute}
       toolInfo={{
-        title: t('common.infoTitle', { title }),
+        title: t('translation:toolInfo.whatIs', { title }),
         description: longDescription
       }}
       exampleCards={getExampleCards(t)}

@@ -19,7 +19,7 @@ export default function HiddenCharacterDetector({
   title,
   longDescription
 }: ToolComponentProps) {
-  const { t } = useTranslation('string');
+  const { t } = useTranslation(['string', 'translation']);
   const [input, setInput] = useState('');
   const [result, setResult] = useState<string>('');
   const [analysis, setAnalysis] = useState<any>(null);
@@ -126,7 +126,7 @@ export default function HiddenCharacterDetector({
       input={input}
       setInput={setInput}
       toolInfo={{
-        title: t('common.infoTitle', { title }),
+        title: t('translation:toolInfo.whatIs', { title }),
         description:
           longDescription ||
           t('hiddenCharacterDetector.controls.infoDescription')

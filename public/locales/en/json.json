@@ -293,8 +293,5 @@
     },
     "missingQuotes": "Property names must be enclosed in double quotes.",
     "trailingComma": "Unexpected trailing comma."
-  },
-  "common": {
-    "infoTitle": "What is {{title}}?"
   }
 }

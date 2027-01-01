@@ -350,12 +350,17 @@
   "controls": {
     "loading": "載入中",
     "scrollToTop": "回到頁首",
-    "dropAudio": "將音訊檔拖到這裡，或點選匯入",
     "preview": "預覽",
     "start": "起點",
     "end": "終點",
     "result": "結果",
     "previewNumber": "預覽第 {{idx}} 項",
     "differences": "差異"
+  },
+  "toolAudioInput": {
+    "dropOrImport": "將音訊檔拖到這裡，或點選匯入"
+  },
+  "toolInfo": {
+    "whatIs": "{{title}}的用途"
   }
 }

@@ -618,8 +618,5 @@
       "fontSizeRequired": "請輸入字級",
       "colorRequired": "請選擇顏色"
     }
-  },
-  "common": {
-    "infoTitle": "{{title}}的用途"
   }
 }

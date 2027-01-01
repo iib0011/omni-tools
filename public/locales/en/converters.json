@@ -44,7 +44,8 @@
       "qualityRequired": "Quality is required",
       "backgroundRequired": "Background color is required",
       "sizeRequired": "Maximum file size is required"
-    }
+    },
+    "errorConverting": "Error converting files: {{error}}"
   },
   "videoToGif": {
     "description": "Convert video files to animated GIF format. Extract specific time ranges and create shareable animated images.",

@@ -73,20 +73,20 @@ export default function CreatePalindrome({
     updateField
   }) => [
     {
-      title: t('createPalindrome.controls.palindromeOptions'),
+      title: t('createPalindrome.options.title'),
       component: [
         <CheckboxWithDesc
           key="lastChar"
           checked={values.lastChar}
-          title={t('createPalindrome.controls.includeLast')}
-          description={t('createPalindrome.controls.includeLastDescription')}
+          title={t('createPalindrome.options.lastChar')}
+          description={t('createPalindrome.options.lastCharDesc')}
           onChange={(val) => updateField('lastChar', val)}
         />,
         <CheckboxWithDesc
           key="multiLine"
           checked={values.multiLine}
-          title={t('createPalindrome.controls.multiLine')}
-          description={t('createPalindrome.controls.multiLineDescription')}
+          title={t('createPalindrome.options.multiline')}
+          description={t('createPalindrome.options.multilineDesc')}
           onChange={(val) => updateField('multiLine', val)}
         />
       ]
@@ -103,19 +103,19 @@ export default function CreatePalindrome({
       setInput={setInput}
       inputComponent={
         <ToolTextInput
-          title={t('createPalindrome.controls.inputTitle')}
+          title={t('createPalindrome.inputTitle')}
           value={input}
           onChange={setInput}
         />
       }
       resultComponent={
         <ToolTextResult
-          title={t('createPalindrome.controls.resultTitle')}
+          title={t('createPalindrome.resultTitle')}
           value={result}
         />
       }
       toolInfo={{
-        title: t('createPalindrome.controls.infoTitle'),
+        title: t('createPalindrome.toolInfo.title'),
         description: longDescription
       }}
       exampleCards={getExampleCards(t)}

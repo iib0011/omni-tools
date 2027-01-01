@@ -137,3 +137,30 @@ test('explains an unclosed quote in the selected language and recovers after edi
   await input.clear();
   await expect(output).toHaveValue('');
 });
+
+test('keeps the CSV example and result when switching localized option labels', async ({
+  page
+}) => {
+  await page.goto('/csv/change-csv-separator');
+  await expect(
+    page.getByText('CSV 輸入設定', { exact: true }).first()
+  ).toBeVisible();
+  await page
+    .locator('#examples h2')
+    .filter({ hasText: '用分號分隔欄位' })
+    .click();
+  const input = page.getByTestId('text-input');
+  const output = page.getByTestId('text-result');
+  await expect(input).toHaveValue(/^國家,人口,密度\n/);
+  await expect(output).toHaveValue(/^國家;人口;密度\n/);
+  const original = await input.inputValue();
+  const result = await output.inputValue();
+
+  await page.locator('header [role="combobox"]').click();
+  await page.getByRole('option', { name: 'Русский' }).click();
+  await expect(
+    page.getByText('Параметры исходного CSV', { exact: true }).first()
+  ).toBeVisible();
+  await expect(input).toHaveValue(original);
+  await expect(output).toHaveValue(result);
+});

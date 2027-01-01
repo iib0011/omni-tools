@@ -76,7 +76,7 @@ export default function ChangeCsvDelimiter({
   title,
   longDescription
 }: ToolComponentProps) {
-  const { t } = useTranslation('csv');
+  const { t } = useTranslation(['csv', 'translation']);
 
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
@@ -90,57 +90,53 @@ export default function ChangeCsvDelimiter({
     updateField
   }) => [
     {
-      title: t('changeCsvSeparator.controls.inputOptions'),
+      title: t('changeCsvSeparator.options.inputTitle'),
       component: (
         <Box>
           <TextFieldWithDesc
             value={values.inputSeparator}
             onOwnChange={(val) => updateField('inputSeparator', val)}
-            description={t('changeCsvSeparator.controls.inputDelimiter')}
+            description={t('changeCsvSeparator.options.separatorDesc')}
           />
           <TextFieldWithDesc
             value={values.inputQuoteCharacter}
             onOwnChange={(val) => updateField('inputQuoteCharacter', val)}
-            description={t('changeCsvSeparator.controls.inputQuote')}
+            description={t('changeCsvSeparator.options.quoteDesc')}
           />
           <TextFieldWithDesc
             value={values.commentCharacter}
             onOwnChange={(val) => updateField('commentCharacter', val)}
-            description={t('changeCsvSeparator.controls.commentPrefix')}
+            description={t('changeCsvSeparator.options.commentDesc')}
           />
           <CheckboxWithDesc
             checked={values.emptyLines}
             onChange={(value) => updateField('emptyLines', value)}
-            title={t('changeCsvSeparator.controls.deleteEmptyLines')}
-            description={t(
-              'changeCsvSeparator.controls.deleteEmptyLinesDescription'
-            )}
+            title={t('changeCsvSeparator.options.emptyLines')}
+            description={t('changeCsvSeparator.options.emptyLinesDesc')}
           />
         </Box>
       )
     },
     {
-      title: t('changeCsvSeparator.controls.outputOptions'),
+      title: t('changeCsvSeparator.options.outputTitle'),
       component: (
         <Box>
           <TextFieldWithDesc
             value={values.outputSeparator}
             onOwnChange={(val) => updateField('outputSeparator', val)}
-            description={t('changeCsvSeparator.controls.outputDelimiter')}
+            description={t('changeCsvSeparator.options.outputSeparatorDesc')}
           />
           <CheckboxWithDesc
             checked={values.outputQuoteAll}
             onChange={(value) => updateField('outputQuoteAll', value)}
-            title={t('changeCsvSeparator.controls.quoteAllFields')}
-            description={t(
-              'changeCsvSeparator.controls.quoteAllFieldsDescription'
-            )}
+            title={t('changeCsvSeparator.options.quoteAll')}
+            description={t('changeCsvSeparator.options.quoteAllDesc')}
           />
           {values.outputQuoteAll && (
             <TextFieldWithDesc
               value={values.OutputQuoteCharacter}
               onOwnChange={(val) => updateField('OutputQuoteCharacter', val)}
-              description={t('changeCsvSeparator.controls.outputQuote')}
+              description={t('changeCsvSeparator.options.outputQuoteDesc')}
             />
           )}
         </Box>
@@ -153,14 +149,14 @@ export default function ChangeCsvDelimiter({
       input={input}
       inputComponent={
         <ToolTextInput
-          title={t('changeCsvSeparator.controls.inputTitle')}
+          title={t('changeCsvSeparator.inputTitle')}
           value={input}
           onChange={setInput}
         />
       }
       resultComponent={
         <ToolTextResult
-          title={t('changeCsvSeparator.controls.resultTitle')}
+          title={t('changeCsvSeparator.resultTitle')}
           value={result}
         />
       }
@@ -170,7 +166,7 @@ export default function ChangeCsvDelimiter({
       setInput={setInput}
       compute={compute}
       toolInfo={{
-        title: t('common.infoTitle', { title }),
+        title: t('translation:toolInfo.whatIs', { title }),
         description: longDescription
       }}
     />

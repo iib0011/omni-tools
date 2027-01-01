@@ -24,12 +24,26 @@
   "convertToPdf": {
     "description": "将各种图像格式（PNG, GIF, JPG, TIF, PSD, SVG, WEBP, HEIC, RAW）转换为 PDF，并可调整图像大小和页面方向。",
     "shortDescription": "将图像转换为 PDF，可调整大小和方向",
-    "title": "将图像转换为 PDF"
+    "title": "将图像转换为 PDF",
+    "inputTitle": "输入图像",
+    "resultTitle": "输出 PDF",
+    "options": {
+      "a4": "A4 页面",
+      "fullsize": "完整尺寸（图像大小）",
+      "image": "图像",
+      "landscape": "横向（水平）",
+      "orientation": "方向",
+      "portrait": "纵向（垂直）",
+      "scale": "缩放",
+      "type": "PDF 类型"
+    }
   },
   "editor": {
     "description": "高级 PDF 编辑器，具备注释、表单填写、高亮显示和导出功能。您可以使用专业级工具（包括文本插入、绘图、高亮显示、签名和表单填写）直接在浏览器中编辑 PDF。",
     "shortDescription": "使用高级注释、签名和编辑工具编辑 PDF",
-    "title": "PDF编辑器"
+    "title": "PDF编辑器",
+    "upload": "上传 PDF",
+    "clear": "清除输入"
   },
   "merge": {
     "inputTitle": "输入 PDF",
@@ -115,5 +129,31 @@
       "description": "此工具允许您从 PDF 文档中提取特定页面。您可以指定要提取的单个页面或页面范围。",
       "title": "拆分 PDF"
     }
+  },
+  "formBuilder": {
+    "title": "PDF 表单构建器",
+    "description": "直接在浏览器中创建并自定义交互式 PDF 表单。可添加文本字段、复选框、单选按钮、标签等，并支持完整的拖放操作、样式选项与导出功能。",
+    "shortDescription": "借助拖放工具轻松设计并构建交互式 PDF 表单",
+    "toolbox": {
+      "title": "工具箱",
+      "checkbox": "复选框",
+      "radio": "单选按钮",
+      "label": "标签/文本",
+      "text": "文本",
+      "textarea": "多行文本"
+    },
+    "file": {
+      "upload": "上传 PDF",
+      "export": "导出并下载",
+      "clear": "清除输入"
+    }
+  },
+  "extractImagesFromPdf": {
+    "description": "以原始质量提取 PDF 文件中所有内嵌的图像。",
+    "inputTitle": "输入 PDF",
+    "longDescription": "上传 PDF 文档即可自动提取其中所有内嵌图像。该工具会保留原始图像质量，支持 JPG、PNG 等常见格式。适用于从 PDF 文档中还原插图、照片、扫描页面或素材。",
+    "resultTitle": "提取的图像",
+    "shortDescription": "从 PDF 文件中提取图像。",
+    "title": "从 PDF 提取图像"
   }
 }

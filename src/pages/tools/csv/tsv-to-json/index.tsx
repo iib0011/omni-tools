@@ -67,7 +67,7 @@ export default function TsvToJson({
   title,
   longDescription
 }: ToolComponentProps) {
-  const { t } = useTranslation('csv');
+  const { t } = useTranslation(['csv', 'translation']);
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string | null>('');
 
@@ -180,7 +180,7 @@ export default function TsvToJson({
         />
       }
       toolInfo={{
-        title: t('common.infoTitle', { title }),
+        title: t('translation:toolInfo.whatIs', { title }),
         description: longDescription
       }}
     />

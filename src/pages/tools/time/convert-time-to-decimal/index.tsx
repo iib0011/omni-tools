@@ -33,7 +33,7 @@ export default function ConvertTimeToDecimal({
   title,
   longDescription
 }: ToolComponentProps) {
-  const { t } = useTranslation('time');
+  const { t } = useTranslation(['time', 'translation']);
 
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
@@ -47,13 +47,11 @@ export default function ConvertTimeToDecimal({
     updateField
   }) => [
     {
-      title: t('convertTimeToDecimal.controls.decimalPlaces'),
+      title: t('convertTimeToDecimal.options.decimalPlaces'),
       component: (
         <Box>
           <TextFieldWithDesc
-            description={t(
-              'convertTimeToDecimal.controls.decimalPlacesDescription'
-            )}
+            description={t('convertTimeToDecimal.options.decimalPlacesDesc')}
             value={values.decimalPlaces}
             onOwnChange={(val) => updateField('decimalPlaces', val)}
             type={'text'}
@@ -74,7 +72,7 @@ export default function ConvertTimeToDecimal({
       setInput={setInput}
       compute={compute}
       toolInfo={{
-        title: t('common.infoTitle', { title }),
+        title: t('translation:toolInfo.whatIs', { title }),
         description: longDescription
       }}
     />

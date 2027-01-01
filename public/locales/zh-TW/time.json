@@ -76,13 +76,6 @@
       "description": "輸入小時數即可換算成天數。可以只輸入數字，或在數字後空一格再加上單位。輸出時可選擇在數值後加上「天」。",
       "title": "小時轉天數"
     },
-    "controls": {
-      "precision": "天數的小數位數",
-      "precisionDescription": "天數無法整除時，最多要保留幾位小數？",
-      "suffix": "單位",
-      "appendSuffix": "顯示天數單位",
-      "suffixDescription": "在數值後方加上「天」。"
-    },
     "examples": {
       "1": {
         "title": "將整倍數的小時換算成天",
@@ -101,7 +94,14 @@
         "description": "輸入含小數的小時數，依指定的小數位數顯示天數。"
       }
     },
-    "dayUnit": "天"
+    "dayUnit": "天",
+    "options": {
+      "accuracy": "天數的小數位數",
+      "accuracyDesc": "天數無法整除時，最多要保留幾位小數？",
+      "postfix": "單位",
+      "postfixTitle": "顯示天數單位",
+      "postfixDesc": "在數值後方加上「天」。"
+    }
   },
   "convertSecondsToTime": {
     "addPadding": "前面補零",
@@ -133,15 +133,15 @@
     "longDescription": "以 HH:MM:SS 或 HH:MM 格式輸入時間，換算成以小數表示的時數，方便加總、比對工時或計費。小時可超過 24，分和秒可輸入 0 至 59 的一位或兩位數。例如 03:26:00 約為 3.43 小時，12:5 和 12:05 都約為 12.08 小時。",
     "shortDescription": "將時、分、秒換算成以小數表示的時數",
     "title": "時分秒換算成小時",
-    "controls": {
-      "decimalPlaces": "小數位數",
-      "decimalPlacesDescription": "結果要保留幾位小數？"
-    },
     "examples": {
       "1": {
         "title": "以小數表示時數",
         "description": "把分和秒換算成小時，再加上原本的時數，保留六位小數。"
       }
+    },
+    "options": {
+      "decimalPlaces": "小數位數",
+      "decimalPlacesDesc": "結果要保留幾位小數？"
     }
   },
   "convertTimeToSeconds": {
@@ -208,7 +208,6 @@
   "crontabGuru": {
     "invalidExpression": "排程表示式格式有誤，請檢查「{{expression}}」。",
     "placeholder": "例如 35 16 * * 0-5",
-    "infoTitle": "如何使用「{{title}}」？",
     "description": "將 cron 排程表示式轉成易讀的執行時間說明，同時檢查語法，支援一次處理多筆排程。",
     "longDescription": "Crontab Guru 會將 cron 排程轉成文字說明，方便確認自動備份、系統維護或自動建置等工作何時執行。支援標準的五欄式語法，每行輸入一筆即可同時檢查多筆排程。說明可依介面語言顯示為中文、英文、日文等語言。",
     "shortDescription": "將 cron 排程轉成易讀的文字說明",
@@ -438,8 +437,5 @@
         "description": "保留時和分，秒數一律顯示為 00。"
       }
     }
-  },
-  "common": {
-    "infoTitle": "{{title}}的用途"
   }
 }

@@ -27,7 +27,7 @@ const initialValues: InitialValuesType = {
 };
 
 export default function Split({ title, longDescription }: ToolComponentProps) {
-  const { t } = useTranslation('image');
+  const { t } = useTranslation(['image', 'translation']);
   const paperNames = t('split.paper', { returnObjects: true });
 
   const [input, setInput] = useState<File | null>(null);
@@ -173,7 +173,7 @@ export default function Split({ title, longDescription }: ToolComponentProps) {
       setInput={setInput}
       compute={debouncedCompute}
       toolInfo={{
-        title: t('common.infoTitle', { title }),
+        title: t('translation:toolInfo.whatIs', { title }),
         description: longDescription
       }}
     />

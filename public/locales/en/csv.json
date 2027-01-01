@@ -3,21 +3,6 @@
     "description": "Change the delimiter/separator in CSV files. Convert between different CSV formats like comma, semicolon, tab, or custom separators.",
     "shortDescription": "Change CSV file delimiter",
     "title": "Change CSV Separator",
-    "controls": {
-      "inputOptions": "Adjust CSV input options",
-      "inputDelimiter": "Enter the character used to delimit columns in the CSV input file.",
-      "inputQuote": "Enter the quote character used to quote the CSV input fields.",
-      "commentPrefix": "Enter the character indicating the start of a comment line. Lines starting with this symbol will be skipped.",
-      "deleteEmptyLines": "Delete Lines with No Data",
-      "deleteEmptyLinesDescription": "Remove empty lines from CSV input file.",
-      "outputOptions": "Output options",
-      "outputDelimiter": "Enter the character used to delimit columns in the CSV output file.",
-      "quoteAllFields": "Quote All Output Fields",
-      "quoteAllFieldsDescription": "Wrap all fields of the output CSV file in quotes",
-      "outputQuote": "Enter the quote character used to quote the CSV output fields.",
-      "inputTitle": "Input CSV",
-      "resultTitle": "Output CSV"
-    },
     "examples": {
       "1": {
         "title": "Change the CSV Delimiter to a Semicolon",
@@ -37,22 +22,28 @@
         "sampleText": "zombie_name,first_seen,health,damage,speed\nNormal Zombie,Level 1-1,181,100,4.7\nConehead Zombie,Level 1-3,551,100,4.7\nBuckethead Zombi,Level 1-8,1281,100,4.7\nNewspaper Zombie,Level 2-1,331,100,4.7\nFootball Zombie,Level 2-6,1581,100,2.5\nDancing Zombie,Level 2-8,335,100,1.5\nZomboni,Level 3-6,1151,Instant-kill,varies\nCatapult Zombie,Level 5-6,651,75,2.5\nGargantuar,Level 5-8,3000,Instant-kill,4.7",
         "sampleResult": "zombie_name/first_seen/health/damage/speed\nNormal Zombie/Level 1-1/181/100/4.7\nConehead Zombie/Level 1-3/551/100/4.7\nBuckethead Zombi/Level 1-8/1281/100/4.7\nNewspaper Zombie/Level 2-1/331/100/4.7\nFootball Zombie/Level 2-6/1581/100/2.5\nDancing Zombie/Level 2-8/335/100/1.5\nZomboni/Level 3-6/1151/Instant-kill/varies\nCatapult Zombie/Level 5-6/651/75/2.5\nGargantuar/Level 5-8/3000/Instant-kill/4.7"
       }
-    }
+    },
+    "options": {
+      "inputTitle": "Adjust CSV input options",
+      "separatorDesc": "Enter the character used to delimit columns in the CSV input file.",
+      "quoteDesc": "Enter the quote character used to quote the CSV input fields.",
+      "commentDesc": "Enter the character indicating the start of a comment line. Lines starting with this symbol will be skipped.",
+      "emptyLines": "Delete Lines with No Data",
+      "emptyLinesDesc": "Remove empty lines from CSV input file.",
+      "outputTitle": "Output options",
+      "outputSeparatorDesc": "Enter the character used to delimit columns in the CSV output file.",
+      "quoteAll": "Quote All Output Fields",
+      "quoteAllDesc": "Wrap all fields of the output CSV file in quotes",
+      "outputQuoteDesc": "Enter the quote character used to quote the CSV output fields."
+    },
+    "inputTitle": "Input CSV",
+    "resultTitle": "Output CSV"
   },
   "csvRowsToColumns": {
-    "description": "This tool converts rows of a CSV (Comma Separated Values) file into columns. It extracts the horizontal lines from the input CSV one by one, rotates them 90 degrees, and outputs them as vertical columns one after another, separated by commas.', longDescription: 'This tool converts rows of a CSV (Comma Separated Values) file into columns. For example, if the input CSV data has 6 rows, then the output will have 6 columns and the elements of the rows will be arranged from the top to bottom. In a well-formed CSV, the number of values in each row is the same. However, in cases when rows are missing fields, the program can fix them and you can choose from the available options: fill missing data with empty elements or replace missing data with custom elements, such as \"missing\", \"?\", or \"x\". During the conversion process, the tool also cleans the CSV file from unnecessary information, such as empty lines (these are lines without visible information) and comments. To help the tool correctly identify comments, in the options, you can specify the symbol at the beginning of a line that starts a comment. This symbol is typically a hash \"#\" or double slash \"//\". Csv-abulous!.",
-    "longDescription": "This tool converts rows of a CSV (Comma Separated Values) file into columns. For example, if the input CSV data has 6 rows, then the output will have 6 columns and the elements of the rows will be arranged from the top to bottom. In a well-formed CSV, the number of values in each row is the same. However, in cases when rows are missing fields, the program can fix them and you can choose from the available options: fill missing data with empty elements or replace missing data with custom elements, such as",
+    "description": "This tool converts rows of a CSV (Comma Separated Values) file into columns. It extracts the horizontal lines from the input CSV one by one, rotates them 90 degrees, and outputs them as vertical columns one after another, separated by commas.",
+    "longDescription": "This tool converts rows of a CSV (Comma Separated Values) file into columns. For example, if the input CSV data has 6 rows, then the output will have 6 columns and the elements of the rows will be arranged from the top to bottom. In a well-formed CSV, the number of values in each row is the same. However, in cases when rows are missing fields, the program can fix them and you can choose from the available options: fill missing data with empty elements or replace missing data with custom elements, such as \"missing\", \"?\", or \"x\". During the conversion process, the tool also cleans the CSV file from unnecessary information, such as empty lines (these are lines without visible information) and comments. To help the tool correctly identify comments, in the options, you can specify the symbol at the beginning of a line that starts a comment. This symbol is typically a hash \"#\" or double slash \"//\". Csv-abulous!",
     "shortDescription": "Convert CSV rows to columns.",
     "title": "Convert CSV Rows to Columns",
-    "controls": {
-      "fillOptions": "Fix incomplete data",
-      "fillEmpty": "Fill With Empty Values",
-      "fillCustom": "Fill with Custom Values",
-      "fillDescription": "If the input CSV file is incomplete (missing values), then add empty fields or custom symbols to records to make a well-formed CSV?",
-      "customValue": "Use this custom value to fill in missing fields. (Works only with \"Custom Values\" mode above.)",
-      "commentLines": "Lines with comments",
-      "commentPrefix": "Enter the symbol indicating the start of a comment line. (These lines are removed during conversion.)"
-    },
     "examples": {
       "1": {
         "title": "Convert CSV Rows to Columns",
@@ -70,6 +61,15 @@
         "sampleText": "Sport,Equipment,Players\nBasketball,Ball,5\nFootball,Ball,11\nSoccer,Ball,11\nBaseball,Bat & Ball",
         "sampleResult": "Sport,Basketball,Football,Soccer,Baseball\nEquipment,Ball,Ball,Ball,Bat & Ball\nPlayers,5,11,11,NA"
       }
+    },
+    "options": {
+      "fixTitle": "Fix incomplete data",
+      "fillEmpty": "Fill With Empty Values",
+      "fillCustom": "Fill With Custom Values",
+      "fillDesc": "If the input CSV file is incomplete (missing values), then add empty fields or custom symbols to records to make a well-formed CSV?",
+      "fillerDesc": "Use this custom value to fill in missing fields. (Works only with \"Fill With Custom Values\" mode above.)",
+      "commentsTitle": "Lines with comments",
+      "commentDesc": "Enter the symbol indicating the start of a comment line. (These lines are removed during conversion.)"
     }
   },
   "csvToJson": {
@@ -119,20 +119,9 @@
   },
   "csvToTsv": {
     "description": "Upload your CSV file in the form below and it will automatically get converted to a TSV file. In the tool options, you can customize the input CSV format – specify the field delimiter, quotation character, and comment symbol, as well as skip empty CSV lines, and choose whether to preserve CSV column headers.",
-    "longDescription": "This tool transforms Comma Separated Values (CSV) data to Tab Separated Values (TSV) data. Both CSV and TSV are popular file formats for storing tabular data but they use different delimiters to separate values – CSV uses commas (",
+    "longDescription": "This tool transforms Comma Separated Values (CSV) data to Tab Separated Values (TSV) data. Both CSV and TSV are popular file formats for storing tabular data but they use different delimiters to separate values – CSV uses commas (\",\"), while TSV uses tabs (\"\\t\"). If we compare CSV files to TSV files, then CSV files are much harder to parse than TSV files because the values themselves may contain commas, so it is not always obvious where one field starts and ends without complicated parsing rules. TSV, on the other hand, uses just a tab symbol, which does not usually appear in data, so separating fields in TSV is as simple as splitting the input by the tab character. To convert CSV to TSV, simply input the CSV data in the input of this tool. In rare cases when a CSV file has a delimiter other than a comma, you can specify the current delimiter in the options of the tool. You can also specify the current quote character and the comment start character. Additionally, empty CSV lines can be skipped by activating the \"Ignore Lines with No Data\" option. If this option is off, then empty lines in the CSV are converted to empty TSV lines. The \"Preserve Headers\" option allows you to choose whether to process column headers of a CSV file. If the option is selected, then the resulting TSV file will include the first row of the input CSV file, which contains the column names. Alternatively, if the headers option is not selected, the first row will be skipped during the data conversion process. For the reverse conversion from TSV to CSV, you can use our Convert TSV to CSV tool. Csv-abulous!",
     "shortDescription": "Convert CSV data to TSV format.",
     "title": "Convert CSV to TSV",
-    "controls": {
-      "formatOptions": "CSV Format Options",
-      "delimiter": "Enter the character used to delimit columns in the CSV file.",
-      "quote": "Enter the quote character used to quote the CSV fields.",
-      "commentPrefix": "Enter the character indicating the start of a comment line. Lines starting with this symbol will be skipped.",
-      "conversionOptions": "Conversion Options",
-      "useHeaders": "Use Headers",
-      "useHeadersDescription": "Keep the first row as column names.",
-      "ignoreEmptyLines": "Ignore Lines with No Data",
-      "ignoreEmptyLinesDescription": "Enable to prevent the conversion of empty lines in the input CSV file."
-    },
     "examples": {
       "1": {
         "title": "Convert Game Data from the CSV Format to the TSV Format",
@@ -152,25 +141,23 @@
         "sampleText": "day,steps,distance,calories\n\nMon,7500,3.75,270\nTue,12000,6.00,420\n\nWed,8000,4.00,300\nThu,9500,4.75,330\nFri,10000,5.00,350",
         "sampleResult": "day\tsteps\tdistance\tcalories\nMon\t7500\t3.75\t270\nTue\t12000\t6.00\t420\nWed\t8000\t4.00\t300\nThu\t9500\t4.75\t330\nFri\t10000\t5.00\t350"
       }
+    },
+    "options": {
+      "formatTitle": "CSV Format Options",
+      "separatorDesc": "Enter the character used to delimit columns in the CSV file.",
+      "quoteDesc": "Enter the quote character used to quote the CSV fields.",
+      "commentDesc": "Enter the character indicating the start of a comment line. Lines starting with this symbol will be skipped.",
+      "conversionTitle": "Conversion Options",
+      "useHeaders": "Use Headers",
+      "useHeadersDesc": "Keep the first row as column names.",
+      "ignoreEmptyLines": "Ignore Lines with No Data",
+      "ignoreEmptyLinesDesc": "Enable to prevent the conversion of empty lines in the input CSV file."
     }
   },
   "csvToXml": {
     "description": "Convert CSV files to XML format with customizable options.",
     "shortDescription": "Convert CSV data to XML format.",
     "title": "Convert CSV to XML",
-    "controls": {
-      "inputTitle": "Input CSV",
-      "resultTitle": "Output XML",
-      "inputFormat": "Input CSV Format",
-      "columnSeparator": "Column Separator",
-      "fieldQuote": "Field Quote",
-      "commentSymbol": "Comment Symbol",
-      "conversionOptions": "Conversion Options",
-      "useHeaders": "Use Headers",
-      "firstRowAsHeaders": "First row is treated as column headers",
-      "skipEmptyLines": "Skip Empty Lines",
-      "skipEmptyLinesDescription": "Don't process empty lines in the CSV"
-    },
     "examples": {
       "1": {
         "title": "Basic CSV to XML",
@@ -178,6 +165,19 @@
         "sampleText": "name,age,city\nJohn,30,New York\nAlice,25,London",
         "sampleResult": "<root>\n  <row>\n    <name>John</name>\n    <age>30</age>\n    <city>New York</city>\n  </row>\n  <row>\n    <name>Alice</name>\n    <age>25</age>\n    <city>London</city>\n  </row>\n</root>"
       }
+    },
+    "inputTitle": "Input CSV",
+    "resultTitle": "Output XML",
+    "options": {
+      "inputTitle": "Input CSV Format",
+      "separatorDesc": "Column Separator",
+      "quoteDesc": "Field Quote",
+      "commentDesc": "Comment Symbol",
+      "conversionTitle": "Conversion Options",
+      "useHeaders": "Use Headers",
+      "useHeadersDesc": "First row is treated as column headers",
+      "skipEmptyLines": "Skip Empty Lines",
+      "skipEmptyLinesDesc": "Don't process empty lines in the CSV"
     }
   },
   "csvToYaml": {
@@ -185,21 +185,6 @@
     "longDescription": "This tool transforms CSV (Comma Separated Values) data into the YAML (Yet Another Markup Language) data. CSV is a simple, tabular format that is used to represent matrix-like data types consisting of rows and columns. YAML, on the other hand, is a more advanced format (actually a superset of JSON), which creates more human-readable data for serialization, and it supports lists, dictionaries, and nested objects. This program supports various input CSV formats – the input data can be comma-separated (default), semicolon-separated, pipe-separated, or use another completely different delimiter. You can specify the exact delimiter your data uses in the options. Similarly, in the options, you can specify the quote character that is used to wrap CSV fields (by default a double-quote symbol). You can also skip lines that start with comments by specifying the comment symbols in the options. This allows you to keep your data clean by skipping unnecessary lines. There are two ways to convert CSV to YAML. The first method converts each CSV row into a YAML list. The second method extracts headers from the first CSV row and creates YAML objects with keys based on these headers. You can also customize the output YAML format by specifying the number of spaces for indenting YAML structures. If you need to perform the reverse conversion, that is, transform YAML into CSV, you can use our Convert YAML to CSV tool. Csv-abulous!",
     "shortDescription": "Quickly convert a CSV file to a YAML file.",
     "title": "Convert CSV to YAML",
-    "controls": {
-      "inputOptions": "Adjust CSV input",
-      "delimiter": "Enter the character used to delimit columns in the CSV file.",
-      "quote": "Enter the quote character used to quote the CSV fields.",
-      "commentPrefix": "Enter the character indicating the start of a comment line. Lines starting with this symbol will be skipped.",
-      "conversionOptions": "Conversion Options",
-      "useHeaders": "Use Headers",
-      "useHeadersDescription": "Keep the first row as column names.",
-      "ignoreEmptyLines": "Ignore Lines with No Data",
-      "ignoreEmptyLinesDescription": "Enable to prevent the conversion of empty lines in the input CSV file.",
-      "indentOptions": "Adjust YAML indentation",
-      "indentSpaces": "Set the number of spaces to use for YAML indentation.",
-      "inputTitle": "Input CSV",
-      "resultTitle": "Output YAML"
-    },
     "examples": {
       "1": {
         "title": "Convert Music Playlist CSV to YAML",
@@ -219,7 +204,22 @@
         "sampleText": "item;quantity;price\nmilk;2;3.50\n\n#eggs;12;2.99\nbread;1;4.25\n#apples;4;1.99\ncheese;1;8.99",
         "sampleResult": "-\n  item: milk\n  quantity: 2\n  price: 3.50\n-\n  item: bread\n  quantity: 1\n  price: 4.25\n-\n  item: cheese\n  quantity: 1\n  price: 8.99"
       }
-    }
+    },
+    "options": {
+      "inputTitle": "Adjust CSV input",
+      "separatorDesc": "Enter the character used to delimit columns in the CSV file.",
+      "quoteDesc": "Enter the quote character used to quote the CSV fields.",
+      "commentDesc": "Enter the character indicating the start of a comment line. Lines starting with this symbol will be skipped.",
+      "conversionTitle": "Conversion Options",
+      "useHeaders": "Use Headers",
+      "useHeadersDesc": "Keep the first row as column names.",
+      "ignoreEmptyLines": "Ignore Lines with No Data",
+      "ignoreEmptyLinesDesc": "Enable to prevent the conversion of empty lines in the input CSV file.",
+      "indentationTitle": "Adjust YAML indentation",
+      "spacesDesc": "Set the number of spaces to use for YAML indentation."
+    },
+    "inputTitle": "Input CSV",
+    "resultTitle": "Output YAML"
   },
   "findIncompleteCsvRecords": {
     "checkingOptions": "Checking Options",
@@ -329,32 +329,9 @@
   },
   "swapCsvColumns": {
     "description": "Just upload your CSV file in the form below, specify the columns to swap, and the tool will automatically change the positions of the specified columns in the output file. In the tool options, you can specify the column positions or names that you want to swap, as well as fix incomplete data and optionally remove empty records and records that have been commented out.",
-    "longDescription": "This tool reorganizes CSV data by swapping the positions of its columns. Swapping columns can enhance the readability of a CSV file by placing frequently used data together or in the front for easier data comparison and editing. For example, you can swap the first column with the last or swap the second column with the third. To swap columns based on their positions, select the",
+    "longDescription": "This tool reorganizes CSV data by swapping the positions of its columns. Swapping columns can enhance the readability of a CSV file by placing frequently used data together or in the front for easier data comparison and editing. For example, you can swap the first column with the last or swap the second column with the third. To swap columns based on their positions, select the \"Set Column Position\" mode and enter the numbers of the \"from\" and \"to\" columns to be swapped in the first and second blocks of options. For example, if you have a CSV file with four columns \"1, 2, 3, 4\" and swap columns with positions \"2\" and \"4\", the output CSV will have columns in the order: \"1, 4, 3, 2\".As an alternative to positions, you can swap columns by specifying their headers (column names on the first row of data). If you enable this mode in the options, then you can enter the column names like \"location\" and \"city\", and the program will swap these two columns. If any of the specified columns have incomplete data (some fields are missing), you can choose to skip such data or fill the missing fields with empty values or custom values (specified in the options). Additionally, you can specify the symbol used for comments in the CSV data, such as \"#\" or \"//\". If you do not need the commented lines in the output, you can remove them by using the \"Delete Comments\" checkbox. You can also activate the checkbox \"Delete Empty Lines\" to get rid of empty lines that contain no visible information. Csv-abulous!",
     "shortDescription": "Reorder CSV columns.",
     "title": "Swap CSV Columns",
-    "controls": {
-      "fromColumn": "Swap-From Column",
-      "fromPosition": "Set Column-From position",
-      "fromPositionDescription": "Position of the first column you want to swap",
-      "fromHeader": "Set Column-From Header",
-      "fromHeaderDescription": "Header of the first column you want to swap.",
-      "toColumn": "Swap-to Column",
-      "toPosition": "Set Column-To position",
-      "toPositionDescription": "Position of the second column you want to swap",
-      "toHeader": "Set Column-To Header",
-      "toHeaderDescription": "Header of the second column you want to swap.",
-      "incompleteData": "Incomplete Data",
-      "fillEmpty": "Fill With Empty Values",
-      "fillCustom": "Fill with Custom Values",
-      "fillDescription": "Fill incomplete CSV data with empty symbols or a custom symbol.",
-      "customFillValue": "Specify a custom symbol to fill incomplete CSV data with",
-      "commentsAndEmptyLines": "Comments and Empty Lines",
-      "deleteComments": "Delete Comments",
-      "deleteCommentsDescription": "if checked, comments given by the following character will be deleted",
-      "commentPrefix": "Specify the character used to start comments in the input CSV (and if needed remove them via checkbox above)",
-      "deleteEmptyLines": "Delete Empty Lines",
-      "deleteEmptyLinesDescription": "Do not include empty lines in the output data."
-    },
     "examples": {
       "1": {
         "title": "Move the Key Column to the First Position",
@@ -380,6 +357,29 @@
         "fromHeader": "ScreenSize",
         "toHeader": "OS"
       }
+    },
+    "options": {
+      "fromTitle": "Swap-From Column",
+      "fromPosition": "Set Column-From position",
+      "fromPositionDesc": "Position of the first column you want to swap",
+      "fromHeader": "Set Column-From Header",
+      "fromHeaderDesc": "Header of the first column you want to swap.",
+      "toTitle": "Swap-to Column",
+      "toPosition": "Set Column-To position",
+      "toPositionDesc": "Position of the second column you want to swap",
+      "toHeader": "Set Column-To Header",
+      "toHeaderDesc": "Header of the second column you want to swap.",
+      "incompleteTitle": "Incomplete Data",
+      "fillEmpty": "Fill With Empty Values",
+      "fillCustom": "Fill with Custom Values",
+      "fillDesc": "Fill incomplete CSV data with empty symbols or a custom symbol.",
+      "fillerDesc": "Specify a custom symbol to fill incomplete CSV data with",
+      "commentsTitle": "Comments and Empty Lines",
+      "deleteComments": "Delete Comments",
+      "deleteCommentsDesc": "If checked, comments given by the following character will be deleted",
+      "commentDesc": "Specify the character used to start comments in the input CSV (and if needed remove them via checkbox above)",
+      "deleteEmptyLines": "Delete Empty Lines",
+      "deleteEmptyLinesDesc": "Do not include empty lines in the output data."
     }
   },
   "transposeCsv": {
@@ -387,19 +387,6 @@
     "longDescription": "This tool transposes Comma Separated Values (CSV). It treats the CSV as a matrix of data and flips all elements across the main diagonal. The output contains the same CSV data as the input, but now all the rows have become columns, and all the columns have become rows. After transposition, the CSV file will have opposite dimensions. For example, if the input file has 4 columns and 3 rows, the output file will have 3 columns and 4 rows. During conversion, the program also cleans the data from unnecessary lines and corrects incomplete data. Specifically, the tool automatically deletes all empty records and comments that begin with a specific character, which you can set in the option. Additionally, in cases where the CSV data is corrupted or lost, the utility completes the file with empty fields or custom fields that can be specified in the options. Csv-abulous!",
     "shortDescription": "Quickly transpose a CSV file.",
     "title": "Transpose CSV",
-    "controls": {
-      "inputOptions": "CSV input options",
-      "inputDelimiter": "Enter the character used to delimit columns in the CSV input file.",
-      "inputQuote": "Enter the quote character used to quote the CSV input fields.",
-      "commentPrefix": "Enter the character indicating the start of a comment line. Lines starting with this symbol will be skipped.",
-      "fillOptions": "Fixing CSV Options",
-      "fillEmpty": "Fill With Empty Values",
-      "fillCustom": "Fill with Custom Values",
-      "fillDescription": "Insert empty fields or custom values where the CSV data is missing (not empty).",
-      "customFillValue": "Enter the character used to fill missing values in the CSV input file.",
-      "inputTitle": "Input CSV",
-      "resultTitle": "Transposed CSV"
-    },
     "examples": {
       "1": {
         "title": "Transpose a 2x3 CSV",
@@ -417,7 +404,20 @@
         "sampleText": "Fish Type,Color,Habitat\nGoldfish,Gold,Freshwater\n\n#Clownfish,Orange,Coral Reefs\nTuna,Silver,Saltwater\n\nShark,Grey,Saltwater\nSalmon,Silver",
         "sampleResult": "Fish Type,Goldfish,Tuna,Shark,Salmon\nColor,Gold,Silver,Grey,Silver\nHabitat,Freshwater,Saltwater,Saltwater,•"
       }
-    }
+    },
+    "options": {
+      "inputTitle": "Csv input Options",
+      "separatorDesc": "Enter the character used to delimit columns in the CSV input file.",
+      "quoteDesc": "Enter the quote character used to quote the CSV input fields.",
+      "commentDesc": "Enter the character indicating the start of a comment line. Lines starting with this symbol will be skipped.",
+      "fixingTitle": "Fixing CSV Options",
+      "fillEmpty": "Fill With Empty Values",
+      "fillCustom": "Fill with Custom Values",
+      "fillDesc": "Insert empty fields or custom values where the CSV data is missing (not empty).",
+      "fillValueDesc": "Enter the character used to fill missing values in the CSV input file."
+    },
+    "inputTitle": "Input CSV",
+    "resultTitle": "Transposed CSV"
   },
   "tsvToJson": {
     "description": "Convert TSV (Tab-Separated Values) data to JSON format. Transform tabular data into structured JSON objects.",
@@ -462,7 +462,6 @@
     }
   },
   "common": {
-    "infoTitle": "What is {{title}}?",
     "unclosedQuote": "A quoted field is missing its closing quote."
   }
 }

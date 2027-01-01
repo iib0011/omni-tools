@@ -50,7 +50,7 @@ export default function SlugGenerator({
   title,
   longDescription
 }: ToolComponentProps) {
-  const { t } = useTranslation('string');
+  const { t } = useTranslation(['string', 'translation']);
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
 
@@ -95,7 +95,7 @@ export default function SlugGenerator({
       setInput={setInput}
       compute={compute}
       toolInfo={{
-        title: t('common.infoTitle', { title }),
+        title: t('translation:toolInfo.whatIs', { title }),
         description: longDescription
       }}
     />
