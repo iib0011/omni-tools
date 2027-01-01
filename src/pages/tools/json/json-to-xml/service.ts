@@ -27,9 +27,7 @@ export const convertJsonToXml = (
   chunks.push(`<root>${newline}`);
 
   if (Array.isArray(parsed)) {
-    parsed.forEach((item) => {
-      chunks.push(convertArrayItemToXml(item, options, 1));
-    });
+    chunks.push(convertArrayToXml('item', parsed, options, 1));
   } else {
     chunks.push(convertObjectToXml(parsed, options, 1));
   }
@@ -39,23 +37,43 @@ export const convertJsonToXml = (
   return { result: chunks.join(''), inputFormat: inputFormat };
 };
 
-const convertArrayItemToXml = (
-  item: any,
+const convertValueToXml = (
+  tagName: string,
+  value: any,
   options: InitialValuesType,
   depth: number
 ): string => {
   const indentation = getIndentation(options, depth);
   const newline = options.indentationType === 'none' ? '' : '\n';
 
-  if (typeof item === 'object' && item !== null && !Array.isArray(item)) {
-    return `${indentation}<item>${newline}${convertObjectToXml(
-      item,
-      options,
-      depth + 1
-    )}${indentation}</item>${newline}`;
+  if (value === null) {
+    return `${indentation}<${tagName}></${tagName}>${newline}`;
   }
 
-  return `${indentation}<item>${escapeMarkup(String(item))}</item>${newline}`;
+  if (typeof value === 'object') {
+    const children = Array.isArray(value)
+      ? convertArrayToXml('item', value, options, depth + 1)
+      : convertObjectToXml(value, options, depth + 1);
+
+    return `${indentation}<${tagName}>${newline}${children}${indentation}</${tagName}>${newline}`;
+  }
+
+  return `${indentation}<${tagName}>${escapeMarkup(
+    String(value)
+  )}</${tagName}>${newline}`;
+};
+
+const convertArrayToXml = (
+  tagName: string,
+  items: any[],
+  options: InitialValuesType,
+  depth: number
+): string => {
+  assertDepth(depth);
+
+  return items
+    .map((item) => convertValueToXml(tagName, item, options, depth))
+    .join('');
 };
 
 const convertObjectToXml = (
@@ -63,58 +81,24 @@ const convertObjectToXml = (
   options: InitialValuesType,
   depth: number
 ): string => {
+  assertDepth(depth);
+
+  return Object.entries(obj)
+    .map(([key, value]) => {
+      const tagName = normalizeXmlTagName(key);
+
+      // The items of an array repeat the tag of its key
+      return Array.isArray(value)
+        ? convertArrayToXml(tagName, value, options, depth)
+        : convertValueToXml(tagName, value, options, depth);
+    })
+    .join('');
+};
+
+const assertDepth = (depth: number): void => {
   if (depth > MAX_JSON_DEPTH) {
     throw new Error(`JSON nesting exceeds maximum depth of ${MAX_JSON_DEPTH}.`);
   }
-
-  const chunks: string[] = [];
-  const newline = options.indentationType === 'none' ? '' : '\n';
-
-  for (const [key, value] of Object.entries(obj)) {
-    const tagName = normalizeXmlTagName(key);
-    const indentation = getIndentation(options, depth);
-
-    if (value === null) {
-      chunks.push(`${indentation}<${tagName}></${tagName}>${newline}`);
-      continue;
-    }
-
-    if (Array.isArray(value)) {
-      value.forEach((item) => {
-        chunks.push(`${indentation}<${tagName}>`);
-
-        if (typeof item === 'object' && item !== null && !Array.isArray(item)) {
-          chunks.push(newline);
-          chunks.push(convertObjectToXml(item, options, depth + 1));
-          chunks.push(indentation);
-        } else {
-          chunks.push(escapeMarkup(String(item)));
-        }
-
-        chunks.push(`</${tagName}>${newline}`);
-      });
-
-      continue;
-    }
-
-    if (typeof value === 'object') {
-      chunks.push(`${indentation}<${tagName}>${newline}`);
-
-      chunks.push(convertObjectToXml(value, options, depth + 1));
-
-      chunks.push(`${indentation}</${tagName}>${newline}`);
-
-      continue;
-    }
-
-    chunks.push(
-      `${indentation}<${tagName}>${escapeMarkup(
-        String(value)
-      )}</${tagName}>${newline}`
-    );
-  }
-
-  return chunks.join('');
 };
 
 const getIndentation = (options: InitialValuesType, depth: number): string => {
