@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import React, { useState } from 'react';
 import ToolContent from '@components/ToolContent';
 import ToolCodeInput from '@components/input/ToolCodeInput';
@@ -12,38 +13,21 @@ type InitialValuesType = Record<string, never>;
 
 const initialValues: InitialValuesType = {};
 
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'json'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Minify a Simple JSON Object',
-    description:
-      'This example shows how to minify a simple JSON object by removing all unnecessary whitespace.',
-    sampleText: `{
-  "name": "John Doe",
-  "age": 30,
-  "city": "New York"
-}`,
-    sampleResult: `{"name":"John Doe","age":30,"city":"New York"}`,
+    title: t('minify.examples.1.title'),
+    description: t('minify.examples.1.description'),
+    sampleText: t('minify.examples.1.sampleText'),
+    sampleResult: t('minify.examples.1.sampleResult'),
     sampleOptions: {}
   },
   {
-    title: 'Minify a Nested JSON Structure',
-    description:
-      'This example demonstrates minification of a complex nested JSON structure with arrays and objects.',
-    sampleText: `{
-  "users": [
-    {
-      "id": 1,
-      "name": "Alice",
-      "hobbies": ["reading", "gaming"]
-    },
-    {
-      "id": 2,
-      "name": "Bob",
-      "hobbies": ["swimming", "coding"]
-    }
-  ]
-}`,
-    sampleResult: `{"users":[{"id":1,"name":"Alice","hobbies":["reading","gaming"]},{"id":2,"name":"Bob","hobbies":["swimming","coding"]}]}`,
+    title: t('minify.examples.2.title'),
+    description: t('minify.examples.2.description'),
+    sampleText: t('minify.examples.2.sampleText'),
+    sampleResult: t('minify.examples.2.sampleResult'),
     sampleOptions: {}
   }
 ];
@@ -92,7 +76,7 @@ export default function MinifyJson({ title }: ToolComponentProps) {
         title: t('minify.toolInfo.title'),
         description: t('minify.toolInfo.description')
       }}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
       input={input}
       setInput={setInput}
       compute={compute}

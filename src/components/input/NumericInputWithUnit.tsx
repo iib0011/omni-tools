@@ -25,6 +25,7 @@ export default function NumericInputWithUnit(props: {
   defaultPrefix?: string;
 }) {
   const { t } = useTranslation();
+  const units = t('numericInputWithUnit.units', { returnObjects: true });
   const [inputValue, setInputValue] = useState(props.value.value);
   const [prefix, setPrefix] = useState(props.defaultPrefix || 'Default prefix');
 
@@ -150,7 +151,9 @@ export default function NumericInputWithUnit(props: {
         >
           {Object.keys(siPrefixes).map((key) => (
             <MenuItem key={key} value={key}>
-              {key}
+              {key === 'Default prefix'
+                ? t('numericInputWithUnit.defaultPrefix')
+                : key}
             </MenuItem>
           ))}
         </Select>
@@ -170,7 +173,7 @@ export default function NumericInputWithUnit(props: {
         >
           {unitOptions.map((key) => (
             <MenuItem key={key} value={key}>
-              {key}
+              {units[key as keyof typeof units] ?? key}
             </MenuItem>
           ))}
         </Select>

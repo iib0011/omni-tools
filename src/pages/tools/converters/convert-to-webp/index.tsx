@@ -20,17 +20,22 @@ const initialValues: InitialValuesType = {
   quality: 100
 };
 
-const validationSchema = Yup.object({
-  quality: Yup.number().min(1).max(100).required('Quality is required'),
-  backgroundColor: Yup.string().required('Background color is required'),
-  maxFileSizeInMb: Yup.number()
-    .min(1)
-    .max(100)
-    .required('Maximum file size is required')
-});
-
 export default function ConvertToWebp({ title }: ToolComponentProps) {
   const { t } = useTranslation('converters');
+  const validationSchema = Yup.object({
+    quality: Yup.number()
+      .min(1)
+      .max(100)
+      .required(t('convertToWebp.controls.qualityRequired')),
+    backgroundColor: Yup.string().required(
+      t('convertToWebp.controls.backgroundRequired')
+    ),
+    maxFileSizeInMb: Yup.number()
+      .min(1)
+      .max(100)
+      .required(t('convertToWebp.controls.sizeRequired'))
+  });
+
   const [input, setInput] = useState<MultiImageInput[]>([]);
   const [result, setResult] = useState<File[]>([]);
   const [zipFile, setZipFile] = useState<File | null>(null);

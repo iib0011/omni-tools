@@ -129,6 +129,7 @@ export function findMatchingYears(
 
 export type FormatMatchingYearsMessages = {
   noMatches: string;
+  formatDate?: (date: Date) => string;
   foundMatches: (count: number) => string;
 };
 
@@ -145,7 +146,7 @@ export function formatMatchingYearsResult(
   }
 
   return `${messages.foundMatches(result.count)}\n\n${result.matches
-    .map((match) => match.formatted)
+    .map((match) => messages.formatDate?.(match.date) ?? match.formatted)
     .join('\n')}`;
 }
 

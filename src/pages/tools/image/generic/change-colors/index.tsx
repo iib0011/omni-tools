@@ -21,15 +21,15 @@ const initialValues: InitialValuesType = {
   similarity: 10
 };
 
-const validationSchema = Yup.object({
-  similarity: Yup.number()
-    .min(0, 'Similarity must be between 0 and 100')
-    .max(100, 'Similarity must be between 0 and 100')
-    .required()
-});
-
 export default function ChangeColorsInImage({ title }: ToolComponentProps) {
   const { t } = useTranslation('image');
+  const validationSchema = Yup.object({
+    similarity: Yup.number()
+      .min(0, t('changeColors.controls.similarityRange'))
+      .max(100, t('changeColors.controls.similarityRange'))
+      .required()
+  });
+
   const [input, setInput] = useState<File | null>(null);
   const [result, setResult] = useState<File | null>(null);
   const [isProcessing, setIsProcessing] = useState<boolean>(false);

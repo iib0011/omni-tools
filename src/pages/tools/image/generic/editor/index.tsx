@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import React, { useCallback, useState } from 'react';
 import { Box } from '@mui/material';
 import ToolImageInput from '@components/input/ToolImageInput';
@@ -10,6 +11,8 @@ import FilerobotImageEditor, {
 } from 'react-filerobot-image-editor';
 
 export default function ImageEditor({ title }: ToolComponentProps) {
+  const { t, i18n } = useTranslation('image');
+
   const [input, setInput] = useState<File | null>(null);
   const [isEditorOpen, setIsEditorOpen] = useState(false);
   const [imageUrl, setImageUrl] = useState<string | null>(null);
@@ -90,6 +93,12 @@ export default function ImageEditor({ title }: ToolComponentProps) {
           imageUrl && (
             <Box style={{ width: '100%', height: '70vh' }}>
               <FilerobotImageEditor
+                useBackendTranslations={i18n.resolvedLanguage !== 'zh-TW'}
+                translations={
+                  i18n.resolvedLanguage === 'zh-TW'
+                    ? t('editor.actions', { returnObjects: true })
+                    : undefined
+                }
                 source={imageUrl}
                 onSave={handleSave}
                 onClose={onCloseEditor}
@@ -108,14 +117,13 @@ export default function ImageEditor({ title }: ToolComponentProps) {
             value={input}
             onChange={handleInputChange}
             accept={['image/*']}
-            title="Upload Image to Edit"
+            title={t('editor.controls.uploadImage')}
           />
         )
       }
       toolInfo={{
-        title: 'Image Editor',
-        description:
-          'A powerful image editing tool that provides professional-grade features including cropping, rotating, color adjustments, text annotations, drawing tools, and watermarking. Edit your images directly in your browser without the need for external software.'
+        title: t('editor.controls.infoTitle'),
+        description: t('editor.controls.infoDescription')
       }}
       compute={() => {}}
     />

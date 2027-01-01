@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { Box } from '@mui/material';
 import React, { useState } from 'react';
 import ToolContent from '@components/ToolContent';
@@ -19,15 +20,14 @@ const initialValues: InitialValuesType = {
   escapeHtml: false
 };
 
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'json'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Simple Object to JSON',
-    description: 'Convert a basic JavaScript object into a JSON string.',
-    sampleText: `{ name: "John", age: 30 }`,
-    sampleResult: `{
-  "name": "John",
-  "age": 30
-}`,
+    title: t('stringify.examples.1.title'),
+    description: t('stringify.examples.1.description'),
+    sampleText: t('stringify.examples.1.sampleText'),
+    sampleResult: t('stringify.examples.1.sampleResult'),
     sampleOptions: {
       indentationType: 'space',
       spacesCount: 2,
@@ -35,19 +35,10 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
     }
   },
   {
-    title: 'Array with Mixed Types',
-    description:
-      'Convert an array containing different types of values into JSON.',
-    sampleText: `[1, "hello", true, null, { x: 10 }]`,
-    sampleResult: `[
-    1,
-    "hello",
-    true,
-    null,
-    {
-        "x": 10
-    }
-]`,
+    title: t('stringify.examples.2.title'),
+    description: t('stringify.examples.2.description'),
+    sampleText: t('stringify.examples.2.sampleText'),
+    sampleResult: t('stringify.examples.2.sampleResult'),
     sampleOptions: {
       indentationType: 'space',
       spacesCount: 4,
@@ -55,16 +46,10 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
     }
   },
   {
-    title: 'HTML-Escaped JSON',
-    description: 'Convert an object to JSON with HTML characters escaped.',
-    sampleText: `{
-  html: "<div>Hello & Welcome</div>",
-  message: "Special chars: < > & ' \\""
-}`,
-    sampleResult: `{
-  &quot;html&quot;: &quot;&lt;div&gt;Hello &amp; Welcome&lt;/div&gt;&quot;,
-  &quot;message&quot;: &quot;Special chars: &lt; &gt; &amp; &#039; &quot;&quot;
-}`,
+    title: t('stringify.examples.3.title'),
+    description: t('stringify.examples.3.description'),
+    sampleText: t('stringify.examples.3.sampleText'),
+    sampleResult: t('stringify.examples.3.sampleResult'),
     sampleOptions: {
       indentationType: 'space',
       spacesCount: 2,
@@ -97,7 +82,7 @@ export default function StringifyJson({ title }: ToolComponentProps) {
       setInput={setInput}
       initialValues={initialValues}
       compute={compute}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
       inputComponent={
         <ToolCodeInput
           title={t('stringify.inputTitle')}
@@ -132,7 +117,7 @@ export default function StringifyJson({ title }: ToolComponentProps) {
               <SimpleRadio
                 onClick={() => updateField('indentationType', 'tab')}
                 checked={values.indentationType === 'tab'}
-                description="Indent output with tabs"
+                description={t('stringify.controls.indentTabs')}
                 title={t('stringify.options.useTabTitle')}
               />
             </Box>

@@ -15,25 +15,26 @@ const initialValues = {
   joinSeparator: ',',
   length: ''
 };
-const splitOperators: {
-  title: string;
-  description: string;
-  type: SplitOperatorType;
-}[] = [
-  {
-    title: 'Use a Symbol for Splitting',
-    description: 'Delimit input list items with a character.',
-    type: 'symbol'
-  },
-  {
-    title: 'Use a Regex for Splitting',
-    type: 'regex',
-    description: 'Delimit input list items with a regular expression.'
-  }
-];
 
 export default function Shuffle() {
   const { t } = useTranslation('list');
+  const splitOperators: {
+    title: string;
+    description: string;
+    type: SplitOperatorType;
+  }[] = [
+    {
+      title: t('common.splitSymbol'),
+      description: t('common.splitSymbolDescription'),
+      type: 'symbol'
+    },
+    {
+      title: t('common.splitRegex'),
+      type: 'regex',
+      description: t('common.splitRegexDescription')
+    }
+  ];
+
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
   const compute = (optionsValues: typeof initialValues, input: any) => {

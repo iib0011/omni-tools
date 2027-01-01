@@ -19,7 +19,22 @@
     "pages": "Number of Pages",
     "resultTitle": "Compressed PDF",
     "shortDescription": "Compress PDF files securely in your browser",
-    "title": "Compress PDF"
+    "title": "Compress PDF",
+    "examples": {
+      "1": {
+        "title": "Low Compression",
+        "description": "Minimal quality loss with slight file size reduction"
+      },
+      "2": {
+        "title": "Medium Compression",
+        "description": "Balance between file size and quality"
+      },
+      "3": {
+        "title": "High Compression",
+        "description": "Maximum file size reduction with some quality loss"
+      }
+    },
+    "bytes": "Bytes"
   },
   "convertToPdf": {
     "description": "Convert various image formats (PNG, GIF, JPG, WEBP, HEIC, HEIF) to PDF, with options to scale the image and choose page orientation.",
@@ -43,7 +58,95 @@
     "shortDescription": "Edit PDFs with advanced annotation, signing and editing tools",
     "title": "PDF Editor",
     "upload": "Upload PDF",
-    "clear": "Clear Input"
+    "clear": "Clear Input",
+    "viewer": {
+      "pointer": {
+        "toggle": "Pointer mode"
+      },
+      "capture": {
+        "title": "Captured PDF area",
+        "dragTip": "Drag to select an area to capture."
+      },
+      "emptyState": {
+        "description": "Click “+ Open file” to select a PDF."
+      },
+      "passwordPrompt": {
+        "required": "Enter the password to open this file."
+      },
+      "outline": {
+        "noBookmarks": "This file has no bookmarks."
+      },
+      "form": {
+        "radio": "Radio button",
+        "addOption": "Add option",
+        "comb": "Comb",
+        "combobox": "Combo box",
+        "defaultValue": "Default value",
+        "fieldName": "Field name",
+        "maxLength": "Maximum length",
+        "multiSelect": "Allow multiple selections",
+        "multiline": "Multiline",
+        "options": "Options",
+        "properties": "Properties",
+        "radiobutton": "Radio button",
+        "readOnly": "Read only",
+        "removeOption": "Remove option",
+        "required": "Required",
+        "toggleFillMode": "Toggle form filling mode"
+      },
+      "annotation": {
+        "font": "Font",
+        "replaceText": "Replace text",
+        "noStyles": "No styles are available for this annotation.",
+        "noStylesStamp": "Images have no style settings.",
+        "selectAnnotation": "Select an annotation to see its style here.",
+        "lineEndings": "Line endings",
+        "link": "Link",
+        "widgetEdit": "Edit form field"
+      },
+      "redaction": {
+        "emptyState": "No pending redactions",
+        "panel": {
+          "itemCount": "{count} pending redaction",
+          "itemCountPlural": "{count} pending redactions"
+        }
+      },
+      "history": {
+        "undo": "Undo",
+        "redo": "Redo"
+      },
+      "comments": {
+        "showLess": "Show less",
+        "emptyState": "Add a comment to edit it here."
+      },
+      "security": {
+        "protected": {
+          "description": "Some features are disabled. Choose Document protection in the document menu to review or change permissions."
+        }
+      },
+      "common": {
+        "back": "Back"
+      },
+      "stamp": {
+        "emptyState": "No stamps found.",
+        "rubberStamp": "Rubber stamp"
+      },
+      "signature": {
+        "emptyState": "No signatures yet. Create a signature to get started.",
+        "create": {
+          "uploadPlaceholder": "Click to select an image or drag it here.",
+          "font": "Font"
+        },
+        "ink": "Handwritten signature",
+        "stamp": "Signature stamp"
+      },
+      "selection": {
+        "copyToClipboard": "Copy to clipboard"
+      },
+      "tabs": {
+        "overflowMenu": "More tabs"
+      }
+    }
   },
   "formBuilder": {
     "title": "PDF Form Builder",
@@ -60,7 +163,11 @@
     "file": {
       "upload": "Upload PDF",
       "export": "Export & Download",
-      "clear": "Clear Input"
+      "clear": "Clear Input",
+      "loading": "Loading PDF..."
+    },
+    "controls": {
+      "remove": "Remove"
     }
   },
   "extractImagesFromPdf": {
@@ -100,18 +207,47 @@
   "pdfToEpub": {
     "description": "Transform PDF documents into EPUB files for better e-reader compatibility.",
     "shortDescription": "Convert PDF files to EPUB format",
-    "title": "PDF to EPUB"
+    "title": "PDF to EPUB",
+    "controls": {
+      "inputTitle": "Input PDF",
+      "resultTitle": "EPUB Output",
+      "converting": "Converting PDF to EPUB...",
+      "infoTitle": "How to Use PDF to EPUB?",
+      "infoDescription": "Upload a PDF file and this tool will convert it into an EPUB format, suitable for most e-reader devices."
+    }
   },
   "pdfToPng": {
     "description": "Transform PDF documents into PNG panels.",
     "longDescription": "Upload a PDF and convert each page into a high-quality PNG image directly in your browser. This tool is ideal for extracting visual content or sharing individual pages. No data is uploaded — everything runs locally.",
     "shortDescription": "Convert PDF into PNG images",
-    "title": "PDF to PNG"
+    "title": "PDF to PNG",
+    "controls": {
+      "upload": "Upload a PDF",
+      "resultTitle": "Converted PNG Pages",
+      "converting": "Converting PDF pages",
+      "infoTitle": "Convert PDF pages into PNG images",
+      "infoDescription": "Upload your PDF and get each page rendered as a high-quality PNG. You can preview, download individually, or get all images in a ZIP."
+    }
   },
   "protectPdf": {
     "description": "Add password protection to your PDF files securely in your browser",
     "shortDescription": "Password protect PDF files securely",
-    "title": "Protect PDF"
+    "title": "Protect PDF",
+    "controls": {
+      "inputTitle": "Input PDF",
+      "resultTitle": "Protected PDF",
+      "protecting": "Protecting PDF",
+      "passwordSettings": "Password Settings",
+      "password": "Password",
+      "passwordDescription": "Enter a password to protect your PDF",
+      "passwordPlaceholder": "Enter password",
+      "confirmPassword": "Confirm Password",
+      "confirmDescription": "Re-enter your password to confirm",
+      "confirmPlaceholder": "Confirm password",
+      "mismatch": "Passwords do not match",
+      "empty": "Password cannot be empty",
+      "failed": "Failed to protect PDF: {{error}}"
+    }
   },
   "rotatePdf": {
     "allPagesWillBeRotated": "All {{count}} pages will be rotated",
@@ -137,6 +273,20 @@
     "toolInfo": {
       "description": "This tool allows you to rotate pages in a PDF document. You can rotate all pages or specify individual pages to rotate. Choose a rotation angle: 90° Clockwise, 180° (Upside down), or 270° (90° Counter-clockwise). To rotate specific pages, uncheck \"Apply to all pages\" and enter page numbers or ranges separated by commas (e.g., 1,3,5-7).",
       "title": "How to Use the Rotate PDF Tool"
+    },
+    "examples": {
+      "1": {
+        "title": "Rotate All Pages 90°",
+        "description": "Rotate all pages in the PDF by 90 degrees clockwise"
+      },
+      "2": {
+        "title": "Rotate Specific Pages 180°",
+        "description": "Rotate pages 1 and 3 by 180 degrees"
+      },
+      "3": {
+        "title": "Rotate Page Range 270°",
+        "description": "Rotate pages 2 through 5 by 270 degrees"
+      }
     }
   },
   "splitPdf": {
@@ -154,6 +304,20 @@
     "toolInfo": {
       "description": "This tool allows you to extract specific pages from a PDF document. You can specify individual pages or ranges of pages to extract.",
       "title": "Split PDF"
+    },
+    "examples": {
+      "1": {
+        "title": "Extract Specific Pages",
+        "description": "Extract pages 1, 5, 6, 7, and 8 from a PDF document."
+      },
+      "2": {
+        "title": "Extract First and Last Pages",
+        "description": "Extract only the first and last pages from a PDF document."
+      },
+      "3": {
+        "title": "Extract a Range of Pages",
+        "description": "Extract a continuous range of pages from a PDF document."
+      }
     }
   }
 }

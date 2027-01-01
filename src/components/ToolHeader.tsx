@@ -62,7 +62,7 @@ function ToolLinks() {
             variant="outlined"
             onClick={() => scrollToElement('tool')}
           >
-            Use This Tool
+            {t('toolHeader.useTool')}
           </StyledButton>
         </Grid>
       )}

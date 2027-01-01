@@ -1,3 +1,5 @@
+import type { TFunction } from 'i18next';
+import { useTranslation } from 'react-i18next';
 import React, { useState } from 'react';
 import ToolTextInput from '@components/input/ToolTextInput';
 import ToolTextResult from '@components/result/ToolTextResult';
@@ -8,19 +10,19 @@ import ToolContent from '@components/ToolContent';
 
 const initialValues = {};
 
-const exampleCards: CardExampleType<typeof initialValues>[] = [
+const getExampleCards = (
+  t: TFunction<'string'>
+): CardExampleType<typeof initialValues>[] => [
   {
-    title: 'Randomize Text Case',
-    description:
-      'This example turns normal text into a random mix of uppercase and lowercase letters.',
-    sampleText: 'The quick brown fox jumps over the lazy dog.',
-    sampleResult: 'tHe qUIcK BrOWn fOx JuMPs ovEr ThE LaZy Dog.',
+    title: t('randomizeCase.examples.1.title'),
+    description: t('randomizeCase.examples.1.description'),
+    sampleText: t('randomizeCase.examples.1.sampleText'),
+    sampleResult: t('randomizeCase.examples.1.sampleResult'),
     sampleOptions: {}
   },
   {
-    title: 'Randomize Code Case',
-    description:
-      'Transform code identifiers with randomized case for a chaotic look.',
+    title: t('randomizeCase.examples.2.title'),
+    description: t('randomizeCase.examples.2.description'),
     sampleText:
       'function calculateTotal(price, quantity) { return price * quantity; }',
     sampleResult:
@@ -28,16 +30,17 @@ const exampleCards: CardExampleType<typeof initialValues>[] = [
     sampleOptions: {}
   },
   {
-    title: 'Randomize a Famous Quote',
-    description:
-      'Give a unique randomized case treatment to a well-known quote.',
-    sampleText: 'To be or not to be, that is the question.',
-    sampleResult: 'tO Be oR NoT To bE, ThAt iS ThE QueStIoN.',
+    title: t('randomizeCase.examples.3.title'),
+    description: t('randomizeCase.examples.3.description'),
+    sampleText: t('randomizeCase.examples.3.sampleText'),
+    sampleResult: t('randomizeCase.examples.3.sampleResult'),
     sampleOptions: {}
   }
 ];
 
 export default function RandomizeCase({ title }: ToolComponentProps) {
+  const { t } = useTranslation('string');
+
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
 
@@ -58,9 +61,12 @@ export default function RandomizeCase({ title }: ToolComponentProps) {
       setInput={setInput}
       inputComponent={<ToolTextInput value={input} onChange={setInput} />}
       resultComponent={
-        <ToolTextResult title={'Randomized text'} value={result} />
+        <ToolTextResult
+          title={t('randomizeCase.controls.resultTitle')}
+          value={result}
+        />
       }
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
     />
   );
 }

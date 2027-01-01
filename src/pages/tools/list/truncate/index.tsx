@@ -1,3 +1,5 @@
+import type { TFunction } from 'i18next';
+import { useTranslation } from 'react-i18next';
 import React, { useState } from 'react';
 import { Box } from '@mui/material';
 import ToolContent from '@components/ToolContent';
@@ -27,22 +29,14 @@ const initialValues: InitialValuesType = {
   length: '3'
 };
 
-const validationSchema = Yup.object({
-  splitSeparator: Yup.string().required('The separator is required'),
-  joinSeparator: Yup.string().required('The join separator is required'),
-  length: Yup.number()
-    .typeError('Length must be a number')
-    .min(0, 'Length must be a positive number')
-    .required('Length is required')
-});
-
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'list'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Keep first 3 items in a list',
-    description:
-      'This example shows how to keep only the first 3 items in a comma-separated list.',
-    sampleText: 'apple, pineapple, lemon, orange, mango',
-    sampleResult: 'apple,pineapple,lemon',
+    title: t('truncate.examples.1.title'),
+    description: t('truncate.examples.1.description'),
+    sampleText: t('truncate.examples.1.sampleText'),
+    sampleResult: t('truncate.examples.1.sampleResult'),
     sampleOptions: {
       splitOperatorType: 'symbol',
       splitSeparator: ', ',
@@ -52,11 +46,10 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
     }
   },
   {
-    title: 'Keep last 2 items in a list',
-    description:
-      'This example shows how to keep only the last 2 items in a comma-separated list.',
-    sampleText: 'apple, pineapple, lemon, orange, mango',
-    sampleResult: 'orange,mango',
+    title: t('truncate.examples.2.title'),
+    description: t('truncate.examples.2.description'),
+    sampleText: t('truncate.examples.2.sampleText'),
+    sampleResult: t('truncate.examples.2.sampleResult'),
     sampleOptions: {
       splitOperatorType: 'symbol',
       splitSeparator: ', ',
@@ -66,11 +59,10 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
     }
   },
   {
-    title: 'Truncate a list with custom separators',
-    description:
-      'This example shows how to truncate a list with custom separators.',
-    sampleText: 'apple | pineapple | lemon | orange | mango',
-    sampleResult: 'apple - pineapple - lemon',
+    title: t('truncate.examples.3.title'),
+    description: t('truncate.examples.3.description'),
+    sampleText: t('truncate.examples.3.sampleText'),
+    sampleResult: t('truncate.examples.3.sampleResult'),
     sampleOptions: {
       splitOperatorType: 'symbol',
       splitSeparator: ' | ',
@@ -82,6 +74,18 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
 ];
 
 export default function Truncate({ title }: ToolComponentProps) {
+  const { t } = useTranslation('list');
+  const validationSchema = Yup.object({
+    splitSeparator: Yup.string().required(
+      t('truncate.controls.separatorRequired')
+    ),
+    joinSeparator: Yup.string().required(t('truncate.controls.joinRequired')),
+    length: Yup.number()
+      .typeError(t('truncate.controls.lengthNumber'))
+      .min(0, t('truncate.controls.lengthPositive'))
+      .required(t('truncate.controls.lengthRequired'))
+  });
+
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
 
@@ -114,51 +118,51 @@ export default function Truncate({ title }: ToolComponentProps) {
     updateField
   }) => [
     {
-      title: 'Split Options',
+      title: t('truncate.controls.splitOptions'),
       component: (
         <Box>
           <SimpleRadio
             onClick={() => updateField('splitOperatorType', 'symbol')}
             checked={values.splitOperatorType === 'symbol'}
-            title={'Split by Symbol'}
+            title={t('truncate.controls.splitSymbol')}
           />
           <SimpleRadio
             onClick={() => updateField('splitOperatorType', 'regex')}
             checked={values.splitOperatorType === 'regex'}
-            title={'Split by Regular Expression'}
+            title={t('truncate.controls.splitRegex')}
           />
           <TextFieldWithDesc
             value={values.splitSeparator}
             onOwnChange={(val) => updateField('splitSeparator', val)}
-            description={'Separator to split the list'}
+            description={t('truncate.controls.splitSeparator')}
           />
           <TextFieldWithDesc
             value={values.joinSeparator}
             onOwnChange={(val) => updateField('joinSeparator', val)}
-            description={'Separator to join the truncated list'}
+            description={t('truncate.controls.joinSeparator')}
           />
         </Box>
       )
     },
     {
-      title: 'Truncation Options',
+      title: t('truncate.controls.truncateOptions'),
       component: (
         <Box>
           <TextFieldWithDesc
             value={values.length}
             onOwnChange={(val) => updateField('length', val)}
-            description={'Number of items to keep'}
+            description={t('truncate.controls.itemCount')}
             type="number"
           />
           <SimpleRadio
             onClick={() => updateField('end', true)}
             checked={values.end}
-            title={'Keep items from the beginning'}
+            title={t('truncate.controls.keepFirst')}
           />
           <SimpleRadio
             onClick={() => updateField('end', false)}
             checked={!values.end}
-            title={'Keep items from the end'}
+            title={t('truncate.controls.keepLast')}
           />
         </Box>
       )
@@ -169,18 +173,26 @@ export default function Truncate({ title }: ToolComponentProps) {
     <ToolContent
       title={title}
       inputComponent={
-        <ToolTextInput title="Input List" value={input} onChange={setInput} />
+        <ToolTextInput
+          title={t('truncate.controls.inputTitle')}
+          value={input}
+          onChange={setInput}
+        />
       }
-      resultComponent={<ToolTextResult title="Truncated List" value={result} />}
+      resultComponent={
+        <ToolTextResult
+          title={t('truncate.controls.resultTitle')}
+          value={result}
+        />
+      }
       initialValues={initialValues}
       getGroups={getGroups}
       validationSchema={validationSchema}
       toolInfo={{
-        title: 'List Truncation',
-        description:
-          "This tool allows you to truncate a list to a specific number of items. You can choose to keep items from the beginning or the end of the list, and specify custom separators for splitting and joining. It's useful for limiting the size of lists, creating previews, or extracting specific portions of data."
+        title: t('truncate.controls.infoTitle'),
+        description: t('truncate.controls.infoDescription')
       }}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
       input={input}
       setInput={setInput}
       compute={compute}

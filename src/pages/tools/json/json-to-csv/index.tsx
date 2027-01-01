@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { useState } from 'react';
 import ToolContent from '@components/ToolContent';
 import ToolCodeInput from '@components/input/ToolCodeInput';
@@ -19,53 +20,32 @@ const initialValues: InitialValuesType = {
   quoteStrings: 'auto'
 };
 
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'json'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Array of objects',
-    description:
-      'Convert multiple JSON objects into CSV rows, one row per object.',
-    sampleText: `[
-  { "name": "John Doe", "age": 25, "city": "New York" },
-  { "name": "Jane Doe", "age": 30, "city": "Los Angeles" },
-  { "name": "Bob Smith", "age": 22, "city": "Chicago" }
-]`,
-    sampleResult: `name,age,city\nJohn Doe,25,New York\nJane Doe,30,Los Angeles\nBob Smith,22,Chicago`,
+    title: t('jsonToCsv.examples.1.title'),
+    description: t('jsonToCsv.examples.1.description'),
+    sampleText: t('jsonToCsv.examples.1.sampleText'),
+    sampleResult: t('jsonToCsv.examples.1.sampleResult'),
     sampleOptions: {
       ...initialValues
     }
   },
   {
-    title: 'Nested object (dot notation)',
-    description:
-      'Nested keys are flattened using dot notation (e.g. address.city).',
-    sampleText: `[
-  {
-    "name": "John Doe",
-    "age": 25,
-    "address": {
-      "street": "123 Main St",
-      "city": "New York",
-      "state": "NY",
-      "postalCode": "10001"
-    },
-    "hobbies": ["reading", "running"]
-  }
-]`,
-    sampleResult: `name,age,address.street,address.city,address.state,address.postalCode,hobbies[0],hobbies[1]\nJohn Doe,25,123 Main St,New York,NY,10001,reading,running`,
+    title: t('jsonToCsv.examples.2.title'),
+    description: t('jsonToCsv.examples.2.description'),
+    sampleText: t('jsonToCsv.examples.2.sampleText'),
+    sampleResult: t('jsonToCsv.examples.2.sampleResult'),
     sampleOptions: {
       ...initialValues
     }
   },
   {
-    title: 'Sparse rows',
-    description:
-      'Missing keys are filled with empty values to keep columns aligned.',
-    sampleText: `[
-  { "name": "Alice", "age": 30 },
-  { "name": "Bob", "city": "Paris" },
-  { "name": "Carol", "age": 25, "city": "Rome" }
-]`,
-    sampleResult: `name,age,city\nAlice,30,\nBob,,Paris\nCarol,25,Rome`,
+    title: t('jsonToCsv.examples.3.title'),
+    description: t('jsonToCsv.examples.3.description'),
+    sampleText: t('jsonToCsv.examples.3.sampleText'),
+    sampleResult: t('jsonToCsv.examples.3.sampleResult'),
     sampleOptions: {
       ...initialValues
     }
@@ -99,7 +79,7 @@ export default function JsonToCsv({ title }: ToolComponentProps) {
       setInput={setInput}
       initialValues={initialValues}
       compute={compute}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
       inputComponent={
         <ToolCodeInput
           title={t('jsonToCsv.inputTitle')}

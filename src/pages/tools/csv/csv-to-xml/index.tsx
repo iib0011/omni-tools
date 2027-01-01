@@ -1,3 +1,5 @@
+import type { TFunction } from 'i18next';
+import { useTranslation } from 'react-i18next';
 import React, { useState } from 'react';
 import ToolContent from '@components/ToolContent';
 import ToolTextInput from '@components/input/ToolTextInput';
@@ -9,7 +11,6 @@ import { Box } from '@mui/material';
 import CheckboxWithDesc from '@components/options/CheckboxWithDesc';
 import TextFieldWithDesc from '@components/options/TextFieldWithDesc';
 import { InitialValuesType } from './types';
-import { useTranslation } from 'react-i18next';
 
 const initialValues: InitialValuesType = {
   delimiter: ',',
@@ -19,23 +20,14 @@ const initialValues: InitialValuesType = {
   skipEmptyLines: true
 };
 
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'csv'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Basic CSV to XML',
-    description: 'Convert a simple CSV file into an XML format.',
-    sampleText: 'name,age,city\nJohn,30,New York\nAlice,25,London',
-    sampleResult: `<root>
-  <row>
-    <name>John</name>
-    <age>30</age>
-    <city>New York</city>
-  </row>
-  <row>
-    <name>Alice</name>
-    <age>25</age>
-    <city>London</city>
-  </row>
-</root>`,
+    title: t('csvToXml.examples.1.title'),
+    description: t('csvToXml.examples.1.description'),
+    sampleText: t('csvToXml.examples.1.sampleText'),
+    sampleResult: t('csvToXml.examples.1.sampleResult'),
     sampleOptions: {
       ...initialValues,
       useHeaders: true
@@ -45,6 +37,7 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
 
 export default function CsvToXml({ title }: ToolComponentProps) {
   const { t } = useTranslation('csv');
+
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
 
@@ -70,7 +63,7 @@ export default function CsvToXml({ title }: ToolComponentProps) {
       setInput={setInput}
       initialValues={initialValues}
       compute={compute}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
       inputComponent={
         <ToolTextInput
           title={t('csvToXml.inputTitle')}

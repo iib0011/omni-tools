@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { Box } from '@mui/material';
 import React, { useState } from 'react';
 import ToolContent from '@components/ToolContent';
@@ -26,25 +27,16 @@ const initialValues: InitialValuesType = {
   rowNumber: 1
 };
 
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'csv'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Insert a single column by position',
-    description:
-      'In this example, we insert a single column "city" at position 1 in the CSV data. The input CSV has data about cars, including the "Brand" and "Model" of the car. We now add a "city" column at position 1. To do this, we enter the city data in the comma-separated format in the "New Column" option, and to quickly add the new column at position 1, then we specify the position number.',
-    sampleText: `Brand,Model
-Toyota,Camry
-Ford,Mustang
-Honda,Accord
-Chevrolet,Malibu`,
-    sampleResult: `city,Brand,Model
-dallas,Toyota,Camry
-houston,Ford,Mustang
-dallas,Honda,Accord
-houston,Chevrolet,Malibu`,
+    title: t('insertCsvColumns.examples.1.title'),
+    description: t('insertCsvColumns.examples.1.description'),
+    sampleText: t('insertCsvColumns.examples.1.sampleText'),
+    sampleResult: t('insertCsvColumns.examples.1.sampleResult'),
     sampleOptions: {
-      csvToInsert: `city
-dallas
-houston`,
+      csvToInsert: t('insertCsvColumns.examples.1.csvToInsert'),
       commentCharacter: '#',
       separator: ',',
       quoteChar: '"',
@@ -57,25 +49,12 @@ houston`,
     }
   },
   {
-    title: 'Append Multiple columns by header Name',
-    description:
-      'In this example, we append two data columns to the end of CSV data. The input CSV has data about cars, including the "Brand" and "Model" of the car. We now add two more columns at the end: "Year" and "Price". To do this, we enter these two data columns in the comma-separated format in the "New Column" option, and to quickly add the new columns to the end of the CSV, then we specify the name of the header they should be put after.',
-    sampleText: `Brand,Model
-Toyota,Camry
-Ford,Mustang
-Honda,Accord
-Chevrolet,Malibu`,
-    sampleResult: `Brand,Model,Year,Price
-Toyota,Camry,2022,25000
-Ford,Mustang,2021,35000
-Honda,Accord,2022,27000
-Chevrolet,Malibu,2021,28000`,
+    title: t('insertCsvColumns.examples.2.title'),
+    description: t('insertCsvColumns.examples.2.description'),
+    sampleText: t('insertCsvColumns.examples.2.sampleText'),
+    sampleResult: t('insertCsvColumns.examples.2.sampleResult'),
     sampleOptions: {
-      csvToInsert: `Year,Price
-2022,25000
-2021,35000
-2022,27000
-2021,28000`,
+      csvToInsert: t('insertCsvColumns.examples.2.csvToInsert'),
       commentCharacter: '#',
       separator: ',',
       quoteChar: '"',
@@ -83,30 +62,17 @@ Chevrolet,Malibu,2021,28000`,
       customFill: false,
       customFillValue: 'x',
       customPostionOptions: 'headerName',
-      headerName: 'Model',
+      headerName: t('insertCsvColumns.examples.2.headerName'),
       rowNumber: 1
     }
   },
   {
-    title: 'Append Multiple columns',
-    description:
-      'In this example, we append two data columns to the end of CSV data. The input CSV has data about cars, including the "Brand" and "Model" of the car. We now add two more columns at the end: "Year" and "Price". To do this, we enter these two data columns in the comma-separated format in the "New Column" option, and to quickly add the new columns to the end of the CSV, then we select append.',
-    sampleText: `Brand,Model
-Toyota,Camry
-Ford,Mustang
-Honda,Accord
-Chevrolet,Malibu`,
-    sampleResult: `Brand,Model,Year,Price
-Toyota,Camry,2022,25000
-Ford,Mustang,2021,35000
-Honda,Accord,2022,27000
-Chevrolet,Malibu,2021,28000`,
+    title: t('insertCsvColumns.examples.3.title'),
+    description: t('insertCsvColumns.examples.3.description'),
+    sampleText: t('insertCsvColumns.examples.3.sampleText'),
+    sampleResult: t('insertCsvColumns.examples.3.sampleResult'),
     sampleOptions: {
-      csvToInsert: `Year,Price
-2022,25000
-2021,35000
-2022,27000
-2021,28000`,
+      csvToInsert: t('insertCsvColumns.examples.3.csvToInsert'),
       commentCharacter: '#',
       separator: ',',
       quoteChar: '"',
@@ -304,7 +270,7 @@ export default function InsertCsvColumns({
         title: t('insertCsvColumns.toolInfo.title'),
         description: t('insertCsvColumns.toolInfo.description')
       }}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
     />
   );
 }

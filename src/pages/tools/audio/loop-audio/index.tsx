@@ -18,12 +18,12 @@ const initialValues: InitialValuesType = {
   loops: 2
 };
 
-const validationSchema = Yup.object({
-  loops: Yup.number().min(1, 'Number of loops must be greater than 1')
-});
-
 export default function Loop({ title }: ToolComponentProps) {
   const { t } = useTranslation('audio');
+  const validationSchema = Yup.object({
+    loops: Yup.number().min(1, t('loop.controls.minLoops'))
+  });
+
   const [input, setInput] = useState<File | null>(null);
   const [result, setResult] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);

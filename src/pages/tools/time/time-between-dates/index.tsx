@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { Box, Paper, Typography } from '@mui/material';
 import React, { useState } from 'react';
 import ToolContent from '@components/ToolContent';
@@ -40,17 +41,7 @@ const initialValues: InitialValuesType = {
   endTimezone: 'local'
 };
 
-const validationSchema = Yup.object({
-  startDate: Yup.string().required('Start date is required'),
-  startTime: Yup.string().required('Start time is required'),
-  endDate: Yup.string().required('End date is required'),
-  endTime: Yup.string().required('End time is required'),
-  startTimezone: Yup.string(),
-  endTimezone: Yup.string()
-});
-
-const timezoneOptions = [
-  { value: 'local', label: 'Local Time' },
+const zoneOffsets = [
   ...Array.from(
     new Map(
       Intl.supportedValuesOf('timeZone').map((tz) => {
@@ -78,10 +69,12 @@ const timezoneOptions = [
   ).sort((a, b) => a.value.localeCompare(b.value, undefined, { numeric: true }))
 ];
 
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'time'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'One Year Difference',
-    description: 'Calculate the time between dates that are one year apart',
+    title: t('timeBetweenDates.examples.1.title'),
+    description: t('timeBetweenDates.examples.1.description'),
     sampleOptions: {
       startDate: '2023-01-01',
       startTime: '12:00',
@@ -90,11 +83,11 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
       startTimezone: 'local',
       endTimezone: 'local'
     },
-    sampleResult: '1 year'
+    sampleResult: t('timeBetweenDates.examples.1.sampleResult')
   },
   {
-    title: 'Different Timezones',
-    description: 'Calculate the time difference between New York and London',
+    title: t('timeBetweenDates.examples.2.title'),
+    description: t('timeBetweenDates.examples.2.description'),
     sampleOptions: {
       startDate: '2023-01-01',
       startTime: '12:00',
@@ -103,11 +96,11 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
       startTimezone: 'GMT-5',
       endTimezone: 'GMT'
     },
-    sampleResult: '5 hours'
+    sampleResult: t('timeBetweenDates.examples.2.sampleResult')
   },
   {
-    title: 'Detailed Time Breakdown',
-    description: 'Show a detailed breakdown of a time difference',
+    title: t('timeBetweenDates.examples.3.title'),
+    description: t('timeBetweenDates.examples.3.description'),
     sampleOptions: {
       startDate: '2023-01-01',
       startTime: '09:30',
@@ -116,12 +109,33 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
       startTimezone: 'local',
       endTimezone: 'local'
     },
-    sampleResult: '2 days, 5 hours, 15 minutes'
+    sampleResult: t('timeBetweenDates.examples.3.sampleResult')
   }
 ];
 
 export default function TimeBetweenDates() {
   const { t } = useTranslation('time');
+  const validationSchema = Yup.object({
+    startDate: Yup.string().required(
+      t('timeBetweenDates.controls.startDateRequired')
+    ),
+    startTime: Yup.string().required(
+      t('timeBetweenDates.controls.startTimeRequired')
+    ),
+    endDate: Yup.string().required(
+      t('timeBetweenDates.controls.endDateRequired')
+    ),
+    endTime: Yup.string().required(
+      t('timeBetweenDates.controls.endTimeRequired')
+    ),
+    startTimezone: Yup.string(),
+    endTimezone: Yup.string()
+  });
+
+  const timezoneOptions = [
+    { value: 'local', label: t('timeBetweenDates.controls.localTime') },
+    ...zoneOffsets
+  ];
   const [result, setResult] = useState<string>('');
 
   return (
@@ -153,7 +167,7 @@ export default function TimeBetweenDates() {
       }
       initialValues={initialValues}
       validationSchema={validationSchema}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
       toolInfo={{
         title: t('timeBetweenDates.toolInfo.title'),
         description: t('timeBetweenDates.toolInfo.description')
@@ -237,18 +251,13 @@ export default function TimeBetweenDates() {
 
           const formattedDifference = formatTimeWithLargestUnit(
             difference,
-            bestUnit
+            bestUnit,
+            t
           );
 
           setResult(formattedDifference);
-        } catch (error) {
-          setResult(
-            `Error: ${
-              error instanceof Error
-                ? error.message
-                : 'Failed to calculate time difference'
-            }`
-          );
+        } catch {
+          setResult(t('timeBetweenDates.controls.error'));
         }
       }}
     />

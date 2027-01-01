@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import React, { useState } from 'react';
 import ToolContent from '@components/ToolContent';
 import { ToolComponentProps } from '@tools/defineTool';
@@ -14,12 +15,14 @@ const initialValues: InitialValuesType = {
   preserveAttributes: true
 };
 
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'xml'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Beautify XML',
-    description: 'Beautify a compact XML string for readability.',
+    title: t('xmlBeautifier.examples.1.title'),
+    description: t('xmlBeautifier.examples.1.description'),
     sampleText: '<root><item>1</item><item>2</item></root>',
-    sampleResult: `<root>\n  <item>1</item>\n  <item>2</item>\n</root>`,
+    sampleResult: '<root>\n  <item>1</item>\n  <item>2</item>\n</root>\n',
     sampleOptions: { preserveAttributes: true }
   }
 ];
@@ -70,7 +73,7 @@ export default function XmlBeautifier({ title }: ToolComponentProps) {
         />
       }
       initialValues={initialValues}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
       getGroups={getGroups}
       setInput={setInput}
       compute={compute}

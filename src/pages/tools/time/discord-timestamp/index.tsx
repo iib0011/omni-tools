@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { Box } from '@mui/material';
 import React, { useState } from 'react';
 import ToolContent from '@components/ToolContent';
@@ -17,11 +18,12 @@ const initialValues: InitialValuesType = {
   enforceUTC: true
 };
 
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'time'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Convert a single datetime',
-    description:
-      "In this example, we convert a single datetime into a Discord timestamp using the Long Date & Time format (F). The input is an ISO 8601 datetime string and the output is a Discord timestamp that will display the full date and time in each viewer's local timezone.",
+    title: t('discordTimestamp.examples.1.title'),
+    description: t('discordTimestamp.examples.1.description'),
     sampleText: `2025-03-15T10:00:00`,
     sampleResult: `<t:1742032800:F>`,
     sampleOptions: {
@@ -30,9 +32,8 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
     }
   },
   {
-    title: 'Convert multiple datetimes',
-    description:
-      'In this example, we convert multiple datetimes at once — one per line. Blank lines are preserved in the output. Each valid datetime is converted to a Discord timestamp using the Short Date & Time format (f).',
+    title: t('discordTimestamp.examples.2.title'),
+    description: t('discordTimestamp.examples.2.description'),
     sampleText: `2025-03-15T10:00:00
 2025-07-20T18:45:00
 
@@ -47,9 +48,8 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
     }
   },
   {
-    title: 'Relative timestamps',
-    description:
-      'In this example, we use the Relative format (R) which displays how long ago or how far in the future a datetime is — for example "2 hours ago" or "in 3 days". This format is useful for countdowns or activity feeds and updates dynamically in Discord.',
+    title: t('discordTimestamp.examples.3.title'),
+    description: t('discordTimestamp.examples.3.description'),
     sampleText: `2025-03-15T10:00:00
 2025-07-20T18:45:00
 2025-11-05T08:15:00`,
@@ -150,7 +150,7 @@ export default function TruncateClockTime({
         title: title,
         description: longDescription
       }}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
     />
   );
 }

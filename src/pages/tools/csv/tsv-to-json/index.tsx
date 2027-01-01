@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import React, { useState } from 'react';
 import ToolContent from '@components/ToolContent';
 import ToolCodeInput from '@components/input/ToolCodeInput';
@@ -12,6 +13,7 @@ import SimpleRadio from '@components/options/SimpleRadio';
 import CheckboxWithDesc from '@components/options/CheckboxWithDesc';
 import TextFieldWithDesc from '@components/options/TextFieldWithDesc';
 import { InitialValuesType } from './types';
+import { UnclosedQuoteError } from '@utils/csv';
 import { useTranslation } from 'react-i18next';
 
 const initialValues: InitialValuesType = {
@@ -25,26 +27,14 @@ const initialValues: InitialValuesType = {
   spacesCount: 2
 };
 
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'csv'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Basic TSV to JSON Array',
-    description:
-      'Convert a simple TSV file into a JSON array structure by using spaces as formatting indentation.',
-    sampleText: `name	age	city
-John	30	New York
-Alice	25	London`,
-    sampleResult: `[
-  {
-    "name": "John",
-    "age": 30,
-    "city": "New York"
-  },
-  {
-    "name": "Alice",
-    "age": 25,
-    "city": "London"
-  }
-]`,
+    title: t('tsvToJson.examples.1.title'),
+    description: t('tsvToJson.examples.1.description'),
+    sampleText: t('tsvToJson.examples.1.sampleText'),
+    sampleResult: t('tsvToJson.examples.1.sampleResult'),
     sampleOptions: {
       ...initialValues,
       useHeaders: true,
@@ -52,12 +42,10 @@ Alice	25	London`,
     }
   },
   {
-    title: 'Turn TSV to JSON without Headers',
-    description: 'Convert a TSV file in minified JSON file.',
-    sampleText: `Square	Triangle	Circle
-Cube	Cone	Sphere
-#Oval`,
-    sampleResult: `[["Square","Triangle","Circle"],["Cube","Cone","Sphere"]]`,
+    title: t('tsvToJson.examples.2.title'),
+    description: t('tsvToJson.examples.2.description'),
+    sampleText: t('tsvToJson.examples.2.sampleText'),
+    sampleResult: t('tsvToJson.examples.2.sampleResult'),
     sampleOptions: {
       ...initialValues,
       useHeaders: false,
@@ -65,57 +53,10 @@ Cube	Cone	Sphere
     }
   },
   {
-    title: 'Transform TSV to JSON with Headers',
-    description: 'Convert a TSV file with headers into a JSON file.',
-    sampleText: `item	material	quantity
-
-
-Hat	Wool	3
-Gloves	Leather	5
-Candle	Wax	4
-Vase	Glass	2
-
-Sculpture	Bronze	1
-Table	Wood	1
-
-Bookshelf	Wood	2`,
-    sampleResult: `[
-  {
-    "item": "Hat",
-    "material": "Wool",
-    "quantity": 3
-  },
-  {
-    "item": "Gloves",
-    "material": "Leather",
-    "quantity": 5
-  },
-  {
-    "item": "Candle",
-    "material": "Wax",
-    "quantity": 4
-  },
-  {
-    "item": "Vase",
-    "material": "Glass",
-    "quantity": 2
-  },
-  {
-    "item": "Sculpture",
-    "material": "Bronze",
-    "quantity": 1
-  },
-  {
-    "item": "Table",
-    "material": "Wood",
-    "quantity": 1
-  },
-  {
-    "item": "Bookshelf",
-    "material": "Wood",
-    "quantity": 2
-  }
-]`,
+    title: t('tsvToJson.examples.3.title'),
+    description: t('tsvToJson.examples.3.description'),
+    sampleText: t('tsvToJson.examples.3.sampleText'),
+    sampleResult: t('tsvToJson.examples.3.sampleResult'),
     sampleOptions: {
       ...initialValues
     }
@@ -128,10 +69,15 @@ export default function TsvToJson({
 }: ToolComponentProps) {
   const { t } = useTranslation(['csv', 'translation']);
   const [input, setInput] = useState<string>('');
-  const [result, setResult] = useState<string>('');
+  const [result, setResult] = useState<string | null>('');
 
   const compute = (values: InitialValuesType, input: string) => {
-    setResult(convertTsvToJson(input, values));
+    try {
+      setResult(convertTsvToJson(input, values));
+    } catch (error) {
+      if (!(error instanceof UnclosedQuoteError)) throw error;
+      setResult(null);
+    }
   };
 
   const getGroups: GetGroupsType<InitialValuesType> | null = ({
@@ -215,7 +161,7 @@ export default function TsvToJson({
       setInput={setInput}
       initialValues={initialValues}
       compute={compute}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
       getGroups={getGroups}
       inputComponent={
         <ToolCodeInput
@@ -228,8 +174,9 @@ export default function TsvToJson({
       resultComponent={
         <ToolTextResult
           title={t('tsvToJson.resultTitle')}
-          value={result}
+          value={result ?? t('common.unclosedQuote')}
           extension={'json'}
+          keepSpecialCharacters
         />
       }
       toolInfo={{

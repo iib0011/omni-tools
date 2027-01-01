@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import React, { useState } from 'react';
 import { Box } from '@mui/material';
 import ToolContent from '@components/ToolContent';
@@ -27,12 +28,14 @@ const initialValues: InitialValuesType = {
   multiLine: true
 };
 
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'string'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Quote text with double quotes',
-    description: 'This example shows how to quote text with double quotes.',
-    sampleText: 'Hello World',
-    sampleResult: '"Hello World"',
+    title: t('quote.examples.1.title'),
+    description: t('quote.examples.1.description'),
+    sampleText: t('quote.examples.1.sampleText'),
+    sampleResult: t('quote.examples.1.sampleResult'),
     sampleOptions: {
       leftQuote: '"',
       rightQuote: '"',
@@ -42,11 +45,10 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
     }
   },
   {
-    title: 'Quote multi-line text with single quotes',
-    description:
-      'This example shows how to quote multi-line text with single quotes.',
-    sampleText: 'Hello\nWorld',
-    sampleResult: "'Hello'\n'World'",
+    title: t('quote.examples.2.title'),
+    description: t('quote.examples.2.description'),
+    sampleText: t('quote.examples.2.sampleText'),
+    sampleResult: t('quote.examples.2.sampleResult'),
     sampleOptions: {
       leftQuote: "'",
       rightQuote: "'",
@@ -56,10 +58,10 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
     }
   },
   {
-    title: 'Quote with custom quotes',
-    description: 'This example shows how to quote text with custom quotes.',
-    sampleText: 'Hello World',
-    sampleResult: '<<Hello World>>',
+    title: t('quote.examples.3.title'),
+    description: t('quote.examples.3.description'),
+    sampleText: t('quote.examples.3.sampleText'),
+    sampleResult: t('quote.examples.3.sampleResult'),
     sampleOptions: {
       leftQuote: '<<',
       rightQuote: '>>',
@@ -147,7 +149,7 @@ export default function Quote({ title }: ToolComponentProps) {
         title: t('quote.toolInfo.title'),
         description: t('quote.toolInfo.description')
       }}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
       input={input}
       setInput={setInput}
       compute={compute}

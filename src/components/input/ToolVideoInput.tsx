@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import React, { useRef, useState } from 'react';
 import { Box, Typography } from '@mui/material';
 import Slider from 'rc-slider';
@@ -21,6 +22,8 @@ export default function ToolVideoInput({
   accept = ['video/*', '.mkv'],
   ...props
 }: VideoFileInputProps) {
+  const { t } = useTranslation('translation');
+
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoDuration, setVideoDuration] = useState(0);
 
@@ -87,10 +90,12 @@ export default function ToolVideoInput({
                 }}
               >
                 <Typography variant="caption">
-                  Start: {formatTime(trimStart || 0)}
+                  {t('controls.start')}
+                  {formatTime(trimStart || 0)}
                 </Typography>
                 <Typography variant="caption">
-                  End: {formatTime(trimEnd || videoDuration)}
+                  {t('controls.end')}
+                  {formatTime(trimEnd || videoDuration)}
                 </Typography>
               </Box>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>

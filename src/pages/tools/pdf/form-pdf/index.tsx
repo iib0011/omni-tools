@@ -133,7 +133,7 @@ export default function DragDropPdfEditor() {
           opacity: 0.9
         });
 
-        page.drawText(field.value || 'Label', {
+        page.drawText(field.value || '', {
           x: fieldX + 4,
           y: fieldY + fieldHeight / 2 - 7,
           size: 14,
@@ -337,7 +337,7 @@ export default function DragDropPdfEditor() {
             <Document
               file={file}
               onLoadSuccess={({ numPages }) => setNumPages(numPages)}
-              loading="Loading PDF..."
+              loading={t('formBuilder.file.loading')}
             >
               {Array.from({ length: numPages }, (_, i) => {
                 const pageNo = i + 1;
@@ -430,7 +430,7 @@ export default function DragDropPdfEditor() {
                                 color: '#000'
                               }}
                             >
-                              {f.value || 'Label'}
+                              {f.value || t('formBuilder.toolbox.label')}
                             </div>
                           ) : f.type === 'radio' ? (
                             <div
@@ -486,7 +486,7 @@ export default function DragDropPdfEditor() {
                           {selectedId === f.id && (
                             <button
                               type="button"
-                              title="Remove"
+                              title={t('formBuilder.controls.remove')}
                               onMouseDown={(e) => e.stopPropagation()}
                               onClick={(e) => {
                                 e.stopPropagation();

@@ -20,22 +20,7 @@ const initialValues = {
   removeDuplicated: false,
   caseSensitive: false
 };
-const splitOperators: {
-  title: string;
-  description: string;
-  type: SplitOperatorType;
-}[] = [
-  {
-    title: 'Use a Symbol for Splitting',
-    description: 'Delimit input list items with a character.',
-    type: 'symbol'
-  },
-  {
-    title: 'Use a Regex for Splitting',
-    type: 'regex',
-    description: 'Delimit input list items with a regular expression.'
-  }
-];
+const splitOperators: SplitOperatorType[] = ['symbol', 'regex'];
 
 export default function SortList({ title }: ToolComponentProps) {
   const { t } = useTranslation('list');
@@ -86,7 +71,7 @@ export default function SortList({ title }: ToolComponentProps) {
           title: t('sort.inputItemSeparator'),
           component: (
             <Box>
-              {splitOperators.map(({ title, description, type }) => (
+              {splitOperators.map((type) => (
                 <SimpleRadio
                   key={type}
                   onClick={() => updateField('splitSeparatorType', type)}

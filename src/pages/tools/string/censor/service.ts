@@ -17,11 +17,14 @@ export function censorText(input: string, options: InitialValuesType): string {
 
   for (const word of wordsToCensor) {
     const escapedWord = escapeRegex(word);
-    const pattern = new RegExp(`\\b${escapedWord}\\b`, 'giu');
+    // JavaScript word boundaries do not recognize adjacent Han characters.
+    const start = /^\p{Script=Han}/u.test(word) ? '' : '\\b';
+    const end = /\p{Script=Han}$/u.test(word) ? '' : '\\b';
+    const pattern = new RegExp(`${start}${escapedWord}${end}`, 'giu');
 
     const replacement = options.censoredBySymbol
       ? options.eachLetter
-        ? options.censorSymbol.repeat(word.length)
+        ? options.censorSymbol.repeat(Array.from(word).length)
         : options.censorSymbol
       : options.censorWord;
 

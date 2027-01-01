@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { Box } from '@mui/material';
 import React, { useState } from 'react';
 import ToolContent from '@components/ToolContent';
@@ -11,19 +12,21 @@ import { useTranslation } from 'react-i18next';
 
 const initialValues: InitialValuesType = {};
 
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'xml'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Validate XML',
-    description: 'Check if an XML string is well-formed.',
+    title: t('xmlValidator.examples.1.title'),
+    description: t('xmlValidator.examples.1.description'),
     sampleText: '<root><item>1</item><item>2</item></root>',
-    sampleResult: 'Valid XML',
+    sampleResult: t('xmlValidator.examples.1.sampleResult'),
     sampleOptions: {}
   },
   {
-    title: 'Invalid XML',
-    description: 'Example of malformed XML.',
+    title: t('xmlValidator.examples.2.title'),
+    description: t('xmlValidator.examples.2.description'),
     sampleText: '<root><item>1</item><item>2</root>',
-    sampleResult: 'Invalid XML: ...',
+    sampleResult: t('xmlValidator.examples.2.sampleResult'),
     sampleOptions: {}
   }
 ];
@@ -37,7 +40,7 @@ export default function XmlValidator({
   const [result, setResult] = useState<string>('');
 
   const compute = (_values: InitialValuesType, input: string) => {
-    setResult(validateXml(input, {}));
+    setResult(validateXml(input, {}, t));
   };
 
   return (
@@ -53,7 +56,7 @@ export default function XmlValidator({
       }
       resultComponent={<ToolTextResult value={result} extension="txt" />}
       initialValues={initialValues}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
       getGroups={null}
       setInput={setInput}
       compute={compute}

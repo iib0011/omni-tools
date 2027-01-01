@@ -9,7 +9,11 @@ function compute(input: string) {
   return parseFloat(hours);
 }
 
-export function convertDaysToHours(input: string, hoursFlag: boolean): string {
+export function convertDaysToHours(
+  input: string,
+  hoursFlag: boolean,
+  unit = 'hours'
+): string {
   const result: string[] = [];
 
   const lines = input.split('\n');
@@ -18,7 +22,7 @@ export function convertDaysToHours(input: string, hoursFlag: boolean): string {
     const parts = line.split(' ');
     const days = parts[0]; // Extract the number before the space
     const hours = compute(days);
-    result.push(hoursFlag ? `${hours} hours` : `${hours}`);
+    result.push(hoursFlag ? `${hours} ${unit}` : `${hours}`);
   });
 
   return result.join('\n');

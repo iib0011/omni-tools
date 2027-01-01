@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import React, { useState } from 'react';
 import ToolContent from '@components/ToolContent';
 import { ToolComponentProps } from '@tools/defineTool';
@@ -9,11 +10,12 @@ import { useTranslation } from 'react-i18next';
 
 const initialValues = {};
 type InitialValuesType = typeof initialValues;
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'time'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Multiple Clock Times',
-    description:
-      'In this example, we convert multiple clock times to seconds. Each clock time is listed on a new line and the spacing between input times is preserved in the output.',
+    title: t('convertTimeToSeconds.examples.1.title'),
+    description: t('convertTimeToSeconds.examples.1.description'),
     sampleText: `00:00:00
 
 00:00:01
@@ -39,9 +41,8 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
     sampleOptions: {}
   },
   {
-    title: 'Partial Clock Times',
-    description:
-      'This example finds how many seconds there are in clock times that are partially written. Some of the clock times contain just the hours and some others contain just hours and minutes.',
+    title: t('convertTimeToSeconds.examples.2.title'),
+    description: t('convertTimeToSeconds.examples.2.description'),
     sampleText: `1
 1:10
 14:44
@@ -53,9 +54,8 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
     sampleOptions: {}
   },
   {
-    title: 'Time Beyond 24 Hours',
-    description:
-      'In this example, we go beyond the regular 24-hour clock. In fact, we even go beyond 60 minutes and 60 seconds.',
+    title: t('convertTimeToSeconds.examples.3.title'),
+    description: t('convertTimeToSeconds.examples.3.description'),
     sampleText: `24:00:01
 48:00:00
 72
@@ -98,7 +98,7 @@ export default function TimeToSeconds({
         title: t('convertTimeToSeconds.toolInfo.title', { title }),
         description: longDescription
       }}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
     />
   );
 }

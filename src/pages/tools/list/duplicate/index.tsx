@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import React, { useState } from 'react';
 import { Box } from '@mui/material';
 import ToolContent from '@components/ToolContent';
@@ -31,21 +32,14 @@ const initialValues: InitialValuesType = {
   copy: '2'
 };
 
-const validationSchema = Yup.object({
-  splitSeparator: Yup.string().required('The separator is required'),
-  joinSeparator: Yup.string().required('The join separator is required'),
-  copy: Yup.number()
-    .typeError('Number of copies must be a number')
-    .min(0.1, 'Number of copies must be positive')
-    .required('Number of copies is required')
-});
-
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'list'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Simple duplication',
-    description: 'This example shows how to duplicate a list of words.',
-    sampleText: 'Hello World',
-    sampleResult: 'Hello World Hello World',
+    title: t('duplicate.example1Title'),
+    description: t('duplicate.example1Description'),
+    sampleText: t('duplicate.examples.1.sampleText'),
+    sampleResult: t('duplicate.examples.1.sampleResult'),
     sampleOptions: {
       splitOperatorType: 'symbol',
       splitSeparator: ' ',
@@ -56,10 +50,10 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
     }
   },
   {
-    title: 'Reverse duplication',
-    description: 'This example shows how to duplicate a list in reverse order.',
-    sampleText: 'Hello World',
-    sampleResult: 'Hello World World Hello',
+    title: t('duplicate.example2Title'),
+    description: t('duplicate.example2Description'),
+    sampleText: t('duplicate.examples.2.sampleText'),
+    sampleResult: t('duplicate.examples.2.sampleResult'),
     sampleOptions: {
       splitOperatorType: 'symbol',
       splitSeparator: ' ',
@@ -70,11 +64,10 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
     }
   },
   {
-    title: 'Interweaving items',
-    description:
-      'This example shows how to interweave items instead of concatenating them.',
-    sampleText: 'Hello World',
-    sampleResult: 'Hello Hello World World',
+    title: t('duplicate.example3Title'),
+    description: t('duplicate.example3Description'),
+    sampleText: t('duplicate.examples.3.sampleText'),
+    sampleResult: t('duplicate.examples.3.sampleResult'),
     sampleOptions: {
       splitOperatorType: 'symbol',
       splitSeparator: ' ',
@@ -85,11 +78,10 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
     }
   },
   {
-    title: 'Fractional duplication',
-    description:
-      'This example shows how to duplicate a list with a fractional number of copies.',
-    sampleText: 'apple banana cherry',
-    sampleResult: 'apple banana cherry apple banana',
+    title: t('duplicate.example4Title'),
+    description: t('duplicate.example4Description'),
+    sampleText: t('duplicate.examples.4.sampleText'),
+    sampleResult: t('duplicate.examples.4.sampleResult'),
     sampleOptions: {
       splitOperatorType: 'symbol',
       splitSeparator: ' ',
@@ -103,6 +95,17 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
 
 export default function Duplicate({ title }: ToolComponentProps) {
   const { t } = useTranslation('list');
+  const validationSchema = Yup.object({
+    splitSeparator: Yup.string().required(
+      t('duplicate.controls.separatorRequired')
+    ),
+    joinSeparator: Yup.string().required(t('duplicate.controls.joinRequired')),
+    copy: Yup.number()
+      .typeError(t('duplicate.controls.copiesNumber'))
+      .min(0.1, t('duplicate.controls.copiesPositive'))
+      .required(t('duplicate.controls.copiesRequired'))
+  });
+
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
 
@@ -209,7 +212,7 @@ export default function Duplicate({ title }: ToolComponentProps) {
         title: t('duplicate.toolInfo.title'),
         description: t('duplicate.toolInfo.description')
       }}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
       input={input}
       setInput={setInput}
       compute={compute}

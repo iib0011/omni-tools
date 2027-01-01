@@ -27,20 +27,20 @@ const initialValues: InitialValuesType = {
   color: '#ffffff'
 };
 
-const validationSchema = Yup.object({
-  watermarkOpacity: Yup.number()
-    .min(0, 'Opacity must be between 0 and 1')
-    .max(1, 'Opacity must be between 0 and 1')
-    .required('Opacity is required'),
-  fontSize: Yup.number()
-    .min(8, 'Font size must be at least 8px')
-    .max(512, 'Font size is too large')
-    .required('Font size is required'),
-  color: Yup.string().required('Color is required')
-});
-
 export default function Watermark({ title }: ToolComponentProps) {
   const { t } = useTranslation('image');
+  const validationSchema = Yup.object({
+    watermarkOpacity: Yup.number()
+      .min(0, t('watermark.controls.opacityRange'))
+      .max(1, t('watermark.controls.opacityRange'))
+      .required(t('watermark.controls.opacityRequired')),
+    fontSize: Yup.number()
+      .min(8, t('watermark.controls.minFontSize'))
+      .max(512, t('watermark.controls.maxFontSize'))
+      .required(t('watermark.controls.fontSizeRequired')),
+    color: Yup.string().required(t('watermark.controls.colorRequired'))
+  });
+
   const [input, setInput] = useState<MultiImageInput[]>([]);
   const [result, setResult] = useState<File[]>([]);
   const [zipFile, setZipFile] = useState<File | null>(null);

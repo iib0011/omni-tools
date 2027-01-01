@@ -18,16 +18,13 @@ const initialValues: InitialValuesType = {
   end: 100
 };
 
-const validationSchema = Yup.object({
-  start: Yup.number().min(0, 'Start time must be positive'),
-  end: Yup.number().min(
-    Yup.ref('start'),
-    'End time must be greater than start time'
-  )
-});
-
 export default function TrimVideo({ title }: ToolComponentProps) {
   const { t } = useTranslation('video');
+  const validationSchema = Yup.object({
+    start: Yup.number().min(0, t('trim.controls.startPositive')),
+    end: Yup.number().min(Yup.ref('start'), t('trim.controls.endAfterStart'))
+  });
+
   const [input, setInput] = useState<File | null>(null);
   const [result, setResult] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);

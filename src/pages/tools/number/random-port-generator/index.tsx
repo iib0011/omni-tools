@@ -4,12 +4,7 @@ import ToolContent from '@components/ToolContent';
 import { ToolComponentProps } from '@tools/defineTool';
 import ToolTextResult from '@components/result/ToolTextResult';
 import { GetGroupsType } from '@components/options/ToolOptions';
-import {
-  formatPorts,
-  generateRandomPorts,
-  getPortRangeInfo,
-  validateInput
-} from './service';
+import { formatPorts, generateRandomPorts, validateInput } from './service';
 import { InitialValuesType, RandomPortResult } from './types';
 import { useTranslation } from 'react-i18next';
 import TextFieldWithDesc from '@components/options/TextFieldWithDesc';
@@ -42,7 +37,7 @@ export default function RandomPortGenerator({
       setFormattedResult('');
 
       // Validate input
-      const validationError = validateInput(values);
+      const validationError = validateInput(values, t);
       if (validationError) {
         setError(validationError);
         return;
@@ -133,9 +128,11 @@ export default function RandomPortGenerator({
           <Box
             sx={{ mt: 2, p: 2, bgcolor: 'background.paper', borderRadius: 1 }}
           >
-            <strong>{getPortRangeInfo(values.portRange).name}</strong>
+            <strong>
+              {t(`randomPortGenerator.ranges.${values.portRange}.name`)}
+            </strong>
             <br />
-            {getPortRangeInfo(values.portRange).description}
+            {t(`randomPortGenerator.ranges.${values.portRange}.description`)}
           </Box>
         </Box>
       )

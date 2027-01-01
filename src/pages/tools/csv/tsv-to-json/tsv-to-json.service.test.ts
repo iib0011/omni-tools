@@ -58,3 +58,11 @@ describe('convertTsvToJson', () => {
     );
   });
 });
+
+describe('quoted TSV fields with localized headers', () => {
+  it('respects a custom quote around tabs and line breaks, including escaped quotes', () => {
+    expect(
+      parse("城市\t說明\t數量\n台北\t'甲\t乙\n丙''丁'\t0", { quoteChar: "'" })
+    ).toEqual([{ 城市: '台北', 說明: "甲\t乙\n丙'丁", 數量: 0 }]);
+  });
+});

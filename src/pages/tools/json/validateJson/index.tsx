@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import React, { useState } from 'react';
 import ToolCodeInput from '@components/input/ToolCodeInput';
 import ToolTextResult from '@components/result/ToolTextResult';
@@ -8,41 +9,26 @@ import ToolContent from '@components/ToolContent';
 import { useTranslation } from 'react-i18next';
 import { JsonFormat } from '@utils/json';
 
-const exampleCards: CardExampleType<{}>[] = [
+const getExampleCards = (t: TFunction<'json'>): CardExampleType<{}>[] => [
   {
-    title: 'Valid JSON Object',
-    description:
-      'This example shows a correctly formatted JSON object. All property names and string values are enclosed in double quotes, and the overall structure is properly balanced with opening and closing braces.',
-    sampleText: `{
-  "name": "John",
-  "age": 30,
-  "city": "New York"
-}`,
-    sampleResult: '✅ Valid JSON',
+    title: t('validateJson.examples.1.title'),
+    description: t('validateJson.examples.1.description'),
+    sampleText: t('validateJson.examples.1.sampleText'),
+    sampleResult: t('validateJson.examples.1.sampleResult'),
     sampleOptions: {}
   },
   {
-    title: 'Invalid JSON Missing Quotes',
-    description:
-      'This example demonstrates an invalid JSON object where the property names are not enclosed in double quotes. According to the JSON standard, property names must always be enclosed in double quotes. Omitting the quotes will result in a syntax error.',
-    sampleText: `{
-  name: "John",
-  age: 30,
-  city: "New York"
-}`,
-    sampleResult: "❌ Error: Expected property name or '}' in JSON",
+    title: t('validateJson.examples.2.title'),
+    description: t('validateJson.examples.2.description'),
+    sampleText: t('validateJson.examples.2.sampleText'),
+    sampleResult: t('validateJson.examples.2.sampleResult'),
     sampleOptions: {}
   },
   {
-    title: 'Invalid JSON with Trailing Comma',
-    description:
-      'This example shows an invalid JSON object with a trailing comma after the last key-value pair. In JSON, trailing commas are not allowed because they create ambiguity when parsing the data structure.',
-    sampleText: `{
-  "name": "John",
-  "age": 30,
-  "city": "New York",
-}`,
-    sampleResult: '❌ Error: Expected double-quoted property name',
+    title: t('validateJson.examples.3.title'),
+    description: t('validateJson.examples.3.description'),
+    sampleText: t('validateJson.examples.3.sampleText'),
+    sampleResult: t('validateJson.examples.3.sampleResult'),
     sampleOptions: {}
   }
 ];
@@ -61,7 +47,12 @@ export default function ValidateJson({ title }: ToolComponentProps) {
         setResult(t('validateJson.validJson'));
         setFormat(format);
       } else {
-        setResult(t('validateJson.invalidJson', { error }));
+        const reason = /,\s*}\s*$/.test(input)
+          ? t('validateJson.trailingComma')
+          : /\{\s*[a-zA-Z_]\w*\s*:/.test(input)
+            ? t('validateJson.missingQuotes')
+            : error;
+        setResult(t('validateJson.invalidJson', { error: reason }));
       }
     }
   };
@@ -86,7 +77,7 @@ export default function ValidateJson({ title }: ToolComponentProps) {
         title: t('validateJson.toolInfo.title'),
         description: t('validateJson.toolInfo.description')
       }}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
       input={input}
       setInput={setInput}
       compute={compute}

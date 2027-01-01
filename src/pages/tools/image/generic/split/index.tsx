@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Box } from '@mui/material';
 import { useState, useCallback } from 'react';
 import ToolContent from '@components/ToolContent';
@@ -5,6 +6,7 @@ import { ToolComponentProps } from '@tools/defineTool';
 import { GetGroupsType } from '@components/options/ToolOptions';
 import { InitialValuesType } from './types';
 import ToolImageInput from '@components/input/ToolImageInput';
+
 import TextFieldWithDesc from '@components/options/TextFieldWithDesc';
 import { updateNumberField } from '@utils/string';
 import { splitImagesToPDF, fromPts, toPts } from './service';
@@ -12,7 +14,6 @@ import { debounce } from 'lodash';
 import { PageSizes } from 'pdf-lib';
 import ToolFileResult from '@components/result/ToolFileResult';
 import SelectWithDesc from '@components/options/SelectWithDesc';
-import { useTranslation } from 'react-i18next';
 
 const initialValues: InitialValuesType = {
   pageFormat: 'A4',
@@ -27,6 +28,8 @@ const initialValues: InitialValuesType = {
 
 export default function Split({ title, longDescription }: ToolComponentProps) {
   const { t } = useTranslation(['image', 'translation']);
+  const paperNames = t('split.paper', { returnObjects: true });
+
   const [input, setInput] = useState<File | null>(null);
   const [result, setResult] = useState<File | null>(null);
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
@@ -51,7 +54,7 @@ export default function Split({ title, longDescription }: ToolComponentProps) {
     updateField
   }) => [
     {
-      title: t('image:split.pageParameters.title'),
+      title: t('split.pageParameters.title'),
       component: (
         <Box>
           <SelectWithDesc
@@ -59,17 +62,17 @@ export default function Split({ title, longDescription }: ToolComponentProps) {
             onChange={(val) => {
               updateField('pageFormat', val as keyof typeof PageSizes);
             }}
-            description={t('image:split.pageParameters.selectPageFormat')}
+            description={t('split.pageParameters.selectPageFormat')}
             options={Object.keys(PageSizes).map((key) => ({
               value: key,
-              label: key
+              label: paperNames[key as keyof typeof paperNames] ?? key
             }))}
           />
           <TextFieldWithDesc
             name="padding"
             type="number"
             inputProps={{ min: 0, step: 1 }}
-            description={t('image:split.pageParameters.padding.description')}
+            description={t('split.pageParameters.padding.description')}
             onOwnChange={(value) => {
               updateNumberField(value, 'padding', updateField);
             }}
@@ -79,7 +82,7 @@ export default function Split({ title, longDescription }: ToolComponentProps) {
       )
     },
     {
-      title: t('image:split.scaleParameters.title'),
+      title: t('split.scaleParameters.title'),
       component: (
         <Box>
           <TextFieldWithDesc
@@ -87,7 +90,7 @@ export default function Split({ title, longDescription }: ToolComponentProps) {
             type="number"
             inputProps={{ min: 1, step: 1 }}
             description={t(
-              'image:split.scaleParameters.pxPerSquareQuantity.description'
+              'split.scaleParameters.pxPerSquareQuantity.description'
             )}
             onOwnChange={(value) => {
               updateNumberField(value, 'pxPerSquareQuantity', updateField);
@@ -98,9 +101,7 @@ export default function Split({ title, longDescription }: ToolComponentProps) {
             name="squareQuantity"
             type="number"
             inputProps={{ min: 1, step: 1 }}
-            description={t(
-              'image:split.scaleParameters.squareQuantity.description'
-            )}
+            description={t('split.scaleParameters.squareQuantity.description')}
             onOwnChange={(value) => {
               updateNumberField(value, 'squareQuantity', updateField);
             }}
@@ -111,7 +112,7 @@ export default function Split({ title, longDescription }: ToolComponentProps) {
             type="number"
             inputProps={{ min: 1, step: 1 }}
             description={t(
-              'image:split.scaleParameters.unitsPerOneSquare.description'
+              'split.scaleParameters.unitsPerOneSquare.description'
             )}
             onOwnChange={(value) => {
               updateNumberField(value, 'unitsPerOneSquare', updateField);
@@ -122,7 +123,7 @@ export default function Split({ title, longDescription }: ToolComponentProps) {
       )
     },
     {
-      title: t('image:split.units.title'),
+      title: t('split.units.title'),
       component: (
         <Box>
           <SelectWithDesc
@@ -135,11 +136,11 @@ export default function Split({ title, longDescription }: ToolComponentProps) {
                 Math.round(fromPts(toPts(5, 'mm'), newUnitKind) * 100) / 100
               );
             }}
-            description={t('image:split.units.select')}
+            description={t('split.units.select')}
             options={[
-              { value: 'pt', label: t('image:split.units.options.pt') },
-              { value: 'mm', label: t('image:split.units.options.mm') },
-              { value: 'in', label: t('image:split.units.options.in') }
+              { value: 'pt', label: t('split.units.options.pt') },
+              { value: 'mm', label: t('split.units.options.mm') },
+              { value: 'in', label: t('split.units.options.in') }
             ]}
           />
         </Box>
@@ -148,23 +149,23 @@ export default function Split({ title, longDescription }: ToolComponentProps) {
   ];
   return (
     <ToolContent
-      title={t('image:split.title')}
+      title={t('split.title')}
       input={input}
       inputComponent={
         <ToolImageInput
           value={input}
           onChange={setInput}
           accept={['image/*']}
-          title={t('image:split.inputTitle')}
+          title={t('split.inputTitle')}
         />
       }
       resultComponent={
         <ToolFileResult
-          title={t('image:split.resultTitle')}
+          title={t('split.resultTitle')}
           extension={'pdf'}
           value={result}
           loading={isProcessing}
-          loadingText={t('image:split.loadingText')}
+          loadingText={t('split.loadingText')}
         />
       }
       initialValues={initialValues}

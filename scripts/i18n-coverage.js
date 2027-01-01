@@ -16,7 +16,8 @@ const LABELS = {
   nl: 'Dutch',
   ru: 'Russian',
   uk: 'Ukrainian',
-  zh: 'Chinese'
+  zh: 'Simplified Chinese',
+  'zh-TW': 'Traditional Chinese (Taiwan)'
 };
 
 function flatten(obj, prefix = '') {

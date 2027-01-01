@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { useState } from 'react';
 import ToolContent from '@components/ToolContent';
 import ToolCodeInput from '@components/input/ToolCodeInput';
@@ -17,37 +18,14 @@ const initialValues: InitialValuesType = {
   addMetaTag: false
 };
 
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'json'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Basic JSON to XML',
-    description: 'Convert a simple JSON object into an XML format.',
-    sampleText: `
-{
-  "users": [
-    {
-      "name": "John",
-      "age": 30,
-      "city": "New York"
-    },
-    {
-      "name": "Alice",
-      "age": 25,
-      "city": "London"
-    }
-  ]
-}`,
-    sampleResult: `<root>
-\t<users>
-\t\t<name>John</name>
-\t\t<age>30</age>
-\t\t<city>New York</city>
-\t</users>
-\t<users>
-\t\t<name>Alice</name>
-\t\t<age>25</age>
-\t\t<city>London</city>
-\t</users>
-</root>`,
+    title: t('jsonToXml.examples.1.title'),
+    description: t('jsonToXml.examples.1.description'),
+    sampleText: t('jsonToXml.examples.1.sampleText'),
+    sampleResult: t('jsonToXml.examples.1.sampleResult'),
     sampleOptions: {
       ...initialValues
     }
@@ -81,7 +59,7 @@ export default function JsonToXml({ title }: ToolComponentProps) {
       setInput={setInput}
       initialValues={initialValues}
       compute={compute}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
       inputComponent={
         <ToolCodeInput
           title={t('jsonToXml.inputTitle')}
@@ -99,7 +77,7 @@ export default function JsonToXml({ title }: ToolComponentProps) {
       }
       getGroups={({ values, updateField }) => [
         {
-          title: 'Output XML Indentation',
+          title: t('jsonToXml.controls.indentation'),
           component: (
             <Box>
               <SimpleRadio

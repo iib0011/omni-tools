@@ -1,3 +1,5 @@
+import type { TFunction } from 'i18next';
+import { useTranslation } from 'react-i18next';
 import { Box } from '@mui/material';
 import React, { useState } from 'react';
 import ToolContent from '@components/ToolContent';
@@ -9,17 +11,17 @@ import { CardExampleType } from '@components/examples/ToolExamples';
 import { convertTimeToDecimal } from './service';
 import { InitialValuesType } from './types';
 import TextFieldWithDesc from '@components/options/TextFieldWithDesc';
-import { useTranslation } from 'react-i18next';
 
 const initialValues: InitialValuesType = {
   decimalPlaces: '6'
 };
 
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'time'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Convert time to decimal',
-    description:
-      'This example shows how to convert a formatted time (HH:MM:SS) to a decimal version.',
+    title: t('convertTimeToDecimal.examples.1.title'),
+    description: t('convertTimeToDecimal.examples.1.description'),
     sampleText: '31:23:59',
     sampleResult: `31.399722`,
     sampleOptions: {
@@ -32,6 +34,7 @@ export default function ConvertTimeToDecimal({
   longDescription
 }: ToolComponentProps) {
   const { t } = useTranslation(['time', 'translation']);
+
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
 
@@ -64,7 +67,7 @@ export default function ConvertTimeToDecimal({
       inputComponent={<ToolTextInput value={input} onChange={setInput} />}
       resultComponent={<ToolTextResult value={result} />}
       initialValues={initialValues}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
       getGroups={getGroups}
       setInput={setInput}
       compute={compute}

@@ -1,3 +1,5 @@
+import type { TFunction } from 'i18next';
+import { useTranslation } from 'react-i18next';
 import { Box } from '@mui/material';
 import React, { useRef, useState } from 'react';
 import ToolTextInput from '@components/input/ToolTextInput';
@@ -25,68 +27,18 @@ const initialValues: DuplicateRemoverOptions = {
 };
 
 // Operation mode options
-const operationModes = [
-  {
-    title: 'Remove All Duplicate Lines',
-    description:
-      'If this option is selected, then all repeated lines across entire text are removed, starting from the second occurrence.',
-    value: 'all' as DuplicateRemovalMode
-  },
-  {
-    title: 'Remove Consecutive Duplicate Lines',
-    description:
-      'If this option is selected, then only consecutive repeated lines are removed.',
-    value: 'consecutive' as DuplicateRemovalMode
-  },
-  {
-    title: 'Leave Absolutely Unique Text Lines',
-    description:
-      'If this option is selected, then all lines that appear more than once are removed.',
-    value: 'unique' as DuplicateRemovalMode
-  }
-];
 
 // Newlines options
-const newlineOptions = [
-  {
-    title: 'Preserve All Newlines',
-    description: 'Leave all empty lines in the output.',
-    value: 'preserve' as NewlineOption
-  },
-  {
-    title: 'Filter All Newlines',
-    description: 'Process newlines as regular lines.',
-    value: 'filter' as NewlineOption
-  },
-  {
-    title: 'Delete All Newlines',
-    description: 'Before filtering uniques, remove all newlines.',
-    value: 'delete' as NewlineOption
-  }
-];
 
 // Example cards for demonstration
-const exampleCards: CardExampleType<typeof initialValues>[] = [
+const getExampleCards = (
+  t: TFunction<'string'>
+): CardExampleType<typeof initialValues>[] => [
   {
-    title: 'Remove Duplicate Items from List',
-    description:
-      'Removes duplicate items from a shopping list, keeping only the first occurrence of each item.',
-    sampleText: `Apples
-Bananas
-Milk
-Eggs
-Bread
-Milk
-Cheese
-Apples
-Yogurt`,
-    sampleResult: `Apples
-Bananas
-Milk
-Eggs
-Bread
-Cheese
-Yogurt`,
+    title: t('removeDuplicateLines.examples.1.title'),
+    description: t('removeDuplicateLines.examples.1.description'),
+    sampleText: t('removeDuplicateLines.examples.1.sampleText'),
+    sampleResult: t('removeDuplicateLines.examples.1.sampleResult'),
     sampleOptions: {
       ...initialValues,
       mode: 'all',
@@ -96,22 +48,10 @@ Yogurt`,
     }
   },
   {
-    title: 'Clean Consecutive Duplicates',
-    description:
-      'Removes consecutive duplicates from log entries, which often happen when a system repeatedly logs the same error.',
-    sampleText: `[INFO] Application started
-[ERROR] Connection failed
-[ERROR] Connection failed
-[ERROR] Connection failed
-[INFO] Retrying connection
-[ERROR] Authentication error
-[ERROR] Authentication error
-[INFO] Connection established`,
-    sampleResult: `[INFO] Application started
-[ERROR] Connection failed
-[INFO] Retrying connection
-[ERROR] Authentication error
-[INFO] Connection established`,
+    title: t('removeDuplicateLines.examples.2.title'),
+    description: t('removeDuplicateLines.examples.2.description'),
+    sampleText: t('removeDuplicateLines.examples.2.sampleText'),
+    sampleResult: t('removeDuplicateLines.examples.2.sampleResult'),
     sampleOptions: {
       ...initialValues,
       mode: 'consecutive',
@@ -121,21 +61,10 @@ Yogurt`,
     }
   },
   {
-    title: 'Extract Unique Entries Only',
-    description:
-      'Filters a list to keep only entries that appear exactly once, removing any duplicated items entirely.',
-    sampleText: `Red
-Blue
-Green
-Blue
-Yellow
-Purple
-Red
-Orange`,
-    sampleResult: `Green
-Yellow
-Purple
-Orange`,
+    title: t('removeDuplicateLines.examples.3.title'),
+    description: t('removeDuplicateLines.examples.3.description'),
+    sampleText: t('removeDuplicateLines.examples.3.sampleText'),
+    sampleResult: t('removeDuplicateLines.examples.3.sampleResult'),
     sampleOptions: {
       ...initialValues,
       mode: 'unique',
@@ -145,21 +74,10 @@ Orange`,
     }
   },
   {
-    title: 'Sort and Clean Data',
-    description:
-      'Removes duplicate items from a list, trims whitespace, and sorts the results alphabetically.',
-    sampleText: `  Apple
-Banana
- Cherry
-Apple
-   Banana
-Dragonfruit
- Elderberry `,
-    sampleResult: `Apple
-Banana
-Cherry
-Dragonfruit
-Elderberry`,
+    title: t('removeDuplicateLines.examples.4.title'),
+    description: t('removeDuplicateLines.examples.4.description'),
+    sampleText: t('removeDuplicateLines.examples.4.sampleText'),
+    sampleResult: t('removeDuplicateLines.examples.4.sampleResult'),
     sampleOptions: {
       ...initialValues,
       mode: 'all',
@@ -171,6 +89,44 @@ Elderberry`,
 ];
 
 export default function RemoveDuplicateLines({ title }: ToolComponentProps) {
+  const { t } = useTranslation('string');
+  const operationModes = [
+    {
+      title: t('removeDuplicateLines.controls.removeAll'),
+      description: t('removeDuplicateLines.controls.removeAllDescription'),
+      value: 'all' as DuplicateRemovalMode
+    },
+    {
+      title: t('removeDuplicateLines.controls.removeConsecutive'),
+      description: t(
+        'removeDuplicateLines.controls.removeConsecutiveDescription'
+      ),
+      value: 'consecutive' as DuplicateRemovalMode
+    },
+    {
+      title: t('removeDuplicateLines.controls.uniqueOnly'),
+      description: t('removeDuplicateLines.controls.uniqueOnlyDescription'),
+      value: 'unique' as DuplicateRemovalMode
+    }
+  ];
+  const newlineOptions = [
+    {
+      title: t('removeDuplicateLines.controls.preserveEmpty'),
+      description: t('removeDuplicateLines.controls.preserveEmptyDescription'),
+      value: 'preserve' as NewlineOption
+    },
+    {
+      title: t('removeDuplicateLines.controls.filterEmpty'),
+      description: t('removeDuplicateLines.controls.filterEmptyDescription'),
+      value: 'filter' as NewlineOption
+    },
+    {
+      title: t('removeDuplicateLines.controls.deleteEmpty'),
+      description: t('removeDuplicateLines.controls.deleteEmptyDescription'),
+      value: 'delete' as NewlineOption
+    }
+  ];
+
   const [input, setInput] = useState<string>('');
   const [result, setResult] = useState<string>('');
 
@@ -187,12 +143,15 @@ export default function RemoveDuplicateLines({ title }: ToolComponentProps) {
       input={input}
       inputComponent={<ToolTextInput value={input} onChange={setInput} />}
       resultComponent={
-        <ToolTextResult title={'Text without duplicates'} value={result} />
+        <ToolTextResult
+          title={t('removeDuplicateLines.controls.resultTitle')}
+          value={result}
+        />
       }
       initialValues={initialValues}
       getGroups={({ values, updateField }) => [
         {
-          title: 'Operation Mode',
+          title: t('removeDuplicateLines.controls.operationMode'),
           component: operationModes.map(({ title, description, value }) => (
             <SimpleRadio
               key={value}
@@ -204,7 +163,7 @@ export default function RemoveDuplicateLines({ title }: ToolComponentProps) {
           ))
         },
         {
-          title: 'Newlines, Tabs and Spaces',
+          title: t('removeDuplicateLines.controls.whitespace'),
           component: [
             ...newlineOptions.map(({ title, description, value }) => (
               <SimpleRadio
@@ -218,20 +177,20 @@ export default function RemoveDuplicateLines({ title }: ToolComponentProps) {
             <CheckboxWithDesc
               key="trimTextLines"
               checked={values.trimTextLines}
-              title="Trim Text Lines"
-              description="Before filtering uniques, remove tabs and spaces from the beginning and end of all lines."
+              title={t('removeDuplicateLines.controls.trim')}
+              description={t('removeDuplicateLines.controls.trimDescription')}
               onChange={(checked) => updateField('trimTextLines', checked)}
             />
           ]
         },
         {
-          title: 'Sort Lines',
+          title: t('removeDuplicateLines.controls.sortOptions'),
           component: [
             <CheckboxWithDesc
               key="sortLines"
               checked={values.sortLines}
-              title="Sort the Output Lines"
-              description="After removing the duplicates, sort the unique lines."
+              title={t('removeDuplicateLines.controls.sort')}
+              description={t('removeDuplicateLines.controls.sortDescription')}
               onChange={(checked) => updateField('sortLines', checked)}
             />
           ]
@@ -239,7 +198,7 @@ export default function RemoveDuplicateLines({ title }: ToolComponentProps) {
       ]}
       compute={computeExternal}
       setInput={setInput}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
     />
   );
 }

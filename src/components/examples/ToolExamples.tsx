@@ -29,7 +29,7 @@ export default function ToolExamples<T>({
   const { setValues } = useFormikContext<T>();
 
   function changeInputResult(newInput: string | undefined, newOptions: T) {
-    setInput?.(newInput);
+    if (newInput !== undefined) setInput?.(newInput);
     setValues(newOptions);
     const toolsElement = document.getElementById('tool');
     if (toolsElement) {

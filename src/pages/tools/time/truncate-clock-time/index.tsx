@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { Box } from '@mui/material';
 import React, { useState } from 'react';
 import ToolContent from '@components/ToolContent';
@@ -17,11 +18,12 @@ const initialValues = {
   zeroPadding: true
 };
 type InitialValuesType = typeof initialValues;
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'time'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Truncate Seconds',
-    description:
-      'In this example, we get rid of the seconds part from several timer values. We select the "Truncate Only Seconds" mode and get a list of timer values consisting only of hours and minutes in format "hh:mm" (the ":ss" part is removed).',
+    title: t('truncateClockTime.examples.1.title'),
+    description: t('truncateClockTime.examples.1.description'),
     sampleText: `01:28:06
 07:39:56
 02:12:41
@@ -33,9 +35,8 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
     sampleOptions: { onlySecond: true, zeroPrint: false, zeroPadding: true }
   },
   {
-    title: 'Truncate Minutes and Seconds',
-    description:
-      'This example truncates five clock times to an hour. It drops the minutes and seconds parts and only outputs the hours with zero padding.',
+    title: t('truncateClockTime.examples.2.title'),
+    description: t('truncateClockTime.examples.2.description'),
     sampleText: `04:42:03
 07:09:59
 11:29:16
@@ -49,17 +50,13 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
     sampleOptions: { onlySecond: false, zeroPrint: false, zeroPadding: true }
   },
   {
-    title: 'Set Seconds to Zero',
-    description:
-      'In this example, we set the seconds part of each time to zero by first truncating the time to minutes and then appending a zero at the end in place of the truncated seconds. To do this, we switch on the seconds-truncation mode and activate the option to print-zero-time-parts. We also turn off the padding option and get the output time in format "h:m:s", where the seconds are always zero so the final format is "h:m:0".',
+    title: t('truncateClockTime.examples.3.title'),
+    description: t('truncateClockTime.examples.3.description'),
     sampleText: `17:25:55
 10:16:07
 12:02:09
 06:05:11`,
-    sampleResult: `17:25:0
-10:16:0
-12:2:0
-6:5:0`,
+    sampleResult: '17:25:00\n10:16:00\n12:02:00\n06:05:00',
     sampleOptions: { onlySecond: true, zeroPrint: true, zeroPadding: true }
   }
 ];
@@ -150,7 +147,7 @@ export default function TruncateClockTime({
         title: t('truncateClockTime.toolInfo.title', { title }),
         description: longDescription
       }}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
     />
   );
 }

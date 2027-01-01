@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { Box, Typography, FormControlLabel, Switch } from '@mui/material';
 import { useEffect, useState } from 'react';
 import ToolFileResult from '@components/result/ToolFileResult';
@@ -18,11 +19,12 @@ const initialValues: InitialValuesType = {
   pageRanges: ''
 };
 
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'pdf'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Rotate All Pages 90°',
-    description: 'Rotate all pages in the PDF by 90 degrees clockwise',
-    sampleText: '',
+    title: t('rotatePdf.examples.1.title'),
+    description: t('rotatePdf.examples.1.description'),
     sampleResult: '',
     sampleOptions: {
       rotationAngle: 90,
@@ -31,9 +33,8 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
     }
   },
   {
-    title: 'Rotate Specific Pages 180°',
-    description: 'Rotate pages 1 and 3 by 180 degrees',
-    sampleText: '',
+    title: t('rotatePdf.examples.2.title'),
+    description: t('rotatePdf.examples.2.description'),
     sampleResult: '',
     sampleOptions: {
       rotationAngle: 180,
@@ -42,9 +43,8 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
     }
   },
   {
-    title: 'Rotate Page Range 270°',
-    description: 'Rotate pages 2 through 5 by 270 degrees',
-    sampleText: '',
+    title: t('rotatePdf.examples.3.title'),
+    description: t('rotatePdf.examples.3.description'),
     sampleResult: '',
     sampleOptions: {
       rotationAngle: 270,
@@ -139,7 +139,7 @@ export default function RotatePdf({
       setInput={setInput}
       initialValues={initialValues}
       compute={compute}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
       inputComponent={
         <ToolPdfInput
           value={input}

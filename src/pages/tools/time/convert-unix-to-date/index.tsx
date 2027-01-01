@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { Box } from '@mui/material';
 import { useState } from 'react';
 import ToolContent from '@components/ToolContent';
@@ -18,17 +19,17 @@ const initialValues: InitialValuesType = {
   useLocalTime: false
 };
 
-const exampleCards: CardExampleType<InitialValuesType>[] = [
+const getExampleCards = (
+  t: TFunction<'time'>
+): CardExampleType<InitialValuesType>[] => [
   {
-    title: 'Basic Unix Time to Date',
-    description:
-      'This example shows how Unix timestamps are converted into human-readable dates. Each timestamp represents the number of seconds that have elapsed since January 1, 1970 (UTC).',
+    title: t('convertUnixToDate.examples.1.title'),
+    description: t('convertUnixToDate.examples.1.description'),
     sampleText: `0
 1721287227
 2147483647`,
-    sampleResult: `1970-01-01 00:00:00:000 UTC
-2024-07-18 10:00:27:000 UTC
-2038-01-19 03:14:07:000 UTC`,
+    sampleResult:
+      '1970-01-01 00:00:00.000 UTC\n2024-07-18 07:20:27.000 UTC\n2038-01-19 03:14:07.000 UTC',
     sampleOptions: {
       mode: 'unix-to-date',
       withLabel: true,
@@ -36,13 +37,11 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
     }
   },
   {
-    title: 'Without UTC Suffix',
-    description:
-      'In this example, the UTC suffix is removed from the output. This might be useful for embedding timestamps into other formats or for cleaner display.',
+    title: t('convertUnixToDate.examples.2.title'),
+    description: t('convertUnixToDate.examples.2.description'),
     sampleText: `1234567890
 1672531199`,
-    sampleResult: `2009-02-13 23:31:30
-2022-12-31 23:59:59:000`,
+    sampleResult: '2009-02-13 23:31:30.000\n2022-12-31 23:59:59.000',
     sampleOptions: {
       mode: 'unix-to-date',
       withLabel: false,
@@ -50,13 +49,11 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
     }
   },
   {
-    title: 'Basic Date to Unix',
-    description:
-      'In this example, a plain human-readable timeframe is converted into a Unix timestamp. The UTC offset is treated as +00:00. ',
+    title: t('convertUnixToDate.examples.3.title'),
+    description: t('convertUnixToDate.examples.3.description'),
     sampleText: `1990-03-17 14:23:00
 2012-12-21 00:00:00`,
-    sampleResult: `637654980
-1356019200`,
+    sampleResult: '637683780\n1356048000',
     sampleOptions: {
       mode: 'date-to-unix',
       withLabel: true,
@@ -64,9 +61,8 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
     }
   },
   {
-    title: 'With UTC Offset Provided',
-    description:
-      'In this example, the UTC offset is provided after stating the timeframe with a space.',
+    title: t('convertUnixToDate.examples.4.title'),
+    description: t('convertUnixToDate.examples.4.description'),
     sampleText: `1985-06-15 12:00:00 +00:00
 2025-04-04 10:00:00 +08:00`,
     sampleResult: `487684800
@@ -144,7 +140,7 @@ export default function ConvertUnixToDate({ title }: ToolComponentProps) {
       inputComponent={<ToolTextInput value={input} onChange={setInput} />}
       resultComponent={<ToolTextResult value={result} />}
       initialValues={initialValues}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
       getGroups={getGroups}
       setInput={setInput}
       compute={compute}

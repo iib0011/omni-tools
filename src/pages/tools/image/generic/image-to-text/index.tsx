@@ -8,7 +8,8 @@ import ToolContent from '@components/ToolContent';
 import { ToolComponentProps } from '@tools/defineTool';
 import SelectWithDesc from '@components/options/SelectWithDesc';
 import CheckboxWithDesc from '@components/options/CheckboxWithDesc';
-import { extractTextFromImage, getAvailableLanguages } from './service';
+
+import { extractTextFromImage, languageCodes } from './service';
 import { InitialValuesType } from './types';
 import { CustomSnackBarContext } from '../../../../../contexts/CustomSnackBarContext';
 import { useTranslation } from 'react-i18next';
@@ -18,12 +19,12 @@ const initialValues: InitialValuesType = {
   detectParagraphs: true
 };
 
-const validationSchema = Yup.object({
-  language: Yup.string().required('Language is required')
-});
-
 export default function ImageToText({ title }: ToolComponentProps) {
   const { t } = useTranslation('image');
+  const validationSchema = Yup.object({
+    language: Yup.string().required(t('imageToText.controls.languageRequired'))
+  });
+
   const [input, setInput] = useState<File | null>(null);
   const [result, setResult] = useState<string>('');
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
@@ -36,11 +37,8 @@ export default function ImageToText({ title }: ToolComponentProps) {
     try {
       const extractedText = await extractTextFromImage(input, optionsValues);
       setResult(extractedText);
-    } catch (err: any) {
-      showSnackBar(
-        err.message || 'An error occurred while processing the image',
-        'error'
-      );
+    } catch {
+      showSnackBar(t('imageToText.failure'), 'error');
       setResult('');
     } finally {
       setIsProcessing(false);
@@ -59,7 +57,10 @@ export default function ImageToText({ title }: ToolComponentProps) {
             selected={values.language}
             onChange={(val) => updateField('language', val)}
             description={t('imageToText.options.langDesc')}
-            options={getAvailableLanguages()}
+            options={languageCodes.map((value) => ({
+              value,
+              label: t(`imageToText.languages.${value}`)
+            }))}
           />
           <CheckboxWithDesc
             checked={values.detectParagraphs}

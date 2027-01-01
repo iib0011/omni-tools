@@ -1,3 +1,5 @@
+export class UnclosedQuoteError extends Error {}
+
 /**
  * Parses a CSV string into rows, respecting quoted delimiters and newlines.
  * Lines starting with commentCharacter are never parsed for quotes.
@@ -85,7 +87,7 @@ function parseCsv(
   }
 
   if (inQuotes) {
-    throw new Error('CSV has an unclosed quote');
+    throw new UnclosedQuoteError('CSV has an unclosed quote');
   }
 
   if (cell !== '' || row.length > 0 || sawQuote || input.length === 0) {

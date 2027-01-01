@@ -34,6 +34,12 @@ export default function HiddenCharacterDetector({
       if (analysisResult.totalHiddenChars === 0) {
         setResult(t('hiddenCharacterDetector.noHiddenChars'));
       } else {
+        const names = t('hiddenCharacterDetector.characters', {
+          returnObjects: true
+        });
+        const categories = t('hiddenCharacterDetector.categories', {
+          returnObjects: true
+        });
         let output = t('hiddenCharacterDetector.foundChars', {
           count: analysisResult.totalHiddenChars
         });
@@ -41,13 +47,18 @@ export default function HiddenCharacterDetector({
         analysisResult.hiddenCharacters.forEach((char: any) => {
           output += `${t('hiddenCharacterDetector.position')} ${
             char.position
-          }: ${char.name} (${char.unicode})\n`;
+          }: ${
+            names[char.unicode.replace('U+', 'u') as keyof typeof names] ??
+            categories[char.category as keyof typeof categories] ??
+            char.name
+          } (${char.unicode})\n`;
           if (values.showUnicodeCodes) {
             output += `  ${t('hiddenCharacterDetector.unicode')}: ${
               char.unicode
             }\n`;
           }
           output += `  ${t('hiddenCharacterDetector.category')}: ${
+            categories[char.category as keyof typeof categories] ??
             char.category
           }\n`;
           if (char.isRTL)
@@ -66,7 +77,7 @@ export default function HiddenCharacterDetector({
         setResult(output);
       }
     } catch (error) {
-      setResult(`Error: ${error}`);
+      setResult(t('hiddenCharacterDetector.error', { error: String(error) }));
     }
   };
 
@@ -118,7 +129,7 @@ export default function HiddenCharacterDetector({
         title: t('translation:toolInfo.whatIs', { title }),
         description:
           longDescription ||
-          'A tool to detect hidden Unicode characters, especially RTL Override characters that could be used in attacks.'
+          t('hiddenCharacterDetector.controls.infoDescription')
       }}
     />
   );

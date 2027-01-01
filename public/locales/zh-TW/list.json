@@ -1,0 +1,442 @@
+{
+  "chunk": {
+    "deleteEmptyItems": "刪除空白項目",
+    "deleteEmptyItemsDescription": "忽略空白項目，不列入結果。",
+    "description": "依原有順序將清單切成固定大小的群組。最後一組可補足指定的項目數，也可自訂分隔符號及每組前後的文字。",
+    "emptyItemsAndPadding": "空白項目與補值",
+    "groupNumberDescription": "每組的項目數",
+    "groupSeparatorDescription": "各組之間的分隔符號",
+    "groupSizeAndSeparators": "每組大小與輸出格式",
+    "inputItemSeparator": "輸入項目的分隔符號",
+    "inputTitle": "輸入清單",
+    "itemSeparatorDescription": "同一組內各項目的分隔符號",
+    "leftWrapDescription": "每組開頭要加上的符號",
+    "padNonFullGroups": "補齊最後一組",
+    "padNonFullGroupsDescription": "最後一組的項目不足時，自動補到指定數量。",
+    "paddingCharDescription": "用來補齊項目的字元或數值。",
+    "resultTitle": "分組結果",
+    "rightWrapDescription": "每組結尾要加上的符號",
+    "shortDescription": "按固定項目數分組",
+    "splitOperators": {
+      "regex": {
+        "description": "使用正規表示式分割輸入項目。",
+        "title": "用正規表示式分割"
+      },
+      "symbol": {
+        "description": "使用單一字元分割輸入項目。",
+        "title": "用符號分割"
+      }
+    },
+    "splitSeparatorDescription": "用來分割輸入項目的符號或正規表示式。",
+    "title": "清單分組",
+    "examples": {
+      "1": {
+        "title": "將六邊形頂點的座標配對",
+        "description": "每兩個數字分成一組，分別代表水平和垂直座標。"
+      },
+      "2": {
+        "title": "每三項分成一組",
+        "description": "以分號拆開清單，再將每三個字母放進一對中括號。"
+      },
+      "3": {
+        "title": "將清單排成表格",
+        "description": "先以空白字元分割食材清單，同一組的項目用定位字元分隔，每組各佔一列。",
+        "sampleText": "牛肉\t  麵包\n  蛋糕\t \t玉米\n 螃蟹\n蒔蘿  \n魚\n\t奇異果 \t羽衣甘藍\n\n  萊姆  \t肉\n薄荷\n   牛奶\n  梨子\t李子\n\t  \t肝醬\n  豬肉\t   \t米  \n湯\n  鮪魚   \n  水果塔",
+        "sampleResult": "牛肉\t麵包\t蛋糕\n玉米\t螃蟹\t蒔蘿\n魚\t奇異果\t羽衣甘藍\n萊姆\t肉\t薄荷\n牛奶\t梨子\t李子\n肝醬\t豬肉\t米\n湯\t鮪魚\t水果塔"
+      }
+    }
+  },
+  "duplicate": {
+    "concatenate": "串接",
+    "concatenateDescription": "依序串接每份清單，取消勾選則交錯排列項目。",
+    "copyDescription": "複製份數（可輸入小數）",
+    "description": "輸入清單並設定複製方式，即可重複產生清單項目，方便建立測試資料或重複的排列。",
+    "duplicationOptions": "複製設定",
+    "error": "錯誤",
+    "example1Description": "這個範例會複製一份單字清單。",
+    "example1Title": "基本複製",
+    "example2Description": "這個範例會將複製的清單倒過來排列。",
+    "example2Title": "反向複製",
+    "example3Description": "這個範例會交錯排列各份清單的項目。",
+    "example3Title": "交錯排列項目",
+    "example4Description": "這個範例示範如何用小數指定複製份數。",
+    "example4Title": "複製部分清單",
+    "examples": {
+      "fractional": {
+        "description": "這個範例示範如何用小數指定複製份數。",
+        "title": "複製部分清單"
+      },
+      "interweave": {
+        "description": "這個範例會交錯排列各份清單的項目。",
+        "title": "交錯排列項目"
+      },
+      "reverse": {
+        "description": "這個範例會將複製的清單倒過來排列。",
+        "title": "反向複製"
+      },
+      "simple": {
+        "description": "這個範例會複製一份單字清單。",
+        "title": "基本複製"
+      },
+      "1": {
+        "sampleText": "你好 世界",
+        "sampleResult": "你好 世界 你好 世界"
+      },
+      "2": {
+        "sampleText": "你好 世界",
+        "sampleResult": "你好 世界 世界 你好"
+      },
+      "3": {
+        "sampleText": "你好 世界",
+        "sampleResult": "你好 你好 世界 世界"
+      },
+      "4": {
+        "sampleText": "蘋果 香蕉 櫻桃",
+        "sampleResult": "蘋果 香蕉 櫻桃 蘋果 香蕉"
+      }
+    },
+    "inputTitle": "輸入清單",
+    "joinSeparatorDescription": "用來串接複製結果的分隔符號",
+    "resultTitle": "複製後的清單",
+    "reverse": "反轉",
+    "reverseDescription": "反轉複製項目的順序",
+    "shortDescription": "依指定條件複製清單項目",
+    "splitByRegex": "依正規表示式分割",
+    "splitBySymbol": "依符號分割",
+    "splitOptions": "分割設定",
+    "splitSeparatorDescription": "用來分割清單的符號",
+    "title": "複製清單",
+    "toolInfo": {
+      "description": "設定複製份數，可輸入小數。你可以依序串接各份清單、交錯排列項目，或反轉複製項目的順序，方便建立重複的排列或產生測試資料。",
+      "title": "複製清單項目"
+    },
+    "unknownError": "發生不明錯誤",
+    "validation": {
+      "copyMustBeNumber": "複製份數必須是數字",
+      "copyMustBePositive": "複製份數必須大於 0",
+      "copyRequired": "請輸入複製份數",
+      "joinSeparatorRequired": "請輸入串接用的分隔符號",
+      "separatorRequired": "請輸入分隔符號"
+    },
+    "controls": {
+      "separatorRequired": "請輸入分隔符號",
+      "joinRequired": "請輸入串接符號",
+      "copiesNumber": "份數須為數字",
+      "copiesPositive": "份數須大於 0",
+      "copiesRequired": "請輸入份數"
+    }
+  },
+  "findMostPopular": {
+    "description": "統計清單中各項目出現的次數，找出最常出現的項目，方便分析資料和觀察趨勢。",
+    "displayFormatDescription": "如何顯示最常出現的項目？",
+    "displayOptions": {
+      "count": "顯示出現次數",
+      "percentage": "顯示所佔百分比",
+      "total": "顯示項目總數"
+    },
+    "extractListItems": "如何擷取清單項目？",
+    "ignoreItemCase": "忽略大小寫",
+    "ignoreItemCaseDescription": "比較前先將所有項目轉成小寫。",
+    "inputTitle": "輸入清單",
+    "itemComparison": "項目比對方式",
+    "outputFormat": "常見項目的輸出格式",
+    "removeEmptyItems": "移除空白項目",
+    "removeEmptyItemsDescription": "比對時忽略空白項目。",
+    "resultTitle": "最常出現的項目",
+    "shortDescription": "找出出現次數最多的項目",
+    "sortOptions": {
+      "alphabetic": "依字母順序排序",
+      "count": "依出現次數排序"
+    },
+    "sortingMethodDescription": "選擇排序方式。",
+    "splitOperators": {
+      "regex": {
+        "description": "使用正規表示式分隔輸入的清單項目。",
+        "title": "用正規表示式分割"
+      },
+      "symbol": {
+        "description": "使用字元分隔輸入的清單項目。",
+        "title": "用符號分割"
+      }
+    },
+    "splitSeparatorDescription": "設定分隔符號或正規表示式。",
+    "title": "找出最常見的項目",
+    "trimItems": "去除項目前後的空白",
+    "trimItemsDescription": "比對前先移除項目開頭和結尾的空白"
+  },
+  "findUnique": {
+    "caseSensitiveItems": "區分大小寫",
+    "caseSensitiveItemsDescription": "大小寫不同的項目會視為不同的值。",
+    "delimiterDescription": "設定分隔符號或正規表示式。",
+    "description": "移除清單中的重複項目，每個值只保留一份，方便清理資料或找出不重複的項目。",
+    "findAbsolutelyUniqueItems": "只保留出現一次的項目",
+    "findAbsolutelyUniqueItemsDescription": "只顯示在原始清單中出現一次的項目。",
+    "inputListDelimiter": "輸入清單分隔符號",
+    "inputTitle": "輸入清單",
+    "outputListDelimiter": "輸出清單分隔符號",
+    "resultTitle": "不重複的項目",
+    "shortDescription": "找出清單中不重複的項目",
+    "skipEmptyItems": "略過空白項目",
+    "skipEmptyItemsDescription": "輸出時排除空白項目。",
+    "title": "找出不重複的項目",
+    "trimItems": "去除項目前後的空白",
+    "trimItemsDescription": "比對前先移除項目開頭和結尾的空白。",
+    "uniqueItemOptions": "不重複項目設定"
+  },
+  "reverse": {
+    "description": "將清單項目從最後一項排回第一項。輸入和輸出可以使用不同的分隔符號。",
+    "inputTitle": "輸入清單",
+    "itemSeparator": "項目分隔符號",
+    "itemSeparatorDescription": "設定分隔符號或正規表示式。",
+    "outputListOptions": "輸出清單設定",
+    "outputSeparatorDescription": "輸出清單中各項目的分隔符號。",
+    "resultTitle": "反轉後的清單",
+    "shortDescription": "反轉清單順序",
+    "splitOperators": {
+      "regex": {
+        "description": "使用正規表示式分隔輸入的清單項目。",
+        "title": "用正規表示式分割"
+      },
+      "symbol": {
+        "description": "使用字元分隔輸入的清單項目。",
+        "title": "用符號分割"
+      }
+    },
+    "splitterMode": "分割方式",
+    "title": "反轉清單",
+    "toolInfo": {
+      "description": "將清單分成個別項目，再從最後一項排回第一項。項目可以是數字、單字或句子。輸入與輸出預設都以逗號分隔，可分別修改。輸入時也可使用正規表示式，例如 /[;,]/ 可同時辨識逗號和分號。",
+      "title": "如何反轉清單？"
+    },
+    "examples": {
+      "1": {
+        "title": "反轉數字清單",
+        "description": "以正規表示式辨識不同分隔符號，再將數字倒序排列。"
+      },
+      "2": {
+        "title": "反轉直排清單",
+        "description": "將最後一行移到最前面，依此類推，每個項目仍各自排成一行。",
+        "sampleText": "記憶\n化學\n結論\n家庭\n分析師",
+        "sampleResult": "分析師\n家庭\n結論\n化學\n記憶"
+      },
+      "3": {
+        "title": "反轉並更換分隔符號",
+        "description": "先用連字號分割清單，倒序排列後以逗號和空格串接。",
+        "sampleText": "台北-21334-達卡-晴天-馬拿瓜-雨天-重慶-95123-奧克蘭",
+        "sampleResult": "奧克蘭, 95123, 重慶, 雨天, 馬拿瓜, 晴天, 達卡, 21334, 台北"
+      }
+    }
+  },
+  "rotate": {
+    "description": "設定要移動的位數，讓清單項目輪移。超出清單一端的項目會從另一端接續排列。",
+    "shortDescription": "將清單項目輪移指定位數",
+    "title": "清單輪移",
+    "controls": {
+      "forward": "向右輪移",
+      "forwardDescription": "將項目向右移，直排清單則向下移。",
+      "backward": "向左輪移",
+      "backwardDescription": "將項目向左移，直排清單則向上移。",
+      "inputTitle": "輸入清單",
+      "resultTitle": "輪移後的清單",
+      "splitMode": "項目分割方式",
+      "delimiter": "輸入分隔字元或正規表示式。",
+      "rotationOptions": "輪移方向與項目數",
+      "rotationCount": "要移動的項目數",
+      "joinOptions": "輪移後的串接符號",
+      "joinDescription": "輸入輪移後用來串接各項目的字元。"
+    }
+  },
+  "shuffle": {
+    "delimiterDescription": "設定分隔符號或正規表示式。",
+    "description": "隨機打亂清單項目的順序，適合隨機分配或測試不同的資料排列。",
+    "inputListSeparator": "輸入清單分隔符號",
+    "inputTitle": "輸入清單",
+    "joinSeparatorDescription": "隨機排列後使用這個分隔符號。",
+    "outputLengthDescription": "隨機輸出的項目數",
+    "resultTitle": "打亂後的清單",
+    "shortDescription": "隨機排列清單項目",
+    "shuffledListLength": "打亂後的清單長度",
+    "shuffledListSeparator": "打亂後的清單分隔符號",
+    "title": "打亂清單"
+  },
+  "sort": {
+    "caseSensitive": "排序時區分大小寫",
+    "caseSensitiveDescription": "將大寫和小寫分開排序。遞增排序時，大寫字母排在小寫字母前面。僅適用於依字母排序。",
+    "description": "輸入清單並指定排序條件，即可將清單項目依遞增或遞減順序排列。",
+    "inputItemSeparator": "輸入項目分隔符號",
+    "inputTitle": "輸入清單",
+    "joinSeparatorDescription": "排序後，用這個符號串接各項目。",
+    "orderDescription": "選擇排序順序。",
+    "orderOptions": {
+      "decreasing": "遞減",
+      "increasing": "遞增"
+    },
+    "removeDuplicates": "移除重複項目",
+    "removeDuplicatesDescription": "刪除清單中重複的項目。",
+    "resultTitle": "排序後的清單",
+    "shortDescription": "依指定順序排列清單項目",
+    "sortMethod": "排序方式",
+    "sortMethodDescription": "選擇排序方式。",
+    "sortOptions": {
+      "alphabetic": "依字母順序排序",
+      "length": "依長度排序",
+      "numeric": "依數值排序"
+    },
+    "sortedItemProperties": "排序項目設定",
+    "splitOperators": {
+      "regex": {
+        "description": "使用正規表示式分隔輸入的清單項目。",
+        "title": "用正規表示式分割"
+      },
+      "symbol": {
+        "description": "使用字元分隔輸入的清單項目。",
+        "title": "用符號分割"
+      }
+    },
+    "splitSeparatorDescription": "設定分隔符號或正規表示式。",
+    "title": "清單排序"
+  },
+  "truncate": {
+    "description": "設定最多要保留幾個項目，移除清單中超過上限的部分。",
+    "shortDescription": "只保留指定數量的清單項目",
+    "title": "截短清單",
+    "controls": {
+      "separatorRequired": "請輸入分隔符號",
+      "joinRequired": "請輸入串接符號",
+      "lengthNumber": "長度須為數字",
+      "lengthPositive": "長度須大於 0",
+      "lengthRequired": "請輸入長度",
+      "splitOptions": "分割設定",
+      "splitSymbol": "用字元分割",
+      "splitRegex": "用正規表示式分割",
+      "splitSeparator": "分割清單用的分隔符號",
+      "joinSeparator": "截短後串接各項目的符號",
+      "truncateOptions": "截短設定",
+      "itemCount": "要保留的項目數",
+      "keepFirst": "從開頭保留",
+      "keepLast": "從末尾保留",
+      "inputTitle": "輸入清單",
+      "resultTitle": "截短後的清單",
+      "infoTitle": "截短清單",
+      "infoDescription": "指定要保留的項目數，從清單開頭或末尾取出這些項目。"
+    },
+    "examples": {
+      "1": {
+        "title": "保留前三項",
+        "description": "從水果清單開頭取出三項，其餘移除。",
+        "sampleText": "蘋果, 鳳梨, 檸檬, 柳橙, 芒果",
+        "sampleResult": "蘋果,鳳梨,檸檬"
+      },
+      "2": {
+        "title": "保留最後兩項",
+        "description": "從水果清單末尾取出兩項，保留原本的順序。",
+        "sampleText": "蘋果, 鳳梨, 檸檬, 柳橙, 芒果",
+        "sampleResult": "柳橙,芒果"
+      },
+      "3": {
+        "title": "自訂分隔符號",
+        "description": "以垂直線分割清單，保留前三項，再用連字號串接。",
+        "sampleText": "蘋果 | 鳳梨 | 檸檬 | 柳橙 | 芒果",
+        "sampleResult": "蘋果 - 鳳梨 - 檸檬"
+      }
+    }
+  },
+  "unwrap": {
+    "description": "指定要移除的前後文字，從有固定格式的清單中取出各項目的內容。",
+    "shortDescription": "去除清單項目外層的文字",
+    "title": "移除前後文字",
+    "controls": {
+      "separatorRequired": "請輸入分隔符號",
+      "joinRequired": "請輸入串接符號",
+      "splitOptions": "分割設定",
+      "splitSymbol": "用字元分割",
+      "splitRegex": "用正規表示式分割",
+      "splitSeparator": "分割清單用的分隔符號",
+      "joinSeparator": "移除包覆字元後串接各項目的符號",
+      "unwrapOptions": "移除包覆字元",
+      "leftCharacters": "要從左側移除的字元",
+      "rightCharacters": "要從右側移除的字元",
+      "multipleLevels": "移除多層包覆字元",
+      "trimItems": "清除各項目前後的空白",
+      "removeEmpty": "移除空白項目",
+      "inputTitle": "輸入清單",
+      "resultTitle": "移除包覆字元後的清單",
+      "infoTitle": "移除清單項目兩側的字元",
+      "infoDescription": "逐一移除每個項目兩側的引號、括號或其他指定字元。"
+    },
+    "examples": {
+      "1": {
+        "title": "移除項目兩側的引號",
+        "description": "逐一去掉每個項目開頭和結尾的雙引號。",
+        "sampleText": "\"蘋果\"\n\"香蕉\"\n\"柳橙\"",
+        "sampleResult": "蘋果\n香蕉\n柳橙"
+      },
+      "2": {
+        "title": "移除多層包覆字元",
+        "description": "反覆移除每個項目兩側的井字號，直到只剩下內容。",
+        "sampleText": "###你好###\n##世界##\n#測試#",
+        "sampleResult": "你好\n世界\n測試"
+      },
+      "3": {
+        "title": "移除括號後重新串接",
+        "description": "去掉每個項目的中括號，再用逗號和空格串接。",
+        "sampleText": "[品項一]\n[品項二]\n[品項三]",
+        "sampleResult": "品項一, 品項二, 品項三"
+      }
+    }
+  },
+  "wrap": {
+    "description": "在每個清單項目的前後加上文字。",
+    "inputTitle": "輸入清單",
+    "joinSeparatorDescription": "用來串接處理後項目的分隔符號",
+    "leftTextDescription": "每個項目前要加上的文字",
+    "removeEmptyItems": "移除空白項目",
+    "resultTitle": "加上前後文字的清單",
+    "rightTextDescription": "每個項目後要加上的文字",
+    "shortDescription": "依設定在各清單項目前後加上文字",
+    "splitByRegex": "依正規表示式分割",
+    "splitBySymbol": "依符號分割",
+    "splitOptions": "分割設定",
+    "splitSeparatorDescription": "用來分割清單的符號",
+    "title": "加上前後文字",
+    "toolInfo": {
+      "description": "分別指定每個項目開頭和結尾要加上的文字，例如引號或括號。也能設定分割和串接方式，將清單整理成需要的格式。",
+      "title": "為清單項目加上前後文字"
+    },
+    "wrapOptions": "前後文字設定",
+    "controls": {
+      "separatorRequired": "請輸入分隔符號",
+      "joinRequired": "請輸入串接符號"
+    },
+    "examples": {
+      "1": {
+        "title": "替每個項目加上引號",
+        "description": "在每個水果名稱的兩側加上雙引號。",
+        "sampleText": "蘋果,香蕉,柳橙",
+        "sampleResult": "\"蘋果\",\"香蕉\",\"柳橙\""
+      },
+      "2": {
+        "title": "替每個項目加上括號",
+        "description": "將每個項目分別放進一對中括號。",
+        "sampleText": "品項一,品項二,品項三",
+        "sampleResult": "[品項一],[品項二],[品項三]"
+      },
+      "3": {
+        "title": "加上自訂字首和字尾",
+        "description": "在每個項目的前後加上指定文字，再以逗號串接。",
+        "sampleText": "蘋果,香蕉,柳橙",
+        "sampleResult": "字首-蘋果-字尾,字首-香蕉-字尾,字首-柳橙-字尾",
+        "left": "字首-",
+        "right": "-字尾"
+      }
+    }
+  },
+  "common": {
+    "splitSymbol": "用字元分割",
+    "splitSymbolDescription": "用指定字元分隔清單中的項目。",
+    "splitRegex": "用正規表示式分割",
+    "splitRegexDescription": "以正規表示式比對清單的分隔位置。",
+    "error": "發生錯誤（{{message}}）",
+    "unknown": "發生不明錯誤"
+  }
+}

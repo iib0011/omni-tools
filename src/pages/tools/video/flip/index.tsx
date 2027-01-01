@@ -16,22 +16,18 @@ export const initialValues: InitialValuesType = {
   orientation: 'horizontal'
 };
 
-export const validationSchema = Yup.object({
-  orientation: Yup.string()
-    .oneOf(
-      ['horizontal', 'vertical'],
-      'Orientation must be horizontal or vertical'
-    )
-    .required('Orientation is required')
-});
-
-const orientationOptions: { value: FlipOrientation; label: string }[] = [
-  { value: 'horizontal', label: 'Horizontal (Mirror)' },
-  { value: 'vertical', label: 'Vertical (Upside Down)' }
-];
-
 export default function FlipVideo({ title }: ToolComponentProps) {
   const { t } = useTranslation('video');
+  const validationSchema = Yup.object({
+    orientation: Yup.string()
+      .oneOf(['horizontal', 'vertical'], t('flip.controls.orientationFormat'))
+      .required(t('flip.controls.orientationRequired'))
+  });
+  const orientationOptions: { value: FlipOrientation; label: string }[] = [
+    { value: 'horizontal', label: t('flip.horizontalLabel') },
+    { value: 'vertical', label: t('flip.verticalLabel') }
+  ];
+
   const [input, setInput] = useState<File | null>(null);
   const [result, setResult] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);

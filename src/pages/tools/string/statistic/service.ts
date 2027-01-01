@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { InitialValuesType } from './types';
 import { TopItemsList } from '../../list/find-most-popular/service';
 
@@ -73,7 +74,8 @@ function charactersStatistic(text: string, options: InitialValuesType): string {
 
 export function textStatistics(
   input: string,
-  options: InitialValuesType
+  options: InitialValuesType,
+  t?: TFunction<'string'>
 ): string {
   if (!input) return '';
 
@@ -84,19 +86,23 @@ export function textStatistics(
   const numberofParagraphs = countParagraphs(input);
   const characterStats = charactersStatistic(input, options);
 
-  const stats = `Text Statistics
+  const stats = `${t?.('statistic.labels.TextStatistics') ?? 'Text Statistics'}
 ==================
-Characters: ${numberofCharacters}
-Words: ${numberofWords}
-Lines: ${numberofLines}
-Sentences: ${numberofSentences}
-Paragraphs: ${numberofParagraphs}`;
+${t?.('statistic.labels.Characters') ?? 'Characters'}: ${numberofCharacters}
+${t?.('statistic.labels.Words') ?? 'Words'}: ${numberofWords}
+${t?.('statistic.labels.Lines') ?? 'Lines'}: ${numberofLines}
+${t?.('statistic.labels.Sentences') ?? 'Sentences'}: ${numberofSentences}
+${t?.('statistic.labels.Paragraphs') ?? 'Paragraphs'}: ${numberofParagraphs}`;
 
-  const charStats = `Characters Frequency
+  const charStats = `${
+    t?.('statistic.labels.CharactersFrequency') ?? 'Characters Frequency'
+  }
 ==================
 ${characterStats}`;
 
-  const wordStatsOutput = `Words Frequency
+  const wordStatsOutput = `${
+    t?.('statistic.labels.WordsFrequency') ?? 'Words Frequency'
+  }
 ==================
 ${wordsFrequency}`;
 

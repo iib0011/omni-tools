@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { useState } from 'react';
 import ToolTextResult from '@components/result/ToolTextResult';
 import { decodeString } from './service';
@@ -9,22 +10,21 @@ import { useTranslation } from 'react-i18next';
 
 const initialValues = {};
 
-const exampleCards: CardExampleType<typeof initialValues>[] = [
+const getExampleCards = (
+  t: TFunction<'string'>
+): CardExampleType<typeof initialValues>[] => [
   {
-    title: 'Decode an actual URL',
-    description:
-      'This example decodes a URL-encoded string back to its readable URL form.',
+    title: t('urlDecode.examples.1.title'),
+    description: t('urlDecode.examples.1.description'),
     sampleText: 'https%3A%2F%2Fomnitools.app%2F',
     sampleResult: 'https://omnitools.app/',
     sampleOptions: initialValues
   },
   {
-    title: 'Decode All Characters',
-    description:
-      'This example decodes a string where every character has been URL-encoded, restoring the original readable text.',
-    sampleText:
-      '%49%20%63%61%6E%27%74%20%62%65%6C%69%65%76%65%20%69%74%27%73%20%6E%6F%74%20%62%75%74%74%65%72%21',
-    sampleResult: "I can't believe it's not butter!",
+    title: t('urlDecode.examples.2.title'),
+    description: t('urlDecode.examples.2.description'),
+    sampleText: t('urlDecode.examples.2.sampleText'),
+    sampleResult: t('urlDecode.examples.2.sampleResult'),
     sampleOptions: initialValues
   }
 ];
@@ -63,7 +63,7 @@ export default function DecodeString({
         title: t('urlDecode.toolInfo.title', { title }),
         description: longDescription
       }}
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
     />
   );
 }

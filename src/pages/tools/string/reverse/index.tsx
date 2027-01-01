@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { Box } from '@mui/material';
 import React, { useState, useRef } from 'react';
 import ToolTextInput from '@components/input/ToolTextInput';
@@ -20,35 +21,34 @@ const initialValues = {
   trim: false
 };
 
-const exampleCards: CardExampleType<typeof initialValues>[] = [
+const getExampleCards = (
+  t: TFunction<'string'>
+): CardExampleType<typeof initialValues>[] => [
   {
-    title: 'Simple Text Reversal',
-    description:
-      'Reverses each character in the text. Perfect for creating mirror text.',
-    sampleText: 'Hello World',
-    sampleResult: 'dlroW olleH',
+    title: t('reverse.examples.1.title'),
+    description: t('reverse.examples.1.description'),
+    sampleText: t('reverse.examples.1.sampleText'),
+    sampleResult: t('reverse.examples.1.sampleResult'),
     sampleOptions: {
       ...initialValues,
       multiLine: false
     }
   },
   {
-    title: 'Multi-line Reversal',
-    description:
-      'Reverses each line independently while preserving the line breaks.',
-    sampleText: 'First line\nSecond line\nThird line',
-    sampleResult: 'enil tsriF\nenil dnoceS\nenil drihT',
+    title: t('reverse.examples.2.title'),
+    description: t('reverse.examples.2.description'),
+    sampleText: t('reverse.examples.2.sampleText'),
+    sampleResult: t('reverse.examples.2.sampleResult'),
     sampleOptions: {
       ...initialValues,
       multiLine: true
     }
   },
   {
-    title: 'Clean Reversed Text',
-    description:
-      'Trims whitespace and skips empty lines before reversing the text.',
-    sampleText: '  Spaces removed  \n\nEmpty line skipped',
-    sampleResult: 'devomer secapS\ndeppiks enil ytpmE',
+    title: t('reverse.examples.3.title'),
+    description: t('reverse.examples.3.description'),
+    sampleText: t('reverse.examples.3.sampleText'),
+    sampleResult: t('reverse.examples.3.sampleResult'),
     sampleOptions: {
       ...initialValues,
       multiLine: true,
@@ -121,7 +121,7 @@ export default function Reverse({ title }: ToolComponentProps) {
       resultComponent={
         <ToolTextResult title={t('reverse.resultTitle')} value={result} />
       }
-      exampleCards={exampleCards}
+      exampleCards={getExampleCards(t)}
     />
   );
 }
