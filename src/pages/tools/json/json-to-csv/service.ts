@@ -9,7 +9,7 @@ import { getJsonHeaders, parseJsonInput, JsonFormat } from 'utils/json';
 function flattenRecursive(
   value: unknown,
   prefix = '',
-  result: Record<string, string> = {}
+  result: Record<string, string> = Object.create(null)
 ): Record<string, string> {
   if (value === null || value === undefined) {
     if (prefix) result[prefix] = '';
